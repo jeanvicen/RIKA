@@ -1,5 +1,34 @@
 # CHANGELOG — RIKAR 0neajx
 
+## v2.1.0 — 2026-12-12
+Corrige os 3 problemas que o Jean achou testando no celular:
+- **PROBLEMA 1 — modelo "quadrado e feio":** Rika de 55 → **~93 cubos** —
+  queixo em 3 degraus, costelas nas costas, espinhos nas bochechas, ombros
+  e cotovelos, 3º segmento de chifre com ponta roxa brilhante, moldura
+  brilhante no núcleo do peito, pontas de garra estendidas, barbatanas na
+  cauda. Honesto: o Minecraft Bedrock é voxel (não tem curva lisa) — o
+  detalhe vem de muitos cubos pequenos + sombreamento por face.
+- **PROBLEMA 2 — katana sumia na mão:** a causa era o attachable sem
+  binding e sem animações de segurar — o modelo nunca era preso ao osso
+  da mão e flutuava na origem da entidade (invisível em 1ª pessoa).
+  Correção pelo método 2 da doc oficial (model binding): osso raiz
+  "katana" com binding `q.item_slot_to_bone_name(context.item_slot)`,
+  animações `hold_first_person` / `hold_third_person` (posições do exemplo
+  oficial do wiki), `scripts.animate` por `is_first_person`, offsets
+  neutros, geometria recentrada no punho (lâmina +Y, cabo -Y). A saya
+  saiu do modelo segurado (katana desembainhada no combate).
+- **PROBLEMA 3 — painel de verdade:** agora existe de fato — Scripting API
+  estável (@minecraft/server 2.10.0 + @minecraft/server-ui 2.2.0, sem
+  Beta APIs): `scripts/main.js` abre um formulário `ActionFormData` ao
+  usar a Cabeça da Rika, com botões Invocar, Despedir, Seguir/Ficar,
+  Voar comigo, Modo Gigante (liga/desliga), Modo Fúria (liga/desliga),
+  Curar, Grito. Abre quantas vezes quiser; só a invocação tem 20 s de
+  recarga; o item nunca é consumido (sem `entity_placer`, sem `cooldown`).
+  Novos eventos `rika:stay` / `rika:follow` / `rika:ungiant` /
+  `rika:unrage` e funções `rika/seguir`, `rika/ficar`, `rika/voar`.
+  O `/function rika/painel` virou só a lista de comandos em texto.
+- Manifestos em **2.1.0** (UUIDs mantidos; novo UUID só pro módulo script).
+
 ## v2.0.0 — 2026-12-12
 Rebuild visual completo ("polish pass") sobre a v1.0.1, sem regredir nenhum fix:
 - **Modelo da Rika refeito**: 14 → 15 ossos, 29 → 55 cubos — núcleo de energia

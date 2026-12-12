@@ -1,4 +1,4 @@
-# RIKAR 0neajx v2.0.0 — despede a Rika (ela afunda na sombra e some)
+# RIKAR 0neajx v2.1.0 — despede a Rika (ela afunda na sombra e some)
 playsound mob.enderdragon.growl @a ~ ~ ~ 1 0.6
 playsound mob.ghast.moan @a ~ ~ ~ 1 0.9
 particle rika:cursed_flame ~ ~1 ~

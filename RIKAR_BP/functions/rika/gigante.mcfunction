@@ -1,4 +1,4 @@
-# RIKAR 0neajx v2.0.0 — MODO GIGANTE: Rika fica 2.5x maior, 4000 de vida, dano 150. Monta nela para voar/carregar.
+# RIKAR 0neajx v2.1.0 — MODO GIGANTE: Rika fica 2.5x maior, 4000 de vida, dano 150. Monta nela para voar/carregar.
 event entity @e[type=rika:rika,c=1] rika:giant
 playsound mob.enderdragon.growl @a ~ ~ ~ 1 0.8
 playsound mob.wither.hurt @a ~ ~ ~ 1 0.9

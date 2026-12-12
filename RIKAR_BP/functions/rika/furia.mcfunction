@@ -1,4 +1,4 @@
-# RIKAR 0neajx v2.0.0 — MODO FÚRIA: Rika fica gigante de raiva, dano 200, rugido que joga tudo longe
+# RIKAR 0neajx v2.1.0 — MODO FÚRIA: Rika fica gigante de raiva, dano 200, rugido que joga tudo longe
 event entity @e[type=rika:rika,c=1] rika:rage
 playsound mob.warden.roar @a ~ ~ ~ 1 0.8
 playsound mob.ghast.scream @a ~ ~ ~ 1 0.5

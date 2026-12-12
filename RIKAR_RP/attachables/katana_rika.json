@@ -4,13 +4,28 @@
     "description": {
       "identifier": "rika:katana_rika",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
       },
       "textures": {
         "default": "textures/katana_rika"
       },
       "geometry": {
         "default": "geometry.rika.katana"
+      },
+      "animations": {
+        "hold_first_person": "animation.rika.katana.hold_first_person",
+        "hold_third_person": "animation.rika.katana.hold_third_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "context.is_first_person == 1.0"
+          },
+          {
+            "hold_third_person": "context.is_first_person == 0.0"
+          }
+        ]
       },
       "render_controllers": [
         "controller.render.item_default"

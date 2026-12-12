@@ -1,4 +1,4 @@
-# RIKAR 0neajx v2.0.0 — Rika grita (o grito verdadeiro dela)
+# RIKAR 0neajx v2.1.0 — Rika grita (o grito verdadeiro dela)
 event entity @e[type=rika:rika,c=1] rika:scream
 playsound mob.ghast.scream @a ~ ~ ~ 1 0.6
 playsound mob.enderdragon.growl @a ~ ~ ~ 1 0.7

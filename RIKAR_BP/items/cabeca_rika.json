@@ -15,13 +15,6 @@
       },
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": true,
-      "minecraft:entity_placer": {
-        "entity": "rika:rika<rika:on_summon>"
-      },
-      "minecraft:cooldown": {
-        "category": "rika_cabeca",
-        "duration": 20
-      },
       "minecraft:should_despawn": false
     }
   }

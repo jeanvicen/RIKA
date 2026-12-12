@@ -101,6 +101,11 @@
       },
       "rika:dismissing": {
         "minecraft:instant_despawn": {}
+      },
+      "rika:stay": {
+        "minecraft:movement": {
+          "value": 0
+        }
       }
     },
     "components": {
@@ -275,7 +280,7 @@
       },
       "rika:on_summon": {
         "queue_command": {
-          "command": "/function rika/painel",
+          "command": "/tellraw @a {\"rawtext\":[{\"text\":\"§5§lRIKA §r§fdespertou! Usa a Cabeça da Rika para abrir o painel.\"}]}",
           "target": "self"
         }
       },
@@ -288,6 +293,34 @@
         "queue_command": {
           "command": "/tellraw @a {\"rawtext\":[{\"text\":\"§5Rika §fvoltou para a sombra...\"}]}",
           "target": "self"
+        }
+      },
+      "rika:stay": {
+        "add": {
+          "component_groups": [
+            "rika:stay"
+          ]
+        }
+      },
+      "rika:follow": {
+        "remove": {
+          "component_groups": [
+            "rika:stay"
+          ]
+        }
+      },
+      "rika:ungiant": {
+        "remove": {
+          "component_groups": [
+            "rika:giant"
+          ]
+        }
+      },
+      "rika:unrage": {
+        "remove": {
+          "component_groups": [
+            "rika:rage"
+          ]
         }
       }
     }
