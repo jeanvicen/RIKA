@@ -1,5 +1,39 @@
 # CHANGELOG — RIKAR 0neajx
 
+## v2.0.0 — 2026-12-12
+Rebuild visual completo ("polish pass") sobre a v1.0.1, sem regredir nenhum fix:
+- **Modelo da Rika refeito**: 14 → 15 ossos, 29 → 55 cubos — núcleo de energia
+  amaldiçoada no peito, espinhos nos ombros, dentes superiores e inferiores,
+  presa no queixo, pontas de chifre e de garra, cauda em 3 segmentos com
+  ponta, anel na base enrolada. Proporções e orientação iguais às da v1.0.1.
+- **Textura 256x256** (era 128x128): pintura por face com sombreamento,
+  veias roxas, olhos vermelhos com pupila quente, boca escura.
+- **Camada de brilho (emissive)**: segunda textura `rika_glow.png` com
+  material `entity_emissive_alpha` (padrão olhos-do-enderman) — núcleo,
+  olhos, pontas de chifre/garra, veias da cauda e anel da base brilham no escuro.
+- **Katana refeita**: pomo dourado, faixas no cabo, aro dourado na guarda,
+  fio da lâmina (hamon), cordão branco na saya; textura 64x64; novos
+  offsets de mão (1ª pessoa rotação -90°, escala 1.0).
+- **Ícones 32x32** redesenhados (katana e cabeça) e **pack_icon novo**
+  (rosto da Rika + katana + título).
+- **Animações reescritas**: `catmullrom` (suavização) nos loops, movimento
+  secundário (chifres, cauda em 3 partes, garras), `emerge` em 3.5 s com
+  subida em estágios (base → cauda → corpo), grito com braços erguidos +
+  tremor, ataque com preparação e recuo, `blend_transition` em todos os
+  estados do controlador. Grito agora toca de verdade quando a Rika ruge
+  no Modo Fúria (`query.is_roaring`).
+- **Partículas customizadas**: `rika:cursed_flame` (brasas roxas subindo) e
+  `rika:cursed_burst` (explosão roxa), ligadas às animações (invocar, grito,
+  ataque, despedir) via locators e às funções via `/particle`.
+- **Sons em camadas**: wither + ghast + ender dragon + warden nas funções;
+  sons também nas animações (invocar, grito, ataque, despedir).
+- **Painel refeito**: `/function rika/painel` com seções, símbolos ◆ ★ ● e cores.
+- **Correção herdada da v1**: `minecraft:obsidian_glow_dust` não existe —
+  o nome certo é `minecraft:obsidian_glow_dust_particle` (a v1.0.1 chamava
+  o nome errado e a partícula simplesmente não aparecia).
+- Manifestos em **2.0.0** (UUIDs mantidos). `.mcaddon` novo:
+  `RIKAR-0neajx-v2.0.0.mcaddon` (o v1.0.1 continua guardado).
+
 ## v1.0.1 — 2026-12-12
 Correção dos itens invisíveis / sem funcionar (testado no celular do Jean na v1.0.0):
 - **ERRO 1 — `item_texture.json` no lugar errado**: estava na raiz do pacote de recursos; o Bedrock só lê `textures/item_texture.json`. Os ícones `rika_katana` e `rika_cabeca` nunca eram registrados — por isso os dois itens eram invisíveis no inventário, na hotbar e na mão. Movido para o lugar certo.

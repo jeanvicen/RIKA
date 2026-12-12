@@ -8,6 +8,7 @@
           "animations": [
             "emerge"
           ],
+          "blend_transition": 0.5,
           "transitions": [
             {
               "query.all_animations_finished": "idle"
@@ -18,7 +19,11 @@
           "animations": [
             "idle"
           ],
+          "blend_transition": 0.3,
           "transitions": [
+            {
+              "query.is_roaring": "scream"
+            },
             {
               "query.is_moving": "walk"
             },
@@ -34,7 +39,11 @@
           "animations": [
             "walk"
           ],
+          "blend_transition": 0.3,
           "transitions": [
+            {
+              "query.is_roaring": "scream"
+            },
             {
               "!query.is_moving": "idle"
             },
@@ -50,7 +59,11 @@
           "animations": [
             "fly"
           ],
+          "blend_transition": 0.3,
           "transitions": [
+            {
+              "query.is_roaring": "scream"
+            },
             {
               "query.is_on_ground && query.is_moving": "walk"
             },
@@ -66,6 +79,7 @@
           "animations": [
             "attack"
           ],
+          "blend_transition": 0.15,
           "transitions": [
             {
               "query.all_animations_finished": "idle"
@@ -76,6 +90,7 @@
           "animations": [
             "scream"
           ],
+          "blend_transition": 0.2,
           "transitions": [
             {
               "query.all_animations_finished": "idle"
@@ -86,6 +101,7 @@
           "animations": [
             "coil"
           ],
+          "blend_transition": 0.3,
           "transitions": [
             {
               "query.is_moving": "walk"

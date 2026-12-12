@@ -6,10 +6,14 @@
       "materials": [
         {
           "*": "Material.default"
+        },
+        {
+          "*": "Material.glow"
         }
       ],
       "textures": [
-        "Texture.default"
+        "Texture.default",
+        "Texture.glow"
       ]
     }
   }

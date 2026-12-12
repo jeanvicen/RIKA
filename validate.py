@@ -72,11 +72,45 @@ check("loot drops head", loot["pools"][0]["entries"][0]["name"] == "rika:cabeca_
 # 4. Geometry / animations / controller cross-refs
 geo = data[os.path.join(RP, "models", "entity", "rika.geo.json")]["minecraft:geometry"][0]
 geo_bones = {b["name"] for b in geo["bones"]}
-check("rika geometry bones", len(geo_bones) == 14, f"({len(geo_bones)} bones)")
-check("geometry texture 128x128", geo["description"]["texture_width"] == 128 and geo["description"]["texture_height"] == 128)
+check("rika geometry bones", len(geo_bones) == 15, f"({len(geo_bones)} bones)")
+check("geometry texture 256x256", geo["description"]["texture_width"] == 256 and geo["description"]["texture_height"] == 256)
+n_cubes = sum(len(b.get("cubes", [])) for b in geo["bones"])
+check("rika geometry cubes", n_cubes == 55, f"({n_cubes} cubes)")
+# new v2 detail cubes present
+all_cubes = [(b["name"], tuple(c["origin"]), tuple(c["size"])) for b in geo["bones"] for c in b.get("cubes", [])]
+check("chest core cube", ("body", (-3, 30, -5), (6, 8, 1)) in all_cubes)
+check("upper teeth x5", sum(1 for n, o, s in all_cubes if n == "head" and s == (2, 3, 2)) == 5)
+check("tail3 bone + tip", "tail3" in geo_bones and
+      any(n == "tail3" and s == (8, 6, 6) for n, o, s in all_cubes))
+check("coil ring cube", any(n == "coil" and s == (18, 2, 14) for n, o, s in all_cubes))
+# locators exist
+geo_locators = {loc for b in geo["bones"] for loc in b.get("locators", {})}
+check("locators mouth/eyes/chest/claw/ground", geo_locators == {"mouth", "eyes", "chest", "claw", "ground"}, f"({sorted(geo_locators)})")
+# UV template rects: no two cubes share texture pixels, all inside 256x256
+def template_rect(uv, size):
+    w_, h_, d = size
+    return (uv[0], uv[1], 2 * w_ + 2 * d, d + h_)
+def overlaps(a, b):
+    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+rects = []
+for b in geo["bones"]:
+    for c in b.get("cubes", []):
+        rects.append((b["name"], tuple(c["uv"]), tuple(c["size"]), template_rect(c["uv"], c["size"])))
+uv_bad = [r for _, _, _, r in rects if r[0] + r[2] > 256 or r[1] + r[3] > 256 or r[0] < 0 or r[1] < 0]
+check("rika UV rects inside 256x256", not uv_bad, f"(bad={uv_bad})")
+uv_over = []
+for i in range(len(rects)):
+    for j in range(i + 1, len(rects)):
+        # identical (uv, size) on identical cubes = intentional texture reuse (teeth/fangs)
+        if rects[i][1] == rects[j][1] and rects[i][2] == rects[j][2]:
+            continue
+        if overlaps(rects[i][3], rects[j][3]):
+            uv_over.append((rects[i][0], rects[j][0]))
+check("rika UV rects no overlap", not uv_over, f"(overlaps={uv_over})")
 kgeo = data[os.path.join(RP, "models", "item", "katana_rika.geo.json")]["minecraft:geometry"][0]
 kbones = {b["name"] for b in kgeo["bones"]}
 check("katana geometry bones hilt/guard/blade/saya", kbones == {"hilt", "guard", "blade", "saya"})
+check("katana texture 64x64", kgeo["description"]["texture_width"] == 64 and kgeo["description"]["texture_height"] == 64)
 # katana dims: hilt 12, guard 4x4, blade 28
 hilt = kgeo["bones"][0]["cubes"][0]
 blade = kgeo["bones"][2]["cubes"][0]
@@ -84,22 +118,114 @@ guard = kgeo["bones"][1]["cubes"][0]
 check("katana hilt 12 long", hilt["size"] == [2, 12, 2])
 check("katana guard 4x4", guard["size"] == [4, 2, 4])
 check("katana blade 28 long", blade["size"] == [2, 26, 2] or blade["size"][1] == 26, "(26 + 2 tip = 28)")
+k_cubes = [(b["name"], tuple(c["size"])) for b in kgeo["bones"] for c in b["cubes"]]
+check("katana pommel + wrap bands", ("hilt", (2, 2, 2)) in k_cubes and sum(1 for n, s in k_cubes if n == "hilt" and s == (2, 1, 2)) == 2)
+check("katana guard rim + hamon + cords",
+      ("guard", (4, 1, 4)) in k_cubes and ("blade", (0.5, 26, 2)) in k_cubes
+      and sum(1 for n, s in k_cubes if n == "saya" and s == (2, 2, 2)) == 2)
 anims = data[os.path.join(RP, "animations", "rika.animation.json")]["animations"]
 anim_bones = set()
 for a in anims.values():
     anim_bones |= set(a.get("bones", {}).keys())
 check("animations reference only existing bones", anim_bones <= geo_bones, f"(extra={anim_bones - geo_bones})")
 check("8 animations", len(anims) == 8, f"({sorted(anims)})")
+check("emerge is 3.5s staged", anims["animation.rika.emerge"]["animation_length"] == 3.5)
+check("scream is 2.4s", anims["animation.rika.scream"]["animation_length"] == 2.4)
+# lerp_mode only linear/catmullrom, and catmullrom actually used in loops
+lerp_bad = []
+n_catmull = 0
+def walk_kf(obj):
+    global n_catmull
+    if isinstance(obj, dict):
+        if "lerp_mode" in obj:
+            if obj["lerp_mode"] not in ("linear", "catmullrom"):
+                lerp_bad.append(obj["lerp_mode"])
+            if obj["lerp_mode"] == "catmullrom":
+                n_catmull += 1
+        for v in obj.values():
+            walk_kf(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            walk_kf(v)
+for a in anims.values():
+    walk_kf(a.get("bones", {}))
+check("lerp_mode values valid", not lerp_bad, f"(bad={lerp_bad})")
+check("catmullrom used (smoothing)", n_catmull >= 20, f"({n_catmull} catmullrom keyframes)")
+# animation particle/sound effects: shortnames declared in client entity, locators exist
+ce_full = data[os.path.join(RP, "entity", "rika.entity.json")]["minecraft:client_entity"]["description"]
+ce_particles = set(ce_full.get("particle_effects", {}))
+ce_sounds = set(ce_full.get("sound_effects", {}))
+fx_bad = []
+for name, a in anims.items():
+    for t, effs in a.get("particle_effects", {}).items():
+        for e in effs:
+            if e["effect"] not in ce_particles:
+                fx_bad.append((name, "particle", e["effect"]))
+            if "locator" in e and e["locator"] not in geo_locators:
+                fx_bad.append((name, "locator", e["locator"]))
+    for t, effs in a.get("sound_effects", {}).items():
+        for e in effs:
+            if e["effect"] not in ce_sounds:
+                fx_bad.append((name, "sound", e["effect"]))
+            if "locator" in e and e["locator"] not in geo_locators:
+                fx_bad.append((name, "locator", e["locator"]))
+check("anim fx shortnames + locators valid", not fx_bad, f"(bad={fx_bad})")
 ctrl = data[os.path.join(RP, "animation_controllers", "rika.controller.json")]["animation_controllers"]["controller.animation.rika"]
 ctrl_anims = set()
 for s in ctrl["states"].values():
     ctrl_anims |= set(s.get("animations", []))
 check("controller refs existing animations",
       all(f"animation.rika.{s}" in anims for s in ctrl_anims), f"({sorted(ctrl_anims)})")
+check("controller blend_transition on all states",
+      all(isinstance(s.get("blend_transition"), (int, float)) and s["blend_transition"] > 0
+          for s in ctrl["states"].values()),
+      f"({ {k: v.get('blend_transition') for k, v in ctrl['states'].items()} })")
+scream_trans = [t for s in ctrl["states"].values() for t in s.get("transitions", [])]
+check("scream reachable via query.is_roaring",
+      any("query.is_roaring" in t and t["query.is_roaring"] == "scream" for t in scream_trans))
 ce = data[os.path.join(RP, "entity", "rika.entity.json")]["minecraft:client_entity"]["description"]
 check("client entity geometry", ce["geometry"]["default"] == "geometry.rika")
 check("client entity texture", ce["textures"]["default"] == "textures/entity/rika")
 check("client entity controller", ce["animation_controllers"][0]["default"] == "controller.animation.rika")
+check("client entity glow material", ce["materials"].get("glow") == "entity_emissive_alpha")
+check("client entity glow texture", ce["textures"].get("glow") == "textures/entity/rika_glow")
+check("client entity particle shortnames",
+      set(ce.get("particle_effects", {})) == {"cursed_flame", "cursed_burst"})
+check("client entity sound shortnames include scream/roar/summon/swing/vanish/growl",
+      {"scream", "roar", "summon", "swing", "vanish", "growl"} <= set(ce.get("sound_effects", {})))
+# render controller: 2 layers (body + glow), same geometry
+rc = data[os.path.join(RP, "render_controllers", "rika.render.json")]["render_controllers"]["controller.render.rika"]
+check("render controller 2 materials", len(rc["materials"]) == 2
+      and rc["materials"][0] == {"*": "Material.default"} and rc["materials"][1] == {"*": "Material.glow"})
+check("render controller 2 textures", rc["textures"] == ["Texture.default", "Texture.glow"])
+# custom particles: parse, identifiers, textures, emitter components
+part_dir = os.path.join(RP, "particles")
+part_files = sorted(f for f in os.listdir(part_dir) if f.endswith(".json"))
+check("2 particle files", part_files == ["cursed_burst.json", "cursed_flame.json"], f"({part_files})")
+part_ids = {}
+for pf in part_files:
+    pj = data[os.path.join(part_dir, pf)]["particle_effect"]
+    pid = pj["description"]["identifier"]
+    part_ids[pid] = pj
+    texp = pj["description"]["basic_render_parameters"]["texture"]
+    check(f"particle {pid} texture exists", os.path.isfile(os.path.join(RP, texp + ".png")))
+    check(f"particle {pid} material particles_alpha",
+          pj["description"]["basic_render_parameters"]["material"] == "particles_alpha")
+    comps = pj["components"]
+    check(f"particle {pid} has emitter+appearance",
+          any(k.startswith("minecraft:emitter_rate") for k in comps)
+          and "minecraft:particle_appearance_billboard" in comps
+          and "minecraft:particle_lifetime_expression" in comps)
+check("particle ids are rika:cursed_*", set(part_ids) == {"rika:cursed_flame", "rika:cursed_burst"})
+# glow texture: RGBA, mostly transparent, with opaque-ish glow pixels
+glow_im = Image.open(os.path.join(RP, "textures", "entity", "rika_glow.png"))
+check("glow texture RGBA 256x256", glow_im.mode == "RGBA" and glow_im.size == (256, 256))
+alpha = glow_im.getchannel("A")
+hist = alpha.histogram()
+transparent = sum(hist[:10])
+glowing = sum(hist[100:])
+check("glow texture has transparent bg + glow pixels", transparent > 40000 and glowing > 500,
+      f"(transparent~{transparent}, glowing~{glowing})")
 att = data[os.path.join(RP, "attachables", "katana_rika.json")]["minecraft:attachable"]["description"]
 check("attachable id matches item", att["identifier"] == "rika:katana_rika")
 check("attachable geometry", att["geometry"]["default"] == "geometry.rika.katana")
@@ -153,35 +279,70 @@ check("interact dismiss event present",
       any(i.get("on_interact", {}).get("event") == "rika:dismiss"
           for i in ent["components"]["minecraft:interact"]["interactions"]))
 check("painel function exists", os.path.isfile(os.path.join(BP, "functions", "rika", "painel.mcfunction")))
-# manifests bumped to 1.0.1
-check("manifests version 1.0.1", bp_m["header"]["version"] == [1, 0, 1] and rp_m["header"]["version"] == [1, 0, 1])
+# manifests bumped to 2.0.0
+check("manifests version 2.0.0", bp_m["header"]["version"] == [2, 0, 0] and rp_m["header"]["version"] == [2, 0, 0])
+check("manifests mention v2.0.0", "v2.0.0" in bp_m["header"]["description"] and "v2.0.0" in rp_m["header"]["description"])
+# UUIDs kept from v1.0.1
+check("UUIDs kept from v1.0.1",
+      bp_m["header"]["uuid"] == "e6780feb-ceba-40cf-9c14-86ae6d2369fa"
+      and rp_m["header"]["uuid"] == "a5b3f009-2d8d-4d3a-897e-766b51e947b4")
 
 # 5. Textures exist + valid PNG, icons exist
 tex_ok = True
-for p in ["textures/entity/rika.png", "textures/item/katana_rika.png",
-          "textures/item/cabeca_rika.png", "textures/katana_rika.png"]:
+for p in ["textures/entity/rika.png", "textures/entity/rika_glow.png",
+          "textures/item/katana_rika.png", "textures/item/cabeca_rika.png",
+          "textures/katana_rika.png", "textures/particle/cursed_mote.png"]:
     fp = os.path.join(RP, p)
     try:
         im = Image.open(fp); im.verify()
     except Exception as e:
         tex_ok = False; print("  bad texture", fp, e)
 check("textures valid PNG", tex_ok)
+check("rika texture 256x256", Image.open(os.path.join(RP, "textures", "entity", "rika.png")).size == (256, 256))
+check("katana 3D texture 64x64", Image.open(os.path.join(RP, "textures", "katana_rika.png")).size == (64, 64))
+check("item icons 32x32",
+      Image.open(os.path.join(RP, "textures", "item", "katana_rika.png")).size == (32, 32)
+      and Image.open(os.path.join(RP, "textures", "item", "cabeca_rika.png")).size == (32, 32))
+# katana RP item render offsets (v2: first person -90, scale 1.0)
+rp_kat = data[os.path.join(RP, "items", "katana_rika.json")]["minecraft:item"]["components"]["minecraft:render_offsets"]["main_hand"]
+check("katana first-person offset", rp_kat["first_person"]["rotation"] == [0, -90, 0]
+      and rp_kat["first_person"]["scale"] == [1.0, 1.0, 1.0])
 for p in [os.path.join(BP, "pack_icon.png"), os.path.join(RP, "pack_icon.png")]:
     im = Image.open(p)
     check(f"pack_icon 256x256 {os.path.basename(os.path.dirname(p))}", im.size == (256, 256))
 
-# 6. Functions reference real identifiers/sounds
+# 6. Functions reference real identifiers/sounds/particles
 import re
 func_dir = os.path.join(BP, "functions", "rika")
 funcs = sorted(os.listdir(func_dir))
 check("9 functions", len(funcs) == 9, f"({funcs})")
 sounds_used = set()
+particles_used = set()
 for fn in funcs:
     txt = open(os.path.join(func_dir, fn), encoding="utf-8").read()
     sounds_used |= set(re.findall(r"playsound (\S+)", txt))
+    particles_used |= set(re.findall(r"particle (\S+)", txt))
     check(f"function {fn} mentions rika:", "rika:" in txt or "RIKA" in txt)
-VANILLA_SOUNDS = {"mob.ghast.scream", "mob.enderdragon.growl", "mob.ghast.moan", "mob.wither.spawn"}
+VANILLA_SOUNDS = {"mob.ghast.scream", "mob.enderdragon.growl", "mob.ghast.moan",
+                  "mob.wither.spawn", "mob.wither.hurt", "mob.enderdragon.flap",
+                  "mob.warden.roar", "random.totem", "random.levelup"}
 check("only vanilla sounds in functions", sounds_used <= VANILLA_SOUNDS, f"({sorted(sounds_used)})")
+VANILLA_PARTICLES = {"minecraft:explosion_particle", "minecraft:portal_directional",
+                     "minecraft:obsidian_glow_dust_particle", "minecraft:enchanting_table_particle",
+                     "minecraft:dragon_breath_trail", "minecraft:heart_particle",
+                     "minecraft:totem_particle", "minecraft:sculk_soul_particle",
+                     "minecraft:knockback_roar_particle", "minecraft:sonic_explosion"}
+check("only known particles in functions",
+      particles_used <= (VANILLA_PARTICLES | set(part_ids)), f"({sorted(particles_used)})")
+check("custom particles used in functions", {"rika:cursed_flame", "rika:cursed_burst"} <= particles_used)
+check("no invalid obsidian_glow_dust (missing _particle)",
+      not any("minecraft:obsidian_glow_dust " in open(os.path.join(func_dir, fn), encoding="utf-8").read()
+              or "minecraft:obsidian_glow_dust\n" in open(os.path.join(func_dir, fn), encoding="utf-8").read()
+              for fn in funcs))
+check("painel has sections + symbols",
+      "★" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read()
+      and "◆" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read()
+      and "v2.0.0" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read())
 
 # 7. Recipes reference real items
 for rp_file in ("katana_rika.json", "cabeca_rika.json"):
@@ -189,8 +350,8 @@ for rp_file in ("katana_rika.json", "cabeca_rika.json"):
     key = r["minecraft:recipe_shaped"]
     check(f"recipe {rp_file} result", key["result"]["item"].startswith("rika:"))
 
-# 8. Build .mcaddon
-mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v1.0.1.mcaddon")
+# 8. Build .mcaddon (v2.0.0) — v1.0.1 file must stay untouched
+mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v2.0.0.mcaddon")
 with zipfile.ZipFile(mcaddon, "w", zipfile.ZIP_DEFLATED) as z:
     for pack in ("RIKAR_BP", "RIKAR_RP"):
         for dp, _, fns in os.walk(os.path.join(ROOT, pack)):
@@ -202,6 +363,11 @@ with zipfile.ZipFile(mcaddon) as z:
     badzip = z.testzip()
 check("mcaddon zip valid", badzip is None, f"({len(names)} entries, {os.path.getsize(mcaddon)} bytes)")
 check("mcaddon has BP+RP at root", any(n.startswith("RIKAR_BP/") for n in names) and any(n.startswith("RIKAR_RP/") for n in names))
+check("mcaddon has particles", any(n.startswith("RIKAR_RP/particles/") for n in names))
+check("mcaddon has glow texture", "RIKAR_RP/textures/entity/rika_glow.png" in names)
+check("mcaddon has no item_texture at RP root", "RIKAR_RP/item_texture.json" not in names)
+check("v1.0.1 mcaddon preserved", os.path.isfile(os.path.join(ROOT, "RIKAR-0neajx-v1.0.1.mcaddon"))
+      and os.path.getsize(os.path.join(ROOT, "RIKAR-0neajx-v1.0.1.mcaddon")) == 24979)
 
 print(f"\nPASS: {len(passes)}")
 for p in passes:

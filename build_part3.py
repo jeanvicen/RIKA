@@ -326,7 +326,7 @@ item_texture = {
         "rika_spawn_egg": {"textures": "textures/item/cabeca_rika"}
     }
 }
-w(os.path.join(RP, "item_texture.json"), item_texture)
+w(os.path.join(RP, "textures", "item_texture.json"), item_texture)  # v1.0.1 fix: NEVER at RP root
 
 with open(os.path.join(RP, "texts", "en_US.lang"), "w", encoding="utf-8") as f:
     f.write("item.rika.katana_rika.name=Katana da Rika\n")
