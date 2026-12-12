@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.rika": {
+      "initial_state": "emerge",
+      "states": {
+        "emerge": {
+          "animations": [
+            "emerge"
+          ],
+          "transitions": [
+            {
+              "query.all_animations_finished": "idle"
+            }
+          ]
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "query.is_moving": "walk"
+            },
+            {
+              "query.is_attacking": "attack"
+            },
+            {
+              "!query.is_on_ground": "fly"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "!query.is_moving": "idle"
+            },
+            {
+              "query.is_attacking": "attack"
+            },
+            {
+              "!query.is_on_ground": "fly"
+            }
+          ]
+        },
+        "fly": {
+          "animations": [
+            "fly"
+          ],
+          "transitions": [
+            {
+              "query.is_on_ground && query.is_moving": "walk"
+            },
+            {
+              "query.is_on_ground && !query.is_moving": "idle"
+            },
+            {
+              "query.is_attacking": "attack"
+            }
+          ]
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "transitions": [
+            {
+              "query.all_animations_finished": "idle"
+            }
+          ]
+        },
+        "scream": {
+          "animations": [
+            "scream"
+          ],
+          "transitions": [
+            {
+              "query.all_animations_finished": "idle"
+            }
+          ]
+        },
+        "coil": {
+          "animations": [
+            "coil"
+          ],
+          "transitions": [
+            {
+              "query.is_moving": "walk"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

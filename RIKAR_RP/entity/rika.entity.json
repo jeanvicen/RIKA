@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rika:rika",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rika"
+      },
+      "geometry": {
+        "default": "geometry.rika"
+      },
+      "animations": {
+        "idle": "animation.rika.idle",
+        "walk": "animation.rika.walk",
+        "fly": "animation.rika.fly",
+        "attack": "animation.rika.attack",
+        "scream": "animation.rika.scream",
+        "emerge": "animation.rika.emerge",
+        "coil": "animation.rika.coil",
+        "despawn": "animation.rika.despawn"
+      },
+      "animation_controllers": [
+        {
+          "default": "controller.animation.rika"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.rika"
+      ],
+      "spawn_egg": {
+        "texture": "rika_spawn_egg",
+        "base_color": "#E8E8F0",
+        "overlay_color": "#7B2FF7"
+      },
+      "sound_effects": {
+        "ambient": "mob.ghast.moan",
+        "hurt": "mob.ghast.scream",
+        "death": "mob.enderdragon.growl"
+      }
+    }
+  }
+}

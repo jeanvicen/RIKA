@@ -1,0 +1,259 @@
+{
+  "format_version": "1.19.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "rika:rika",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "rika:tamed": {
+        "minecraft:is_tamed": {},
+        "minecraft:behavior.follow_owner": {
+          "priority": 2,
+          "speed_multiplier": 1.2,
+          "start_distance": 8,
+          "stop_distance": 3
+        },
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 2
+        },
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "family_types": [
+            "player"
+          ],
+          "interact_text": "Montar na Rika",
+          "seats": [
+            {
+              "position": [
+                0,
+                3.4,
+                0
+              ],
+              "lock_rider_rotation": 0,
+              "min_rider_count": 1,
+              "max_rider_count": 1
+            }
+          ]
+        }
+      },
+      "rika:giant": {
+        "minecraft:scale": {
+          "value": 2.5
+        },
+        "minecraft:health": {
+          "value": 4000,
+          "max": 4000
+        },
+        "minecraft:attack_damage": {
+          "value": 150
+        },
+        "minecraft:movement": {
+          "value": 0.4
+        }
+      },
+      "rika:rage": {
+        "minecraft:scale": {
+          "value": 1.6
+        },
+        "minecraft:attack_damage": {
+          "value": 200
+        },
+        "minecraft:movement": {
+          "value": 0.5
+        },
+        "minecraft:area_attack": {
+          "damage_range": 5,
+          "damage_per_tick": 20,
+          "cause": "entity_attack"
+        },
+        "minecraft:behavior.knockback_roar": {
+          "priority": 2,
+          "duration": 2,
+          "knockback_strength": 3,
+          "knockback_range": 6,
+          "knockback_vertical_strength": 1,
+          "knockback_horizontal_strength": 2,
+          "attack_damage": 10,
+          "cooldown_time": 5
+        }
+      },
+      "rika:screaming": {
+        "minecraft:attack_damage": {
+          "value": 100
+        },
+        "minecraft:timer": {
+          "time": [
+            5,
+            5
+          ],
+          "looping": false,
+          "time_down_event": {
+            "event": "rika:calm",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "rika",
+          "monster"
+        ]
+      },
+      "minecraft:health": {
+        "value": 2000,
+        "max": 2000
+      },
+      "minecraft:attack_damage": {
+        "value": 60
+      },
+      "minecraft:attack": {
+        "damage": 60
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:movement": {
+        "value": 0.35
+      },
+      "minecraft:collision_box": {
+        "width": 1.6,
+        "height": 3.5
+      },
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:fire_immune": true,
+      "minecraft:breathable": {
+        "breathes_water": false,
+        "suffocates": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/rika.json"
+      },
+      "minecraft:nameable": {},
+      "minecraft:tameable": {
+        "probability": 1.0,
+        "tame_items": [
+          "rika:katana_rika"
+        ],
+        "tame_event": {
+          "event": "rika:on_tame",
+          "target": "self"
+        }
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            },
+            "use_item": false,
+            "play_sounds": "mob.ghast.scream",
+            "interact_text": "Rika"
+          }
+        ]
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "within_radius": 32,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "monster"
+            },
+            "max_dist": 32
+          }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 3,
+        "speed_multiplier": 1.4,
+        "track_target": true
+      },
+      "minecraft:behavior.float_wander": {
+        "priority": 5,
+        "xz_dist": 10,
+        "y_dist": 5,
+        "y_offset": 0,
+        "random_reselect": true
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.6
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 8
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": []
+        }
+      },
+      "rika:on_tame": {
+        "add": {
+          "component_groups": [
+            "rika:tamed"
+          ]
+        }
+      },
+      "rika:giant": {
+        "add": {
+          "component_groups": [
+            "rika:giant"
+          ]
+        }
+      },
+      "rika:rage": {
+        "add": {
+          "component_groups": [
+            "rika:rage"
+          ]
+        }
+      },
+      "rika:scream": {
+        "add": {
+          "component_groups": [
+            "rika:screaming"
+          ]
+        }
+      },
+      "rika:calm": {
+        "remove": {
+          "component_groups": [
+            "rika:rage",
+            "rika:screaming"
+          ]
+        }
+      },
+      "rika:normal": {
+        "remove": {
+          "component_groups": [
+            "rika:giant",
+            "rika:rage",
+            "rika:screaming"
+          ]
+        }
+      }
+    }
+  }
+}

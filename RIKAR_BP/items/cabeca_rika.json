@@ -1,0 +1,34 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "rika:cabeca_rika",
+      "menu_category": {
+        "category": "items",
+        "group": "itemGroup.name.spawnEgg"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "rika_cabeca"
+      },
+      "minecraft:display_name": {
+        "value": "Cabeça da Rika"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:spawn_egg": {
+        "entity": "rika:rika"
+      },
+      "minecraft:cooldown": {
+        "category": "rika_cabeca",
+        "duration": 20
+      },
+      "minecraft:should_despawn": false,
+      "minecraft:creative_category": {
+        "parent": "item",
+        "group": "itemGroup.name.spawnEgg"
+      }
+    }
+  }
+}
