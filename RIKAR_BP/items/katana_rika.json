@@ -9,9 +9,7 @@
       }
     },
     "components": {
-      "minecraft:icon": {
-        "texture": "rika_katana"
-      },
+      "minecraft:icon": "rika_katana",
       "minecraft:display_name": {
         "value": "Katana da Rika"
       },
@@ -26,11 +24,7 @@
         "slot": "sword",
         "value": 15
       },
-      "minecraft:should_despawn": false,
-      "minecraft:creative_category": {
-        "parent": "item",
-        "group": "itemGroup.name.sword"
-      }
+      "minecraft:should_despawn": false
     }
   }
 }

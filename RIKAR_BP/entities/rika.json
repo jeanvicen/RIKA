@@ -1,5 +1,5 @@
 {
-  "format_version": "1.19.30",
+  "format_version": "1.20.60",
   "minecraft:entity": {
     "description": {
       "identifier": "rika:rika",
@@ -98,6 +98,9 @@
             "target": "self"
           }
         }
+      },
+      "rika:dismissing": {
+        "minecraft:instant_despawn": {}
       }
     },
     "components": {
@@ -154,6 +157,21 @@
           {
             "on_interact": {
               "filters": {
+                "test": "has_equipment",
+                "subject": "other",
+                "domain": "hand",
+                "value": "rika:cabeca_rika"
+              },
+              "event": "rika:dismiss",
+              "target": "self"
+            },
+            "use_item": false,
+            "play_sounds": "mob.ghast.scream",
+            "interact_text": "Despedir a Rika"
+          },
+          {
+            "on_interact": {
+              "filters": {
                 "test": "is_family",
                 "subject": "other",
                 "value": "player"
@@ -201,7 +219,8 @@
       "minecraft:behavior.look_at_player": {
         "priority": 7,
         "look_distance": 8
-      }
+      },
+      "minecraft:persistent": {}
     },
     "events": {
       "minecraft:entity_spawned": {
@@ -252,6 +271,23 @@
             "rika:rage",
             "rika:screaming"
           ]
+        }
+      },
+      "rika:on_summon": {
+        "queue_command": {
+          "command": "/function rika/painel",
+          "target": "self"
+        }
+      },
+      "rika:dismiss": {
+        "add": {
+          "component_groups": [
+            "rika:dismissing"
+          ]
+        },
+        "queue_command": {
+          "command": "/tellraw @a {\"rawtext\":[{\"text\":\"§5Rika §fvoltou para a sombra...\"}]}",
+          "target": "self"
         }
       }
     }

@@ -52,7 +52,7 @@ kat = data[os.path.join(BP, "items", "katana_rika.json")]["minecraft:item"]
 check("katana damage 100", kat["components"]["minecraft:damage"] == 100)
 check("katana hand_equipped", kat["components"]["minecraft:hand_equipped"] is True)
 cab = data[os.path.join(BP, "items", "cabeca_rika.json")]["minecraft:item"]
-check("head spawns rika:rika", cab["components"]["minecraft:spawn_egg"] == {"entity": "rika:rika"})
+check("head entity_placer rika:rika", cab["components"]["minecraft:entity_placer"]["entity"].startswith("rika:rika"))
 check("head cooldown 20s", cab["components"]["minecraft:cooldown"]["duration"] == 20)
 # tame item exists
 check("tame item is katana", "rika:katana_rika" in ent["components"]["minecraft:tameable"]["tame_items"])
@@ -103,8 +103,58 @@ check("client entity controller", ce["animation_controllers"][0]["default"] == "
 att = data[os.path.join(RP, "attachables", "katana_rika.json")]["minecraft:attachable"]["description"]
 check("attachable id matches item", att["identifier"] == "rika:katana_rika")
 check("attachable geometry", att["geometry"]["default"] == "geometry.rika.katana")
-it = data[os.path.join(RP, "item_texture.json")]["texture_data"]
+# v1.0.1: item_texture.json MUST be at textures/item_texture.json, not RP root
+check("item_texture at textures/item_texture.json", os.path.isfile(os.path.join(RP, "textures", "item_texture.json")))
+check("no stale item_texture.json at RP root", not os.path.exists(os.path.join(RP, "item_texture.json")))
+it = data[os.path.join(RP, "textures", "item_texture.json")]["texture_data"]
 check("item_texture has katana+head", "rika_katana" in it and "rika_cabeca" in it)
+# every texture referenced in item_texture.json must exist as a PNG
+tex_missing = [v["textures"] + ".png" for v in it.values()
+               if not os.path.isfile(os.path.join(RP, v["textures"] + ".png"))]
+check("item_texture paths exist", not tex_missing, f"(missing={tex_missing})")
+# BP items: no invalid 1.16.100-era components; head uses entity_placer
+for item_file in ("katana_rika.json", "cabeca_rika.json"):
+    comps = data[os.path.join(BP, "items", item_file)]["minecraft:item"]["components"]
+    check(f"{item_file} no creative_category", "minecraft:creative_category" not in comps)
+    check(f"{item_file} no spawn_egg component", "minecraft:spawn_egg" not in comps)
+    check(f"{item_file} icon is string shortname", isinstance(comps.get("minecraft:icon"), str))
+cab_comps = data[os.path.join(BP, "items", "cabeca_rika.json")]["minecraft:item"]["components"]
+check("head uses entity_placer rika:rika<on_summon>",
+      cab_comps.get("minecraft:entity_placer", {}).get("entity") == "rika:rika<rika:on_summon>")
+# every geometry id referenced by attachable / client entity must exist in a .geo.json
+geo_ids = set()
+for dp, _, fns in os.walk(os.path.join(RP, "models")):
+    for fn in fns:
+        if fn.endswith(".geo.json"):
+            g = data[os.path.join(dp, fn)]
+            geo_ids |= {x["description"]["identifier"] for x in g["minecraft:geometry"]}
+check("attachable geometry id exists", att["geometry"]["default"] in geo_ids, f"({geo_ids})")
+check("client entity geometry id exists", ce["geometry"]["default"] in geo_ids)
+# attachable texture file must exist
+check("attachable texture exists", os.path.isfile(os.path.join(RP, att["textures"]["default"] + ".png")))
+# RP item files exist for both items and reference registered icon shortnames
+for item_file in ("katana_rika.json", "cabeca_rika.json"):
+    rp_item = data[os.path.join(RP, "items", item_file)]["minecraft:item"]
+    check(f"RP item {item_file} icon registered", rp_item["components"]["minecraft:icon"] in it)
+# languages.json declares the .lang files present
+langs = data[os.path.join(RP, "texts", "languages.json")]
+check("languages.json lists en_US+pt_BR", set(langs) >= {"en_US", "pt_BR"})
+check("lang files exist", all(os.path.isfile(os.path.join(RP, "texts", l + ".lang")) for l in langs))
+# entity v1.0.1: persistent, on_summon/dismiss events, instant_despawn group
+check("entity format 1.20.60", data[os.path.join(BP, "entities", "rika.json")].get("format_version") == "1.20.60")
+check("entity persistent", "minecraft:persistent" in ent["components"])
+check("on_summon queues painel function",
+      ent["events"].get("rika:on_summon", {}).get("queue_command", {}).get("command") == "/function rika/painel")
+check("dismiss event adds instant_despawn group",
+      "rika:dismissing" in ent["events"].get("rika:dismiss", {}).get("add", {}).get("component_groups", []))
+check("dismissing group has instant_despawn",
+      "minecraft:instant_despawn" in ent["component_groups"].get("rika:dismissing", {}))
+check("interact dismiss event present",
+      any(i.get("on_interact", {}).get("event") == "rika:dismiss"
+          for i in ent["components"]["minecraft:interact"]["interactions"]))
+check("painel function exists", os.path.isfile(os.path.join(BP, "functions", "rika", "painel.mcfunction")))
+# manifests bumped to 1.0.1
+check("manifests version 1.0.1", bp_m["header"]["version"] == [1, 0, 1] and rp_m["header"]["version"] == [1, 0, 1])
 
 # 5. Textures exist + valid PNG, icons exist
 tex_ok = True
@@ -124,7 +174,7 @@ for p in [os.path.join(BP, "pack_icon.png"), os.path.join(RP, "pack_icon.png")]:
 import re
 func_dir = os.path.join(BP, "functions", "rika")
 funcs = sorted(os.listdir(func_dir))
-check("8 functions", len(funcs) == 8, f"({funcs})")
+check("9 functions", len(funcs) == 9, f"({funcs})")
 sounds_used = set()
 for fn in funcs:
     txt = open(os.path.join(func_dir, fn), encoding="utf-8").read()
@@ -140,7 +190,7 @@ for rp_file in ("katana_rika.json", "cabeca_rika.json"):
     check(f"recipe {rp_file} result", key["result"]["item"].startswith("rika:"))
 
 # 8. Build .mcaddon
-mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v1.0.0.mcaddon")
+mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v1.0.1.mcaddon")
 with zipfile.ZipFile(mcaddon, "w", zipfile.ZIP_DEFLATED) as z:
     for pack in ("RIKAR_BP", "RIKAR_RP"):
         for dp, _, fns in os.walk(os.path.join(ROOT, pack)):

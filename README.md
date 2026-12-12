@@ -5,7 +5,7 @@ Rika Orimoto, o espírito amaldiçoado que protege o Yuta Okkotsu, virou um addo
 a **Katana da Rika** (100 de dano) e a **Cabeça da Rika**, o item que invoca a própria maldição.
 
 > Feito por Jean (@0neajx) — repositório `jeanvicen/RIKA`.
-> Versão do addon: **1.0.0** | Minecraft alvo: **Bedrock 26.70 (Deep Freeze)**, lançado em 8 de dezembro de 2026 (Play Store).
+> Versão do addon: **1.0.1** | Minecraft alvo: **Bedrock 26.70 (Deep Freeze)**, lançado em 8 de dezembro de 2026 (Play Store).
 
 ## O que tem no addon
 
@@ -17,7 +17,9 @@ Modelo 3D igual à ficha de referência: **cabo vermelho (12v), guarda dourada 4
   `Netherite + Estrela do Nether + Fragmento de Eco + Espada de Netherite` (padrão `NSN / EKE / NSN`).
 
 ### 2. Cabeça da Rika — `rika:cabeca_rika`
-- **Usar o item invoca a Rika**: ela **explode do chão** (animação de emergir, se puxando com os braços), com grito e partículas de energia amaldiçoada roxa.
+- **Usar o item no chão invoca a Rika**: ela **explode do chão** (animação de emergir, se puxando com os braços), com grito e partículas de energia amaldiçoada roxa. **Na hora que ela surge, aparece o painel de controle dela na tela** (texto com todos os comandos).
+- **Controle remoto**: a cabeça é o controle dela — **usar de novo no chão invoca outra Rika; para despedir, segura a cabeça na mão e pressiona e segura na Rika** (ela afunda na sombra e some). Se ela estiver domada e abrir a opção de montar em vez de despedir, usa `/function rika/despedir`.
+- **Painel de controle**: `/function rika/painel` — mostra na tela todos os comandos dela (curar, fúria, gigante, normal, grito, despedir). O Bedrock não tem menu/GUI de addon, então o painel é esse texto na tela — funciona de verdade.
 - Depois de invocar, o item entra em **recarga de 20 segundos** (é o tempo de "ressurreição" dela: se ela morrer, usa a cabeça de novo depois de 20 s).
 - No Sobrevivência: receita dificílima — `Cabeça de Dragão + Estrela do Nether + Totem da Imortalidade + Caveira de Esqueleto Wither`.
 - Quando a Rika morre, ela **dropa a própria cabeça** — dá pra invocar de novo.
@@ -52,14 +54,15 @@ parte de baixo escura em forma de cauda enrolada, olho vermelho (Rainha Desperta
 | `/function rika/gigante` | Modo Gigante (2.5x, 4000 de vida) |
 | `/function rika/normal` | Volta ao normal |
 | `/function rika/grito` | Grito da Rika |
+| `/function rika/painel` | Painel de controle da Rika na tela |
 
 ## Como instalar no celular (Android / Play Store)
 
-1. Baixa o arquivo **`RIKAR-0neajx-v1.0.0.mcaddon`** aqui do repositório.
+1. Baixa o arquivo **`RIKAR-0neajx-v1.0.1.mcaddon`** aqui do repositório.
 2. Toca no arquivo — o Minecraft abre e importa os dois pacotes (comportamento + recursos).
 3. Cria um mundo novo (ou edita um existente) e ativa **os dois pacotes**: `RIKAR 0neajx — Comportamento` e `RIKAR 0neajx — Recursos`.
-4. Em **Experimentos** do mundo, liga: **"Holiday Creator Features"** (precisa para itens/entidades customizados) — e, se aparecer, **"Beta APIs" / "Upcoming Creator Features"**.
-5. Liga **cheats** se quiser usar as funções `/function rika/...`.
+4. **Não precisa ligar nenhum Experimento** — itens e entidades desse addon usam formato estável (1.20.80). Se os pacotes não aparecerem na lista, aí sim liga "Holiday Creator Features" e tenta de novo.
+5. Liga **cheats** (precisa para usar as funções `/function rika/...`).
 6. No Criativo, pega a katana e a cabeça no inventário (ou `/function rika/dar_itens`).
 
 > O addon foi feito para o **Minecraft Bedrock 26.70**. Se o seu jogo estiver numa versão mais antiga, atualiza na Play Store primeiro.
@@ -84,7 +87,7 @@ RIKAR_RP/                 Pacote de recursos (o que as coisas PARECEM)
   animation_controllers/rika.controller.json
   entity/rika.entity.json        Textura, geometria, sons, ovo
   textures/               Texturas da Rika, da katana e dos ícones
-RIKAR-0neajx-v1.0.0.mcaddon     Arquivo pronto para instalar no celular
+RIKAR-0neajx-v1.0.1.mcaddon     Arquivo pronto para instalar no celular
 ```
 
 ## Sons (todos sons originais do Minecraft, nada inventado)
@@ -94,7 +97,7 @@ RIKAR-0neajx-v1.0.0.mcaddon     Arquivo pronto para instalar no celular
 - Fúria: `mob.wither.spawn`
 
 ## Limites honestos (o que o Bedrock não deixa fazer)
-- **Não existe painel/GUI customizado em addon Bedrock sem scripting** — o "painel" de controle são os itens + as funções `/function rika/...` + interagir com a Rika. Não inventamos uma tela que não existe.
+- **Não existe painel/GUI customizado em addon Bedrock sem scripting** — o "painel" de controle da v1.0.1 é: a cabeça como controle remoto (usar no chão invoca, segurar na Rika despede), o texto do painel que aparece quando ela surge (`/function rika/painel`) e as funções `/function rika/...`. Não inventamos uma tela que não existe.
 - **Destruição em raio de 100 blocos não existe como comportamento de entidade** no Bedrock — o Modo Fúria dá dano 200 + rugido com empurrão + ataque em área de 5 blocos. Quebrar o mapa inteiro não foi implementado para não destruir o mundo do jogador.
 - **A animação de emergir/afundar é animação + partículas**, não deformação real do terreno (o buraco assombrado é efeito visual de partículas).
 - **"Comer" os mobs** é o ataque corpo a corpo dela (dano alto + agarrar com as garras) — não existe animação de devorar no Bedrock.
