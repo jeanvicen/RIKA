@@ -1,9 +1,7 @@
-// RIKAR 0neajx v2.1.0 — Painel de controle da Rika (Scripting API ESTÁVEL)
-// @minecraft/server 2.10.0 + @minecraft/server-ui 2.2.0 (estáveis desde a
-// 1.26.50 — NÃO precisa de Beta APIs). O painel abre quando o jogador USA a
-// Cabeça da Rika (botão direito no PC, toque longo no celular). Pode abrir
-// quantas vezes quiser, infinito — só a INVOCAÇÃO tem 20 s de recarga.
-// As ações rodam via /function rika/... e eventos da entidade (cheats ON).
+// RIKAR 0neajx v2.1.1 — Painel de controle da Rika (Scripting API ESTÁVEL)
+// @minecraft/server 2.10.0 + @minecraft/server-ui 2.2.0.
+// O painel abre ao usar a Cabeça da Rika; só a invocação tem recarga de 20 s.
+// As ações rodam por funções de comando e requerem cheats no mundo.
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 
@@ -30,9 +28,15 @@ function aliveCount(player) {
 }
 
 function run(player, cmd) {
-    player.runCommandAsync(cmd).catch(() => {
-        player.sendMessage("§cNão consegui rodar o comando. Liga os cheats (trapacas) nas configurações do mundo e tenta de novo.");
-    });
+    // In @minecraft/server 2.x commands run synchronously through Entity.runCommand.
+    try {
+        player.runCommand(cmd);
+        return true;
+    } catch (error) {
+        player.sendMessage("§cNão consegui rodar o comando. Confere se os cheats estão ligados e tenta de novo.");
+        console.warn(`[RIKAR] Command failed (${cmd}): ${error}`);
+        return false;
+    }
 }
 
 function openPanel(player) {
@@ -61,14 +65,16 @@ function openPanel(player) {
     form.show(player).then((res) => {
         if (!res || res.canceled || res.selection === undefined) return;
         handleChoice(player, res.selection);
-    }).catch(() => {});
+    }).catch((error) => {
+        console.warn(`[RIKAR] Could not open control form: ${error}`);
+    });
 }
 
 function handleChoice(player, sel) {
     const s = st(player);
     const alive = aliveCount(player) > 0;
     switch (sel) {
-        case 0: // invocar / despedir
+        case 0:
             if (alive) {
                 run(player, "function rika/despedir");
             } else {
@@ -82,21 +88,21 @@ function handleChoice(player, sel) {
                 run(player, "function rika/invocar");
             }
             break;
-        case 1: // seguir / ficar
+        case 1:
             if (!alive) { player.sendMessage("§eInvoca a Rika primeiro."); break; }
             s.follow = !s.follow;
             run(player, s.follow ? "function rika/seguir" : "function rika/ficar");
             break;
-        case 2: // voar comigo
+        case 2:
             if (!alive) { player.sendMessage("§eInvoca a Rika primeiro."); break; }
             run(player, "function rika/voar");
             break;
-        case 3: // gigante on/off
+        case 3:
             if (!alive) { player.sendMessage("§eInvoca a Rika primeiro."); break; }
             s.giant = !s.giant;
             run(player, s.giant ? "function rika/gigante" : "event entity @e[type=rika:rika,c=1] rika:ungiant");
             break;
-        case 4: // fúria on/off
+        case 4:
             if (!alive) { player.sendMessage("§eInvoca a Rika primeiro."); break; }
             s.rage = !s.rage;
             run(player, s.rage ? "function rika/furia" : "event entity @e[type=rika:rika,c=1] rika:unrage");
@@ -110,7 +116,6 @@ function handleChoice(player, sel) {
         case 7:
             return;
     }
-    // volta ao painel com o estado atualizado (menos ao fechar)
     system.runTimeout(() => openPanel(player), 10);
 }
 
