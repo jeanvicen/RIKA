@@ -1,43 +1,43 @@
-# RIKAR 0neajx — v2.1.0
+# RIKAR 0neajx — v2.1.1
 
-Add-on experimental para Minecraft Bedrock, com katana voxel e entidade inspirada nas referências de Rika. Inclui Behavior Pack (BP) e Resource Pack (RP).
+Add-on experimental para Minecraft Bedrock, com katana voxel e entidade inspirada nas referências visuais fornecidas. Inclui Behavior Pack (BP) e Resource Pack (RP). Esta é uma versão de fã, sem afiliação com Mojang/Microsoft ou com os titulares da obra de inspiração.
 
-## Compatibilidade declarada
+## Compatibilidade
 
-- A ficha oficial do Minecraft Android no Google Play mostra a versão 26.70 (consulta em 12/12/2026).
-- Os manifestos declaram `min_engine_version` 1.26.70.
-- BP importa `@minecraft/server` 2.10.0 e `@minecraft/server-ui` 2.2.0. A documentação Microsoft consultada lista essas versões na trilha estável. Não usa manifesto v3/preview.
-- Isso não prova importação ou funcionamento no cliente Android: esta compilação não foi executada dentro do Minecraft. Faça backup e teste numa cópia do mundo; habilite cheats.
+- A página oficial do Minecraft Android no Google Play informa a versão 26.70 (consulta em 13/12/2026); os manifestos declaram `min_engine_version` 1.26.70.
+- BP usa `@minecraft/server` 2.10.0 e `@minecraft/server-ui` 2.2.0. São dependências declaradas no manifesto; a importação e compatibilidade no app Android não foram testadas aqui.
+- Antes de usar, faça backup e teste numa cópia do mundo; o add-on pede cheats para funções e comandos.
 
-## Recursos e limites
+## O que está incluído no pacote
 
-- Katana voxel customizada/attachable, dano configurado em 100.
-- Cabeça abre painel com Invocar/Despedir, Seguir/Ficar, Montar, Gigante, Fúria opcional, Cura e Grito.
-- Modelo de Rika com 15 ossos, 93 cubos, texturas, oito animações, controladores e partículas.
-- O painel associa a invocação ao jogador por tag e chama a API de tameable owner. O painel seleciona apenas a Rika vinculada a esse jogador. O componente de tame pelo item katana também existe.
-- A entidade tem 2000 pontos de vida configurados (1000 corações), não é invulnerável nem imortal.
-- Cura: absorção temporária e regeneração; não concede corações permanentes. A interpretação como +20 corações por 10 min depende da exibição/consumo do jogo.
-- Montaria usa o mecanismo `ride` do Bedrock; voo controlável completo não foi comprovado.
-- Respawn após 20 s está implementado via evento de morte, desde que o dono esteja online; ainda precisa de teste de jogo.
-- Fúria só ativa após confirmação. Dano em área e knockback indiscriminado foram removidos para reduzir risco a aliados e ao mundo; não destrói blocos.
-- Ataque deliberado contra jogador agressor e proteção completa em multiplayer não estão comprovados. O script cancela dano da Rika a jogador não dono, mas IA/comportamento depende do runtime.
-- Sons usam IDs do Minecraft, sem voz/áudio próprio. Aparência é interpretação voxel inspirada, não reprodução 3D fiel.
+- Katana attachable/modelada em geometria voxel, dano configurado em 100 e cabeça para abrir um formulário de controle.
+- Entidade Rika com modelo de 15 ossos/93 cubos, animações e partículas definidas no Resource Pack.
+- Menu com Invocar/Despedir, Seguir/Ficar, Montar, Gigante, Fúria, Cura e Grito.
+- Modo Fúria requer ativação deliberada e não executa dano em área ou empurrão indiscriminado. Não há destruição de blocos.
+- Vida configurada em 2000 pontos. A montaria usa o sistema `ride` do Bedrock; voo controlável não foi comprovado.
+- Sons são IDs de sons incluídos no Minecraft. Não foram incluídos áudios proprietários externos.
 
-## Instalação (Android)
+## Limites conhecidos
 
-1. Baixe e abra o `.mcaddon` no Android usando Minecraft.
-2. Em um mundo de teste, habilite os dois pacotes e cheats.
-3. Obtenha itens no Criativo ou use `/function rika/dar_itens`.
-4. Use a Cabeça da Rika para abrir o painel. Comece numa cópia/backup do mundo.
+- **Painel:** corrigido nesta versão para usar `Entity.runCommand`, compatível com a mudança documentada na Script API 2.x, que removeu o método assíncrono. Ainda falta abrir e usar o formulário no Minecraft real.
+- **Dono e multiplayer:** a entidade pode ser domada pela katana, mas a invocação do painel não estabelece associação persistente confiável com o jogador. Proteção individual contra jogadores, seleção correta do dono e comportamento em multiplayer não foram testados nem garantidos.
+- **Respawn automático:** não está implementado. A tabela de loot pode deixar a cabeça para invocar novamente.
+- **Cura:** a função configura absorção temporária por 600 segundos e regeneração breve; a quantidade efetiva exibida no jogo deve ser testada.
+- **Animações/visual:** modelo e animações são uma interpretação voxel própria, não uma reprodução 3D fiel. Aparência, animações, spawn/retorno pelo solo e katana na mão precisam de inspeção in-game.
+- Não foi executado no Minecraft Android, nem em Realm/servidor; os comportamentos acima não devem ser tratados como validação de runtime.
 
-## Estrutura
+## Instalação Android
 
-- `RIKAR_BP/` — entidade, itens, receitas, funções e script do painel.
-- `RIKAR_RP/` — modelo, texturas, animações, render controllers e partículas.
-- `build_v21.py` e `build_v2.py` — scripts geradores; `validate.py` verifica estrutura e cria o `.mcaddon`.
+1. Baixe `RIKAR-0neajx-v2.1.1.mcaddon` e abra-o com Minecraft.
+2. Em um mundo de teste, habilite BP e RP, faça backup e ligue cheats.
+3. Use os itens do Criativo ou `/function rika/dar_itens`; use a Cabeça da Rika para abrir o formulário.
 
-## Verificações
+## Arquivos e validação
 
-O validador estrutural passou em 149 verificações: JSON, UUIDs, referências de geometria/animações/texturas, identificadores, manifestos e integridade ZIP. Isso não comprova execução do formulário, interações, efeitos, sons, animações, montaria ou respawn no Android. Não há screenshots capturadas dentro do jogo.
+- `RIKAR_BP/` — entidade, itens, receitas, funções e script do formulário.
+- `RIKAR_RP/` — modelo, texturas, animações, controladores e partículas.
+- `RIKAR-0neajx-v2.1.1.zip` — fontes BP/RP, geradores, README e validador.
+- `RIKAR-0neajx-v2.1.1.mcaddon` — BP/RP prontos para importar.
+- `python3 validate.py` valida JSON, UUIDs, referências, texturas e o ZIP do add-on (testado nesta versão: 152 verificações).
 
-Jujutsu Kaisen e personagens/nome associados pertencem a seus titulares. Add-on de fã sem afiliação com Mojang/Microsoft ou titulares. Referências visuais foram usadas como guia.
+A validação estrutural e o empacotamento não comprovam o funcionamento no Minecraft. Referências visuais/nome associados a Jujutsu Kaisen pertencem aos respectivos titulares; este projeto de fã não reivindica propriedade ou afiliação.
