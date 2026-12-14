@@ -54,8 +54,8 @@
           "value": 4000,
           "max": 4000
         },
-        "minecraft:attack": {
-          "damage": 80
+        "minecraft:attack_damage": {
+          "value": 80
         },
         "minecraft:movement": {
           "value": 0.26
@@ -65,8 +65,8 @@
         "minecraft:scale": {
           "value": 1.7
         },
-        "minecraft:attack": {
-          "damage": 60
+        "minecraft:attack_damage": {
+          "value": 100
         },
         "minecraft:movement": {
           "value": 0.48
@@ -120,9 +120,6 @@
       },
       "minecraft:attack_damage": {
         "value": 60
-      },
-      "minecraft:attack": {
-        "damage": 30
       },
       "minecraft:knockback_resistance": {
         "value": 1.0

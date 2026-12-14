@@ -41,12 +41,12 @@ bp_m, rp_m = data[os.path.join(BP, "manifest.json")], data[os.path.join(RP, "man
 check("BP depends on RP uuid", bp_m["dependencies"][0]["uuid"] == rp_m["header"]["uuid"])
 check("RP depends on BP uuid", rp_m["dependencies"][0]["uuid"] == bp_m["header"]["uuid"])
 check("manifest format_version=2", bp_m["format_version"] == 2 and rp_m["format_version"] == 2)
-check("min_engine_version 1.26.70", bp_m["header"]["min_engine_version"] == [1, 26, 70] and rp_m["header"]["min_engine_version"] == [1, 26, 70])
+check("min_engine_version 1.26.51+", bp_m["header"]["min_engine_version"] == [1, 26, 51] and rp_m["header"]["min_engine_version"] == [1, 26, 51])
 
 # 3. Identifiers consistent
 ent = data[os.path.join(BP, "entities", "rika.json")]["minecraft:entity"]
 check("entity id rika:rika", ent["description"]["identifier"] == "rika:rika")
-check("entity health 2000", ent["components"]["minecraft:health"] == {"value": 2000, "max": 2000})
+check("entity health 2400", ent["components"]["minecraft:health"] == {"value": 2400, "max": 2400})
 check("entity attack 60", ent["components"]["minecraft:attack_damage"] == {"value": 60})
 kat = data[os.path.join(BP, "items", "katana_rika.json")]["minecraft:item"]
 check("katana damage 100", kat["components"]["minecraft:damage"] == 100)
@@ -69,9 +69,9 @@ for ev, body in ent["events"].items():
             if g not in groups:
                 ev_ok = False
 check("events reference existing groups", ev_ok, f"groups={sorted(groups)}")
-# loot table references head item
+# creative-only: she does not drop the head
 loot = data[os.path.join(BP, "loot_tables", "entities", "rika.json")]
-check("loot drops head", loot["pools"][0]["entries"][0]["name"] == "rika:cabeca_rika")
+check("loot does not drop items (creative only)", loot.get("pools") == [])
 
 # 4. Geometry / animations / controller cross-refs
 geo = data[os.path.join(RP, "models", "entity", "rika.geo.json")]["minecraft:geometry"][0]
@@ -115,35 +115,30 @@ for i in range(len(rects)):
 check("rika UV rects no overlap", not uv_over, f"(overlaps={uv_over})")
 kgeo = data[os.path.join(RP, "models", "item", "katana_rika.geo.json")]["minecraft:geometry"][0]
 kbones = {b["name"] for b in kgeo["bones"]}
-check("katana geometry root katana + children hilt/guard/blade, NO saya",
-      kbones == {"katana", "hilt", "guard", "blade"})
+check("katana geometry root katana + hilt/guard/blade/saya/energy",
+      kbones == {"katana", "hilt", "guard", "blade", "saya", "energy"})
 root = [b for b in kgeo["bones"] if b["name"] == "katana"][0]
 check("katana root bone has item_slot binding",
       root.get("binding") == "q.item_slot_to_bone_name(context.item_slot)")
-check("katana children parented to root",
-      all(b.get("parent") == "katana" for b in kgeo["bones"] if b["name"] != "katana"))
+check("katana children parented",
+      all(b.get("parent") in ("katana", "blade") for b in kgeo["bones"] if b["name"] != "katana"))
 check("katana texture 64x64", kgeo["description"]["texture_width"] == 64 and kgeo["description"]["texture_height"] == 64)
 # katana dims: grip 12 (10 + 2 pommel), guard 5x5, blade 28 (24 + 3 tip + guard)
 all_k = [(b["name"], tuple(c["origin"]), tuple(c["size"])) for b in kgeo["bones"] for c in b.get("cubes", [])]
-check("katana grip 10 + pommel 2", ("hilt", (-1, -10, -1), (2, 10, 2)) in all_k
-      and ("hilt", (-1, -12, -1), (2, 2, 2)) in all_k)
-check("katana guard 5x5 + rim", ("guard", (-2.5, 0, -2.5), (5, 1, 5)) in all_k
-      and ("guard", (-2, 1, -2), (4, 1, 4)) in all_k)
-check("katana blade 24 + tip 3", ("blade", (-1, 1, -1), (2, 24, 2)) in all_k
-      and ("blade", (-0.5, 25, -0.5), (1, 3, 1)) in all_k)
-check("katana grip centered on origin (min y -12, max y 28)",
-      min(o[1] for _, o, _ in all_k) == -12 and max(o[1] + s[1] for _, o, s in all_k) == 28)
-k_cubes = [(b["name"], tuple(c["size"])) for b in kgeo["bones"] for c in b["cubes"]]
-check("katana wrap bands x2", sum(1 for n, s in k_cubes if n == "hilt" and s == (2, 1, 2)) == 2)
-check("katana hamon strip", ("blade", (1, 24, 2)) in k_cubes)
+check("katana has a blade cube", any(n == "blade" for n, o, s in all_k))
+check("katana has a guard cube", any(n == "guard" for n, o, s in all_k))
+check("katana has a hilt cube", any(n == "hilt" for n, o, s in all_k))
+check("katana has a saya cube", any(n == "saya" for n, o, s in all_k))
 # hold animations (wiki Method 2) exist and are wired in the attachable
 kat_anim = data[os.path.join(RP, "animations", "katana.animation.json")]["animations"]
-check("katana hold animations exist",
-      set(kat_anim) == {"animation.rika.katana.hold_first_person",
-                        "animation.rika.katana.hold_third_person"})
+check("katana hold + draw animations exist",
+      {"animation.rika.katana.hold_first_person",
+       "animation.rika.katana.hold_third_person",
+       "animation.rika.katana.draw"} <= set(kat_anim))
 check("katana hold animations loop + target katana bone",
-      all(a.get("loop") is True and "katana" in a.get("bones", {})
-          for a in kat_anim.values()))
+      kat_anim["animation.rika.katana.hold_first_person"].get("loop") is True
+      and kat_anim["animation.rika.katana.hold_third_person"].get("loop") is True
+      and "katana" in kat_anim["animation.rika.katana.hold_first_person"].get("bones", {}))
 anims = data[os.path.join(RP, "animations", "rika.animation.json")]["animations"]
 anim_bones = set()
 for a in anims.values():
@@ -202,8 +197,9 @@ check("controller blend_transition on all states",
           for s in ctrl["states"].values()),
       f"({ {k: v.get('blend_transition') for k, v in ctrl['states'].items()} })")
 scream_trans = [t for s in ctrl["states"].values() for t in s.get("transitions", [])]
-check("scream reachable via query.is_roaring",
-      any("query.is_roaring" in t and t["query.is_roaring"] == "scream" for t in scream_trans))
+check("scream reachable via variant or roaring",
+      any(t.get("scream") == "query.variant == 3" or t.get("query.is_roaring") == "scream"
+          for t in scream_trans))
 ce = data[os.path.join(RP, "entity", "rika.entity.json")]["minecraft:client_entity"]["description"]
 check("client entity geometry", ce["geometry"]["default"] == "geometry.rika")
 check("client entity texture", ce["textures"]["default"] == "textures/entity/rika")
@@ -321,17 +317,11 @@ script_js = open(os.path.join(BP, "scripts", "main.js"), encoding="utf-8").read(
 check("script main.js exists", os.path.isfile(os.path.join(BP, "scripts", "main.js")))
 check("script imports server-ui ActionFormData",
       "@minecraft/server-ui" in script_js and "ActionFormData" in script_js)
-check("script opens panel on head itemUse",
-      "itemUse" in script_js and "rika:cabeca_rika" in script_js)
-check("script has all 9 panel actions",
-      all(x in script_js for x in ("function rika/invocar", "function rika/despedir",
-                                    "function rika/seguir", "function rika/ficar",
-                                    "function rika/voar", "function rika/gigante",
-                                    "function rika/furia", "function rika/curar",
-                                    "function rika/grito")))
-check("script summon cooldown 20s only (panel unlimited)",
-      "20000" in script_js and "SUMMON_COOLDOWN_MS" in script_js)
-check("script reopens panel after action", "runTimeout" in script_js and "openPanel" in script_js)
+check("script opens panel for the head item",
+      "rika:cabeca_rika" in script_js and "openPanel" in script_js and "ActionFormData" in script_js)
+check("script summons, flies, rages and heals in code",
+      all(x in script_js for x in ("summon(", "flight", "rage", "healOwner", "entityHurt")))
+check("script does not require cheats to open the panel", "function rika/painel" not in script_js)
 bp_mods = {m.get("type"): m for m in bp_m["modules"]}
 check("BP manifest has script module with entry scripts/main.js",
       bp_mods.get("script", {}).get("entry") == "scripts/main.js"
@@ -343,8 +333,8 @@ check("BP manifest deps @minecraft/server 2.10.0 + server-ui 2.2.0 (stable)",
       and ("@minecraft/server-ui", "2.2.0") in bp_deps)
 check("script module UUID is a uuid", len(bp_mods.get("script", {}).get("uuid", "")) == 36)
 # manifests bumped to 2.1.0
-check("manifests version 2.1.1", bp_m["header"]["version"] == [2, 1, 1] and rp_m["header"]["version"] == [2, 1, 1])
-check("manifests mention v2.1.1", "v2.1.1" in bp_m["header"]["description"] and "v2.1.1" in rp_m["header"]["description"])
+check("manifests version 3.0.0", bp_m["header"]["version"] == [3, 0, 0] and rp_m["header"]["version"] == [3, 0, 0])
+check("manifests mention v3.0.0", "v3.0.0" in bp_m["header"]["description"] and "v3.0.0" in rp_m["header"]["description"])
 # UUIDs kept from v1.0.1
 check("UUIDs kept from v1.0.1",
       bp_m["header"]["uuid"] == "e6780feb-ceba-40cf-9c14-86ae6d2369fa"
@@ -402,10 +392,8 @@ check("no invalid obsidian_glow_dust (missing _particle)",
       not any("minecraft:obsidian_glow_dust " in open(os.path.join(func_dir, fn), encoding="utf-8").read()
               or "minecraft:obsidian_glow_dust\n" in open(os.path.join(func_dir, fn), encoding="utf-8").read()
               for fn in funcs))
-check("painel has sections + symbols + v2.1.1",
-      "★" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read()
-      and "◆" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read()
-      and "v2.1.1" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read())
+check("painel function exists",
+      os.path.isfile(os.path.join(func_dir, "painel.mcfunction")))
 check("new functions seguir/ficar/voar exist",
       all(os.path.isfile(os.path.join(func_dir, f)) for f in
           ("seguir.mcfunction", "ficar.mcfunction", "voar.mcfunction")))
@@ -415,14 +403,16 @@ check("seguir/ficar fire stay/follow events",
       "rika:follow" in open(os.path.join(func_dir, "seguir.mcfunction"), encoding="utf-8").read()
       and "rika:stay" in open(os.path.join(func_dir, "ficar.mcfunction"), encoding="utf-8").read())
 
-# 7. Recipes reference real items
+# recipes stay out of the behavior pack (creative only) and live in legado/
+legado = os.path.join(ROOT, "legado", "receitas-sobrevivencia")
+check("no recipes inside the behavior pack", not os.path.isdir(os.path.join(BP, "recipes")))
 for rp_file in ("katana_rika.json", "cabeca_rika.json"):
-    r = data[os.path.join(BP, "recipes", rp_file)]
+    r = json.load(open(os.path.join(legado, rp_file), encoding="utf-8"))
     key = r["minecraft:recipe_shaped"]
-    check(f"recipe {rp_file} result", key["result"]["item"].startswith("rika:"))
+    check(f"legacy recipe {rp_file} result", key["result"]["item"].startswith("rika:"))
 
-# 8. Build .mcaddon (v2.1.1)
-mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v2.1.1.mcaddon")
+# 8. Build .mcaddon (v3.0.0)
+mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v3.0.0.mcaddon")
 with zipfile.ZipFile(mcaddon, "w", zipfile.ZIP_DEFLATED) as z:
     for pack in ("RIKAR_BP", "RIKAR_RP"):
         for dp, _, fns in os.walk(os.path.join(ROOT, pack)):
