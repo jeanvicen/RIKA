@@ -1,0 +1,13 @@
+entity.lila:drone.name=Curse
+entity.lila:robot.name=Shadow Soldier
+item.lila.drone_controller.name=Curse (summon / command)
+item.lila.curse_katana.name=§5Curse Katana
+action.interact.lila.ride=Climb on
+action.interact.lila.talk=Talk
+item.lila.nano_sword.name=Shadow Sword
+item.lila.nano_pickaxe.name=Shadow Pickaxe
+item.lila.nano_axe.name=Shadow Axe
+item.lila.nano_shovel.name=Shadow Shovel
+item.lila.nano_hoe.name=Shadow Hoe
+item.lila.nano_hammer.name=Shadow Hammer (use to throw)
+item.lila.nano_core.name=Curse Smoke (use to switch power)

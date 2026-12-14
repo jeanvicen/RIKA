@@ -1,0 +1,943 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.lila.form.intro": {
+      "bones": {
+        "root": {
+          "rotation": [
+            0.0,
+            "v.tf < 0.8 ? (1 - v.tf / 0.8) * (1 - v.tf / 0.8) * 720 : 0",
+            0.0
+          ],
+          "position": [
+            0.0,
+            "v.tf < 0.3 ? (1 - v.tf / 0.3) * 6 : (v.tf < 0.55 ? -math.sin((v.tf - 0.3) / 0.25 * 180) * 0.8 : 0)",
+            0.0
+          ],
+          "scale": "v.tf < 0.25 ? 0.2 + (v.tf / 0.25) * 0.92 : (v.tf < 1.4 ? 1 + 0.12 * math.cos((v.tf - 0.25) * 900) * math.exp(-(v.tf - 0.25) * 6) : 1)"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.heli": {
+      "bones": {
+        "rotor_main": {
+          "rotation": [
+            0.0,
+            "q.anim_time * 1620",
+            0.0
+          ]
+        },
+        "rotor_tail": {
+          "rotation": [
+            "q.anim_time * 2200",
+            0.0,
+            0.0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "v.htilt - v.chp * 1.4",
+            0.0,
+            "-v.lean * 0.6 + v.chr * 0.6"
+          ]
+        },
+        "root": {
+          "position": [
+            0.0,
+            "q.is_on_ground ? 0 : math.sin(q.anim_time * 100) * 0.5",
+            0.0
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.heli_fire": {
+      "bones": {
+        "body": {
+          "position": [
+            0.0,
+            0.0,
+            "math.sin(q.anim_time * 2400.0) * 0.4"
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.car": {
+      "bones": {
+        "wheel_fl": {
+          "rotation": [
+            "v.wheel",
+            "math.clamp(-v.lean * 1.4, -28, 28)",
+            0.0
+          ]
+        },
+        "wheel_fr": {
+          "rotation": [
+            "v.wheel",
+            "math.clamp(-v.lean * 1.4, -28, 28)",
+            0.0
+          ]
+        },
+        "wheel_rl": {
+          "rotation": [
+            "v.wheel",
+            0.0,
+            0.0
+          ]
+        },
+        "wheel_rr": {
+          "rotation": [
+            "v.wheel",
+            0.0,
+            0.0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "math.sin(q.anim_time * 900) * 0.25 * math.min(1, q.ground_speed / 4) + v.chp",
+            0.0,
+            "v.lean * 0.18 + v.chr * 0.5"
+          ],
+          "position": [
+            0.0,
+            "math.sin(q.anim_time * 1100) * 0.08",
+            0.0
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.excavator": {
+      "bones": {
+        "cab": {
+          "rotation": [
+            0.0,
+            "v.aims",
+            0.0
+          ]
+        },
+        "boom": {
+          "rotation": [
+            "math.sin(q.anim_time * 60.0) * 1.2",
+            0.0,
+            0.0
+          ]
+        },
+        "tracks": {
+          "position": [
+            0.0,
+            "math.sin(q.anim_time * 1400) * 0.12 * math.min(1, q.ground_speed)",
+            0.0
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.exc_dig": {
+      "bones": {
+        "boom": {
+          "rotation": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3": {
+              "post": [
+                22.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6": {
+              "post": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.9": {
+              "post": [
+                -8.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.2": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "stick": {
+          "rotation": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3": {
+              "post": [
+                -30.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6": {
+              "post": [
+                20.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.9": {
+              "post": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.2": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "bucket": {
+          "rotation": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3": {
+              "post": [
+                -40.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6": {
+              "post": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.9": {
+              "post": [
+                45.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.2": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      },
+      "loop": true,
+      "animation_length": 1.2
+    },
+    "animation.lila.form.tank": {
+      "bones": {
+        "turret": {
+          "rotation": [
+            0.0,
+            "v.aims",
+            0.0
+          ]
+        },
+        "hull": {
+          "rotation": [
+            "math.sin(q.anim_time * 700) * 0.3 * math.min(1, q.ground_speed / 3) + v.chp * 0.5",
+            0.0,
+            "v.lean * 0.08 + v.chr * 0.25"
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.tank_fire": {
+      "bones": {
+        "barrel": {
+          "position": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.05": {
+              "post": [
+                0.0,
+                0.0,
+                6.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "turret": {
+          "rotation": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.05": {
+              "post": [
+                -3.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "hull": {
+          "rotation": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.06": {
+              "post": [
+                -2.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      },
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.7
+    },
+    "animation.lila.form.jet": {
+      "bones": {
+        "flame": {
+          "scale": [
+            "0.5 + math.min(1, q.ground_speed / 18) * 0.9 + math.sin(q.anim_time * 2600) * 0.06",
+            "0.5 + math.min(1, q.ground_speed / 18) * 0.9 + math.sin(q.anim_time * 2600) * 0.06",
+            "0.5 + math.min(1, q.ground_speed / 18) * 0.9 + math.sin(q.anim_time * 2600) * 0.06"
+          ]
+        },
+        "gear": {
+          "position": [
+            0.0,
+            "(1 - v.gear) * 4",
+            0.0
+          ],
+          "scale": "v.gear"
+        },
+        "body": {
+          "rotation": [
+            "v.jpitch",
+            0.0,
+            "v.lean * 1.4"
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.jet_missile": {
+      "bones": {
+        "body": {
+          "position": [
+            0.0,
+            0.0,
+            "math.sin(q.anim_time * 1800.0) * 0.6"
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.moto": {
+      "bones": {
+        "wheel_f": {
+          "rotation": [
+            "v.wheel * 1.4",
+            0.0,
+            0.0
+          ]
+        },
+        "wheel_r": {
+          "rotation": [
+            "v.wheel * 1.4",
+            0.0,
+            0.0
+          ]
+        },
+        "fork": {
+          "rotation": [
+            0.0,
+            "math.clamp(-v.lean * 0.9, -22, 22)",
+            0.0
+          ]
+        },
+        "root": {
+          "rotation": [
+            0.0,
+            0.0,
+            "v.lean * 1.1"
+          ]
+        },
+        "body": {
+          "rotation": [
+            "-math.clamp(q.ground_speed * 0.25, 0, 4) + v.chp * 0.6",
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.turret_g": {
+      "bones": {
+        "yaw": {
+          "rotation": [
+            0.0,
+            "v.aims",
+            0.0
+          ],
+          "position": [
+            0.0,
+            "-12 * (1 - math.clamp((v.tf - 0.45) / 0.5, 0, 1)) * (1 - math.clamp((v.tf - 0.45) / 0.5, 0, 1)) + math.sin(math.clamp((v.tf - 0.45) / 0.5, 0, 1) * 180) * 1.2",
+            0.0
+          ]
+        },
+        "pitch": {
+          "rotation": [
+            "-v.pits",
+            0.0,
+            0.0
+          ]
+        },
+        "gatling": {
+          "rotation": [
+            0.0,
+            0.0,
+            "v.gspin"
+          ],
+          "position": [
+            0.0,
+            0.0,
+            "10 * (1 - math.clamp((v.tf - 0.9) / 0.4, 0, 1))"
+          ]
+        },
+        "radar": {
+          "rotation": [
+            0.0,
+            "q.anim_time * 140",
+            0.0
+          ],
+          "scale": "math.clamp((v.tf - 1.0) / 0.3, 0, 1)"
+        },
+        "pod_l": {
+          "position": [
+            "4 * (1 - math.clamp((v.tf - 1.0) / 0.35, 0, 1))",
+            0.0,
+            0.0
+          ]
+        },
+        "pod_r": {
+          "position": [
+            "-4 * (1 - math.clamp((v.tf - 1.0) / 0.35, 0, 1))",
+            0.0,
+            0.0
+          ]
+        },
+        "leg0": {
+          "rotation": [
+            "-70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))",
+            0.0,
+            "70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))"
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "-70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))",
+            0.0,
+            "-70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))"
+          ]
+        },
+        "leg2": {
+          "rotation": [
+            "70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))",
+            0.0,
+            "70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))"
+          ]
+        },
+        "leg3": {
+          "rotation": [
+            "70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))",
+            0.0,
+            "-70 * (1 - (1 - (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) * (1 - math.clamp((v.tf - 0.05) / 0.55, 0, 1)) + math.sin(math.clamp((v.tf - 0.05) / 0.55, 0, 1) * 180) * 0.08))"
+          ]
+        },
+        "base": {
+          "position": [
+            0.0,
+            "-math.sin(math.clamp((v.tf - 0.55) / 0.2, 0, 1) * 180) * 1.2",
+            0.0
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.turret_fire": {
+      "bones": {
+        "gatling": {
+          "position": [
+            0.0,
+            0.0,
+            "0.9 + math.sin(q.anim_time * 3000.0) * 0.9"
+          ]
+        },
+        "pitch": {
+          "rotation": [
+            "math.sin(q.anim_time * 2600.0) * 0.8",
+            0.0,
+            0.0
+          ]
+        },
+        "yaw": {
+          "position": [
+            "math.sin(q.anim_time * 2600.0) * 0.2",
+            0.0,
+            "math.sin(q.anim_time * 3000.0) * 0.25"
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.turret_missile": {
+      "bones": {
+        "pod_l": {
+          "position": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.05": {
+              "post": [
+                0.0,
+                0.0,
+                3.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "pod_r": {
+          "position": {
+            "0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.15": {
+              "post": [
+                0.0,
+                0.0,
+                3.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      },
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.7
+    },
+    "animation.lila.form.ship": {
+      "bones": {
+        "thrust": {
+          "scale": [
+            "1",
+            "1",
+            "0.6 + math.min(1, q.ground_speed / 14) * 1.2 + math.sin(q.anim_time * 2600) * 0.08"
+          ]
+        },
+        "gear": {
+          "position": [
+            0.0,
+            "(1 - v.gear) * 4",
+            0.0
+          ],
+          "scale": "v.gear"
+        },
+        "body": {
+          "rotation": [
+            "v.jpitch * 0.8 - v.chp * 0.6",
+            0.0,
+            "v.lean * 1.2 + v.chr * 0.5"
+          ],
+          "position": [
+            0.0,
+            "q.is_on_ground ? 0 : math.sin(q.anim_time * 80) * 0.4",
+            0.0
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.ship_fire": {
+      "bones": {
+        "body": {
+          "position": [
+            0.0,
+            0.0,
+            "math.sin(q.anim_time * 2000.0) * 0.5"
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.ufo": {
+      "bones": {
+        "ring": {
+          "rotation": [
+            0.0,
+            "q.anim_time * 220",
+            0.0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "v.htilt * 0.5 - v.chp * 0.8",
+            0.0,
+            "-v.lean * 0.4 + v.chr * 0.8"
+          ],
+          "position": [
+            0.0,
+            "q.is_on_ground ? 0 : math.sin(q.anim_time * 70) * 0.8",
+            0.0
+          ]
+        },
+        "gear": {
+          "position": [
+            0.0,
+            "(1 - v.gear) * 3",
+            0.0
+          ],
+          "scale": "v.gear"
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.ufo_fire": {
+      "bones": {
+        "ring": {
+          "rotation": [
+            0.0,
+            "q.anim_time * 1400",
+            0.0
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.sub": {
+      "bones": {
+        "prop": {
+          "rotation": [
+            0.0,
+            0.0,
+            "v.wheel * 3"
+          ]
+        },
+        "body": {
+          "rotation": [
+            "v.jpitch * 0.6",
+            0.0,
+            "v.lean * 0.3"
+          ],
+          "position": [
+            0.0,
+            "math.sin(q.anim_time * 50) * 0.3",
+            0.0
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.sub_fire": {
+      "bones": {
+        "body": {
+          "position": [
+            0.0,
+            0.0,
+            "math.sin(q.anim_time * 1600.0) * 0.6"
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.boat": {
+      "bones": {
+        "prop": {
+          "rotation": [
+            0.0,
+            0.0,
+            "v.wheel * 4"
+          ]
+        },
+        "motor": {
+          "rotation": [
+            0.0,
+            "math.clamp(v.lean * 1.2, -25, 25)",
+            0.0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "-math.clamp(q.ground_speed * 0.5, 0, 8) + math.sin(q.anim_time * 160) * 0.8 + v.chp * 1.2",
+            0.0,
+            "v.lean * 0.5 + math.sin(q.anim_time * 110) * 1.2 + v.chr * 0.6"
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.truck": {
+      "bones": {
+        "wheel_fl": {
+          "rotation": [
+            "v.wheel * 0.7",
+            "math.clamp(-v.lean * 1.4, -28, 28)",
+            0.0
+          ]
+        },
+        "wheel_fr": {
+          "rotation": [
+            "v.wheel * 0.7",
+            "math.clamp(-v.lean * 1.4, -28, 28)",
+            0.0
+          ]
+        },
+        "wheel_rl": {
+          "rotation": [
+            "v.wheel * 0.7",
+            0.0,
+            0.0
+          ]
+        },
+        "wheel_rr": {
+          "rotation": [
+            "v.wheel * 0.7",
+            0.0,
+            0.0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "math.sin(q.anim_time * 500) * 0.6 * math.min(1, q.ground_speed / 4) + v.chp * 1.2",
+            0.0,
+            "v.lean * 0.3 + v.chr"
+          ],
+          "position": [
+            0.0,
+            "math.sin(q.anim_time * 700) * 0.4 * math.min(1, q.ground_speed / 4)",
+            0.0
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.stealth": {
+      "bones": {
+        "flame": {
+          "scale": [
+            "0.5 + math.min(1, q.ground_speed / 24) * 1.1 + math.sin(q.anim_time * 2600) * 0.06",
+            "0.5 + math.min(1, q.ground_speed / 24) * 1.1 + math.sin(q.anim_time * 2600) * 0.06",
+            "0.5 + math.min(1, q.ground_speed / 24) * 1.1 + math.sin(q.anim_time * 2600) * 0.06"
+          ]
+        },
+        "gear": {
+          "position": [
+            0.0,
+            "(1 - v.gear) * 4",
+            0.0
+          ],
+          "scale": "v.gear"
+        },
+        "body": {
+          "rotation": [
+            "v.jpitch",
+            0.0,
+            "v.lean * 1.6"
+          ]
+        },
+        "canopy": {
+          "scale": "1 - v.ride * 0.98"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.swarm": {
+      "bones": {
+        "orbit0": {
+          "rotation": [
+            "q.anim_time * 300",
+            "q.anim_time * 140",
+            0.0
+          ]
+        },
+        "orbit1": {
+          "rotation": [
+            0.0,
+            "q.anim_time * -260",
+            "q.anim_time * 120"
+          ]
+        },
+        "orbit2": {
+          "rotation": [
+            "q.anim_time * 90",
+            "q.anim_time * 200",
+            "q.anim_time * -60"
+          ]
+        },
+        "core": {
+          "position": [
+            0.0,
+            "math.sin(q.anim_time * 120.0) * 1.2",
+            0.0
+          ],
+          "scale": "1 + math.sin(q.anim_time * 400) * 0.12"
+        }
+      },
+      "loop": true
+    },
+    "animation.lila.form.swarm_fire": {
+      "bones": {
+        "orbit0": {
+          "scale": "1.3 + math.sin(q.anim_time * 900.0) * 0.4"
+        },
+        "orbit1": {
+          "scale": "1.3 + math.sin(q.anim_time * 900.0 + 90.0) * 0.4"
+        },
+        "orbit2": {
+          "scale": "1.3 + math.sin(q.anim_time * 900.0 + 180.0) * 0.4"
+        }
+      },
+      "loop": true
+    }
+  }
+}

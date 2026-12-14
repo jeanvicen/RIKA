@@ -1,0 +1,317 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lila:drone",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/lila/curse",
+        "colossus": "textures/entity/lila/curse",
+        "heli": "textures/entity/lila/heli",
+        "car": "textures/entity/lila/car",
+        "excavator": "textures/entity/lila/excavator",
+        "tank": "textures/entity/lila/tank",
+        "jet": "textures/entity/lila/jet",
+        "moto": "textures/entity/lila/moto",
+        "turret_g": "textures/entity/lila/turret_g",
+        "ship": "textures/entity/lila/ship",
+        "ufo": "textures/entity/lila/ufo",
+        "sub": "textures/entity/lila/sub",
+        "boat": "textures/entity/lila/boat",
+        "truck": "textures/entity/lila/truck",
+        "stealth": "textures/entity/lila/stealth",
+        "swarm": "textures/entity/lila/swarm"
+      },
+      "geometry": {
+        "default": "geometry.lila.curse",
+        "colossus": "geometry.lila.curse",
+        "heli": "geometry.lila.heli",
+        "car": "geometry.lila.car",
+        "excavator": "geometry.lila.excavator",
+        "tank": "geometry.lila.tank",
+        "jet": "geometry.lila.jet",
+        "moto": "geometry.lila.moto",
+        "turret_g": "geometry.lila.turret_g",
+        "ship": "geometry.lila.ship",
+        "ufo": "geometry.lila.ufo",
+        "sub": "geometry.lila.sub",
+        "boat": "geometry.lila.boat",
+        "truck": "geometry.lila.truck",
+        "stealth": "geometry.lila.stealth",
+        "swarm": "geometry.lila.swarm"
+      },
+      "animations": {
+        "intro": "animation.lila.form.intro",
+        "heli": "animation.lila.form.heli",
+        "heli_fire": "animation.lila.form.heli_fire",
+        "car": "animation.lila.form.car",
+        "excavator": "animation.lila.form.excavator",
+        "exc_dig": "animation.lila.form.exc_dig",
+        "tank": "animation.lila.form.tank",
+        "tank_fire": "animation.lila.form.tank_fire",
+        "jet": "animation.lila.form.jet",
+        "jet_missile": "animation.lila.form.jet_missile",
+        "moto": "animation.lila.form.moto",
+        "turret_g": "animation.lila.form.turret_g",
+        "turret_fire": "animation.lila.form.turret_fire",
+        "turret_missile": "animation.lila.form.turret_missile",
+        "ship": "animation.lila.form.ship",
+        "ship_fire": "animation.lila.form.ship_fire",
+        "ufo": "animation.lila.form.ufo",
+        "ufo_fire": "animation.lila.form.ufo_fire",
+        "sub": "animation.lila.form.sub",
+        "sub_fire": "animation.lila.form.sub_fire",
+        "boat": "animation.lila.form.boat",
+        "truck": "animation.lila.form.truck",
+        "stealth": "animation.lila.form.stealth",
+        "swarm": "animation.lila.form.swarm",
+        "swarm_fire": "animation.lila.form.swarm_fire",
+        "fx_swarm": "animation.lila.fx_swarm",
+        "fx_pile": "animation.lila.fx_pile",
+        "fx_aura_1": "animation.lila.fx_aura_1",
+        "fx_aura_2": "animation.lila.fx_aura_2",
+        "fx_aura_3": "animation.lila.fx_aura_3",
+        "fx_aura_4": "animation.lila.fx_aura_4",
+        "fx_aura_5": "animation.lila.fx_aura_5",
+        "fx_aura_6": "animation.lila.fx_aura_6",
+        "fx_aura_8": "animation.lila.fx_aura_8",
+        "fx_aura_10": "animation.lila.fx_aura_10",
+        "fx_aura_11": "animation.lila.fx_aura_11",
+        "fx_aura_12": "animation.lila.fx_aura_12",
+        "fx_aura_13": "animation.lila.fx_aura_13",
+        "fx_aura_14": "animation.lila.fx_aura_14",
+        "fx_aura_15": "animation.lila.fx_aura_15",
+        "fx_curse": "animation.lila.fx_curse",
+        "c_life": "animation.lila.curse.life",
+        "c_bits": "animation.lila.curse.bits",
+        "c_glide": "animation.lila.curse.glide",
+        "c_look": "animation.lila.curse.look",
+        "ca_punch_r": "animation.lila.curse.punch_r",
+        "ca_punch_l": "animation.lila.curse.punch_l",
+        "ca_claw": "animation.lila.curse.claw",
+        "ca_slam": "animation.lila.curse.slam",
+        "ca_grab": "animation.lila.curse.grab",
+        "ca_bite": "animation.lila.curse.bite",
+        "ca_roar": "animation.lila.curse.roar",
+        "ca_guard": "animation.lila.curse.guard",
+        "ca_emerge": "animation.lila.curse.emerge",
+        "ca_sink": "animation.lila.curse.sink",
+        "ca_dissolve": "animation.lila.curse.dissolve",
+        "ca_reform": "animation.lila.curse.reform",
+        "ca_uppercut": "animation.lila.curse.uppercut",
+        "ca_throw": "animation.lila.curse.throw",
+        "ca_devour": "animation.lila.curse.devour",
+        "ca_flurry": "animation.lila.curse.flurry",
+        "ca_hug": "animation.lila.curse.hug",
+        "ca_rage": "animation.lila.curse.rage",
+        "ca_calm": "animation.lila.curse.calm",
+        "ca_crush": "animation.lila.curse.crush",
+        "ca_command": "animation.lila.curse.command",
+        "ctrl_swarmfx": "controller.animation.lila.swarmfx",
+        "ctrl_form": "controller.animation.lila.form.action",
+        "ctrl_curse": "controller.animation.lila.curse.action"
+      },
+      "particle_effects": {
+        "sparkle": "lila:sparkle",
+        "swarm": "lila:nano_swarm",
+        "haze": "lila:nano_haze",
+        "trail": "lila:nano_trail",
+        "pile": "lila:nano_pile",
+        "aura": "lila:nano_aura",
+        "c_smoke": "lila:curse_smoke",
+        "c_cubes": "lila:curse_cubes",
+        "c_wisps": "lila:curse_wisps",
+        "c_embers": "lila:curse_embers",
+        "c_hit": "lila:curse_hit",
+        "c_spark": "lila:curse_spark",
+        "c_slash": "lila:curse_slash",
+        "c_quake": "lila:curse_quake",
+        "c_roar": "lila:curse_roar",
+        "c_ground": "lila:curse_ground",
+        "c_ground_smoke": "lila:curse_ground_smoke",
+        "c_burst": "lila:curse_burst",
+        "c_inhale": "lila:curse_inhale",
+        "curse_smoke": "lila:curse_smoke",
+        "curse_cubes": "lila:curse_cubes",
+        "curse_wisps": "lila:curse_wisps",
+        "curse_embers": "lila:curse_embers",
+        "curse_hit": "lila:curse_hit",
+        "curse_spark": "lila:curse_spark",
+        "curse_slash": "lila:curse_slash",
+        "curse_quake": "lila:curse_quake",
+        "curse_roar": "lila:curse_roar",
+        "curse_ground": "lila:curse_ground",
+        "curse_ground_smoke": "lila:curse_ground_smoke",
+        "curse_burst": "lila:curse_burst",
+        "curse_inhale": "lila:curse_inhale"
+      },
+      "sound_effects": {
+        "cs_mob_ravager_attack": "mob.ravager.attack",
+        "cs_mob_irongolem_hit": "mob.irongolem.hit",
+        "cs_mob_warden_attack_impact": "mob.warden.attack_impact",
+        "cs_mob_ravager_roar": "mob.ravager.roar",
+        "cs_random_explode": "random.explode",
+        "cs_mob_irongolem_throw": "mob.irongolem.throw",
+        "cs_mob_evocation_fangs_attack": "mob.evocation_fangs.attack",
+        "cs_mob_warden_roar": "mob.warden.roar",
+        "cs_mob_warden_emerge": "mob.warden.emerge",
+        "cs_dig_gravel": "dig.gravel",
+        "cs_mob_warden_dig": "mob.warden.dig",
+        "cs_mob_wither_ambient": "mob.wither.ambient",
+        "cs_mob_wither_break_block": "mob.wither.break_block",
+        "cs_mob_warden_sonic_charge": "mob.warden.sonic_charge",
+        "cs_mob_warden_heartbeat": "mob.warden.heartbeat",
+        "cs_mob_warden_sniff": "mob.warden.sniff"
+      },
+      "scripts": {
+        "initialize": [
+          "v.svf = 0; v.svl = 0; v.svu = 0; v.pvf = 0; v.pvl = 0; v.pvu = 0; v.afw = 0; v.alf = 0; v.aup = 0; v.pipn = 0; v.pish = 0; v.chp = 0; v.chpw = 0; v.chr = 0; v.chrw = 0; v.tz = 0; v.tzw = 0; v.tx = 0; v.txw = 0; v.ty = 0; v.tyw = 0; v.hz = 0; v.hzw = 0; v.hx = 0; v.hxw = 0; v.hy = 0; v.hyw = 0; v.rz = 0; v.rzw = 0; v.rx = 0; v.rxw = 0; v.ry = 0; v.ryw = 0; v.lz = 0; v.lzw = 0; v.lx = 0; v.lxw = 0; v.ly = 0; v.lyw = 0; v.hlx = 0; v.hly = 0; v.gsv = 0; v.po = q.property('lila:off') ? 1 : 0; v.ot = 9; v.bt = 9; v.dsp = 0; v.ride = 0; v.dtilt = 0; v.htilt = 0; v.jpitch = 0; v.aims = 0; v.pits = 0; v.cwd = 0; v.cws = 0; v.wheel = 0; v.pby = q.body_y_rotation; v.lean = 0; v.tf = 9; v.pf = q.property('lila:form'); v.gspin = 0; v.gear = 1; v.cmove = 0;"
+        ],
+        "pre_animation": [
+          "v.form = q.property('lila:form');",
+          "v.ride = math.lerp(v.ride, q.has_rider ? 1 : 0, 0.15);",
+          "v.offp = q.property('lila:off') ? 1 : 0;",
+          "v.ot = (v.offp > 0.5) ? ((v.po > 0.5) ? v.ot + q.delta_time : 0) : v.ot;",
+          "v.bt = (v.offp < 0.5) ? ((v.po < 0.5) ? v.bt + q.delta_time : 0) : v.bt;",
+          "v.po = v.offp;",
+          "v.kh = (v.offp > 0.5) ? math.clamp(v.ot * 2.6, 0, 1) : 1 - math.clamp((v.bt - 0.95) * 1.7, 0, 1);",
+          "v.kr = (v.offp > 0.5) ? math.clamp((v.ot - 0.15) * 2.6, 0, 1) : 1 - math.clamp((v.bt - 0.45) * 1.8, 0, 1);",
+          "v.kl = (v.offp > 0.5) ? math.clamp((v.ot - 0.25) * 2.6, 0, 1) : 1 - math.clamp((v.bt - 0.65) * 1.8, 0, 1);",
+          "v.kt = (v.offp > 0.5) ? math.clamp((v.ot - 0.35) * 2.6, 0, 1) : 1 - math.clamp((v.bt - 0.05) * 1.6, 0, 1);",
+          "v.kd = (v.offp > 0.5) ? math.clamp((v.ot - 0.1) * 2.0, 0, 1) : 1 - math.clamp((v.bt - 0.2) * 1.1, 0, 1);",
+          "v.kg = (v.offp > 0.5) ? math.clamp(v.ot * 6, 0, 1) : 1 - math.clamp((v.bt - 1.45) * 3, 0, 1);",
+          "v.dsp = v.dsp + math.min(q.delta_time, 0.1) * 45 * (1 - v.kd);",
+          "v.hlx = v.hlx + (math.clamp(q.target_x_rotation, -25, 25) - v.hlx) * math.min(1, q.delta_time * 6);",
+          "v.hly = v.hly + (math.clamp(q.target_y_rotation, -35, 35) - v.hly) * math.min(1, q.delta_time * 6);",
+          "v.pdt = math.clamp(q.delta_time, 0.001, 0.05);",
+          "v.byr = q.body_y_rotation;",
+          "v.vfw = math.clamp((math.cos(v.byr) * q.position_delta(2) - math.sin(v.byr) * q.position_delta(0)) / v.pdt, -40, 40);",
+          "v.vlf = math.clamp((math.cos(v.byr) * q.position_delta(0) + math.sin(v.byr) * q.position_delta(2)) / v.pdt, -40, 40);",
+          "v.vup = math.clamp(q.position_delta(1) / v.pdt, -40, 40);",
+          "v.sk = math.min(1, v.pdt * 15);",
+          "v.svf = v.svf + (v.vfw - v.svf) * v.sk; v.svl = v.svl + (v.vlf - v.svl) * v.sk; v.svu = v.svu + (v.vup - v.svu) * v.sk;",
+          "v.ak = math.min(1, v.pdt * 12);",
+          "v.afw = math.clamp(v.afw + ((v.svf - v.pvf) / v.pdt - v.afw) * v.ak, -60, 60); v.pvf = v.svf;",
+          "v.alf = math.clamp(v.alf + ((v.svl - v.pvl) / v.pdt - v.alf) * v.ak, -60, 60); v.pvl = v.svl;",
+          "v.aup = math.clamp(v.aup + ((v.svu - v.pvu) / v.pdt - v.aup) * v.ak, -60, 60); v.pvu = v.svu;",
+          "v.yr = math.clamp(v.dy / v.pdt, -360, 360);",
+          "v.acs = math.clamp(v.alf - v.svf * v.yr * 0.01745, -60, 60);",
+          "v.ipn = (q.property('lila:action') == 'punch') ? 1 : 0; v.tzw = v.tzw + ((v.ipn > v.pipn) ? -70 : 0); v.hzw = v.hzw + ((v.ipn > v.pipn) ? -45 : 0); v.pipn = v.ipn;",
+          "v.ish = (q.property('lila:action') == 'shoot') ? 1 : 0; v.tzw = v.tzw + ((v.ish > v.pish) ? 40 : 0); v.pish = v.ish;",
+          "v.tzw = v.tzw + (90 * ((0.06 * v.afw) - v.tz) - 13 * v.tzw) * v.pdt;",
+          "v.tz = math.clamp(v.tz + v.tzw * v.pdt, -3, 3);",
+          "v.txw = v.txw + (90 * ((-0.06 * v.acs) - v.tx) - 13 * v.txw) * v.pdt;",
+          "v.tx = math.clamp(v.tx + v.txw * v.pdt, -3, 3);",
+          "v.tyw = v.tyw + (90 * ((-0.04 * v.aup) - v.ty) - 13 * v.tyw) * v.pdt;",
+          "v.ty = math.clamp(v.ty + v.tyw * v.pdt, -3, 3);",
+          "v.hzw = v.hzw + (70 * ((0.12 * v.afw) - v.hz) - 8 * v.hzw) * v.pdt;",
+          "v.hz = math.clamp(v.hz + v.hzw * v.pdt, -5, 5);",
+          "v.hxw = v.hxw + (70 * ((-0.12 * v.acs) - v.hx) - 8 * v.hxw) * v.pdt;",
+          "v.hx = math.clamp(v.hx + v.hxw * v.pdt, -5, 5);",
+          "v.hyw = v.hyw + (70 * ((-0.08 * v.aup) - v.hy) - 8 * v.hyw) * v.pdt;",
+          "v.hy = math.clamp(v.hy + v.hyw * v.pdt, -5, 5);",
+          "v.rzw = v.rzw + (52 * ((0.2 * v.afw) - v.rz) - 6 * v.rzw) * v.pdt;",
+          "v.rz = math.clamp(v.rz + v.rzw * v.pdt, -7, 7);",
+          "v.rxw = v.rxw + (52 * ((-0.2 * v.acs) - v.rx) - 6 * v.rxw) * v.pdt;",
+          "v.rx = math.clamp(v.rx + v.rxw * v.pdt, -7, 7);",
+          "v.ryw = v.ryw + (52 * ((-0.1 * v.aup) - v.ry) - 6 * v.ryw) * v.pdt;",
+          "v.ry = math.clamp(v.ry + v.ryw * v.pdt, -7, 7);",
+          "v.lzw = v.lzw + (48 * ((0.2 * v.afw) - v.lz) - 6 * v.lzw) * v.pdt;",
+          "v.lz = math.clamp(v.lz + v.lzw * v.pdt, -7, 7);",
+          "v.lxw = v.lxw + (48 * ((-0.2 * v.acs) - v.lx) - 6 * v.lxw) * v.pdt;",
+          "v.lx = math.clamp(v.lx + v.lxw * v.pdt, -7, 7);",
+          "v.lyw = v.lyw + (48 * ((-0.1 * v.aup) - v.ly) - 6 * v.lyw) * v.pdt;",
+          "v.ly = math.clamp(v.ly + v.lyw * v.pdt, -7, 7);",
+          "v.chpw = v.chpw + (45 * ((-v.afw * 0.35) - v.chp) - 7 * v.chpw) * v.pdt;",
+          "v.chp = math.clamp(v.chp + v.chpw * v.pdt, -10, 10);",
+          "v.chrw = v.chrw + (40 * ((v.acs * 0.3) - v.chr) - 6 * v.chrw) * v.pdt;",
+          "v.chr = math.clamp(v.chr + v.chrw * v.pdt, -10, 10);",
+          "v.tf = (v.form != v.pf) ? 0 : v.tf + q.delta_time; v.pf = v.form;",
+          "v.dir = (q.property('lila:move') == 'sneak') ? -1 : 1;",
+          "v.wheel = v.wheel + q.ground_speed * math.min(q.delta_time, 0.1) * 160 * v.dir;",
+          "v.dy = math.mod(q.body_y_rotation - v.pby + 540, 360) - 180; v.pby = q.body_y_rotation;",
+          "v.lean = math.lerp(v.lean, math.clamp(v.dy / math.max(q.delta_time, 0.016) * 0.12, -30, 30), 0.08);",
+          "v.aim = q.property('lila:aim');",
+          "v.gsv = math.lerp(v.gsv, (q.property('lila:action') == 'shoot') ? 2400 : 40, math.min(1, q.delta_time * 3)); v.gspin = v.gspin + math.min(q.delta_time, 0.1) * v.gsv;",
+          "v.gear = math.lerp(v.gear, q.is_on_ground ? 1 : 0, 0.06);",
+          "v.cwd = v.cwd + q.ground_speed * math.min(q.delta_time, 0.1) / 3.4; v.cws = math.lerp(v.cws, math.min(1, q.ground_speed / 2.5), 0.12);",
+          "v.dtilt = math.lerp(v.dtilt, math.clamp(q.ground_speed * 2.4, 0, 24), 0.08);",
+          "v.htilt = math.lerp(v.htilt, math.clamp(q.ground_speed * 1.6, 0, 18), 0.08);",
+          "v.jpitch = math.lerp(v.jpitch, math.clamp(-q.vertical_speed * 2.2, -28, 28), 0.1);",
+          "v.aims = v.aims + (math.mod(v.aim - v.aims + 540, 360) - 180) * 0.2;",
+          "v.pits = math.lerp(v.pits, q.property('lila:pitch'), 0.2);",
+          "v.cmove = math.lerp(v.cmove, math.clamp(q.ground_speed / 4 + math.abs(q.vertical_speed) / 6, 0, 1), 0.1);"
+        ],
+        "animate": [
+          {
+            "c_life": "(v.form == 0 || v.form == 7)"
+          },
+          {
+            "c_bits": "(v.form == 0 || v.form == 7)"
+          },
+          {
+            "c_glide": "(v.form == 0 || v.form == 7)"
+          },
+          {
+            "c_look": "(v.form == 0 || v.form == 7)"
+          },
+          {
+            "ctrl_curse": "(v.form == 0 || v.form == 7)"
+          },
+          {
+            "intro": "v.form != 7 && v.form != 0"
+          },
+          {
+            "heli": "v.form == 1"
+          },
+          {
+            "car": "v.form == 2"
+          },
+          {
+            "excavator": "v.form == 3"
+          },
+          {
+            "tank": "v.form == 4"
+          },
+          {
+            "jet": "v.form == 5"
+          },
+          {
+            "moto": "v.form == 6"
+          },
+          {
+            "turret_g": "v.form == 8"
+          },
+          {
+            "swarm": "v.form == 9"
+          },
+          {
+            "ship": "v.form == 10"
+          },
+          {
+            "ufo": "v.form == 11"
+          },
+          {
+            "sub": "v.form == 12"
+          },
+          {
+            "boat": "v.form == 13"
+          },
+          {
+            "truck": "v.form == 14"
+          },
+          {
+            "stealth": "v.form == 15"
+          },
+          "ctrl_form",
+          "ctrl_swarmfx"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.lila.forms"
+      ]
+    }
+  }
+}

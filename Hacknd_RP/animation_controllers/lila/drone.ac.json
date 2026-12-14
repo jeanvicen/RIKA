@@ -1,0 +1,1330 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.lila.form.action": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "work": "q.property('lila:action') == 'work' && v.form != 0"
+            },
+            {
+              "shoot": "q.property('lila:action') == 'shoot' && v.form != 0"
+            },
+            {
+              "charge": "q.property('lila:action') == 'charge' && v.form != 0"
+            }
+          ]
+        },
+        "work": {
+          "animations": [
+            {
+              "exc_dig": "v.form == 3"
+            }
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "default": "q.property('lila:action') != 'work' || v.form == 0"
+            }
+          ]
+        },
+        "shoot": {
+          "animations": [
+            {
+              "tank_fire": "v.form == 4"
+            },
+            {
+              "turret_fire": "v.form == 8"
+            },
+            {
+              "heli_fire": "v.form == 1"
+            },
+            {
+              "ship_fire": "v.form == 10"
+            },
+            {
+              "ufo_fire": "v.form == 11"
+            },
+            {
+              "sub_fire": "v.form == 12"
+            },
+            {
+              "swarm_fire": "v.form == 9"
+            }
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "default": "q.property('lila:action') != 'shoot' || v.form == 0"
+            }
+          ]
+        },
+        "charge": {
+          "animations": [
+            {
+              "turret_missile": "v.form == 8"
+            },
+            {
+              "jet_missile": "v.form == 5 || v.form == 15"
+            },
+            {
+              "ufo_fire": "v.form == 11"
+            },
+            {
+              "swarm_fire": "v.form == 9"
+            }
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "default": "q.property('lila:action') != 'charge' || v.form == 0"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.lila.swarmfx": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            }
+          ]
+        },
+        "curse": {
+          "animations": [
+            "fx_curse"
+          ],
+          "transitions": [
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!((v.form == 0 || v.form == 7) && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "cloud": {
+          "animations": [
+            "fx_swarm"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 9 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "pile": {
+          "animations": [
+            "fx_pile"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_1": {
+          "animations": [
+            "fx_aura_1"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 1 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_2": {
+          "animations": [
+            "fx_aura_2"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 2 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_3": {
+          "animations": [
+            "fx_aura_3"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 3 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_4": {
+          "animations": [
+            "fx_aura_4"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 4 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_5": {
+          "animations": [
+            "fx_aura_5"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 5 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_6": {
+          "animations": [
+            "fx_aura_6"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 6 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_8": {
+          "animations": [
+            "fx_aura_8"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 8 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_10": {
+          "animations": [
+            "fx_aura_10"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 10 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_11": {
+          "animations": [
+            "fx_aura_11"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 11 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_12": {
+          "animations": [
+            "fx_aura_12"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 12 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_13": {
+          "animations": [
+            "fx_aura_13"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 13 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_14": {
+          "animations": [
+            "fx_aura_14"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_15": "v.form == 15 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 14 && !q.property('lila:off'))"
+            }
+          ]
+        },
+        "aura_15": {
+          "animations": [
+            "fx_aura_15"
+          ],
+          "transitions": [
+            {
+              "curse": "(v.form == 0 || v.form == 7) && !q.property('lila:off')"
+            },
+            {
+              "cloud": "v.form == 9 && !q.property('lila:off')"
+            },
+            {
+              "pile": "q.property('lila:off')"
+            },
+            {
+              "aura_1": "v.form == 1 && !q.property('lila:off')"
+            },
+            {
+              "aura_2": "v.form == 2 && !q.property('lila:off')"
+            },
+            {
+              "aura_3": "v.form == 3 && !q.property('lila:off')"
+            },
+            {
+              "aura_4": "v.form == 4 && !q.property('lila:off')"
+            },
+            {
+              "aura_5": "v.form == 5 && !q.property('lila:off')"
+            },
+            {
+              "aura_6": "v.form == 6 && !q.property('lila:off')"
+            },
+            {
+              "aura_8": "v.form == 8 && !q.property('lila:off')"
+            },
+            {
+              "aura_10": "v.form == 10 && !q.property('lila:off')"
+            },
+            {
+              "aura_11": "v.form == 11 && !q.property('lila:off')"
+            },
+            {
+              "aura_12": "v.form == 12 && !q.property('lila:off')"
+            },
+            {
+              "aura_13": "v.form == 13 && !q.property('lila:off')"
+            },
+            {
+              "aura_14": "v.form == 14 && !q.property('lila:off')"
+            },
+            {
+              "default": "!(v.form == 15 && !q.property('lila:off'))"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.lila.curse.action": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "s_punch_r": "q.property('lila:cact') == 1"
+            },
+            {
+              "s_punch_l": "q.property('lila:cact') == 2"
+            },
+            {
+              "s_claw": "q.property('lila:cact') == 3"
+            },
+            {
+              "s_slam": "q.property('lila:cact') == 4"
+            },
+            {
+              "s_grab": "q.property('lila:cact') == 5"
+            },
+            {
+              "s_bite": "q.property('lila:cact') == 6"
+            },
+            {
+              "s_roar": "q.property('lila:cact') == 7"
+            },
+            {
+              "s_guard": "q.property('lila:cact') == 8"
+            },
+            {
+              "s_emerge": "q.property('lila:cact') == 9"
+            },
+            {
+              "s_sink": "q.property('lila:cact') == 10"
+            },
+            {
+              "s_dissolve": "q.property('lila:cact') == 11"
+            },
+            {
+              "s_reform": "q.property('lila:cact') == 12"
+            },
+            {
+              "s_uppercut": "q.property('lila:cact') == 13"
+            },
+            {
+              "s_throw": "q.property('lila:cact') == 14"
+            },
+            {
+              "s_devour": "q.property('lila:cact') == 15"
+            },
+            {
+              "s_flurry": "q.property('lila:cact') == 16"
+            },
+            {
+              "s_hug": "q.property('lila:cact') == 17"
+            },
+            {
+              "s_rage": "q.property('lila:cact') == 18"
+            },
+            {
+              "s_calm": "q.property('lila:cact') == 19"
+            },
+            {
+              "s_crush": "q.property('lila:cact') == 20"
+            },
+            {
+              "s_command": "q.property('lila:cact') == 21"
+            }
+          ]
+        },
+        "s_punch_r": {
+          "animations": [
+            "ca_punch_r"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 1"
+            }
+          ]
+        },
+        "s_punch_l": {
+          "animations": [
+            "ca_punch_l"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 2"
+            }
+          ]
+        },
+        "s_claw": {
+          "animations": [
+            "ca_claw"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 3"
+            }
+          ]
+        },
+        "s_slam": {
+          "animations": [
+            "ca_slam"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 4"
+            }
+          ]
+        },
+        "s_grab": {
+          "animations": [
+            "ca_grab"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 5"
+            }
+          ]
+        },
+        "s_bite": {
+          "animations": [
+            "ca_bite"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 6"
+            }
+          ]
+        },
+        "s_roar": {
+          "animations": [
+            "ca_roar"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 7"
+            }
+          ]
+        },
+        "s_guard": {
+          "animations": [
+            "ca_guard"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 8"
+            }
+          ]
+        },
+        "s_emerge": {
+          "animations": [
+            "ca_emerge"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 9"
+            }
+          ]
+        },
+        "s_sink": {
+          "animations": [
+            "ca_sink"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 10"
+            }
+          ]
+        },
+        "s_dissolve": {
+          "animations": [
+            "ca_dissolve"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 11"
+            }
+          ]
+        },
+        "s_reform": {
+          "animations": [
+            "ca_reform"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 12"
+            }
+          ]
+        },
+        "s_uppercut": {
+          "animations": [
+            "ca_uppercut"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 13"
+            }
+          ]
+        },
+        "s_throw": {
+          "animations": [
+            "ca_throw"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 14"
+            }
+          ]
+        },
+        "s_devour": {
+          "animations": [
+            "ca_devour"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 15"
+            }
+          ]
+        },
+        "s_flurry": {
+          "animations": [
+            "ca_flurry"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 16"
+            }
+          ]
+        },
+        "s_hug": {
+          "animations": [
+            "ca_hug"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 17"
+            }
+          ]
+        },
+        "s_rage": {
+          "animations": [
+            "ca_rage"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 18"
+            }
+          ]
+        },
+        "s_calm": {
+          "animations": [
+            "ca_calm"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 19"
+            }
+          ]
+        },
+        "s_crush": {
+          "animations": [
+            "ca_crush"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 20"
+            }
+          ]
+        },
+        "s_command": {
+          "animations": [
+            "ca_command"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "default": "q.property('lila:cact') != 21"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
