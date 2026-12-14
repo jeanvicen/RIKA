@@ -41,3 +41,33 @@ Add-on experimental para Minecraft Bedrock, com katana voxel e entidade inspirad
 - `python3 validate.py` valida JSON, UUIDs, referências, texturas e o ZIP do add-on (testado nesta versão: 152 verificações).
 
 A validação estrutural e o empacotamento não comprovam o funcionamento no Minecraft. Referências visuais/nome associados a Jujutsu Kaisen pertencem aos respectivos titulares; este projeto de fã não reivindica propriedade ou afiliação.
+
+## Referências visuais
+
+As imagens abaixo foram enviadas como **referências conceituais** para orientar a modelagem, poses e animações. Elas não são capturas do add-on em funcionamento e não representam recursos comprovadamente implementados.
+
+### Katana de Yuta — forma e bainha
+
+![Referência da katana de Yuta em várias vistas, com bainha e energia amaldiçoada](docs/referencias/01-katana.jpg)
+
+### Rika — voo, ataques e guarda
+
+![Referência de voo, descida, ataques com garras e posição de guarda da Rika](docs/referencias/02-voo-ataques.jpg)
+
+### Rika — expressões e animação facial
+
+![Referência de expressões faciais e abertura da boca da Rika](docs/referencias/03-expressoes.jpg)
+
+### Rika — invocação e aparição
+
+![Referência da Rika emergindo do chão e sendo invocada](docs/referencias/04-invocacao.jpg)
+
+### Rika — proteção do jogador
+
+![Referência da Rika como guardiã e protegendo o jogador](docs/referencias/05-protecao.jpg)
+
+### Rika — modelo em várias vistas
+
+![Referência da modelagem da Rika vista de frente, lados, costas, cima e baixo](docs/referencias/06-modelagem.jpg)
+
+> Referências visuais fornecidas por Jean. Personagens e nomes associados a Jujutsu Kaisen pertencem aos seus respectivos titulares; projeto de fã sem afiliação.
