@@ -27,7 +27,7 @@ vanilla particle list (obsidian_glow_dust_particle etc.).
 import json, os, random
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = os.path.expanduser("~/workspace/rika-mod")
+ROOT = os.path.dirname(os.path.abspath(__file__))
 BP = os.path.join(ROOT, "RIKAR_BP")
 RP = os.path.join(ROOT, "RIKAR_RP")
 random.seed(20261212)

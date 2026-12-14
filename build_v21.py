@@ -36,7 +36,7 @@ PROBLEM 3 — real panel on right-click: Bedrock Scripting API (stable modules
 import json, os, subprocess, sys, uuid
 from PIL import Image, ImageDraw
 
-ROOT = os.path.expanduser("~/workspace/rika-mod")
+ROOT = os.path.dirname(os.path.abspath(__file__))
 BP = os.path.join(ROOT, "RIKAR_BP")
 RP = os.path.join(ROOT, "RIKAR_RP")
 

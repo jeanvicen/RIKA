@@ -15,7 +15,9 @@
       },
       "animations": {
         "hold_first_person": "animation.rika.katana.hold_first_person",
-        "hold_third_person": "animation.rika.katana.hold_third_person"
+        "hold_third_person": "animation.rika.katana.hold_third_person",
+        "draw": "animation.rika.katana.draw",
+        "energy": "animation.rika.katana.energy"
       },
       "scripts": {
         "animate": [
@@ -24,7 +26,9 @@
           },
           {
             "hold_third_person": "context.is_first_person == 0.0"
-          }
+          },
+          "draw",
+          "energy"
         ]
       },
       "render_controllers": [

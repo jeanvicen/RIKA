@@ -1,57 +1,74 @@
-# RIKAR 0neajx — v2.1.1
+# RIKAR 0neajx — v3.0.0
 
-Add-on experimental para Minecraft Bedrock, com katana voxel e entidade inspirada nas referências visuais fornecidas. Inclui Behavior Pack (BP) e Resource Pack (RP). Esta é uma versão de fã, sem afiliação com Mojang/Microsoft ou com os titulares da obra de inspiração.
+Add-on da **Rika** para **Minecraft Bedrock de celular** (Play Store).
+Versão de fã, sem afiliação com Mojang/Microsoft ou com os titulares da obra de inspiração.
+
+Baixar o pacote desta versão: [RIKAR-0neajx-v3.0.0.mcaddon](https://github.com/jeanvicen/RIKA/releases/latest)
+
+## Por que a versão antiga não aparecia
+
+O `.mcaddon` que estava no GitHub **não levava as texturas**. Sem o PNG, o Minecraft não desenha a entidade: a Rika podia existir e você não via nada. A katana 3D na mão também ficava invisível. A v3 coloca modelo, textura, brilho, partículas, ícones e o orbe **dentro** do arquivo.
+
+A entidade também não andava: faltava `movement.basic` e `navigation.walk`. Isso entrou nesta versão.
 
 ## Compatibilidade
 
-- A página oficial do Minecraft Android no Google Play informa a versão 26.70 (consulta em 13/12/2026); os manifestos declaram `min_engine_version` 1.26.70.
-- BP usa `@minecraft/server` 2.10.0 e `@minecraft/server-ui` 2.2.0. São dependências declaradas no manifesto; a importação e compatibilidade no app Android não foram testadas aqui.
-- Antes de usar, faça backup e teste numa cópia do mundo; o add-on pede cheats para funções e comandos.
+- Play Store, conferido em 13/12/2026: o Minecraft Android está na **v26.70**.
+- O manifesto pede motor **1.26.51 ou mais novo**, para o pacote aparecer tanto no 26.52 quanto no 26.70.
+- Script estável: `@minecraft/server` **2.10.0** e `@minecraft/server-ui` **2.2.0**. Sem Beta APIs.
+- Não foi executado dentro do app Android nesta máquina. A estrutura do pacote foi validada (JSON, texturas, manifesto). O teste no celular é seu.
 
-## O que está incluído no pacote
+## Instalar no celular
 
-- Katana attachable/modelada em geometria voxel, dano configurado em 100 e cabeça para abrir um formulário de controle.
-- Entidade Rika com modelo de 15 ossos/93 cubos, animações e partículas definidas no Resource Pack.
-- Menu com Invocar/Despedir, Seguir/Ficar, Montar, Gigante, Fúria, Cura e Grito.
-- Modo Fúria requer ativação deliberada e não executa dano em área ou empurrão indiscriminado. Não há destruição de blocos.
-- Vida configurada em 2000 pontos. A montaria usa o sistema `ride` do Bedrock; voo controlável não foi comprovado.
-- Sons são IDs de sons incluídos no Minecraft. Não foram incluídos áudios proprietários externos.
+1. Atualiza o Minecraft na Play Store até o canto da tela inicial mostrar **v26.70** (ou no mínimo 26.51). Mais velho que isso e o pacote nem entra na lista.
+2. Se já importou uma RIKAR antiga: Configurações → Armazenamento → apaga o pacote de **comportamento** e o de **recursos** da RIKAR.
+3. Baixa o `.mcaddon` e abre com o Minecraft. O jogo importa **dois** pacotes.
+4. Mundo **Criativo**. Ativa os dois: comportamento **e** recursos. Se só um estiver ligado, ela não desenha.
+5. No criativo:
+   - aba de ovos: **Rika**
+   - equipamentos: **Katana da Rika** (dano 100) e **Orbe da Rika**
 
-## Correções desta revisão v2.1.1
+Não tem receita. No sobrevivência não crafta. Só criativo, ou `/function rika/dar_itens` se as trapacas estiverem ligadas. O painel **não precisa** de trapaca.
 
-- O validador agora usa a pasta do próprio repositório, sem depender de `~/workspace/rika-mod`.
-- As texturas PNG e os ícones do pack foram restaurados ao código-fonte; o clone agora é recompilável sem depender de arquivos escondidos dentro do pacote antigo.
-- Todos os manifestos e funções estão alinhados com v2.1.1.
-- Os comandos de controle usam apenas a Rika mais próxima, em até 64 blocos e na mesma dimensão, evitando que um jogador controle a entidade de outro no multiplayer.
+## Como jogar
 
-## Limites conhecidos
+Segura a **Orbe da Rika** (bola com o rosto dela) e aperta usar / segurar. No celular é o botão de interagir.
 
-- **Painel:** corrigido nesta versão para usar `Entity.runCommand`, compatível com a mudança documentada na Script API 2.x, que removeu o método assíncrono. Ainda falta abrir e usar o formulário no Minecraft real.
-- **Dono e multiplayer:** a entidade pode ser domada pela katana, mas a invocação do painel não estabelece associação persistente confiável com o jogador. Proteção individual contra jogadores, seleção correta do dono e comportamento em multiplayer não foram testados nem garantidos.
-- **Respawn automático:** não está implementado. A tabela de loot pode deixar a cabeça para invocar novamente.
-- **Cura:** a função configura absorção temporária por 600 segundos e regeneração breve; a quantidade efetiva exibida no jogo deve ser testada.
-- **Animações/visual:** modelo e animações são uma interpretação voxel própria, não uma reprodução 3D fiel. Aparência, animações, spawn/retorno pelo solo e katana na mão precisam de inspeção in-game.
-- Não foi executado no Minecraft Android, nem em Realm/servidor; os comportamentos acima não devem ser tratados como validação de runtime.
+| Botão | O que faz |
+|---|---|
+| Invocar | Ela sobe do chão, grita e te segue |
+| Despedir | Afunda, abre um buraco de sculk e o buraco fecha |
+| Guardiã | Vai no monstro, bate e come zumbi. Não apaga o mapa |
+| Voo | Te carrega para onde você olha |
+| Gigante | Fica 5 vezes maior, te põe em cima e esmaga o chão |
+| Fúria | Onda que quebra terreno até 100 blocos. Não te acerta |
+| Cura | +20 corações por 10 minutos |
+| Grito | NINGUÉM MEXE COM ELE |
 
-## Instalação Android
+- Com ela viva, o dano em você é cancelado, menos o vazio.
+- Se outro jogador te bater, ela vai atrás e quebra o caminho até ele.
+- Se ela morrer, o script tenta trazê-la em 20 segundos.
+- Vida: 2400 (1200 corações). Sem barra de chefe.
+- A katana, na mão, sai da bainha e tem um fio de energia.
 
-1. Baixe `RIKAR-0neajx-v2.1.1.mcaddon` e abra-o com Minecraft.
-2. Em um mundo de teste, habilite BP e RP, faça backup e ligue cheats.
-3. Use os itens do Criativo ou `/function rika/dar_itens`; use a Cabeça da Rika para abrir o formulário.
+## O que o Bedrock não faz
 
-## Arquivos e validação
+O modelo é voxel: cubo, osso e textura, no estilo das folhas de referência. Não vira um filme nem um corpo liso. A boca, os braços, a cauda, o surgimento, o voo e o grito são animações de osso. A katana é um modelo 3D pregado na mão do personagem do Minecraft; o jogo não troca o corpo inteiro do jogador como num jogo de luta.
 
-- `RIKAR_BP/` — entidade, itens, receitas, funções e script do formulário.
-- `RIKAR_RP/` — modelo, texturas, animações, controladores e partículas.
-- `RIKAR-0neajx-v2.1.1.zip` — fontes BP/RP, geradores, README e validador.
-- `RIKAR-0neajx-v2.1.1.mcaddon` — BP/RP prontos para importar.
-- `python3 validate.py` valida JSON, UUIDs, referências, texturas e o ZIP do add-on (testado nesta versão: 152 verificações).
+## Pastas
 
-A validação estrutural e o empacotamento não comprovam o funcionamento no Minecraft; ainda é necessário testar a importação e o painel dentro do Bedrock Android. Referências visuais/nome associados a Jujutsu Kaisen pertencem aos respectivos titulares; este projeto de fã não reivindica propriedade ou afiliação.
+- `RIKAR_BP/` comportamento, itens e script do painel
+- `RIKAR_RP/` modelo, texturas, animações, orbe e katana
+- `legado/receitas-sobrevivencia/` receitas antigas, de fora do pacote de propósito
+- `docs/referencias/` as fotos que guiaram o modelo (não são print do jogo)
+- `build_v3.py` aplica a correção da v3 em cima do visual da v2.1
+- `python3 validate.py` confere JSON, UUIDs e se as texturas existem
+
+Os geradores antigos (`build_v2.py`, `build_v21.py`, `build_part*.py`) continuam no repositório.
 
 ## Referências visuais
 
-As imagens abaixo foram enviadas como **referências conceituais** para orientar a modelagem, poses e animações. Elas não são capturas do add-on em funcionamento e não representam recursos comprovadamente implementados.
+As imagens abaixo foram enviadas como **referências conceituais** para orientar a modelagem, poses e animações. Elas não são capturas do add-on em funcionamento.
 
 ### Katana de Yuta — forma e bainha
 
@@ -76,5 +93,3 @@ As imagens abaixo foram enviadas como **referências conceituais** para orientar
 ### Rika — modelo em várias vistas
 
 ![Referência da modelagem da Rika vista de frente, lados, costas, cima e baixo](docs/referencias/06-modelagem.jpg)
-
-> Referências visuais fornecidas por Jean. Personagens e nomes associados a Jujutsu Kaisen pertencem aos seus respectivos titulares; projeto de fã sem afiliação.

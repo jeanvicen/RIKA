@@ -1,21 +1,27 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "rika:cabeca_rika",
       "menu_category": {
-        "category": "items",
-        "group": "itemGroup.name.spawnEgg"
+        "category": "equipment"
       }
     },
     "components": {
       "minecraft:icon": "rika_cabeca",
       "minecraft:display_name": {
-        "value": "Cabeça da Rika"
+        "value": "Orbe da Rika"
       },
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": true,
-      "minecraft:should_despawn": false
+      "minecraft:should_despawn": false,
+      "minecraft:use_modifiers": {
+        "use_duration": 0.2,
+        "movement_modifier": 1
+      },
+      "minecraft:custom_components": [
+        "rika:panel"
+      ]
     }
   }
 }

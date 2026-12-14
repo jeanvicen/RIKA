@@ -11,6 +11,12 @@
           "blend_transition": 0.5,
           "transitions": [
             {
+              "scream": "query.variant == 3"
+            },
+            {
+              "attack": "query.variant == 2"
+            },
+            {
               "query.all_animations_finished": "idle"
             }
           ]
@@ -21,6 +27,12 @@
           ],
           "blend_transition": 0.3,
           "transitions": [
+            {
+              "scream": "query.variant == 3"
+            },
+            {
+              "attack": "query.variant == 2"
+            },
             {
               "query.is_roaring": "scream"
             },
@@ -42,6 +54,12 @@
           "blend_transition": 0.3,
           "transitions": [
             {
+              "scream": "query.variant == 3"
+            },
+            {
+              "attack": "query.variant == 2"
+            },
+            {
               "query.is_roaring": "scream"
             },
             {
@@ -61,6 +79,12 @@
           ],
           "blend_transition": 0.3,
           "transitions": [
+            {
+              "scream": "query.variant == 3"
+            },
+            {
+              "attack": "query.variant == 2"
+            },
             {
               "query.is_roaring": "scream"
             },
@@ -82,7 +106,10 @@
           "blend_transition": 0.15,
           "transitions": [
             {
-              "query.all_animations_finished": "idle"
+              "scream": "query.variant == 3"
+            },
+            {
+              "idle": "query.variant != 2"
             }
           ]
         },
@@ -93,7 +120,7 @@
           "blend_transition": 0.2,
           "transitions": [
             {
-              "query.all_animations_finished": "idle"
+              "idle": "query.variant != 3"
             }
           ]
         },
@@ -103,6 +130,12 @@
           ],
           "blend_transition": 0.3,
           "transitions": [
+            {
+              "scream": "query.variant == 3"
+            },
+            {
+              "attack": "query.variant == 2"
+            },
             {
               "query.is_moving": "walk"
             }

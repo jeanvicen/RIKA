@@ -1,5 +1,20 @@
 # CHANGELOG — RIKAR 0neajx
 
+## v3.0.0 — 2026-12-14
+A Rika não aparecia no celular quando o pacote ia sem textura, e a entidade não tinha navegação. Esta versão sobe em cima da v2.1.1 (texturas restauradas no repositório, validador e referências visuais) sem apagar essas pastas.
+
+- Texturas da Rika, brilho, katana, ícones, orbe e partícula entram no `.mcaddon`.
+- `movement.basic`, `navigation.walk`, `physics` e `jump` — ela anda, segue e bate.
+- Família `monster` removida para ela não se atacar.
+- Vida 2400 (1200 corações), sem barra de chefe. Se morrer, o script tenta trazê-la em 20 s.
+- Orbe da Rika: bola 3D com o rosto, ícone redondo, abre o painel sem trapaca.
+- Katana mais grossa: guarda, cabo, fio, energia e bainha que sai ao desembainhar. Dano 100.
+- Painel: invocar, despedir no buraco de sombra, guardiã, voo olhando, gigante 5x, fúria em onda até 100 blocos, cura de 20 corações por 10 min, grito.
+- Com ela viva, dano no dono é cancelado (exceto vazio). Outro jogador que bate é perseguido.
+- Receitas tiradas do pacote e guardadas em `legado/`. Só criativo.
+- Manifesto limpo, UUIDs iguais aos da v2 para o jogo atualizar o pacote velho. Motor mínimo 1.26.51. API 2.10.0 e server-ui 2.2.0.
+- As fotos de referência em `docs/referencias/` ficam no repositório.
+
 ## v2.1.1 — 2026-12-14
 - Corrigido `validate.py`, que apontava para um diretório inexistente fora do clone.
 - Restauradas no repositório as texturas PNG, ícones e textura de partículas usados pelo Resource Pack.
