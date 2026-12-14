@@ -1,4 +1,4 @@
-# RIKAR 0neajx v2.1.0 — painel de TEXTO (reserva). O painel DE VERDADE é o
+# RIKAR 0neajx v2.1.1 — painel de TEXTO (reserva). O painel DE VERDADE é o
 # formulário do script: usa a Cabeça da Rika (botão direito / toque longo).
 titleraw @a actionbar {"rawtext":[{"text":"§5§l◆ RIKA ◆ §r§f— Painel de verdade: usa a Cabeça da Rika (botão direito / toque longo). Isso aqui é só a lista de comandos."}]}
 tellraw @a {"rawtext":[{"text":"§5§l◆ ─────── PAINEL DA RIKA ─────── ◆"}]}

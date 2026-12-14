@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "RIKAR 0neajx — Comportamento",
-    "description": "RIKA, a maldicao de Yuta Okkotsu (Jujutsu Kaisen): katana amaldiçoada e a Rika invocável. Pacote de comportamento do addon RIKAR 0neajx v2.1.0. Feito para Minecraft Bedrock 26.70.",
+    "description": "RIKA, a maldicao de Yuta Okkotsu (Jujutsu Kaisen): katana amaldiçoada e a Rika invocável. Pacote de comportamento do addon RIKAR 0neajx v2.1.1. Feito para Minecraft Bedrock 26.70.",
     "uuid": "e6780feb-ceba-40cf-9c14-86ae6d2369fa",
     "version": [
       2,
       1,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         2,
         1,
-        0
+        1
       ]
     },
     {
@@ -32,7 +32,7 @@
       "version": [
         2,
         1,
-        0
+        1
       ],
       "entry": "scripts/main.js"
     }
@@ -43,7 +43,7 @@
       "version": [
         2,
         1,
-        0
+        1
       ]
     },
     {

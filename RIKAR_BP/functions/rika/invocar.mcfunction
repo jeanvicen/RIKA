@@ -1,4 +1,4 @@
-# RIKAR 0neajx v2.1.0 — invoca a Rika (ela surge do chão em energia amaldiçoada roxa)
+# RIKAR 0neajx v2.1.1 — invoca a Rika (ela surge do chão em energia amaldiçoada roxa)
 summon rika:rika ~ ~1 ~
 playsound mob.wither.spawn @a ~ ~ ~ 1 0.7
 playsound mob.ghast.scream @a ~ ~ ~ 1 0.7

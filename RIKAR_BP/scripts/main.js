@@ -19,12 +19,20 @@ function st(player) {
     return s;
 }
 
-function aliveCount(player) {
+function nearbyRikas(player) {
     try {
-        return player.dimension.getEntities({ type: RIKA_TYPE }).length;
+        return player.dimension.getEntities({
+            type: RIKA_TYPE,
+            location: player.location,
+            maxDistance: 64,
+        });
     } catch {
-        return 0;
+        return [];
     }
+}
+
+function aliveCount(player) {
+    return nearbyRikas(player).length;
 }
 
 function run(player, cmd) {

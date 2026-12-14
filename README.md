@@ -17,6 +17,13 @@ Add-on experimental para Minecraft Bedrock, com katana voxel e entidade inspirad
 - Vida configurada em 2000 pontos. A montaria usa o sistema `ride` do Bedrock; voo controlável não foi comprovado.
 - Sons são IDs de sons incluídos no Minecraft. Não foram incluídos áudios proprietários externos.
 
+## Correções desta revisão v2.1.1
+
+- O validador agora usa a pasta do próprio repositório, sem depender de `~/workspace/rika-mod`.
+- As texturas PNG e os ícones do pack foram restaurados ao código-fonte; o clone agora é recompilável sem depender de arquivos escondidos dentro do pacote antigo.
+- Todos os manifestos e funções estão alinhados com v2.1.1.
+- Os comandos de controle usam apenas a Rika mais próxima, em até 64 blocos e na mesma dimensão, evitando que um jogador controle a entidade de outro no multiplayer.
+
 ## Limites conhecidos
 
 - **Painel:** corrigido nesta versão para usar `Entity.runCommand`, compatível com a mudança documentada na Script API 2.x, que removeu o método assíncrono. Ainda falta abrir e usar o formulário no Minecraft real.
@@ -40,7 +47,7 @@ Add-on experimental para Minecraft Bedrock, com katana voxel e entidade inspirad
 - `RIKAR-0neajx-v2.1.1.mcaddon` — BP/RP prontos para importar.
 - `python3 validate.py` valida JSON, UUIDs, referências, texturas e o ZIP do add-on (testado nesta versão: 152 verificações).
 
-A validação estrutural e o empacotamento não comprovam o funcionamento no Minecraft. Referências visuais/nome associados a Jujutsu Kaisen pertencem aos respectivos titulares; este projeto de fã não reivindica propriedade ou afiliação.
+A validação estrutural e o empacotamento não comprovam o funcionamento no Minecraft; ainda é necessário testar a importação e o painel dentro do Bedrock Android. Referências visuais/nome associados a Jujutsu Kaisen pertencem aos respectivos titulares; este projeto de fã não reivindica propriedade ou afiliação.
 
 ## Referências visuais
 

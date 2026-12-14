@@ -1,5 +1,12 @@
 # CHANGELOG — RIKAR 0neajx
 
+## v2.1.1 — 2026-12-14
+- Corrigido `validate.py`, que apontava para um diretório inexistente fora do clone.
+- Restauradas no repositório as texturas PNG, ícones e textura de partículas usados pelo Resource Pack.
+- Alinhados manifestos, funções e pacote final em v2.1.1.
+- Comandos do painel e das funções passaram a limitar a seleção à Rika mais próxima em um raio de 64 blocos.
+- O script passou a contar apenas entidades Rika na mesma dimensão e próximas do jogador.
+
 ## v2.1.0 — 2026-12-12
 Corrige os 3 problemas que o Jean achou testando no celular:
 - **PROBLEMA 1 — modelo "quadrado e feio":** Rika de 55 → **~93 cubos** —

@@ -3,7 +3,7 @@
 import json, os, sys, zipfile
 from PIL import Image
 
-ROOT = os.path.expanduser("~/workspace/rika-mod")
+ROOT = os.path.dirname(os.path.abspath(__file__))
 BP = os.path.join(ROOT, "RIKAR_BP")
 RP = os.path.join(ROOT, "RIKAR_RP")
 passes, fails = [], []
@@ -343,8 +343,8 @@ check("BP manifest deps @minecraft/server 2.10.0 + server-ui 2.2.0 (stable)",
       and ("@minecraft/server-ui", "2.2.0") in bp_deps)
 check("script module UUID is a uuid", len(bp_mods.get("script", {}).get("uuid", "")) == 36)
 # manifests bumped to 2.1.0
-check("manifests version 2.1.0", bp_m["header"]["version"] == [2, 1, 0] and rp_m["header"]["version"] == [2, 1, 0])
-check("manifests mention v2.1.0", "v2.1.0" in bp_m["header"]["description"] and "v2.1.0" in rp_m["header"]["description"])
+check("manifests version 2.1.1", bp_m["header"]["version"] == [2, 1, 1] and rp_m["header"]["version"] == [2, 1, 1])
+check("manifests mention v2.1.1", "v2.1.1" in bp_m["header"]["description"] and "v2.1.1" in rp_m["header"]["description"])
 # UUIDs kept from v1.0.1
 check("UUIDs kept from v1.0.1",
       bp_m["header"]["uuid"] == "e6780feb-ceba-40cf-9c14-86ae6d2369fa"
@@ -402,15 +402,15 @@ check("no invalid obsidian_glow_dust (missing _particle)",
       not any("minecraft:obsidian_glow_dust " in open(os.path.join(func_dir, fn), encoding="utf-8").read()
               or "minecraft:obsidian_glow_dust\n" in open(os.path.join(func_dir, fn), encoding="utf-8").read()
               for fn in funcs))
-check("painel has sections + symbols + v2.1.0",
+check("painel has sections + symbols + v2.1.1",
       "★" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read()
       and "◆" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read()
-      and "v2.1.0" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read())
+      and "v2.1.1" in open(os.path.join(func_dir, "painel.mcfunction"), encoding="utf-8").read())
 check("new functions seguir/ficar/voar exist",
       all(os.path.isfile(os.path.join(func_dir, f)) for f in
           ("seguir.mcfunction", "ficar.mcfunction", "voar.mcfunction")))
 check("voar uses ride command",
-      "ride @s start_riding @e[type=rika:rika,c=1]" in open(os.path.join(func_dir, "voar.mcfunction"), encoding="utf-8").read())
+      "ride @s start_riding @e[type=rika:rika,r=64,c=1]" in open(os.path.join(func_dir, "voar.mcfunction"), encoding="utf-8").read())
 check("seguir/ficar fire stay/follow events",
       "rika:follow" in open(os.path.join(func_dir, "seguir.mcfunction"), encoding="utf-8").read()
       and "rika:stay" in open(os.path.join(func_dir, "ficar.mcfunction"), encoding="utf-8").read())
@@ -421,8 +421,8 @@ for rp_file in ("katana_rika.json", "cabeca_rika.json"):
     key = r["minecraft:recipe_shaped"]
     check(f"recipe {rp_file} result", key["result"]["item"].startswith("rika:"))
 
-# 8. Build .mcaddon (v2.1.0)
-mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v2.1.0.mcaddon")
+# 8. Build .mcaddon (v2.1.1)
+mcaddon = os.path.join(ROOT, "RIKAR-0neajx-v2.1.1.mcaddon")
 with zipfile.ZipFile(mcaddon, "w", zipfile.ZIP_DEFLATED) as z:
     for pack in ("RIKAR_BP", "RIKAR_RP"):
         for dp, _, fns in os.walk(os.path.join(ROOT, pack)):

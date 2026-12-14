@@ -1,4 +1,4 @@
-# RIKAR 0neajx v2.1.0 — Rika cura o dono: +20 corações de absorção por 10 minutos
+# RIKAR 0neajx v2.1.1 — Rika cura o dono: +20 corações de absorção por 10 minutos
 effect @s absorption 600 4 true
 effect @s regeneration 30 2 true
 playsound random.totem @s ~ ~ ~ 1 1
