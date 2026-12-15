@@ -1,0 +1,1 @@
+{"animations":{"animation.lila.curse_katana.hold_first_person":{"bones":{"katana":{"position":[0,14.5,2.4],"rotation":[15,0,-25],"scale":0.9}},"loop":true},"animation.lila.curse_katana.hold_third_person":{"bones":{"katana":{"position":[0,19,-4],"rotation":[-20,-10,0],"scale":0.65}},"loop":true}},"format_version":"1.10.0"}

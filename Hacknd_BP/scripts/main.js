@@ -9,6 +9,7 @@ import { backupInventory, defeat, tickDefeat } from "./lila/lifecycle.js";
 import { flushHud, resetWaypoint, updateHud } from "./lila/hud.js";
 import { riddenBy, rideTick } from "./lila/drone.js";
 import { fight, markAggro } from "./lila/combat.js";
+import { katanaHit, katanaTick } from "./lila/katana.js";
 import { curseAtmosphereTick, inSmokeForm, setSmokeForm } from "./lila/curse.js";
 import { devotionTick } from "./lila/devotion.js";
 import { exitVehicle, formOf, formTick, isRideForm, primaryAttack, releaseRiders, riders } from "./lila/forms.js";
@@ -154,6 +155,7 @@ world.afterEvents.worldLoad.subscribe(() => {
     }
     for (const o of owners.values()) flushHud(o, companionsOf(o.id));
   }, 3);
+  every("lila.katana", 20, () => katanaTick(), 5); // combo da Katana da Maldição: zera se parar de bater
   every("lila.slow", 20, () => {
     for (const c of COMPANIONS.values()) {
       try {
@@ -391,6 +393,7 @@ world.afterEvents.entityHitEntity.subscribe((ev) => {
   if (p?.typeId === "minecraft:player" && t && !isCompanionType(t.typeId) && t.typeId !== ROBOT) {
     const s = swarmOf(p);
     if (s) nanoHitEntity(s, p, t);
+    katanaHit(p, t); // Katana da Maldição: combo de energia amaldiçoada
     return;
   }
   if (p?.typeId !== "minecraft:player" || !t || !isCompanionType(t.typeId)) return;
