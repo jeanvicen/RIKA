@@ -1,9 +1,9 @@
-# RIKAR 0neajx — v3.0.0
+# RIKAR 0neajx — v3.1.0
 
 Add-on da **Rika** para **Minecraft Bedrock de celular** (Play Store).
 Versão de fã, sem afiliação com Mojang/Microsoft ou com os titulares da obra de inspiração.
 
-Baixar o pacote desta versão: [RIKAR-0neajx-v3.0.0.mcaddon](https://github.com/jeanvicen/RIKA/releases/latest)
+Baixar o pacote desta versão: [RIKAR-0neajx-v3.1.0.mcaddon](https://github.com/jeanvicen/RIKA/releases/latest)
 
 ## Por que a versão antiga não aparecia
 
@@ -30,6 +30,12 @@ A entidade também não andava: faltava `movement.basic` e `navigation.walk`. Is
 
 Não tem receita. No sobrevivência não crafta. Só criativo, ou `/function rika/dar_itens` se as trapacas estiverem ligadas. O painel **não precisa** de trapaca.
 
+**Exceção: o Cristal Morph tem receita no survival** (veja a seção Morph NJ abaixo) — é o único item do pacote com receita, a pedido do Jean.
+
+**Exceção: o Cristal Morph tem receita no survival** (veja a seção Morph NJ abaixo) — é o único item do pacote com receita, a pedido do Jean.
+
+**Exceção: o Cristal Morph tem receita no survival** (veja a seção Morph NJ abaixo) — é o único item do pacote com receita, a pedido do Jean.
+
 ## Como jogar
 
 Segura a **Orbe da Rika** (bola com o rosto dela) e aperta usar / segurar. No celular é o botão de interagir.
@@ -51,6 +57,40 @@ Segura a **Orbe da Rika** (bola com o rosto dela) e aperta usar / segurar. No ce
 - Vida: 2400 (1200 corações). Sem barra de chefe.
 - A katana, na mão, sai da bainha e tem um fio de energia.
 
+
+## MORPH NJ — novo na v3.1.0 (não mexe na Rika)
+
+Vire qualquer mob, animal ou bloco do jogo com o **Cristal Morph**:
+
+- **Item:** Cristal Morph — no Criativo, na aba de itens, ou com
+  `/function rika/morph` (também vem no `/function rika/dar_itens`).
+  Receita no survival (sem absurdo): **Pérola do End + Diamante +
+  Fragmento de Ametista** (sem formato, na mesa de trabalho).
+- **Usar:** segura o cristal e aperta botão direito (toque longo no
+  celular) — abre o **painel de verdade** (formulário): categorias
+  Hostis / Chefes / Passivos e Animais / Aquáticos / Blocos. Escolhe a
+  forma e pronto — **sem o cristal, o jogo é Minecraft normal**, nada
+  de morph, nada de painel.
+- **Voltar ao normal:** usa o cristal de novo — o painel abre mostrando
+  **APENAS o botão "Voltar ao normal"**.
+- **Como vira de verdade:** você fica invisível e sem nome em cima, e um
+  mob vanilla de verdade aparece no seu lugar, com as animações vanilla
+  dele (andar, nadar, voar). Jogue em 3ª pessoa para ver a sua forma.
+- **Cada forma dá o que o mob tem:** vida (corações amarelos de absorção
+  quando passa de 20), dano do soco, habilidades (Enderman teletransporta,
+  Blaze/Ghast soltam bola de fogo, Creeper explode ao morrer, Warden dá
+  grito sônico, Esqueleto atira flecha, etc.) e fraquezas (morto-vivo
+  queima no sol, Enderman/Blaze tomam dano na água, peixe sufoca fora
+  d'água). Detalhes de todas as formas em `MORPH.md`.
+- **Blocos:** Grama, Pedra, Tronco, Tábuas, TNT (explode ao morrer),
+  Areia, Vidro e Obsidiana — parado, com a cara do bloco.
+- **Limites honestos:** o voo é aproximado (pulo alto + queda lenta +
+  levitação ao subir, não é voo livre); a aranha não escala parede
+  (vira pulo alto); o Ender Dragon é gigante e o corpo fica atrás de
+  você; formas com menos de 20 de vida tomam dano extra (o Bedrock não
+  deixa abaixar a vida máxima do jogador); mobs hostis quase não te
+  percebem enquanto você está invisível (é o disfarce funcionando).
+
 ## O que o Bedrock não faz
 
 O modelo é voxel: cubo, osso e textura, no estilo das folhas de referência. Não vira um filme nem um corpo liso. A boca, os braços, a cauda, o surgimento, o voo e o grito são animações de osso. A katana é um modelo 3D pregado na mão do personagem do Minecraft; o jogo não troca o corpo inteiro do jogador como num jogo de luta.
@@ -62,6 +102,12 @@ O modelo é voxel: cubo, osso e textura, no estilo das folhas de referência. N�
 - `legado/receitas-sobrevivencia/` receitas antigas, de fora do pacote de propósito
 - `docs/referencias/` as fotos que guiaram o modelo (não são print do jogo)
 - `build_v3.py` aplica a correção da v3 em cima do visual da v2.1
+- `build_morph.py` gera o Morph NJ (v3.1.0) em cima da v3.0.0
+- `MORPH.md` lista todas as formas do Morph NJ com vida, dano, habilidade e fraqueza
+- `build_morph.py` gera o Morph NJ (v3.1.0) em cima da v3.0.0
+- `MORPH.md` lista todas as formas do Morph NJ com vida, dano, habilidade e fraqueza
+- `build_morph.py` gera o Morph NJ (v3.1.0) em cima da v3.0.0
+- `MORPH.md` lista todas as formas do Morph NJ com vida, dano, habilidade e fraqueza
 - `python3 validate.py` confere JSON, UUIDs e se as texturas existem
 
 Os geradores antigos (`build_v2.py`, `build_v21.py`, `build_part*.py`) continuam no repositório.

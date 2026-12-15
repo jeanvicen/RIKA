@@ -1,5 +1,27 @@
 # CHANGELOG — RIKAR 0neajx
 
+## v3.1.0 — 2026-12-15
+MORPH NJ — acréscimo, sem tocar em nada da maldição da Rika:
+- **Cristal Morph** (item novo): no Criativo ou com `/function rika/morph`;
+  receita survival Pérola do End + Diamante + Fragmento de Ametista.
+- **Painel de verdade** (ActionForm, igual ao da Rika): categorias Hostis /
+  Chefes / Passivos e Animais / Aquáticos / Blocos; usando o cristal de novo
+  já virado, o painel mostra APENAS "Voltar ao normal".
+- **89 formas**: 37 hostis, 2 chefes (Dragão do End, Wither), 35 passivos e
+  animais, 7 aquáticos e 8 blocos (Grama, Pedra, Tronco, Tábuas, TNT,
+  Areia, Vidro, Obsidiana). Tabela completa em `MORPH.md`.
+- **Transformação de verdade**: jogador invisível + sem nametag, e um mob
+  vanilla de verdade acompanha o jogador (velocidade de verdade, então as
+  animações vanilla tocam). O fantoche fica um pouco atrás do jogador para
+  os seus próprios socos não baterem nele primeiro.
+- **Vida, dano, habilidades e fraquezas por forma**: absorção acima de 20
+  de vida, fragilidade abaixo de 20, dano do mob no soco, habilidades no
+  ataque (bola de fogo, flecha, veneno, teletransporte, explosão, grito
+  sônico, etc.) e fraquezas (sol, água, fora d'água).
+- Manifestos 3.0.0 -> 3.1.0 (UUIDs mantidos, motor mínimo continua 1.26.51).
+  Nada da Rika foi alterado.
+
+
 ## v3.0.0 — 2026-12-14
 A Rika não aparecia no celular quando o pacote ia sem textura, e a entidade não tinha navegação. Esta versão sobe em cima da v2.1.1 (texturas restauradas no repositório, validador e referências visuais) sem apagar essas pastas.
 

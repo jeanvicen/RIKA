@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "RIKAR 0neajx — Recursos",
-    "description": "Modelo, texturas e animações da Rika, da katana 3D e do orbe. v3.0.0. Ative junto com o pacote de comportamento.",
+    "description": "Modelo, texturas e animações da Rika, da katana 3D e do orbe. v3.1.0. Ative junto com o pacote de comportamento.",
     "uuid": "a5b3f009-2d8d-4d3a-897e-766b51e947b4",
     "version": [
       3,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "d4f42dec-c071-421d-897b-9b12a92760b2",
       "version": [
         3,
-        0,
+        1,
         0
       ]
     }
@@ -31,7 +31,7 @@
       "uuid": "e6780feb-ceba-40cf-9c14-86ae6d2369fa",
       "version": [
         3,
-        0,
+        1,
         0
       ]
     }

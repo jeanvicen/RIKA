@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "RIKAR 0neajx — Comportamento",
-    "description": "Rika e a katana. v3.0.0 para Minecraft Bedrock 26.51 ou mais novo (Play Store v26.70). Ative ESTE pacote e o de recursos no mesmo mundo. Sem Beta APIs. Itens só no Criativo.",
+    "description": "Rika e a katana. v3.1.0 para Minecraft Bedrock 26.51 ou mais novo (Play Store v26.70). Ative ESTE pacote e o de recursos no mesmo mundo. Sem Beta APIs. Itens só no Criativo.",
     "uuid": "e6780feb-ceba-40cf-9c14-86ae6d2369fa",
     "version": [
       3,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "ea43a728-c294-47db-a609-392b717dd0b0",
       "version": [
         3,
-        0,
+        1,
         0
       ]
     },
@@ -31,7 +31,7 @@
       "uuid": "586ef01a-ec66-4146-a28d-bc8d72880fc1",
       "version": [
         3,
-        0,
+        1,
         0
       ],
       "entry": "scripts/main.js"
@@ -42,7 +42,7 @@
       "uuid": "a5b3f009-2d8d-4d3a-897e-766b51e947b4",
       "version": [
         3,
-        0,
+        1,
         0
       ]
     },

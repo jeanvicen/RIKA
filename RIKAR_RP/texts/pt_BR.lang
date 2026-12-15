@@ -1,3 +1,12 @@
 item.rika.katana_rika.name=Katana da Rika
 item.rika.cabeca_rika.name=Orbe da Rika
 entity.rika.rika.name=Rika
+item.rika.cristal_morph.name=Cristal Morph
+entity.rika.morph_block_grass.name=Bloco de Grama
+entity.rika.morph_block_stone.name=Pedra
+entity.rika.morph_block_log.name=Tronco de Carvalho
+entity.rika.morph_block_planks.name=Tábuas de Carvalho
+entity.rika.morph_block_tnt.name=TNT
+entity.rika.morph_block_sand.name=Areia
+entity.rika.morph_block_glass.name=Vidro
+entity.rika.morph_block_obsidian.name=Obsidiana

@@ -10,6 +10,9 @@
     },
     "rika_spawn_egg": {
       "textures": "textures/item/cabeca_rika"
+    },
+    "rika_cristal_morph": {
+      "textures": "textures/item/cristal_morph"
     }
   }
 }
