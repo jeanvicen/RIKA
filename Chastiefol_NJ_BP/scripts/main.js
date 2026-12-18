@@ -26,13 +26,20 @@ const LEASH_SPEAR = 20;    // lança (ataque até 15 blocos)
 // escala das versões evoluídas (Verdadeira Lança Espiritual) – igual ao BP
 const EVO_SCALE = { [T.spear]: 1.5, [T.dagger]: 1.4, [T.bear]: 1.7, [T.fossil]: 1.5, [T.sunflower]: 3.4,
                     [T.cloth]: 1.05, [T.orb]: 1.6, [T.dome]: 1.7, [T.pillow]: 1.0 };
-const DOME_RADIUS = 8;     // blocos (antes da escala)
+const DOME_RADIUS = 25;    // blocos (antes da escala) — v1.1.0: era 8
+const DOME_RADIUS_EVO = 100;   // blocos com True Spirit Spear ligado — v1.1.0 (correção do Jean)
+
+// raio real do domo: normal = DOME_RADIUS; com True Spirit Spear = DOME_RADIUS_EVO
+function domeRadius(dome) {
+  try { if (dome.getProperty("njking:evolved") === true) return DOME_RADIUS_EVO; } catch (err) { /* ignora */ }
+  return DOME_RADIUS * evoScale(dome);
+}
 
 const FORMS = [
   { key: "spear",     n: 1, name: "Lança",                 desc: "Lança voadora que ataca sozinha" },
   { key: "guardian",  n: 2, name: "Guardian (Guardião)",   desc: "Urso de musgo gigante" },
   { key: "fossil",    n: 3, name: "Fossilization",         desc: "Pinça dupla que petrifica" },
-  { key: "sunflower", n: 4, name: "Sunflower (Girassol)",  desc: "Raio dourado em área (recarga 30s)" },
+  { key: "sunflower", n: 4, name: "Sunflower (Girassol)",  desc: "Raio dourado em área (recarga 5s)" },
   { key: "daggers",   n: 5, name: "Adagas",                desc: "12 adagas guardiãs" },
   { key: "cloth",     n: 6, name: "Yggdra Cloth",          desc: "Armadura leve vestida + manoplas" },
   { key: "luminosity",n: 7, name: "Luminosity",            desc: "Esfera luminosa com anel" },
@@ -616,8 +623,8 @@ system.runInterval(() => {
   }
 }, 5);
 
-// 4. Sunflower: UM raio dourado em área (recarga de 30 s)
-const SUN_COOLDOWN_MS = 30000;
+// 4. Sunflower: UM raio dourado em área (recarga de 5 s — v1.1.0: era 30 s)
+const SUN_COOLDOWN_MS = 5000;
 const SUN_CHARGE_TICKS = 30;          // 1,5 s de carga antes do raio cair
 const sunBusy = new Set();            // girassóis que estão carregando
 const sunFocus = new Map();           // id do dono -> { id, until }  (alvo que ele atacou / que o atacou)
@@ -843,7 +850,7 @@ system.runInterval(() => {
   }
 }, 10);
 
-// aviso de recarga (barra de ação) e "flor pronta" quando acabar os 30 s
+// aviso de recarga (barra de ação) e "flor pronta" quando acabar os 5 s
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
@@ -937,8 +944,7 @@ system.runInterval(() => {
       } else if (form === "pollen") {
         const dome = player.dimension.getEntities({ type: T.dome, tags: ["owner_" + player.id] })[0];
         if (!dome) continue;
-        const sc = evoScale(dome);
-        const r = DOME_RADIUS * sc;
+        const r = domeRadius(dome);   // 25 normal, 100 com True Spirit Spear
         const dl = dome.location;
         for (const ally of dome.dimension.getPlayers({ location: dl, maxDistance: r })) {
           fx(ally, "regeneration", 60, evo ? 3 : 1);
@@ -960,13 +966,25 @@ system.runInterval(() => {
       if (player.getDynamicProperty("njking:form") !== "pollen") continue;
       const dome = player.dimension.getEntities({ type: T.dome, tags: ["owner_" + player.id] })[0];
       if (!dome) continue;
-      const r = DOME_RADIUS * evoScale(dome) * 0.92;
+      const r = domeRadius(dome) * 0.92;
       const dl = dome.location;
       for (let i = 0; i < 6; i++) {
         const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * r;
         const pos = { x: dl.x + Math.cos(a) * d, y: dl.y + 0.2 + Math.random() * 1.2, z: dl.z + Math.sin(a) * d };
         try { dome.dimension.spawnParticle("njking:pollen", pos); }
         catch (err) { dome.dimension.spawnParticle("minecraft:totem_particle", pos); }
+      }
+      // v1.1.0: anel visível na borda do domo — a barreira (25 blocos) é maior que o
+      // modelo da cúpula, então o anel mostra onde a parede selada realmente está
+      if (system.currentTick % 8 === 0) {
+        const ringN = 28;
+        for (let j = 0; j < ringN; j++) {
+          const a2 = (j / ringN) * Math.PI * 2;
+          try {
+            dome.dimension.spawnParticle("minecraft:totem_particle",
+              { x: dl.x + Math.cos(a2) * r, y: dl.y + 0.5 + Math.random() * 1.5, z: dl.z + Math.sin(a2) * r });
+          } catch (err) { /* ignora */ }
+        }
       }
     } catch (err) { /* ignora */ }
   }
@@ -1014,7 +1032,7 @@ system.runInterval(() => {
         if (!owner || owner.getDynamicProperty("njking:form") !== "pollen") { domeState.delete(dome.id); dome.remove(); continue; }
         live.add(dome.id);
         const c = dome.location;
-        const r = DOME_RADIUS * evoScale(dome);
+        const r = domeRadius(dome);   // 25 normal, 100 com True Spirit Spear
         const fresh = !domeState.has(dome.id);
         if (fresh) domeState.set(dome.id, new Map());
         const st = domeState.get(dome.id);
@@ -1214,6 +1232,22 @@ system.runInterval(() => {
 }, 1);
 
 // Coleira: mantém perto do dono (também entre dimensões)
+//
+// v1.1.0 — correção do urso grudado (causa raiz encontrada):
+// 1) a coleira antiga teleportava o urso para 1,5 bloco do dono — ou PARA CIMA
+//    da posição exata do jogador quando o ponto era sólido. É isso que grudava
+//    o urso nele (principalmente ao trocar de mundo / quando o urso se afastava
+//    lutando e a coleira puxava de volta). Agora o urso volta num anel a 4
+//    blocos do dono e NUNCA cai em cima dele (tenta 4 ângulos; se nenhum for
+//    livre, espera o próximo ciclo em vez de cair no jogador).
+// 2) o urso também tinha minecraft:behavior.follow_owner no JSON (foi removido
+//    em moss_bear.json) — o comportamento vanilla de seguir o dono inclui
+//    teleportar o bicho para junto do dono quando ele se afasta, o que também
+//    grudava. Sem ele, o urso fica onde está (lutando / passeando) e só a
+//    coleira o traz de volta, a 4 blocos.
+// 3) guarda de distância mínima: se o urso estiver a menos de 3 blocos do dono
+//    e NÃO estiver lutando, ele é afastado para 4 blocos. Lutando, não mexe
+//    (o combate não pode ser interrompido).
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     const pl = player.location;
@@ -1225,10 +1259,38 @@ system.runInterval(() => {
       const sameDim = e.dimension.id === player.dimension.id;
       const dist = Math.hypot(el.x - pl.x, el.y - pl.y, el.z - pl.z);
       const leash = e.typeId === SPEAR ? LEASH_SPEAR : (e.typeId === T.bear ? 28 : LEASH);
+
+      // Urso: nunca grudado no dono (só quando não está lutando)
+      if (e.typeId === T.bear && sameDim) {
+        try {
+          const attacking = e.getProperty("njking:attacking") === true;
+          const dh = Math.hypot(el.x - pl.x, el.z - pl.z);
+          if (!attacking && dh < 3 && dh > 0.001) {
+            const ux = (el.x - pl.x) / dh, uz = (el.z - pl.z) / dh;
+            const away = { x: pl.x + ux * 4, y: el.y, z: pl.z + uz * 4 };
+            const b1 = player.dimension.getBlock(away);
+            const b2 = player.dimension.getBlock({ x: away.x, y: away.y + 1, z: away.z });
+            if (b1 && b2 && !b1.isSolid && !b2.isSolid) e.teleport(away);
+          }
+        } catch (err) { /* ignora */ }
+      }
+
       if (sameDim && dist <= leash) return;
       const a = (i / Math.max(mine.length, 1)) * Math.PI * 2;
       const ground = e.typeId === T.bear || e.typeId === T.sunflower;
       try {
+        if (e.typeId === T.bear) {
+          // volta num anel a 4 blocos do dono; nunca em cima do dono
+          const R = 4;
+          for (let k = 0; k < 4; k++) {
+            const ang = a + k * Math.PI / 2;
+            const cand = { x: pl.x + Math.cos(ang) * R, y: pl.y, z: pl.z + Math.sin(ang) * R };
+            const c1 = player.dimension.getBlock(cand);
+            const c2 = player.dimension.getBlock({ x: cand.x, y: cand.y + 1, z: cand.z });
+            if (c1 && c2 && !c1.isSolid && !c2.isSolid) { e.teleport(cand, { dimension: player.dimension }); break; }
+          }
+          return;
+        }
         let target = { x: pl.x + Math.cos(a) * 1.5, y: pl.y + (ground ? 0 : 1.8), z: pl.z + Math.sin(a) * 1.5 };
         // se o ponto estiver dentro de um bloco sólido, usa a posição do jogador
         const blk = player.dimension.getBlock(target);

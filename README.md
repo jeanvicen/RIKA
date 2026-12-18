@@ -1,15 +1,23 @@
-# Chastiefol NJ v1.0.0 — Lança Espiritual do King (versão do 0neajx)
+# Chastiefol NJ v1.1.0 — Lança Espiritual do King (versão do 0neajx)
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
 criador para criar uma versão por cima e devolver para ele atualizar.
 
 - Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
-- Arquivo final: `Chastiefol-NJ-v1.0.0.mcaddon` (880 KB, 82 arquivos)
+- Arquivo final: `Chastiefol-NJ-v1.1.0.mcaddon` (881 KB, 82 arquivos)
 - Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
 - API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
 - Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
   instalados juntos sem conflito)
+
+## Novidades da v1.1.0 (pedidos do Jean, 2026-12-18)
+
+1. **Girassol — recarga 5 s** (era 30 s). Só o cooldown mudou; dano, raio e a carga de 1,5 s continuam iguais.
+2. **Urso de Musgo não gruda mais no dono.** Causa raiz: (a) a coleira do script teleportava o urso para 1,5 bloco do dono — ou para cima da posição exata dele quando o ponto era sólido — e (b) o `minecraft:behavior.follow_owner` do urso (comportamento vanilla de seguir o dono, que inclui teleportar o bicho para junto do dono quando ele se afasta). Correção: `follow_owner` removido do urso; a coleira agora o traz de volta num anel a 4 blocos do dono e nunca cai em cima dele; e se ele estiver a menos de 3 blocos do dono sem estar lutando, é afastado para 4 blocos. O combate não mudou (alcance 20 blocos, imortal, dano 18/42 evoluído).
+3. **Jardim de Pólen — domo muito maior: raio 25 blocos** (era 8). Continua selado (ninguém entra nem sai), com cura de aliados, limpeza de efeitos ruins e crescimento de plantações. Como o modelo da cúpula é menor que a barreira nova, foi adicionado um anel de partículas douradas na borda do domo para mostrar onde a parede realmente está. (Com True Spirit Spear ligado, o raio vai para 100 blocos — ver item 5.)
+4. **Alcance da Lança Guardiã — NÃO mudou** (continua 15 blocos). A primeira versão da v1.1.0 tinha aumentado a lança para 100 blocos, mas o Jean corrigiu: o "modo tesouro" é o toggle **True Spirit Spear**, e o que fica gigante é a barreira do Jardim de Pólen com ele ligado — ver item 5.
+5. **Jardim de Pólen com True Spirit Spear — domo gigante de 100 blocos de raio.** Quando o modo True Spirit Spear está ligado, o domo do Jardim de Pólen passa de 25 para **100 blocos** de raio (cura, selo, limpeza de efeitos e crescimento de plantações valem dentro do raio inteiro; o anel de partículas marca a borda). Sem o True, continua 25 blocos (item 3).
 
 ## Como obter a lança
 
@@ -31,11 +39,11 @@ Ative as opções de jogabilidade experimental nas configurações do mundo
 | 1 | **Lança** (Lança Guardiã) | Flutua ao seu lado e ataca monstros sozinha até 15 blocos; dá para montar nela e voar | 20 (45 evoluída) |
 | 2 | **Guardian** (Urso de Musgo) | Urso gigante que luta sozinho contra monstros (20 blocos); **imortal** — nada machuca ele, ele se cura e renasce se morrer | 18, 400 HP |
 | 3 | **Fossilization** | Lança que petrifica quem é perfurado (lentidão/fraqueza/fadiga por 6 s, 12 s evoluída); quem morre por ela vira estátua de pedra | 14 (32 evoluída) |
-| 4 | **Sunflower** (Girassol) | Planta um girassol gigante que mira sozinho (alvo que você atacou ou monstro mais próximo, 36 blocos) e dispara um raio dourado em área após 1,5 s de carga | 200 + 50% da vida máx. do alvo (500 + 90% evoluída), raio 7 blocos (11 evoluída), **recarga 30 s** |
+| 4 | **Sunflower** (Girassol) | Planta um girassol gigante que mira sozinho (alvo que você atacou ou monstro mais próximo, 36 blocos) e dispara um raio dourado em área após 1,5 s de carga | 200 + 50% da vida máx. do alvo (500 + 90% evoluída), raio 7 blocos (11 evoluída), **recarga 5 s** |
 | 5 | **Adagas** | 12 adagas flutuantes que atacam monstros sozinhas até 15 blocos | 8 cada (20 evoluída) |
 | 6 | **Yggdra Cloth** | Veste a armadura leve do King (peitoral de verdade): velocidade, força e pulo; **pulo duplo = voo no survival** (espaço sobe, agachar desce, pulo duplo desliga) | efeitos II (IV evoluída) |
 | 7 | **Luminosity** | Esfera luminosa que flutua com você e coloca luz (nível 15) onde ela passa; te dá visão noturna | ilumina o caminho |
-| 8 | **Pollen Garden** | Domo selado de 8 blocos plantado onde você ativou: ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso | cura e defesa em área |
+| 8 | **Pollen Garden** | Domo selado de 25 blocos plantado onde você ativou (**100 blocos** com True Spirit Spear ligado): ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso | cura e defesa em área |
 | 9 | **Travesseiro** | Modo descanso: travesseiro flutua ao seu lado e te cura (regeneração; saturação quando evoluído) | cura passiva |
 | 10 | **True Spirit Spear** | Botão no menu que liga/desliga a **Verdadeira Lança Espiritual**: todas as formas ficam evoluídas — maiores (escala 1,4×–3,4×), mais dano e efeitos mais fortes | toggle, não é uma forma separada |
 
