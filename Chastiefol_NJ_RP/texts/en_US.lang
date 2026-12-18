@@ -1,0 +1,15 @@
+item.njking:lanca_do_rei=King's Spear
+entity.njking:spear_guardian.name=Spear Guardian
+entity.njking:spear_dagger.name=Spear Dagger
+item.spawn_egg.entity.njking:spear_guardian.name=Chastiefol
+entity.njking:moss_bear.name=Moss Guardian
+entity.njking:fossil_spear.name=Fossil Spear
+entity.njking:sunflower.name=Yggdra Sunflower
+entity.njking:yggdra_cloth.name=Yggdra Cloth
+entity.njking:luminosity_orb.name=Luminosity Orb
+entity.njking:pollen_dome.name=Pollen Dome
+entity.njking:pillow.name=Pillow
+item.njking:yggdra_cloth_armor=Yggdra Cloth
+item.njking:yggdra_cloth_armor_true=Yggdra Cloth (Verdadeira)
+entity.njking:sun_ray.name=Solar Ray
+entity.njking:sun_beam.name=Solar Beam

@@ -1,0 +1,15 @@
+item.njking:lanca_do_rei=Lança do King
+entity.njking:spear_guardian.name=Lança Guardiã
+entity.njking:spear_dagger.name=Adaga Guardiã
+item.spawn_egg.entity.njking:spear_guardian.name=Chastiefol
+entity.njking:moss_bear.name=Guardião de Musgo
+entity.njking:fossil_spear.name=Lança Fóssil
+entity.njking:sunflower.name=Girassol de Yggdra
+entity.njking:yggdra_cloth.name=Manto de Yggdra
+entity.njking:luminosity_orb.name=Esfera de Luminosidade
+entity.njking:pollen_dome.name=Cúpula de Pólen
+entity.njking:pillow.name=Travesseiro
+item.njking:yggdra_cloth_armor=Yggdra Cloth
+item.njking:yggdra_cloth_armor_true=Yggdra Cloth (Verdadeira)
+entity.njking:sun_ray.name=Raio Solar
+entity.njking:sun_beam.name=Feixe Solar

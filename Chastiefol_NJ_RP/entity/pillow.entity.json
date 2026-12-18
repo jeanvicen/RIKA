@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:pillow",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/njking_pillow",
+        "evolved": "textures/entity/njking_pillow_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_pillow"
+      },
+      "animations": {
+        "pop": "animation.njking.pop",
+        "bob": "animation.njking.pillow.bob",
+        "spawn": "animation.njking.pillow.spawn"
+      },
+      "scripts": {
+        "animate": [
+          "pop",
+          "spawn",
+          "bob"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

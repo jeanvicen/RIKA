@@ -1,0 +1,53 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:spear_dagger",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/spear_dagger",
+        "evolved": "textures/entity/spear_dagger_evolved"
+      },
+      "geometry": {
+        "default": "geometry.spear_dagger"
+      },
+      "animations": {
+        "pose": "animation.njking.spear_dagger.pose",
+        "spawn": "animation.njking.spear_dagger.spawn",
+        "attack": "animation.njking.spear_dagger.attack",
+        "trail": "animation.njking.spear_dagger.trail",
+        "spawn_burst": "animation.njking.spear_dagger.spawn_burst",
+        "idle": "animation.njking.spear_dagger.idle"
+      },
+      "particle_effects": {
+        "trail": "minecraft:villager_happy",
+        "burst": "minecraft:totem_particle"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.a = 0; variable.spin = 0; variable.ph = math.random(0, 360);"
+        ],
+        "pre_animation": [
+          "variable.atk = query.property('njking:attacking');",
+          "variable.a = math.lerp(variable.a, variable.atk, 1 - math.exp(-9 * query.delta_time));",
+          "variable.spin = variable.spin + (variable.atk > 0.5 ? 1440 : 90) * query.delta_time;"
+        ],
+        "animate": [
+          "pose",
+          "spawn",
+          "spawn_burst",
+          {
+            "trail": "variable.a > 0.5"
+          },
+          "attack",
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

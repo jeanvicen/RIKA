@@ -1,0 +1,93 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.njking.spear_guardian.float": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "rotation": [
+            "query.has_rider ? query.target_x_rotation : 0",
+            0,
+            "query.has_rider ? 0 : query.life_time * 90"
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.njking.spear_guardian.spawn": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "scale": "temp.t = math.min(1, query.life_time * 2.5) - 1; return 1 + 2.70158 * math.pow(temp.t, 3) + 1.70158 * math.pow(temp.t, 2);",
+          "rotation": [
+            0,
+            0,
+            "(1 - math.min(1, query.life_time * 2.5)) * 720"
+          ]
+        }
+      }
+    },
+    "animation.njking.spear_guardian.bob": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "position": [
+            "query.has_rider ? 0 : math.cos(query.life_time * 60) * 0.8",
+            "query.has_rider ? 0 : math.sin(query.life_time * 120) * 1.5",
+            0
+          ],
+          "rotation": [
+            "query.has_rider ? 0 : math.sin(query.life_time * 90) * 3",
+            "query.has_rider ? 0 : math.sin(query.life_time * 60) * 4",
+            0
+          ]
+        }
+      }
+    },
+    "animation.njking.spear_guardian.move_lean": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "rotation": [
+            "query.has_rider ? 0 : math.min(query.ground_speed * 3, 25)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.njking.spear_guardian.attack": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "position": [
+            0,
+            0,
+            "temp.t = math.max(0, variable.attack_time); return temp.t < 0.3 ? math.sin(temp.t / 0.3 * 90) * 6 : (temp.t < 0.6 ? math.lerp(6, -24, math.sin((temp.t - 0.3) / 0.3 * 90)) : math.lerp(-24, 0, (temp.t - 0.6) / 0.4));"
+          ],
+          "rotation": [
+            "math.sin(math.max(0, variable.attack_time) * 180) * -10",
+            0,
+            "math.max(0, variable.attack_time) * 1080"
+          ]
+        }
+      }
+    },
+    "animation.njking.spear_guardian.ride_hum": {
+      "loop": true,
+      "bones": {
+        "spear": {
+          "position": [
+            "query.has_rider ? math.sin(query.life_time * 1800) * 0.15 : 0",
+            "query.has_rider ? math.cos(query.life_time * 1500) * 0.15 : 0",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

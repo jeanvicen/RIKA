@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:moss_bear",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/njking_moss_bear",
+        "evolved": "textures/entity/njking_moss_bear_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_moss_bear"
+      },
+      "animations": {
+        "pop": "animation.njking.pop",
+        "walk": "animation.njking.bear.walk",
+        "head": "animation.njking.bear.head",
+        "breathe": "animation.njking.bear.breathe",
+        "attack": "animation.njking.bear.attack",
+        "stance": "animation.njking.bear.stance",
+        "roar": "animation.njking.bear.roar",
+        "idle": "animation.njking.bear.idle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.bear_move = math.clamp(query.modified_move_speed * 1.4, 0, 1);",
+          "variable.bear_atk = math.pow(math.max(0, variable.attack_time), 1.6);",
+          "variable.bear_hit = math.sin(variable.bear_atk * 180);",
+          "variable.bear_angry = query.property('njking:attacking') ? 1 : 0;",
+          "variable.bear_roar = math.sin(math.clamp((query.life_time - 0.45) / 1.2, 0, 1) * 180);"
+        ],
+        "animate": [
+          "pop",
+          "walk",
+          "head",
+          "breathe",
+          "idle",
+          "attack",
+          "stance",
+          "roar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

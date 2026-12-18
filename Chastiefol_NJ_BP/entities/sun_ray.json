@@ -1,0 +1,89 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "njking:sun_ray",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "njking:evolved": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "njking:evolved": {
+        "minecraft:scale": {
+          "value": 1.7
+        }
+      },
+      "njking:despawn": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "sun_ray"
+        ]
+      },
+      "minecraft:health": {
+        "value": 1000,
+        "max": 1000
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:collision_box": {
+        "width": 0.1,
+        "height": 0.1
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:timer": {
+        "looping": false,
+        "time": 1.4,
+        "time_down_event": {
+          "event": "njking:despawn",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "njking:despawn": {
+        "add": {
+          "component_groups": [
+            "njking:despawn"
+          ]
+        }
+      },
+      "njking:evolve": {
+        "add": {
+          "component_groups": [
+            "njking:evolved"
+          ]
+        },
+        "set_property": {
+          "njking:evolved": true
+        }
+      }
+    }
+  }
+}

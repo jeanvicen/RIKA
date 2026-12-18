@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:luminosity_orb",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/njking_luminosity_orb",
+        "evolved": "textures/entity/njking_luminosity_orb_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_luminosity_orb"
+      },
+      "animations": {
+        "pop": "animation.njking.pop",
+        "spin": "animation.njking.orb.spin"
+      },
+      "scripts": {
+        "animate": [
+          "pop",
+          "spin"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

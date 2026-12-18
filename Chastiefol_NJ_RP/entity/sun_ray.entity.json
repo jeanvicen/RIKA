@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:sun_ray",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/njking_sun_ray",
+        "evolved": "textures/entity/njking_sun_ray_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_sun_ray"
+      },
+      "animations": {
+        "ray": "animation.njking.sun_ray"
+      },
+      "scripts": {
+        "animate": [
+          "ray"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

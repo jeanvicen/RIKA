@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:spear_guardian",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/spear_guardian",
+        "evolved": "textures/entity/spear_guardian_evolved"
+      },
+      "geometry": {
+        "default": "geometry.spear_guardian"
+      },
+      "animations": {
+        "float": "animation.njking.spear_guardian.float",
+        "spawn": "animation.njking.spear_guardian.spawn",
+        "bob": "animation.njking.spear_guardian.bob",
+        "move_lean": "animation.njking.spear_guardian.move_lean",
+        "attack": "animation.njking.spear_guardian.attack",
+        "ride_hum": "animation.njking.spear_guardian.ride_hum"
+      },
+      "scripts": {
+        "animate": [
+          "float",
+          "spawn",
+          "bob",
+          "move_lean",
+          "attack",
+          "ride_hum"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#E6B428",
+        "overlay_color": "#46286E"
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

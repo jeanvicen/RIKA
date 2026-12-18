@@ -1,0 +1,15 @@
+{
+  "resource_pack_name": "njking_lanca",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "njking_lanca": {
+      "textures": "textures/items/njking_lanca"
+    },
+    "njking_yggdra_cloth": {
+      "textures": "textures/items/yggdra_cloth"
+    },
+    "njking_yggdra_cloth_true": {
+      "textures": "textures/items/yggdra_cloth_true"
+    }
+  }
+}

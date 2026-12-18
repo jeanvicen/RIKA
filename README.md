@@ -1,141 +1,93 @@
-# RIKAR 0neajx — v3.1.0
+# Chastiefol NJ v1.0.0 — Lança Espiritual do King (versão do 0neajx)
 
-Add-on da **Rika** para **Minecraft Bedrock de celular** (Play Store).
-Versão de fã, sem afiliação com Mojang/Microsoft ou com os titulares da obra de inspiração.
+Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
+do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
+criador para criar uma versão por cima e devolver para ele atualizar.
 
-Baixar o pacote desta versão: [RIKAR-0neajx-v3.1.0.mcaddon](https://github.com/jeanvicen/RIKA/releases/latest)
+- Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
+- Arquivo final: `Chastiefol-NJ-v1.0.0.mcaddon` (880 KB, 82 arquivos)
+- Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
+- API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
+- Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
+  instalados juntos sem conflito)
 
-## Por que a versão antiga não aparecia
+## Como obter a lança
 
-O `.mcaddon` que estava no GitHub **não levava as texturas**. Sem o PNG, o Minecraft não desenha a entidade: a Rika podia existir e você não via nada. A katana 3D na mão também ficava invisível. A v3 coloca modelo, textura, brilho, partículas, ícones e o orbe **dentro** do arquivo.
+1. Importe o `.mcaddon` no Minecraft e crie um mundo com os dois pacotes ativos.
+2. No Criativo, pegue o **Ovo de Invocação "Chastiefol"** (aba de ovos) e use no chão.
+   Também funciona com `/summon njking:spear_guardian`.
+3. A lança se vincula a você e entrega o item **"Lança do King"** (não some ao
+   morrer, não dá para jogar fora).
+4. **Usar o item** abre o menu de formas. **Agachar + usar** sobe na lança para voar.
 
-A entidade também não andava: faltava `movement.basic` e `navigation.walk`. Isso entrou nesta versão.
+Não precisa de receita nem de comando para jogar — só o ovo no criativo.
+Ative as opções de jogabilidade experimental nas configurações do mundo
+(como o original recomenda) para todas as habilidades funcionarem.
 
-## Compatibilidade
+## As 9 formas (+ Verdadeira Lança Espiritual)
 
-- Play Store, conferido em 13/12/2026: o Minecraft Android está na **v26.70**.
-- O manifesto pede motor **1.26.51 ou mais novo**, para o pacote aparecer tanto no 26.52 quanto no 26.70.
-- Script estável: `@minecraft/server` **2.10.0** e `@minecraft/server-ui` **2.2.0**. Sem Beta APIs.
-- Não foi executado dentro do app Android nesta máquina. A estrutura do pacote foi validada (JSON, texturas, manifesto). O teste no celular é seu.
+| Nº | Forma | O que faz | Dano / detalhe |
+|----|-------|-----------|----------------|
+| 1 | **Lança** (Lança Guardiã) | Flutua ao seu lado e ataca monstros sozinha até 15 blocos; dá para montar nela e voar | 20 (45 evoluída) |
+| 2 | **Guardian** (Urso de Musgo) | Urso gigante que luta sozinho contra monstros (20 blocos); **imortal** — nada machuca ele, ele se cura e renasce se morrer | 18, 400 HP |
+| 3 | **Fossilization** | Lança que petrifica quem é perfurado (lentidão/fraqueza/fadiga por 6 s, 12 s evoluída); quem morre por ela vira estátua de pedra | 14 (32 evoluída) |
+| 4 | **Sunflower** (Girassol) | Planta um girassol gigante que mira sozinho (alvo que você atacou ou monstro mais próximo, 36 blocos) e dispara um raio dourado em área após 1,5 s de carga | 200 + 50% da vida máx. do alvo (500 + 90% evoluída), raio 7 blocos (11 evoluída), **recarga 30 s** |
+| 5 | **Adagas** | 12 adagas flutuantes que atacam monstros sozinhas até 15 blocos | 8 cada (20 evoluída) |
+| 6 | **Yggdra Cloth** | Veste a armadura leve do King (peitoral de verdade): velocidade, força e pulo; **pulo duplo = voo no survival** (espaço sobe, agachar desce, pulo duplo desliga) | efeitos II (IV evoluída) |
+| 7 | **Luminosity** | Esfera luminosa que flutua com você e coloca luz (nível 15) onde ela passa; te dá visão noturna | ilumina o caminho |
+| 8 | **Pollen Garden** | Domo selado de 8 blocos plantado onde você ativou: ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso | cura e defesa em área |
+| 9 | **Travesseiro** | Modo descanso: travesseiro flutua ao seu lado e te cura (regeneração; saturação quando evoluído) | cura passiva |
+| 10 | **True Spirit Spear** | Botão no menu que liga/desliga a **Verdadeira Lança Espiritual**: todas as formas ficam evoluídas — maiores (escala 1,4×–3,4×), mais dano e efeitos mais fortes | toggle, não é uma forma separada |
 
-## Instalar no celular
+## Como trocar de forma e voar
 
-1. Atualiza o Minecraft na Play Store até o canto da tela inicial mostrar **v26.70** (ou no mínimo 26.51). Mais velho que isso e o pacote nem entra na lista.
-2. Se já importou uma RIKAR antiga: Configurações → Armazenamento → apaga o pacote de **comportamento** e o de **recursos** da RIKAR.
-3. Baixa o `.mcaddon` e abre com o Minecraft. O jogo importa **dois** pacotes.
-4. Mundo **Criativo**. Ativa os dois: comportamento **e** recursos. Se só um estiver ligado, ela não desenha.
-5. No criativo:
-   - aba de ovos: **Rika**
-   - equipamentos: **Katana da Rika** (dano 100) e **Orbe da Rika**
+- **Trocar de forma:** segure a "Lança do King" e use (botão direito / toque longo).
+  Abre o menu com as 9 formas + o botão da Verdadeira Lança. Só uma forma por vez.
+- **Voar na lança:** forma 1 ativa, **agache + use** o item da lança — você monta
+  nela e controla no ar (a lança voa com `flying_speed` 0,35). Descer dá queda suave.
+- **Voar com a armadura:** forma 6 (Yggdra Cloth), **pulo duplo** no ar liga o voo
+  também no survival; espaço sobe, agachar desce.
+- Ao entrar no mundo, um poema de boas-vindas aparece e a sua última forma é restaurada.
 
-Não tem receita. No sobrevivência não crafta. Só criativo, ou `/function rika/dar_itens` se as trapacas estiverem ligadas. O painel **não precisa** de trapaca.
+## O que mudou do original para a versão NJ
 
-**Exceção: o Cristal Morph tem receita no survival** (veja a seção Morph NJ abaixo) — é o único item do pacote com receita, a pedido do Jean.
+- **Namespace `king:` → `njking:`** em todos os 48 arquivos de texto (257 referências),
+  incluindo entidades, itens, propriedades, eventos, animações (`animation.njking.*`),
+  geometrias, render controllers, partículas e propriedades dinâmicas; 19 texturas PNG
+  renomeadas `king_*` → `njking_*`. Verificado: zero referências ao namespace antigo.
+- **Novos UUIDs** nos dois manifests (BP, RP, módulos e dependência BP→RP).
+- **Versão 1.0.0 NJ**, `min_engine_version` 1.26.51, nomes "Chastiefol NJ (BP)/(RP)",
+  autores 0neajx + Embermora Studio, descrição com crédito ao original.
+- **API atualizada:** `@minecraft/server` 1.16.0 → **2.10.0** e `server-ui` 1.3.0 → **2.2.0**
+  (as APIs estáveis do Bedrock 26.70, as mesmas usadas no RIKAR v3). Nenhuma mecânica
+  foi alterada por causa disso — o `main.js` usa apenas APIs que existem iguais nas
+  duas versões (eventos, intervalos, propriedades dinâmicas, ActionForm).
+- Textos do menu/poema: título "Chastiefol NJ", crédito "0neajx • baseado em Embermora Studio".
+- **Nenhuma forma ou mecânica foi removida ou inventada.** Tudo igual ao original.
 
-**Exceção: o Cristal Morph tem receita no survival** (veja a seção Morph NJ abaixo) — é o único item do pacote com receita, a pedido do Jean.
+## Divergências página × código (achadas no estudo)
 
-**Exceção: o Cristal Morph tem receita no survival** (veja a seção Morph NJ abaixo) — é o único item do pacote com receita, a pedido do Jean.
+- A página do CurseForge lista as formas 1ª, 2ª, 3ª, 4ª, 5ª, **7ª Luminosidade**,
+  **8ª Jardim de Pólen** e Travesseiro — ela **pula a 6ª forma (Yggdra Cloth)** na lista,
+  mas o código tem a forma 6 completa (armadura + voo de pulo duplo). A versão NJ mantém as 9.
+- A página não menciona o botão **True Spirit Spear (10ª opção)** nem o voo montado na
+  lança — os dois existem no código e estão na versão NJ.
+- O resto confere: nomes, descrições e ordem das formas são iguais no código.
 
-## Como jogar
+## Validação
 
-Segura a **Orbe da Rika** (bola com o rosto dela) e aperta usar / segurar. No celular é o botão de interagir.
+- `python3 validate_nj.py`: **52 PASS / 0 FAIL** (JSONs válidos, manifests, UUIDs,
+  referências de geometria/textura/animação/render controller/partícula, itens,
+  propriedades e eventos usados no script, as 9 formas + toggle, estrutura do .mcaddon).
+- `node --check` no `main.js`: OK.
+- `build_nj.py` refaz a versão NJ do zero a partir do original em `~/workspace/chastiefol/`.
 
-| Botão | O que faz |
-|---|---|
-| Invocar | Ela sobe do chão, grita e te segue |
-| Despedir | Afunda, abre um buraco de sculk e o buraco fecha |
-| Guardiã | Vai no monstro, bate e come zumbi. Não apaga o mapa |
-| Voo | Te carrega para onde você olha |
-| Gigante | Fica 5 vezes maior, te põe em cima e esmaga o chão |
-| Fúria | Onda que quebra terreno até 100 blocos. Não te acerta |
-| Cura | +20 corações por 10 minutos |
-| Grito | NINGUÉM MEXE COM ELE |
+## Limites honestos
 
-- Com ela viva, o dano em você é cancelado, menos o vazio.
-- Se outro jogador te bater, ela vai atrás e quebra o caminho até ele.
-- Se ela morrer, o script tenta trazê-la em 20 segundos.
-- Vida: 2400 (1200 corações). Sem barra de chefe.
-- A katana, na mão, sai da bainha e tem um fio de energia.
-
-
-## MORPH NJ — novo na v3.1.0 (não mexe na Rika)
-
-Vire qualquer mob, animal ou bloco do jogo com o **Cristal Morph**:
-
-- **Item:** Cristal Morph — no Criativo, na aba de itens, ou com
-  `/function rika/morph` (também vem no `/function rika/dar_itens`).
-  Receita no survival (sem absurdo): **Pérola do End + Diamante +
-  Fragmento de Ametista** (sem formato, na mesa de trabalho).
-- **Usar:** segura o cristal e aperta botão direito (toque longo no
-  celular) — abre o **painel de verdade** (formulário): categorias
-  Hostis / Chefes / Passivos e Animais / Aquáticos / Blocos. Escolhe a
-  forma e pronto — **sem o cristal, o jogo é Minecraft normal**, nada
-  de morph, nada de painel.
-- **Voltar ao normal:** usa o cristal de novo — o painel abre mostrando
-  **APENAS o botão "Voltar ao normal"**.
-- **Como vira de verdade:** você fica invisível e sem nome em cima, e um
-  mob vanilla de verdade aparece no seu lugar, com as animações vanilla
-  dele (andar, nadar, voar). Jogue em 3ª pessoa para ver a sua forma.
-- **Cada forma dá o que o mob tem:** vida (corações amarelos de absorção
-  quando passa de 20), dano do soco, habilidades (Enderman teletransporta,
-  Blaze/Ghast soltam bola de fogo, Creeper explode ao morrer, Warden dá
-  grito sônico, Esqueleto atira flecha, etc.) e fraquezas (morto-vivo
-  queima no sol, Enderman/Blaze tomam dano na água, peixe sufoca fora
-  d'água). Detalhes de todas as formas em `MORPH.md`.
-- **Blocos:** Grama, Pedra, Tronco, Tábuas, TNT (explode ao morrer),
-  Areia, Vidro e Obsidiana — parado, com a cara do bloco.
-- **Limites honestos:** o voo é aproximado (pulo alto + queda lenta +
-  levitação ao subir, não é voo livre); a aranha não escala parede
-  (vira pulo alto); o Ender Dragon é gigante e o corpo fica atrás de
-  você; formas com menos de 20 de vida tomam dano extra (o Bedrock não
-  deixa abaixar a vida máxima do jogador); mobs hostis quase não te
-  percebem enquanto você está invisível (é o disfarce funcionando).
-
-## O que o Bedrock não faz
-
-O modelo é voxel: cubo, osso e textura, no estilo das folhas de referência. Não vira um filme nem um corpo liso. A boca, os braços, a cauda, o surgimento, o voo e o grito são animações de osso. A katana é um modelo 3D pregado na mão do personagem do Minecraft; o jogo não troca o corpo inteiro do jogador como num jogo de luta.
-
-## Pastas
-
-- `RIKAR_BP/` comportamento, itens e script do painel
-- `RIKAR_RP/` modelo, texturas, animações, orbe e katana
-- `legado/receitas-sobrevivencia/` receitas antigas, de fora do pacote de propósito
-- `docs/referencias/` as fotos que guiaram o modelo (não são print do jogo)
-- `build_v3.py` aplica a correção da v3 em cima do visual da v2.1
-- `build_morph.py` gera o Morph NJ (v3.1.0) em cima da v3.0.0
-- `MORPH.md` lista todas as formas do Morph NJ com vida, dano, habilidade e fraqueza
-- `build_morph.py` gera o Morph NJ (v3.1.0) em cima da v3.0.0
-- `MORPH.md` lista todas as formas do Morph NJ com vida, dano, habilidade e fraqueza
-- `build_morph.py` gera o Morph NJ (v3.1.0) em cima da v3.0.0
-- `MORPH.md` lista todas as formas do Morph NJ com vida, dano, habilidade e fraqueza
-- `python3 validate.py` confere JSON, UUIDs e se as texturas existem
-
-Os geradores antigos (`build_v2.py`, `build_v21.py`, `build_part*.py`) continuam no repositório.
-
-## Referências visuais
-
-As imagens abaixo foram enviadas como **referências conceituais** para orientar a modelagem, poses e animações. Elas não são capturas do add-on em funcionamento.
-
-### Katana de Yuta — forma e bainha
-
-![Referência da katana de Yuta em várias vistas, com bainha e energia amaldiçoada](docs/referencias/01-katana.jpg)
-
-### Rika — voo, ataques e guarda
-
-![Referência de voo, descida, ataques com garras e posição de guarda da Rika](docs/referencias/02-voo-ataques.jpg)
-
-### Rika — expressões e animação facial
-
-![Referência de expressões faciais e abertura da boca da Rika](docs/referencias/03-expressoes.jpg)
-
-### Rika — invocação e aparição
-
-![Referência da Rika emergindo do chão e sendo invocada](docs/referencias/04-invocacao.jpg)
-
-### Rika — proteção do jogador
-
-![Referência da Rika como guardiã e protegendo o jogador](docs/referencias/05-protecao.jpg)
-
-### Rika — modelo em várias vistas
-
-![Referência da modelagem da Rika vista de frente, lados, costas, cima e baixo](docs/referencias/06-modelagem.jpg)
+- **Não testado dentro do Minecraft** — a validação é estrutural (JSON, referências,
+  sintaxe). O teste no celular do Jean confirma: ovo vinculando, menu abrindo,
+  cada forma atacando, voo na lança e pulo duplo da armadura.
+- O ovo de invocação é o ovo gerado pelo jogo para a entidade (não há um item de ovo
+  separado no pacote — igual ao original).
+- O upgrade de API 1.16 → 2.10 não mudou nenhuma chamada, mas só o jogo rodando
+  confirma 100% que nada regrediu.

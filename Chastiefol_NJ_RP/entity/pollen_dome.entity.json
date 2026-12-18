@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:pollen_dome",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/njking_pollen_dome",
+        "evolved": "textures/entity/njking_pollen_dome_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_pollen_dome"
+      },
+      "animations": {
+        "pop": "animation.njking.pop",
+        "pulse": "animation.njking.dome.pulse"
+      },
+      "scripts": {
+        "animate": [
+          "pop",
+          "pulse"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

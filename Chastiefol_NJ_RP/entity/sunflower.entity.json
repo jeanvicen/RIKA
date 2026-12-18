@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:sunflower",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/njking_sunflower",
+        "evolved": "textures/entity/njking_sunflower_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_sunflower"
+      },
+      "animations": {
+        "all": "animation.njking.sf2.all"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.sf_a = 0; variable.sf_spin = 0; variable.sf_cd = 0;"
+        ],
+        "pre_animation": [
+          "variable.sf_a = math.lerp(variable.sf_a, query.property('njking:attacking') ? 1 : 0, 1 - math.exp(-10 * query.delta_time));",
+          "variable.sf_cd = math.lerp(variable.sf_cd, query.property('njking:recharging') ? 1 : 0, 1 - math.exp(-3 * query.delta_time));",
+          "variable.sf_spin = variable.sf_spin + (12 * (1 - variable.sf_cd * 0.85) + variable.sf_a * 900) * query.delta_time;"
+        ],
+        "animate": [
+          "all"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

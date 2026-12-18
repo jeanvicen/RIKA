@@ -1,0 +1,64 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "authors": [
+      "0neajx",
+      "Embermora Studio"
+    ]
+  },
+  "header": {
+    "name": "Chastiefol NJ (BP)",
+    "description": "Chastiefol NJ — versão do 0neajx, baseada na Lança Espiritual Chastiefol de Embermora Studio",
+    "uuid": "f0fdaf18-e818-4818-af0b-a6181ea96baa",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      51
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e7c94e6e-dda0-4d98-a9b9-562cd590794c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "db18abed-2e62-4c89-9299-061f23a340f9",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "91191e35-3979-454a-b734-3f0016901167",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.2.0"
+    }
+  ]
+}

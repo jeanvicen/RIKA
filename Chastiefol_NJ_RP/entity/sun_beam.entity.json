@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:sun_beam",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/njking_sun_beam",
+        "evolved": "textures/entity/njking_sun_beam_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_sun_beam"
+      },
+      "animations": {
+        "beam": "animation.njking.sun_beam"
+      },
+      "scripts": {
+        "animate": [
+          "beam"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

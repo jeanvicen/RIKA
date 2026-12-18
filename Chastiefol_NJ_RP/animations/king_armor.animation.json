@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.njking.armor.cape": {
+      "loop": true,
+      "bones": {
+        "cape": {
+          "rotation": [
+            "4 + math.sin(query.life_time*95)*2 + math.clamp(query.modified_move_speed,0,1.3)*34 + math.sin(query.life_time*260)*math.clamp(query.modified_move_speed,0,1.3)*4",
+            "math.sin(query.life_time*55)*3",
+            "math.sin(query.life_time*70)*2.5"
+          ]
+        }
+      }
+    }
+  }
+}

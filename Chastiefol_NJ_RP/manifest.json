@@ -1,0 +1,35 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "authors": [
+      "0neajx",
+      "Embermora Studio"
+    ]
+  },
+  "header": {
+    "name": "Chastiefol NJ (RP)",
+    "description": "Chastiefol NJ — versão do 0neajx, baseada na Lança Espiritual Chastiefol de Embermora Studio",
+    "uuid": "91191e35-3979-454a-b734-3f0016901167",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      51
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ad29642e-a337-4636-a9d4-5602d3cc8753",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

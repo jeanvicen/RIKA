@@ -1,0 +1,100 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "njking:sunflower",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "njking:attacking": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "njking:evolved": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "njking:recharging": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "njking:evolved": {
+        "minecraft:scale": {
+          "value": 3.4
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "spear_guardian"
+        ]
+      },
+      "minecraft:health": {
+        "value": 1000,
+        "max": 1000
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:persistent": {},
+      "minecraft:collision_box": {
+        "width": 1.0,
+        "height": 5.0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:scale": {
+        "value": 2.2
+      }
+    },
+    "events": {
+      "njking:evolve": {
+        "add": {
+          "component_groups": [
+            "njking:evolved"
+          ]
+        },
+        "set_property": {
+          "njking:evolved": true
+        }
+      },
+      "njking:attacnjking_on": {
+        "set_property": {
+          "njking:attacking": true
+        }
+      },
+      "njking:attacnjking_off": {
+        "set_property": {
+          "njking:attacking": false
+        }
+      },
+      "njking:recharging_on": {
+        "set_property": {
+          "njking:recharging": true
+        }
+      },
+      "njking:recharging_off": {
+        "set_property": {
+          "njking:recharging": false
+        }
+      }
+    }
+  }
+}

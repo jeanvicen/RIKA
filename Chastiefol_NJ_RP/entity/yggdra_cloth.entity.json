@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:yggdra_cloth",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/njking_yggdra_cloth",
+        "evolved": "textures/entity/njking_yggdra_cloth_evolved"
+      },
+      "geometry": {
+        "default": "geometry.njking_yggdra_cloth"
+      },
+      "animations": {
+        "pop": "animation.njking.pop",
+        "sway": "animation.njking.cloth.sway"
+      },
+      "scripts": {
+        "animate": [
+          "pop",
+          "sway"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}
