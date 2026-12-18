@@ -24,6 +24,8 @@ const LEASH = 20;          // adagas (ataque até 15 blocos)
 const LEASH_SPEAR = 20;    // lança (ataque até 15 blocos)
 
 // escala das versões evoluídas (Verdadeira Lança Espiritual) – igual ao BP
+// (o domo NÃO usa este valor: a escala visual dele é 3,05 normal / 12,2 evoluído,
+// aplicada por component groups — ver pollen_dome.json e o caso "pollen" em setMode)
 const EVO_SCALE = { [T.spear]: 1.5, [T.dagger]: 1.4, [T.bear]: 1.7, [T.fossil]: 1.5, [T.sunflower]: 3.4,
                     [T.cloth]: 1.05, [T.orb]: 1.6, [T.dome]: 1.7, [T.pillow]: 1.0 };
 const DOME_RADIUS = 25;    // blocos (antes da escala) — v1.1.0: era 8
@@ -339,6 +341,42 @@ function groundBelow(dim, loc) {
   return loc;
 }
 
+// v1.2.0 — altura livre acima de um ponto (para o urso não nascer dentro de teto/árvore)
+function clearAbove(dim, loc, h) {
+  for (let i = 0; i < h; i++) {
+    const b = dim.getBlock({ x: loc.x, y: loc.y + i, z: loc.z });
+    if (!b || b.isSolid) return false;
+  }
+  return true;
+}
+
+// v1.2.0 — ponto de surgimento do urso (causa raiz do "grudado" NA ATIVAÇÃO):
+// o modelo do urso tem o focinho a 2,4 blocos da origem (4,1 blocos evoluído,
+// escala 1,7x) e ele olha para o dono (look_at_player), então nascer a 2,5 blocos
+// à frente deixava o focinho colado na cara do jogador — e evoluído o corpo até
+// atravessava o jogador. Pior: o safeFront devolvia a posição EXATA do jogador
+// quando a frente estava bloqueada, e a guarda de distância mínima ignorava dh ~ 0,
+// então o urso ficava em cima do dono para sempre. Agora o urso nasce a 6 blocos
+// (7 evoluído), num ponto livre com altura suficiente, e NUNCA em cima do dono.
+function safeBearSpot(player) {
+  const evo = isEvolved(player);
+  const R = evo ? 7 : 6;                    // focinho a 2,4/4,1 + folga de ~2 blocos
+  const H = evo ? 4 : 3;                    // altura livre (urso tem 2,1 / 3,6 de altura)
+  const p = player.location;
+  const yaw = player.getRotation().y * Math.PI / 180;
+  const fx = -Math.sin(yaw), fz = Math.cos(yaw);
+  const cands = [{ x: p.x + fx * R, y: p.y, z: p.z + fz * R }];   // à frente primeiro
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2;
+    cands.push({ x: p.x + Math.cos(a) * R, y: p.y, z: p.z + Math.sin(a) * R });
+  }
+  for (const c of cands) {
+    const g = groundBelow(player.dimension, c);
+    if (clearAbove(player.dimension, g, H)) return g;
+  }
+  return groundBelow(player.dimension, cands[0]);   // último recurso: à frente, nunca em cima do dono
+}
+
 const FORM_MSG = {
   spear: "§6Forma 1: Lança Guardiã",
   guardian: "§2Forma 2: Guardian — Urso de Musgo",
@@ -371,7 +409,7 @@ function setMode(player, mode) {
       mk(SPEAR, { x: p.x, y: p.y + 2, z: p.z });
       break;
     case "guardian":
-      mk(T.bear, safeFront(player, 2.5));
+      mk(T.bear, safeBearSpot(player));   // v1.2.0: 6 blocos (7 evoluído), nunca colado
       break;
     case "fossil":
       mk(T.fossil, { x: p.x, y: p.y + 2, z: p.z });
@@ -396,8 +434,15 @@ function setMode(player, mode) {
       mk(T.orb, { x: p.x, y: p.y + 2.5, z: p.z });
       break;
     case "pollen":
-      mk(T.dome, groundBelow(dim, p));   // o domo fica plantado onde foi ativado
-      player.sendMessage("§6[Chastiefol NJ] §fDomo selado: ninguém entra nem sai até você trocar de forma.");
+      {
+        const dome = mk(T.dome, groundBelow(dim, p));   // o domo fica plantado onde foi ativado
+        // v1.2.0 — escala visual acompanha o raio real da barreira (25 normal / 100
+        // evoluído): o modelo tem raio ~8,2 blocos, então escala 3,05 / 12,2 via
+        // component groups. Com True ligado o evento njking:evolve (disparado logo
+        // abaixo) aplica a escala 12,2; sem True, aplica a escala 3,05 aqui.
+        if (!evo) { try { dome.triggerEvent("njking:dome_normal"); } catch (err) { /* ignora */ } }
+        player.sendMessage("§6[Chastiefol NJ] §fDomo selado: ninguém entra nem sai até você trocar de forma.");
+      }
       break;
     case "pillow":
       mk(T.pillow, { x: p.x, y: p.y + 0.7, z: p.z });
@@ -599,7 +644,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
     system.run(() => {
       try {
         if (findMine(owner, [T.bear]).length) return;
-        const where = loc && dim && loc.y > -58 ? { d: dim, l: loc } : { d: owner.dimension, l: safeFront(owner, 2.5) };
+        const where = loc && dim && loc.y > -58 ? { d: dim, l: loc } : { d: owner.dimension, l: safeBearSpot(owner) };
         const bear = summon(where.d, T.bear, where.l, owner);
         if (isEvolved(owner)) bear.triggerEvent("njking:evolve");
       } catch (err) { /* ignora */ }
@@ -616,7 +661,7 @@ system.runInterval(() => {
         if (bear.location.y < -58) {
           const tag = bear.getTags().find((t) => t.startsWith("owner_"));
           const owner = tag ? world.getAllPlayers().find((pl) => "owner_" + pl.id === tag) : undefined;
-          if (owner) bear.teleport(owner.location, { dimension: owner.dimension });
+          if (owner) bear.teleport(safeBearSpot(owner), { dimension: owner.dimension });   // v1.2.0: nunca em cima do dono
         }
       } catch (err) { /* chunk descarregado */ }
     }
@@ -1248,6 +1293,17 @@ system.runInterval(() => {
 // 3) guarda de distância mínima: se o urso estiver a menos de 3 blocos do dono
 //    e NÃO estiver lutando, ele é afastado para 4 blocos. Lutando, não mexe
 //    (o combate não pode ser interrompido).
+//
+// v1.2.0 — o problema persistiu NA ATIVAÇÃO, e a causa estava no spawn, não na
+// coleira: o urso nascia a 2,5 blocos à frente, mas o focinho do modelo fica a
+// 2,4 blocos da origem (4,1 evoluído) e o urso olha para o dono — o focinho já
+// nascia colado na cara do jogador, e evoluído o corpo atravessava o jogador.
+// Além disso o safeFront devolvia a posição exata do jogador quando a frente
+// estava bloqueada (dh = 0, e a guarda ignorava dh ~ 0), e o resgate do vazio
+// teleportava o urso para owner.location. Agora o urso nasce com safeBearSpot
+// (6 blocos / 7 evoluído, ponto livre, nunca em cima do dono), o resgate e o
+// respawn usam o mesmo ponto, e a guarda usa distâncias do focinho (mínimo 4/6,
+// empurrão 5/7) e corrige dh ~ 0 mesmo lutando.
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     const pl = player.location;
@@ -1260,17 +1316,25 @@ system.runInterval(() => {
       const dist = Math.hypot(el.x - pl.x, el.y - pl.y, el.z - pl.z);
       const leash = e.typeId === SPEAR ? LEASH_SPEAR : (e.typeId === T.bear ? 28 : LEASH);
 
-      // Urso: nunca grudado no dono (só quando não está lutando)
+      // Urso: nunca grudado no dono
+      // v1.2.0 — distâncias levam em conta o focinho do modelo (2,4 blocos normal,
+      // 4,1 evoluído): mínimo 4 blocos centro a centro normal / 6 evoluído, e o
+      // empurrão vai para 5 / 7. Se dh ~ 0 (urso em cima do dono — ex.: spawn antigo
+      // ou resgate do vazio), empurra para a frente do jogador mesmo lutando,
+      // porque estar em cima do dono é estado de bug, não combate.
       if (e.typeId === T.bear && sameDim) {
         try {
           const attacking = e.getProperty("njking:attacking") === true;
+          const evoBear = e.getProperty("njking:evolved") === true;
+          const minD = evoBear ? 6 : 4;
+          const pushD = evoBear ? 7 : 5;
           const dh = Math.hypot(el.x - pl.x, el.z - pl.z);
-          if (!attacking && dh < 3 && dh > 0.001) {
-            const ux = (el.x - pl.x) / dh, uz = (el.z - pl.z) / dh;
-            const away = { x: pl.x + ux * 4, y: el.y, z: pl.z + uz * 4 };
-            const b1 = player.dimension.getBlock(away);
-            const b2 = player.dimension.getBlock({ x: away.x, y: away.y + 1, z: away.z });
-            if (b1 && b2 && !b1.isSolid && !b2.isSolid) e.teleport(away);
+          if (dh < minD && (!attacking || dh < 1)) {
+            let ux, uz;
+            if (dh > 0.001) { ux = (el.x - pl.x) / dh; uz = (el.z - pl.z) / dh; }
+            else { const y2 = player.getRotation().y * Math.PI / 180; ux = -Math.sin(y2); uz = Math.cos(y2); }
+            const away = groundBelow(player.dimension, { x: pl.x + ux * pushD, y: el.y, z: pl.z + uz * pushD });
+            if (clearAbove(player.dimension, away, evoBear ? 4 : 3)) e.teleport(away);
           }
         } catch (err) { /* ignora */ }
       }
@@ -1280,8 +1344,8 @@ system.runInterval(() => {
       const ground = e.typeId === T.bear || e.typeId === T.sunflower;
       try {
         if (e.typeId === T.bear) {
-          // volta num anel a 4 blocos do dono; nunca em cima do dono
-          const R = 4;
+          // volta num anel a 5 blocos do dono (7 evoluído — focinho a 4,1); nunca em cima do dono
+          const R = e.getProperty("njking:evolved") === true ? 7 : 5;
           for (let k = 0; k < 4; k++) {
             const ang = a + k * Math.PI / 2;
             const cand = { x: pl.x + Math.cos(ang) * R, y: pl.y, z: pl.z + Math.sin(ang) * R };

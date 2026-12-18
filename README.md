@@ -1,15 +1,20 @@
-# Chastiefol NJ v1.1.0 — Lança Espiritual do King (versão do 0neajx)
+# Chastiefol NJ v1.2.0 — Lança Espiritual do King (versão do 0neajx)
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
 criador para criar uma versão por cima e devolver para ele atualizar.
 
 - Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
-- Arquivo final: `Chastiefol-NJ-v1.1.0.mcaddon` (881 KB, 82 arquivos)
+- Arquivo final: `Chastiefol-NJ-v1.2.0.mcaddon` (881 KB, 82 arquivos)
 - Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
 - API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
 - Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
   instalados juntos sem conflito)
+
+## Novidades da v1.2.0 (correções do teste do Jean, 2026-12-18)
+
+1. **Urso de Musgo — corrigido o "grudado" NA ATIVAÇÃO.** A v1.1.0 tinha arrumado a coleira, mas o problema estava no spawn: o urso nascia a 2,5 blocos à frente, mas o focinho do modelo fica a 2,4 blocos da origem (4,1 blocos evoluído) e o urso olha para o dono — o focinho já nascia colado na cara do jogador, e evoluído o corpo atravessava o jogador. Pior: se a frente estava bloqueada, o urso nascia na posição exata do jogador, e a guarda de distância ignorava esse caso. Agora o urso nasce com `safeBearSpot` — 6 blocos à frente (7 evoluído), num ponto livre com altura suficiente, nunca em cima do dono; o resgate do vazio e o respawn usam o mesmo ponto. A guarda de distância agora usa as medidas do focinho (mínimo 4 blocos normal / 6 evoluído, empurrão para 5 / 7) e corrige o urso mesmo lutando quando ele está em cima do dono. O anel da coleira foi para 5 blocos (7 evoluído). O combate não mudou.
+2. **Jardim de Pólen — o desenho da cúpula agora cresce junto com a barreira.** O modelo visual do domo tem raio de ~8,2 blocos e ficava pequeno enquanto o selo já tinha 25/100 blocos. Agora a escala do modelo acompanha o raio real: **3,05× no modo normal (visual de 25 blocos)** e **12,2× com True Spirit Spear (visual de 100 blocos)**, aplicada por component groups (`njking:dome25` / `njking:evolved`) na hora de invocar. O anel de partículas douradas na borda continua como complemento. Atenção: o domo evoluído fica com ~99 blocos de altura (hemisfério de 100 blocos de raio) — é gigante mesmo, como o Jean pediu; a textura da treliça estica junto, mas como são linhas finas o visual continua sendo a treliça dourada.
 
 ## Novidades da v1.1.0 (pedidos do Jean, 2026-12-18)
 
