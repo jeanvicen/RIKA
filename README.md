@@ -1,15 +1,21 @@
-# Chastiefol NJ v1.2.0 — Lança Espiritual do King (versão do 0neajx)
+# Chastiefol NJ v1.3.0 — Lança Espiritual do King (versão do 0neajx)
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
 criador para criar uma versão por cima e devolver para ele atualizar.
 
 - Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
-- Arquivo final: `Chastiefol-NJ-v1.2.0.mcaddon` (881 KB, 82 arquivos)
+- Arquivo final: `Chastiefol-NJ-v1.3.0.mcaddon` (884 KB, 82 arquivos)
 - Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
 - API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
 - Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
   instalados juntos sem conflito)
+
+## Novidades da v1.3.0 (correções do teste do Jean + Domínio, 2026-12-18)
+
+1. **Urso de Musgo — agora é um pet LIVRE.** A causa do "arrastado" era a coleira de 28 blocos: o dono anda mais rápido do que o urso passeia (~4,3 blocos/s contra ~3,8), então a cada 10 ticks o urso era teleportado de volta para um anel a 5 blocos DO DONO — recentralizado no jogador o tempo todo. Além disso o `look_at_player` fazia o urso virar a cara para o dono a menos de 8 blocos. Agora a coleira é de **80 blocos** (o urso só volta se estiver MUITO longe ou noutra dimensão), num anel a **10 blocos (12 evoluído)** num ponto livre; a guarda de distância só empurra se o urso estiver praticamente em cima do dono (menos de 2 blocos) e sem lutar — lutando, não mexe nele de jeito nenhum; e o `look_at_player` foi removido. Perto do dono ele fica por conta própria: passeia, luta sozinho e defende o dono. O combate não mudou.
+2. **Jardim de Pólen — a parede agora aparece na beira do domo de 100 blocos.** A entidade do domo fica no centro e o cliente para de desenhá-la longe (a ~100 blocos da beira, além da distância de renderização de entidades), então o domo "sumia" mesmo estando lá. Agora, além do anel (mais denso no domo evoluído: 56 pontos), nasce uma **coluna vertical brilhante (end_rod) no ponto da parede mais próximo do jogador + um arco curto de partículas mostrando a curva da parede** — as partículas nascem perto do jogador e sempre aparecem. Vale para os dois modos (25 e 100 blocos).
+3. **NOVO — Domínio do Jardim (só no domo NORMAL).** Dentro do domo normal o Jean controla tudo: **voo livre com pulo duplo** (espaço sobe, agachar desce — o mesmo voo da Yggdra Cloth), **Força III + Velocidade II + regeneração/resistência** para quem está dentro, e os **inimigos lá dentro ficam com Lentidão II e Fraqueza II**. O domínio só vale dentro do raio do domo normal e só enquanto ele estiver ativo — ao sair do domo ou trocar de forma, os efeitos somem (o voo desliga com queda suave). Com True Spirit Spear ligado o domo é evoluído e NÃO tem domínio, por enquanto.
 
 ## Novidades da v1.2.0 (correções do teste do Jean, 2026-12-18)
 

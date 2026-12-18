@@ -152,10 +152,6 @@
         "priority": 8,
         "speed_multiplier": 0.6
       },
-      "minecraft:behavior.look_at_player": {
-        "priority": 9,
-        "look_distance": 8
-      },
       "minecraft:environment_sensor": {
         "triggers": [
           {

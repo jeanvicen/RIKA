@@ -22,6 +22,7 @@ const DAGGER_COUNT = 12;   // quantidade de adagas (mude aqui)
 const DIMS = ["overworld", "nether", "the_end"];
 const LEASH = 20;          // adagas (ataque até 15 blocos)
 const LEASH_SPEAR = 20;    // lança (ataque até 15 blocos)
+const BEAR_LEASH = 80;     // urso livre: só volta para perto do dono se estiver MUITO longe — v1.3.0: era 28
 
 // escala das versões evoluídas (Verdadeira Lança Espiritual) – igual ao BP
 // (o domo NÃO usa este valor: a escala visual dele é 3,05 normal / 12,2 evoluído,
@@ -37,6 +38,25 @@ function domeRadius(dome) {
   return DOME_RADIUS * evoScale(dome);
 }
 
+// v1.3.0 — Domínio do Jardim: dentro do domo NORMAL o dono controla tudo.
+// (só no normal — com True Spirit Spear ligado o domo é evoluído e não tem domínio)
+function findDome(player) {
+  try { return player.dimension.getEntities({ type: T.dome, tags: ["owner_" + player.id] })[0]; }
+  catch (err) { return undefined; }
+}
+function domainOf(player) {
+  if (player.getDynamicProperty("njking:form") !== "pollen") return null;
+  const dome = findDome(player);
+  if (!dome) return null;
+  try { if (dome.getProperty("njking:evolved") === true) return null; } catch (err) { /* ignora */ }
+  const r = domeRadius(dome);
+  const c = dome.location, p = player.location;
+  const h = Math.hypot(p.x - c.x, p.z - c.z);
+  const dy = Math.max(0, p.y - c.y);
+  if (Math.hypot(h, dy) >= r) return null;   // fora do domo — sem domínio
+  return { dome, r };
+}
+
 const FORMS = [
   { key: "spear",     n: 1, name: "Lança",                 desc: "Lança voadora que ataca sozinha" },
   { key: "guardian",  n: 2, name: "Guardian (Guardião)",   desc: "Urso de musgo gigante" },
@@ -45,7 +65,7 @@ const FORMS = [
   { key: "daggers",   n: 5, name: "Adagas",                desc: "12 adagas guardiãs" },
   { key: "cloth",     n: 6, name: "Yggdra Cloth",          desc: "Armadura leve vestida + manoplas" },
   { key: "luminosity",n: 7, name: "Luminosity",            desc: "Esfera luminosa com anel" },
-  { key: "pollen",    n: 8, name: "Pollen Garden",         desc: "Domo selado: ninguém entra nem sai (cura aliados)" },
+  { key: "pollen",    n: 8, name: "Pollen Garden",         desc: "Domo selado + Domínio: dentro dele tu voa e fica mais forte" },
   { key: "pillow",    n: 9, name: "Travesseiro",           desc: "Modo descanso" },
 ];
 const FORM_KEYS = FORMS.map((f) => f.key);
@@ -221,7 +241,11 @@ system.runInterval(() => {
       if (!st) { st = { flying: false, lastJump: -100, wasJumping: false }; flyState.set(player.id, st); }
       const jumping = player.isJumping;
 
-      if (!wearingCloth(player) || isCreativeLike(player) || player.getComponent("minecraft:riding")) {
+      // v1.3.0 — o voo também vale dentro do Domínio do Jardim (domo normal):
+      // pulo duplo liga/desliga, espaço sobe, agachar desce — igual ao da Yggdra Cloth
+      const inDomain = domainOf(player) !== null;
+      const canFly = wearingCloth(player) || inDomain;
+      if (!canFly || isCreativeLike(player) || player.getComponent("minecraft:riding")) {
         stopFlying(player, st, "§7Voo desativado");
         st.wasJumping = jumping;
         continue;
@@ -442,6 +466,8 @@ function setMode(player, mode) {
         // abaixo) aplica a escala 12,2; sem True, aplica a escala 3,05 aqui.
         if (!evo) { try { dome.triggerEvent("njking:dome_normal"); } catch (err) { /* ignora */ } }
         player.sendMessage("§6[Chastiefol NJ] §fDomo selado: ninguém entra nem sai até você trocar de forma.");
+        // v1.3.0 — Domínio do Jardim (só no domo normal): dentro do domo tu controlas tudo
+        if (!evo) player.sendMessage("§6[Domínio do Jardim] §fDentro do domo tu voa com pulo duplo, fica mais forte e os inimigos ficam lentos e fracos.");
       }
       break;
     case "pillow":
@@ -971,6 +997,9 @@ function fx(entity, id, ticks, amp) {
   try { entity.addEffect(id, ticks, { amplifier: amp, showParticles: false }); } catch (err) { /* ignora */ }
 }
 
+// v1.3.0 — rastreia quem está dentro do Domínio do Jardim (para a mensagem de entrar/sair)
+const domainOn = new Map();   // id do jogador -> estava dentro do domínio?
+
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
@@ -988,7 +1017,7 @@ system.runInterval(() => {
         if (evo) fx(player, "saturation", 60, 0);
       } else if (form === "pollen") {
         const dome = player.dimension.getEntities({ type: T.dome, tags: ["owner_" + player.id] })[0];
-        if (!dome) continue;
+        if (!dome) { domainOn.delete(player.id); continue; }   // domo sumiu — sem domínio
         const r = domeRadius(dome);   // 25 normal, 100 com True Spirit Spear
         const dl = dome.location;
         for (const ally of dome.dimension.getPlayers({ location: dl, maxDistance: r })) {
@@ -997,8 +1026,34 @@ system.runInterval(() => {
           fx(ally, "absorption", 60, evo ? 2 : 0);
           for (const bad of BAD_EFFECTS) { try { ally.removeEffect(bad); } catch (err) { /* ignora */ } }
         }
+        // v1.3.0 — Domínio do Jardim (só no domo NORMAL, sem True Spirit Spear):
+        // quem está dentro do domo fica mais forte e rápido, e os inimigos lá
+        // dentro ficam lentos e fracos. O voo dentro do domo está no loop de voo
+        // (pulo duplo liga/desliga, igual ao da Yggdra Cloth).
+        const dom = domainOf(player);
+        const wasDom = domainOn.get(player.id) === true;
+        if (dom && !wasDom) {
+          domainOn.set(player.id, true);
+          player.sendMessage("§6[Domínio do Jardim] §fTu controlas tudo aqui dentro: voo com pulo duplo, força e regeneração — os inimigos ficam lentos e fracos.");
+        } else if (!dom && wasDom) {
+          domainOn.set(player.id, false);
+          player.sendMessage("§7[Domínio do Jardim] §fTu saiu do domo — o domínio acabou.");
+        }
+        if (dom) {
+          for (const ally of dome.dimension.getPlayers({ location: dl, maxDistance: r })) {
+            fx(ally, "strength", 60, 2);   // Força III
+            fx(ally, "speed", 60, 1);      // Velocidade II
+          }
+          for (const mob of dome.dimension.getEntities({ location: dl, maxDistance: r, families: ["monster"] })) {
+            if (!entOk(mob)) continue;
+            fx(mob, "slowness", 60, 1);    // Lentidão II
+            fx(mob, "weakness", 60, 1);    // Fraqueza II
+          }
+        }
         // (o pólen em si é gerado pelo loop rápido logo abaixo)
         growInside(dome, r, evo);
+      } else {
+        domainOn.delete(player.id);   // trocou de forma — sem domínio
       }
     } catch (err) { /* ignora */ }
   }
@@ -1022,13 +1077,40 @@ system.runInterval(() => {
       // v1.1.0: anel visível na borda do domo — a barreira (25 blocos) é maior que o
       // modelo da cúpula, então o anel mostra onde a parede selada realmente está
       if (system.currentTick % 8 === 0) {
-        const ringN = 28;
+        const ringN = domeRadius(dome) > 50 ? 56 : 28;   // v1.3.0: anel mais denso no domo de 100
         for (let j = 0; j < ringN; j++) {
           const a2 = (j / ringN) * Math.PI * 2;
           try {
             dome.dimension.spawnParticle("minecraft:totem_particle",
               { x: dl.x + Math.cos(a2) * r, y: dl.y + 0.5 + Math.random() * 1.5, z: dl.z + Math.sin(a2) * r });
           } catch (err) { /* ignora */ }
+        }
+      }
+      // v1.3.0 — marcadores da parede PERTO do jogador: a entidade do domo fica
+      // no centro e o cliente para de desenhá-la longe — na beira do domo de 100
+      // blocos o jogador está a ~100 blocos da entidade (além da distância de
+      // renderização de entidades), então o domo "some" mesmo estando lá. As
+      // partículas nascem no mundo perto do jogador e sempre aparecem: uma coluna
+      // vertical brilhante no ponto da parede mais próximo do jogador + um arco
+      // curto mostrando a curva da parede. Vale para os dois modos (25 e 100).
+      {
+        const rWall = domeRadius(dome);   // raio real da barreira (25 / 100)
+        const pp = player.location;
+        const pdx = pp.x - dl.x, pdz = pp.z - dl.z;
+        const pdh = Math.hypot(pdx, pdz);
+        if (pdh > 1) {
+          const ux = pdx / pdh, uz = pdz / pdh;
+          const wx = dl.x + ux * rWall, wz = dl.z + uz * rWall;
+          for (let h = 0; h <= 10; h += 2) {
+            try { dome.dimension.spawnParticle("minecraft:end_rod", { x: wx, y: dl.y + 0.5 + h, z: wz }); } catch (err) { /* ignora */ }
+          }
+          for (let k = -2; k <= 2; k++) {
+            if (k === 0) continue;
+            const a3 = Math.atan2(pdz, pdx) + k * 0.15;
+            for (const hh of [0.5, 2.5, 4.5]) {
+              try { dome.dimension.spawnParticle("minecraft:totem_particle", { x: dl.x + Math.cos(a3) * rWall, y: dl.y + hh, z: dl.z + Math.sin(a3) * rWall }); } catch (err) { /* ignora */ }
+            }
+          }
         }
       }
     } catch (err) { /* ignora */ }
@@ -1304,6 +1386,17 @@ system.runInterval(() => {
 // (6 blocos / 7 evoluído, ponto livre, nunca em cima do dono), o resgate e o
 // respawn usam o mesmo ponto, e a guarda usa distâncias do focinho (mínimo 4/6,
 // empurrão 5/7) e corrige dh ~ 0 mesmo lutando.
+//
+// v1.3.0 — o urso AINDA parecia arrastado: a causa era a coleira de 28 blocos.
+// O dono anda mais rápido do que o urso passeia (0,32 x 0,6 ≈ 3,8 blocos/s
+// contra ~4,3 andando / ~5,6 correndo), então a cada 10 ticks a coleira
+// teleportava o urso de volta para um anel a 5 blocos DO DONO — ele era
+// recentralizado no jogador o tempo todo e parecia grudado/arrastado na frente.
+// Além disso o look_at_player (moss_bear.json) fazia o urso virar a cara para o
+// dono sempre que estava a menos de 8 blocos, reforçando a impressão de grudado.
+// Agora: coleira de 80 blocos (só volta se estiver MUITO longe), anel de retorno
+// a 10/12 blocos num ponto livre, guarda de distância só em dh < 2 e sem lutar,
+// e o look_at_player foi removido — o urso olha para os alvos que ataca.
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     const pl = player.location;
@@ -1314,22 +1407,20 @@ system.runInterval(() => {
       const el = e.location;
       const sameDim = e.dimension.id === player.dimension.id;
       const dist = Math.hypot(el.x - pl.x, el.y - pl.y, el.z - pl.z);
-      const leash = e.typeId === SPEAR ? LEASH_SPEAR : (e.typeId === T.bear ? 28 : LEASH);
+      const leash = e.typeId === SPEAR ? LEASH_SPEAR : (e.typeId === T.bear ? BEAR_LEASH : LEASH);
 
       // Urso: nunca grudado no dono
-      // v1.2.0 — distâncias levam em conta o focinho do modelo (2,4 blocos normal,
-      // 4,1 evoluído): mínimo 4 blocos centro a centro normal / 6 evoluído, e o
-      // empurrão vai para 5 / 7. Se dh ~ 0 (urso em cima do dono — ex.: spawn antigo
-      // ou resgate do vazio), empurra para a frente do jogador mesmo lutando,
-      // porque estar em cima do dono é estado de bug, não combate.
+      // v1.3.0 — o guarda antigo (dh < 4/6) teleportava o urso toda vez que o
+      // dono passava perto dele, o que também parecia "arrastado". Agora só
+      // empurra se estiver praticamente em cima do dono (dh < 2) e sem lutar —
+      // lutando, não mexe nele de jeito nenhum.
       if (e.typeId === T.bear && sameDim) {
         try {
           const attacking = e.getProperty("njking:attacking") === true;
           const evoBear = e.getProperty("njking:evolved") === true;
-          const minD = evoBear ? 6 : 4;
           const pushD = evoBear ? 7 : 5;
           const dh = Math.hypot(el.x - pl.x, el.z - pl.z);
-          if (dh < minD && (!attacking || dh < 1)) {
+          if (dh < 2 && !attacking) {
             let ux, uz;
             if (dh > 0.001) { ux = (el.x - pl.x) / dh; uz = (el.z - pl.z) / dh; }
             else { const y2 = player.getRotation().y * Math.PI / 180; ux = -Math.sin(y2); uz = Math.cos(y2); }
@@ -1344,14 +1435,20 @@ system.runInterval(() => {
       const ground = e.typeId === T.bear || e.typeId === T.sunflower;
       try {
         if (e.typeId === T.bear) {
-          // volta num anel a 5 blocos do dono (7 evoluído — focinho a 4,1); nunca em cima do dono
-          const R = e.getProperty("njking:evolved") === true ? 7 : 5;
-          for (let k = 0; k < 4; k++) {
-            const ang = a + k * Math.PI / 2;
-            const cand = { x: pl.x + Math.cos(ang) * R, y: pl.y, z: pl.z + Math.sin(ang) * R };
-            const c1 = player.dimension.getBlock(cand);
-            const c2 = player.dimension.getBlock({ x: cand.x, y: cand.y + 1, z: cand.z });
-            if (c1 && c2 && !c1.isSolid && !c2.isSolid) { e.teleport(cand, { dimension: player.dimension }); break; }
+          // v1.3.0 — urso LIVRE: a coleira antiga (28 blocos) puxava o urso de
+          // volta a cada 10 ticks para um anel a 5 blocos do dono — e como o dono
+          // anda mais rápido do que o urso passeia (0,32 x 0,6), o urso era
+          // teleportado o tempo todo para junto do dono: era o "arrastado" que o
+          // Jean via. Agora o urso só volta se estiver a mais de 80 blocos (ou
+          // noutra dimensão), num anel a 10 blocos (12 evoluído) num ponto livre.
+          // Perto do dono ele fica por conta própria: passeia (random_stroll),
+          // luta sozinho (melee + nearest_attackable_target) e defende o dono.
+          const evoBear = e.getProperty("njking:evolved") === true;
+          const R = evoBear ? 12 : 10;
+          for (let k = 0; k < 8; k++) {
+            const ang = a + k * Math.PI / 4;
+            const cand = groundBelow(player.dimension, { x: pl.x + Math.cos(ang) * R, y: pl.y, z: pl.z + Math.sin(ang) * R });
+            if (clearAbove(player.dimension, cand, evoBear ? 4 : 3)) { e.teleport(cand, { dimension: player.dimension }); break; }
           }
           return;
         }
