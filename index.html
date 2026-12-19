@@ -282,27 +282,29 @@
             <span class="game">Minecraft Bedrock</span>
             <h3>Chastiefol NJ</h3>
           </div>
-          <span class="ver">v1.4.0</span>
+          <span class="ver" id="chastiefol-ver">v1.7.0</span>
         </div>
         <div class="card-body">
-          <p class="desc">A Lança Espiritual do King, versão NJ — as 9 formas completas, do jeito que o Jean pediu.</p>
-          <ul class="feats">
+          <p class="desc">A Lança Espiritual do King, versão NJ — as 9 formas completas, agora com o <b>Parar o Tempo</b> no domínio.</p>
+          <ul class="feats" id="chastiefol-feats">
             <li>9 formas + <b>True Spirit Spear</b> (formas evoluídas)</li>
-            <li>Urso guardião <b>livre</b>: não fica na tua visão, te protege por conta própria</li>
-            <li><b>Domínio do Jardim de Pólen</b> nos 2 modos — 25 blocos (normal) e <b>100 blocos</b> (evoluído): voo dentro do domo, chão indestrutível e tu muito mais forte lá dentro</li>
-            <li>Novo item <b>Poderes do Domínio</b>: o Terremoto ergue o <b>Trono do Rei</b> no centro do domo</li>
+            <li class="dyn">Item <b>Poderes do Domínio</b>: o poder agora é <b>Parar o Tempo</b> — congela todo mundo dentro do domo, mobs e outros jogadores, e só tu te mexe. O dano que tu der durante a pausa fica guardado e é aplicado <b>todo de uma vez</b> quando o tempo volta. O Terremoto foi removido</li>
+            <li class="dyn"><b>Flor do Tempo</b>: quando o tempo para, nasce no meio do domo uma flor grandona com um relógio de ponteiro girando nela</li>
+            <li class="dyn">Urso guardião agora é <b>pet livre de verdade</b>: mantém distância sozinho, passeia por aí de boas e só vem quando há inimigo por perto ou tu é atacado — sem ficar grudado em ti</li>
+            <li class="dyn">Terremoto removido</li>
+            <li><b>Domínio do Jardim de Pólen</b> nos 2 modos — 25 blocos (normal) e <b>50 blocos</b> (evoluído): voo dentro do domo, chão indestrutível e tu muito mais forte lá dentro</li>
             <li>Girassol com recarga de só <b>5 segundos</b></li>
           </ul>
           <div class="card-actions">
-            <a class="btn dl" href="https://muse.ai/files/1438801625974399/1877406286779615/5354s4hnxzaiy4sxidoceb55/Chastiefol-NJ-v1.4.0.mcaddon" download="Chastiefol-NJ-v1.4.0.mcaddon">
+            <a class="btn dl" id="chastiefol-dl" href="https://muse.ai/files/1438801625974399/1188655090339098/wrxikni7fb7gcn3jrcuwrwu2/Chastiefol-NJ-v1.7.0.mcaddon" download="Chastiefol-NJ-v1.7.0.mcaddon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
               Baixar o mod (.mcaddon)
             </a>
             <a class="btn repo" href="https://github.com/jeanvicen/RIKA" target="_blank" rel="noopener">Ver o código no GitHub ↗</a>
           </div>
-          <p class="file-note">
+          <p class="file-note" id="chastiefol-file">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
-            Chastiefol-NJ-v1.4.0.mcaddon · base: Chastiefol da Embermora Studio
+            <span id="chastiefol-filename">Chastiefol-NJ-v1.7.0.mcaddon</span> · base: Chastiefol da Embermora Studio
           </p>
         </div>
       </article>
@@ -589,6 +591,44 @@
       fallback();
     }
   });
+
+  /* ---- Chastiefol NJ auto-atualizável: lê versions.json do repo ----
+     A cada abertura da página, busca a versão mais nova do Chastiefol em
+     https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json
+     e atualiza o card (versão, botão de download, nome do arquivo e as
+     novidades). Se o fetch falhar, o card continua com os dados escritos
+     no HTML (v1.7.0) — nunca fica em branco. Para lançar versão nova,
+     basta atualizar o versions.json no repo, sem tocar neste arquivo. */
+  (function () {
+    var URL = "https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json";
+    function apply(data) {
+      var c = data && data.chastiefol;
+      if (!c || !c.version || !c.download_url || !c.file_name) return;
+      var ver = document.getElementById("chastiefol-ver");
+      if (ver) ver.textContent = "v" + c.version;
+      var dl = document.getElementById("chastiefol-dl");
+      if (dl) { dl.href = c.download_url; dl.setAttribute("download", c.file_name); }
+      var fn = document.getElementById("chastiefol-filename");
+      if (fn) fn.textContent = c.file_name;
+      var feats = document.getElementById("chastiefol-feats");
+      if (feats && Array.isArray(c.highlights) && c.highlights.length) {
+        feats.querySelectorAll(".dyn").forEach(function (el) { el.remove(); });
+        var first = feats.querySelector("li");
+        var ref = first ? first.nextSibling : null;
+        c.highlights.forEach(function (h) {
+          var li = document.createElement("li");
+          li.className = "dyn";
+          li.textContent = h;
+          feats.insertBefore(li, ref);
+        });
+      }
+    }
+    if (!("fetch" in window)) return;
+    fetch(URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(apply)
+      .catch(function () { /* sem internet ou repo fora: fica o fallback v1.7.0 do HTML */ });
+  })();
 </script>
 </body>
 </html>
