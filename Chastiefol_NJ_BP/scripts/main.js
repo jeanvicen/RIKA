@@ -24,7 +24,6 @@ const DAGGER_COUNT = 12;   // quantidade de adagas (mude aqui)
 const DIMS = ["overworld", "nether", "the_end"];
 const LEASH = 20;          // adagas (ataque até 15 blocos)
 const LEASH_SPEAR = 20;    // lança (ataque até 15 blocos)
-const BEAR_LOST = 150;      // v1.7.0 — urso PERDIDO: só volta se estiver a mais de 150 blocos ou noutra dimensão (era a coleira de 80)
 
 // escala das versões evoluídas (Verdadeira Lança Espiritual) – igual ao BP
 // (o domo NÃO usa este valor: a escala visual dele é 3,05 normal / 6,1 evoluído,
@@ -96,6 +95,7 @@ function findMine(player, types, except) {
 }
 
 function bind(entity, player) {
+  if (!player) return;   // v1.8.0 — sem dono, sem tag: nunca quebra um spawn com TypeError
   entity.addTag("owner_" + player.id);
   entity.getComponent("minecraft:tameable")?.tame(player);
 }
@@ -368,60 +368,9 @@ function groundBelow(dim, loc) {
   return loc;
 }
 
-// v1.2.0 — altura livre acima de um ponto (para o urso não nascer dentro de teto/árvore)
-function clearAbove(dim, loc, h) {
-  for (let i = 0; i < h; i++) {
-    const b = dim.getBlock({ x: loc.x, y: loc.y + i, z: loc.z });
-    if (!b || b.isSolid) return false;
-  }
-  return true;
-}
-
-// v1.4.0 — direção (horizontal, unitária) para onde o jogador está olhando
-function viewDir2(player) {
-  const yaw = player.getRotation().y * Math.PI / 180;
-  return { x: -Math.sin(yaw), z: Math.cos(yaw) };
-}
-// o ponto (x, z) está dentro do cone de visão do jogador? (frente, ~60° para cada lado)
-function inViewCone(p, dir, x, z) {
-  const dx = x - p.x, dz = z - p.z;
-  const d = Math.hypot(dx, dz);
-  if (d < 0.001) return true;
-  return (dx * dir.x + dz * dir.z) / d > 0.5;
-}
-// v1.4.0 — ponto de surgimento do urso (a CAUSA RAIZ do "grudado na cara" que
-// sobreviveu às v1.1.0–v1.3.0): o safeBearSpot tentava a FRENTE primeiro, e como
-// TODAS as correções eram radiais (empurrar ao longo da direção urso→dono, ou
-// devolver para um anel centrado no dono), o urso ficava para sempre no cone de
-// visão — nascer na frente + ser empurrado para frente = grudado na cara, e o
-// dh ~ 0 ainda empurrava PARA A FRENTE. O urso é gigante (2,1 blocos de altura,
-// focinho a 2,4/4,1) e a câmera do celular é perto, então qualquer urso na
-// frente domina a tela. Agora os candidatos são os LADOS primeiro (perpendicular
-// à visão), depois ATRÁS, e nunca à frente — nem o anel de reserva entra no cone.
-function safeBearSpot(player) {
-  const evo = isEvolved(player);
-  const R = evo ? 7 : 6;                    // focinho a 2,4/4,1 + folga de ~2 blocos
-  const H = evo ? 4 : 3;                    // altura livre (urso tem 2,1 / 3,6 de altura)
-  const p = player.location;
-  const dir = viewDir2(player);
-  const side = { x: -dir.z, z: dir.x };
-  const cands = [
-    { x: p.x + side.x * R, y: p.y, z: p.z + side.z * R },      // lado direito
-    { x: p.x - side.x * R, y: p.y, z: p.z - side.z * R },      // lado esquerdo
-    { x: p.x - dir.x * R, y: p.y, z: p.z - dir.z * R },        // atrás
-  ];
-  for (let k = 0; k < 8; k++) {
-    const a = (k / 8) * Math.PI * 2;
-    const cx = p.x + Math.cos(a) * R, cz = p.z + Math.sin(a) * R;
-    if (inViewCone(p, dir, cx, cz)) continue;   // fora do cone de visão
-    cands.push({ x: cx, y: p.y, z: cz });
-  }
-  for (const c of cands) {
-    const g = groundBelow(player.dimension, c);
-    if (clearAbove(player.dimension, g, H)) return g;
-  }
-  return groundBelow(player.dimension, cands[0]);   // último recurso: de lado, nunca em cima do dono
-}
+// v1.8.0 — URSO RESTAURADO AO ORIGINAL: as funções NJ do urso (clearAbove,
+// viewDir2, inViewCone, safeBearSpot) foram apagadas. O urso nasce com
+// safeFront(player, 2.5), como no mod original — nada de ponto "do lado".
 
 const FORM_MSG = {
   spear: "§6Forma 1: Lança Guardiã",
@@ -456,7 +405,7 @@ function setMode(player, mode) {
       mk(SPEAR, { x: p.x, y: p.y + 2, z: p.z });
       break;
     case "guardian":
-      mk(T.bear, safeBearSpot(player));   // v1.2.0: 6 blocos (7 evoluído), nunca colado
+      mk(T.bear, safeFront(player, 2.5));
       break;
     case "fossil":
       mk(T.fossil, { x: p.x, y: p.y + 2, z: p.z });
@@ -690,7 +639,7 @@ function timeStart(player) {
   // a Flor do Tempo nasce no meio do domo
   try {
     const floc = groundBelow(player.dimension, { x: center.x, y: center.y, z: center.z });
-    const flower = summon(player.dimension, T.flower, { x: floc.x, y: floc.y, z: floc.z });
+    const flower = summon(player.dimension, T.flower, { x: floc.x, y: floc.y, z: floc.z }, player);   // v1.8.0: SEM o player, o bind() quebrava (TypeError em player.id) e a flor nascia SEM a tag de dono — a limpeza de órfãos (a cada 100 ticks) apagava ela
     st.flowerId = flower.id;
     for (let i = 0; i < 12; i++) {
       const a = Math.random() * Math.PI * 2, d = Math.random() * 2;
@@ -804,7 +753,7 @@ system.runInterval(() => {
         const flowers = dim.getEntities({ type: T.flower, tags: ["owner_" + playerId] });
         if (!flowers.length) {
           const floc = groundBelow(dim, { x: st.center.x, y: st.center.y, z: st.center.z });
-          const flower = summon(dim, T.flower, { x: floc.x, y: floc.y, z: floc.z });
+          const flower = summon(dim, T.flower, { x: floc.x, y: floc.y, z: floc.z }, player);   // v1.8.0: com o player (mesmo bug da v1.7.0)
           st.flowerId = flower.id;
         }
       } catch (err) { /* ignora */ }
@@ -972,7 +921,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
     system.run(() => {
       try {
         if (findMine(owner, [T.bear]).length) return;
-        const where = loc && dim && loc.y > -58 ? { d: dim, l: loc } : { d: owner.dimension, l: safeBearSpot(owner) };
+        const where = loc && dim && loc.y > -58 ? { d: dim, l: loc } : { d: owner.dimension, l: safeFront(owner, 2.5) };
         const bear = summon(where.d, T.bear, where.l, owner);
         if (isEvolved(owner)) bear.triggerEvent("njking:evolve");
       } catch (err) { /* ignora */ }
@@ -989,7 +938,7 @@ system.runInterval(() => {
         if (bear.location.y < -58) {
           const tag = bear.getTags().find((t) => t.startsWith("owner_"));
           const owner = tag ? world.getAllPlayers().find((pl) => "owner_" + pl.id === tag) : undefined;
-          if (owner) { const spot = farBearSpot(owner) ?? safeBearSpot(owner); if (spot) bear.teleport(spot, { dimension: owner.dimension }); }   // v1.7.0: resgate do vazio volta LONGE (25-30 blocos), nunca em cima do dono
+          if (owner) bear.teleport(owner.location, { dimension: owner.dimension });
         }
       } catch (err) { /* chunk descarregado */ }
     }
@@ -1763,127 +1712,16 @@ system.runInterval(() => {
 
 // Coleira: mantém perto do dono (também entre dimensões)
 //
-// v1.1.0 — correção do urso grudado (causa raiz encontrada):
-// 1) a coleira antiga teleportava o urso para 1,5 bloco do dono — ou PARA CIMA
-//    da posição exata do jogador quando o ponto era sólido. É isso que grudava
-//    o urso nele (principalmente ao trocar de mundo / quando o urso se afastava
-//    lutando e a coleira puxava de volta). Agora o urso volta num anel a 4
-//    blocos do dono e NUNCA cai em cima dele (tenta 4 ângulos; se nenhum for
-//    livre, espera o próximo ciclo em vez de cair no jogador).
-// 2) o urso também tinha minecraft:behavior.follow_owner no JSON (foi removido
-//    em moss_bear.json) — o comportamento vanilla de seguir o dono inclui
-//    teleportar o bicho para junto do dono quando ele se afasta, o que também
-//    grudava. Sem ele, o urso fica onde está (lutando / passeando) e só a
-//    coleira o traz de volta, a 4 blocos.
-// 3) guarda de distância mínima: se o urso estiver a menos de 3 blocos do dono
-//    e NÃO estiver lutando, ele é afastado para 4 blocos. Lutando, não mexe
-//    (o combate não pode ser interrompido).
-//
-// v1.2.0 — o problema persistiu NA ATIVAÇÃO, e a causa estava no spawn, não na
-// coleira: o urso nascia a 2,5 blocos à frente, mas o focinho do modelo fica a
-// 2,4 blocos da origem (4,1 evoluído) e o urso olha para o dono — o focinho já
-// nascia colado na cara do jogador, e evoluído o corpo atravessava o jogador.
-// Além disso o safeFront devolvia a posição exata do jogador quando a frente
-// estava bloqueada (dh = 0, e a guarda ignorava dh ~ 0), e o resgate do vazio
-// teleportava o urso para owner.location. Agora o urso nasce com safeBearSpot
-// (6 blocos / 7 evoluído, ponto livre, nunca em cima do dono), o resgate e o
-// respawn usam o mesmo ponto, e a guarda usa distâncias do focinho (mínimo 4/6,
-// empurrão 5/7) e corrige dh ~ 0 mesmo lutando.
-//
-// v1.3.0 — o urso AINDA parecia arrastado: a causa era a coleira de 28 blocos.
-// O dono anda mais rápido do que o urso passeia (0,32 x 0,6 ≈ 3,8 blocos/s
-// contra ~4,3 andando / ~5,6 correndo), então a cada 10 ticks a coleira
-// teleportava o urso de volta para um anel a 5 blocos DO DONO — ele era
-// recentralizado no jogador o tempo todo e parecia grudado/arrastado na frente.
-// Além disso o look_at_player (moss_bear.json) fazia o urso virar a cara para o
-// dono sempre que estava a menos de 8 blocos, reforçando a impressão de grudado.
-// Agora: coleira de 80 blocos (só volta se estiver MUITO longe), anel de retorno
-// a 10/12 blocos num ponto livre, guarda de distância só em dh < 2 e sem lutar,
-// e o look_at_player foi removido — o urso olha para os alvos que ataca.
-//
-// v1.4.0 — o urso AINDA estava "grudado no rosto, na visão": investigação
-// profunda de TODOS os caminhos que colocam o urso na frente da câmera —
-// (1) o safeBearSpot tentava a FRENTE primeiro (nascer na frente); (2) a guarda
-// empurrava RADIALMENTE, então urso na frente era empurrado PARA A FRENTE e o
-// dh ~ 0 empurrava para frente também; (3) o anel de retorno da coleira era
-// centrado no dono sem checar a visão; (4) o urso é gigante e a câmera do
-// celular é perto, então qualquer urso na frente domina a tela — e atrás, a
-// menos de 6 blocos, ele tampa a câmera de terceira pessoa. Verificado na
-// documentação: o tame (bind) NÃO faz o urso seguir o dono sozinho — seguir é
-// o behavior follow_owner, que o urso não tem (foi removido na v1.1.0).
-// Correção: o urso NUNCA fica no cone de visão quando não está lutando —
-// nasce de lado/atrás (safeBearSpot), a guarda de visão o manda PARA O LADO,
-// Lutando, não mexe nele.
-//
-// v1.5.0 — o urso AINDA parecia grudado/arrastado: a causa era a guarda de
-// visão da v1.4.0. Ela teleportava o urso toda vez que ele estava no cone de
-// visão até 10 blocos — e o jogador olha para o pet o tempo todo — então o
-// urso era puxado para o lado a cada 10 ticks e nunca conseguia ANDAR de
-// verdade: ele tentava passear (random_stroll) e era teleportado de volta,
-// parecendo preso ao jogador. Agora a guarda só age muito perto (< 3,5 blocos)
-// ou na zona da câmera, no máximo 1 vez a cada 10 s por urso, e o passeio
-// ficou mais rápido (random_stroll 0.6 -> 1.0 no moss_bear.json) para ele
-// vagar de verdade. Um urso a 6-10 blocos na frente é um pet normal.
-// v1.6.0 — o urso AINDA estava "grudado de lado" (vídeo do Jean): a guarda
-// da v1.5.0 teleportava o urso para o LADO do jogador (ponto perpendicular
-// ao olhar, 9-10 blocos) sempre que ele chegava perto ou ficava atrás — e
-// como o "lado" é calculado a partir da câmera, o urso era recolocado no
-// lado dele toda vez que ele virava a cabeça: aparecia colado de frente para
-// a câmera e sumia para longe, em loop. A guarda de teleporte NÃO EXISTE
-// mais: o urso fica onde está e só é movido se estiver muito longe (> 80,
-// coleira), noutra dimensão, no vazio, morto (respawn) ou sufocando. Perto
-// demais, ele ANDA para longe com um impulso suave (applyImpulse), sem
-// teleporte. O ponto "do lado" (bearSideSpot) foi apagado junto.
-//
-// v1.7.0 — o urso AINDA estava "preso em mim" (o Jean testou a v1.6.0 e disse
-// que NADA mudou). Comparação DIRETA com o ORIGINAL, linha por linha:
-//   ORIGINAL: o urso TEM minecraft:behavior.follow_owner (prioridade 5,
-//   velocidade 1.2, começa a 9 blocos, para a 3) + tameable + tame() no
-//   bind() + coleira de 28 blocos (anel a 5) + nasce a 2,5 blocos à frente.
-//   Ou seja: NO ORIGINAL o urso é, POR DESENHO, um pet seguidor que fica
-//   grudado a 3-9 blocos do dono — o "grudado" É o comportamento original.
-//   NJ v1.1 tirou o follow_owner e a coleira foi para 80, mas o urso é um
-//   GIGANTE (modelo com ~2,8 blocos de comprimento, focinho a 1,8 blocos
-//   à frente / 3,0 evoluído, 2,1 blocos de altura / 3,6 evoluído, caixa de
-//   colisão 1,9x2,1 / 3,2x3,6) e o random_stroll só passeia ~10 blocos ao
-//   redor de onde ele está. Todas as medidas de distância eram da ORIGEM da
-//   entidade — um urso "a 6 blocos" está VISUALMENTE a 2-4 blocos, e na
-//   câmera de terceira pessoa do celular ele enche a tela. No campinho onde
-//   o Jean testa, o urso nunca sai de perto dele. Nenhum teleporte restava
-//   na v1.6.0 — o "grudado" era tamanho + passeio curto, não teleporte.
-//   CORREÇÃO ESTRUTURAL (mecanismo vanilla, sem teleporte): o urso agora
-//   tem minecraft:behavior.avoid_mob_type no moss_bear.json (prioridade 6,
-//   igual ao da jaguatirica) — quando NÃO está lutando, ele mesmo ANDA para
-//   longe de qualquer jogador a menos de 12 blocos; lutando, o melee_attack
-//   (prioridade 4) vence e ele ataca. E a coleira de script ACABOU para o
-//   urso: sem anel de retorno, sem empurrão, sem nudge. Ele só é movido se
-//   estiver PERDIDO (> 150 blocos ou noutra dimensão — volta a 25-30 blocos,
-//   num ponto livre, nunca perto) ou sufocando (sobe até o ponto livre).
-//   Resgate do vazio e respawn na morte continuam (longe do dono).
-const bearRescueCool = new Map();   // v1.7.0 — id do urso -> tick liberado para o resgate (sufoco / perdido) de novo
-
-// v1.7.0 — ponto LONGE do dono para o resgate do urso perdido / do vazio:
-// 25-30 blocos, fora do cone de visão, com altura livre. Nunca perto.
-function farBearSpot(player) {
-  const evo = isEvolved(player);
-  const R = 25 + Math.floor(Math.random() * 6);   // 25-30 blocos
-  const H = evo ? 4 : 3;
-  const p = player.location;
-  const dir = viewDir2(player);
-  for (let k = 0; k < 12; k++) {
-    const a = (k / 12) * Math.PI * 2 + Math.random() * 0.5;
-    const cx = p.x + Math.cos(a) * R, cz = p.z + Math.sin(a) * R;
-    if (inViewCone(p, dir, cx, cz)) continue;   // fora do cone de visão
-    const g = groundBelow(player.dimension, { x: cx, y: p.y, z: cz });
-    if (clearAbove(player.dimension, g, H)) return g;
-  }
-  const g = groundBelow(player.dimension, { x: p.x + R, y: p.y, z: p.z });
-  return clearAbove(player.dimension, g, H) ? g : null;
-}
+// v1.8.0 — URSO RESTAURADO 100% AO ORIGINAL (o Jean pediu): depois de 7
+// versões tentando "consertar" o urso grudado, ele volta exatamente como no
+// mod original do amigo dele — follow_owner + tameable + coleira de 28 blocos
+// com anel a 1,5 bloco + nasce a 2,5 blocos à frente (safeFront). O "grudado"
+// É o comportamento original por desenho. Todas as invenções NJ do urso
+// (safeBearSpot, guarda de visão, avoid_mob_type, BEAR_LOST 150, farBearSpot,
+// nudge/applyImpulse, resgate de sufoco) foram removidas. A única diferença
+// para o original: a Flor do Tempo (T.flower, que não existia no original)
+// também fica plantada — a coleira não puxa ela para perto do dono.
 system.runInterval(() => {
-  if (bearRescueCool.size > 20) {
-    for (const [id, t] of bearRescueCool) if (t < system.currentTick) bearRescueCool.delete(id);
-  }
   for (const player of world.getAllPlayers()) {
     const pl = player.location;
     const mine = findMine(player, TYPES);
@@ -1893,51 +1731,10 @@ system.runInterval(() => {
       const el = e.location;
       const sameDim = e.dimension.id === player.dimension.id;
       const dist = Math.hypot(el.x - pl.x, el.y - pl.y, el.z - pl.z);
-      // Urso LIVRE — pet NPC de verdade (v1.7.0): SEM coleira, SEM empurrão,
-      // SEM anel de retorno. A distância dele do dono agora é o behavior
-      // vanilla avoid_mob_type no moss_bear.json (ele mesmo anda para longe
-      // de qualquer jogador a menos de 12 blocos quando não está lutando).
-      // O script só mexe no urso em 2 casos: (a) sufocando dentro de um
-      // bloco — sobe até o primeiro ponto livre; (b) PERDIDO (mais de 150
-      // blocos ou noutra dimensão) — volta LONGE, a 25-30 blocos, num ponto
-      // livre fora do cone de visão, nunca perto do dono. Perto do dono ele
-      // fica por conta própria: passeia (random_stroll), luta sozinho
-      // (melee + nearest_attackable_target) e defende o dono (owner_hurt_*).
-      if (e.typeId === T.bear) {
-        try {
-          const now = system.currentTick;
-          // (a) sufocando? peito/cabeça dentro de bloco sólido — sobe até o ponto livre
-          // (o bloco dos pés NÃO conta: é o chão onde ele está pisando)
-          const chestBlock = e.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y) + 1, z: Math.floor(el.z) });
-          const headBlock = e.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y) + 2, z: Math.floor(el.z) });
-          if ((chestBlock && chestBlock.isSolid) || (headBlock && headBlock.isSolid)) {
-            if (now >= (bearRescueCool.get(e.id) ?? 0)) {
-              bearRescueCool.set(e.id, now + 100);   // 5 s sem resgatar de novo
-              let rescued = false;
-              for (let up = 1; up <= 8 && !rescued; up++) {
-                const upLoc = { x: Math.floor(el.x) + 0.5, y: Math.floor(el.y) + up, z: Math.floor(el.z) + 0.5 };
-                if (clearAbove(e.dimension, upLoc, 3)) { e.teleport(upLoc, { dimension: e.dimension }); rescued = true; }
-              }
-              if (!rescued) { const spot = farBearSpot(player); if (spot) e.teleport(spot, { dimension: player.dimension }); }
-            }
-            return;
-          }
-          // (b) perdido? muito longe ou noutra dimensão — volta LONGE (25-30 blocos)
-          if (!sameDim || dist > BEAR_LOST) {
-            if (now >= (bearRescueCool.get(e.id) ?? 0)) {
-              bearRescueCool.set(e.id, now + 200);   // 10 s sem resgatar de novo
-              const spot = farBearSpot(player);
-              if (spot) e.teleport(spot, { dimension: player.dimension });
-            }
-          }
-        } catch (err) { /* ignora */ }
-        return;   // urso por perto: NÃO mexe — ele passeia e luta por conta própria
-      }
-
-      const leash = e.typeId === SPEAR ? LEASH_SPEAR : LEASH;
+      const leash = e.typeId === SPEAR ? LEASH_SPEAR : (e.typeId === T.bear ? 28 : LEASH);
       if (sameDim && dist <= leash) return;
       const a = (i / Math.max(mine.length, 1)) * Math.PI * 2;
-      const ground = e.typeId === T.sunflower;
+      const ground = e.typeId === T.bear || e.typeId === T.sunflower;
       try {
         let target = { x: pl.x + Math.cos(a) * 1.5, y: pl.y + (ground ? 0 : 1.8), z: pl.z + Math.sin(a) * 1.5 };
         // se o ponto estiver dentro de um bloco sólido, usa a posição do jogador

@@ -1,15 +1,20 @@
-# Chastiefol NJ v1.7.0 — Lança Espiritual do King (versão do 0neajx)
+# Chastiefol NJ v1.8.0 — Lança Espiritual do King (versão do 0neajx)
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
 criador para criar uma versão por cima e devolver para ele atualizar.
 
 - Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
-- Arquivo final: `Chastiefol-NJ-v1.7.0.mcaddon` (905 KB, 88 arquivos)
+- Arquivo final: `Chastiefol-NJ-v1.8.0.mcaddon`
 - Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
 - API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
 - Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
   instalados juntos sem conflito)
+
+## Novidades da v1.8.0 (urso 100% ORIGINAL + Flor do Tempo consertada, 2026-12-19)
+
+1. **Urso de Musgo — RESTAURADO 100% AO ORIGINAL (o Jean pediu).** Depois de 7 versões tentando "consertar" o urso grudado, ele volta exatamente como no mod original do amigo dele: `moss_bear.json` original (com `follow_owner` — prioridade 5, velocidade 1,2, começa a 9 blocos, para a 3 — + `look_at_player` + `random_stroll` 0,6 + `tameable`) e todo o código do urso no `main.js` original (nasce a 2,5 blocos à frente com `safeFront`, coleira de 28 blocos com anel de retorno a 1,5 bloco, resgate do vazio para a posição do dono, respawn na morte no mesmo lugar). Todas as invenções NJ do urso foram removidas: `safeBearSpot`, guarda de visão, `avoid_mob_type`, `BEAR_LOST = 150`, `farBearSpot`, nudge/`applyImpulse`, resgate de sufoco. Nenhum outro sistema foi tocado (domo, domínio, Parar o Tempo e as outras formas intactos). **Limite honesto:** o "grudado" É o comportamento original por desenho — o urso é um pet seguidor que fica a 3-9 blocos do dono. Se ele continuar parecendo grudado, é assim que o mod original funciona.
+2. **🌻 FLOR DO TEMPO CONSERTADA (causa raiz real).** O Jean disse que a flor gigante não aparecia ao ligar o Parar o Tempo. A causa: o spawn da flor chamava `summon(dim, T.flower, loc)` **SEM o 4º argumento (o jogador)** — aí o `bind()` quebrava com `TypeError` em `player.id` (o erro era engolido em silêncio pelo `try/catch`), a flor nascia **SEM a tag de dono** e a limpeza de órfãos (que apaga toda entidade de forma sem tag de dono, a cada 100 ticks) **apagava ela em até 5 segundos**. Pior: a checagem de 2 em 2 ticks procurava flores COM a tag, não achava nenhuma e spawnava outra — que também era apagada. Correção: os dois spawns agora passam o jogador (`summon(..., player)`), então a flor nasce com a tag `owner_<id>`, a limpeza deixa ela em paz, `st.flowerId` é registrado e ela some direito quando o tempo volta. De quebra, o `bind()` agora não quebra mais se alguém chamar `summon` sem dono. **Como testar:** ativa o Jardim de Pólen, usa o item Poderes do Domínio → ⏱ Parar o Tempo — a Flor do Tempo (girassol gigante com relógio de ponteiro girando) tem que estar no meio do domo, e ficar lá os 30 segundos inteiros até o tempo voltar.
 
 ## Novidades da v1.7.0 (urso pet livre NPC + Parar o Tempo com Flor do Relógio, 2026-12-18)
 
@@ -134,3 +139,41 @@ Ative as opções de jogabilidade experimental nas configurações do mundo
   separado no pacote — igual ao original).
 - O upgrade de API 1.16 → 2.10 não mudou nenhuma chamada, mas só o jogo rodando
   confirma 100% que nada regrediu.
+
+## Site NJ Mods — atualização automática (desde v1.7.0)
+
+O card do Chastiefol NJ no site NJ Mods (artefato `nj-mods` + cópia do GitHub Pages
+em `index.html` na raiz do repo RIKA) se atualiza sozinho: toda vez que a página
+abre, o JavaScript busca `https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json`
+(com anti-cache `?v=Date.now()` e `cache: "no-store"`) e atualiza no card a versão,
+o botão de download (link + nome do arquivo) e as novidades. Se o fetch falhar
+(sem internet, repo fora), o card continua mostrando os dados escritos no HTML
+(v1.7.0) como fallback silencioso — nunca fica em branco.
+
+**Para lançar uma versão nova, basta atualizar o `versions.json` na raiz do repo
+RIKA** (arquivo local: `~/workspace/versions.json`, para dar push junto com a
+versão) — versão + `download_url` + `file_name` + `highlights` (até 4 itens):
+
+```json
+{
+  "chastiefol": {
+    "version": "1.7.0",
+    "download_url": "https://muse.ai/files/.../Chastiefol-NJ-v1.7.0.mcaddon",
+    "file_name": "Chastiefol-NJ-v1.7.0.mcaddon",
+    "highlights": ["...", "...", "...", "..."]
+  }
+}
+```
+
+Não precisa editar o artefato nem re-compartilhar o link público: o site passa a
+mostrar a versão nova na próxima abertura da página. Regras:
+
+- O `download_url` atual é o link muse.ai da v1.7.0 (expira 2026-12-21 7:11 AM -03).
+  O passo que falta para ficar 100% automático é trocar esse link pelo link
+  **permanente do GitHub Release** (ex.: `https://github.com/jeanvicen/RIKA/releases/download/chastiefol-vX.Y.Z/Chastiefol-NJ-vX.Y.Z.mcaddon`)
+  — aí o link nunca mais expira e o fluxo fica só: subir a versão + atualizar o
+  `versions.json`.
+- Não coloque uma chave `news`/`novidades`/`features` junto com `highlights` no
+  JSON: por precedência no código do site, ela venceria e os `highlights` seriam
+  ignorados. Use só `highlights`.
+- Os cards do Hacknd e do NJ GP não são dinâmicos (ainda têm versão escrita no HTML).
