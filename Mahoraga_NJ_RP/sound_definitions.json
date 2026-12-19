@@ -31,8 +31,10 @@
         "sounds/world_slash.ogg"
       ]
     },
-    "njmaho.mahoraga_summon": [
-      "sounds/mahoragasummon.ogg"
-    ]
+    "njmaho.mahoraga_summon": {
+      "sounds": [
+        "sounds/mahoragasummon.ogg"
+      ]
+    }
   }
 }

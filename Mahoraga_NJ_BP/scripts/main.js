@@ -1,4 +1,4 @@
-// Mahoraga NJ v1.0.0 — Bedrock conversion of Mahoraga Modulo (JJK) v0.4.3 (NeoForge 1.20.1, by L).
+// Mahoraga NJ v1.0.1 — Bedrock conversion of Mahoraga Modulo (JJK) v0.4.3 (NeoForge 1.20.1, by L).
 // Faithful rebuild: Eight-Handled Wheel, solo ritual, taming, transformation,
 // adaptation wheel, Sword of Extermination, World Slash, Black Flash, 33 skins,
 // Binding Vows, Shadow Gates, Divine Dogs + Toad, ally summon.
@@ -9,7 +9,7 @@ import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 
 // ---------------------------------------------------------------- constants
 const NS = "njmaho";
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 const SKINS = [
   ["red","Crimson",0,10],["green","Verdant",0,10],["stone","Stone",0,10],

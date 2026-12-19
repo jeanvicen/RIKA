@@ -11,7 +11,10 @@
       },
       "render_controllers": [
         "controller.render.njmaho.wheel"
-      ]
+      ],
+      "geometry": {
+        "default": "geometry.njmaho_wheel"
+      }
     }
   }
 }

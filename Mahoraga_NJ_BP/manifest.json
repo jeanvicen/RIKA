@@ -1,1 +1,64 @@
-{"dependencies":[{"uuid":"367c8dfa-6434-4941-951e-17c6be42b892","version":[1,0,0]},{"module_name":"@minecraft/server","version":"2.10.0"},{"module_name":"@minecraft/server-ui","version":"2.2.0"}],"format_version":2,"header":{"description":"Mahoraga NJ v1.0.0 — conversão Bedrock do Mahoraga Modulo (JJK) v0.4.3 de L: encontre a Roda de Oito Cabos, invoque o General Divino sozinho, dome-o e torne-se ele.","min_engine_version":[1,26,51],"name":"Mahoraga NJ (BP)","uuid":"ea045fd4-ae88-475e-88ab-afbe794fa7ca","version":[1,0,0]},"metadata":{"authors":["0neajx","L (Mahoraga Modulo, original Java)"]},"modules":[{"type":"data","uuid":"88fd6adf-0c80-421d-8b99-2c6689be4614","version":[1,0,0]},{"entry":"scripts/main.js","language":"javascript","type":"script","uuid":"cb869f33-c4bc-4fc3-9f22-8aaea6e90a20","version":[1,0,0]}]}
+{
+  "dependencies": [
+    {
+      "uuid": "367c8dfa-6434-4941-951e-17c6be42b892",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.2.0"
+    }
+  ],
+  "format_version": 2,
+  "header": {
+    "description": "Mahoraga NJ v1.0.1 — conversão Bedrock do Mahoraga Modulo (JJK) v0.4.3 de L: encontre a Roda de Oito Cabos, invoque o General Divino sozinho, dome-o e torne-se ele.",
+    "min_engine_version": [
+      1,
+      26,
+      51
+    ],
+    "name": "Mahoraga NJ (BP)",
+    "uuid": "ea045fd4-ae88-475e-88ab-afbe794fa7ca",
+    "version": [
+      1,
+      0,
+      1
+    ]
+  },
+  "metadata": {
+    "authors": [
+      "0neajx",
+      "L (Mahoraga Modulo, original Java)"
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "88fd6adf-0c80-421d-8b99-2c6689be4614",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "cb869f33-c4bc-4fc3-9f22-8aaea6e90a20",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

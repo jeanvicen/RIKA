@@ -18,7 +18,7 @@
       "minecraft:hand_equipped": true,
       "minecraft:creative_category": {
         "parent": "item",
-        "group": "itemGroup.mahoraga"
+        "group": "itemGroup.name.items"
       },
       "minecraft:use_duration": 0.2,
       "minecraft:spawn_egg": {

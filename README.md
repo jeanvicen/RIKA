@@ -75,3 +75,16 @@ Análise completa do original: [`ANALYSIS.md`](ANALYSIS.md)
 - `ANALYSIS.md` — análise total do original (features, números, controles, limites).
 - `Mahoraga-NJ-v1.0.0.mcaddon` — o add-on pronto para importar no Minecraft Bedrock.
 - `converted/` — assets convertidos do .jar (geos, animações, texturas, sons, ícones).
+
+## v1.0.1 — Correção: tudo invisível no celular (2026-12-19)
+
+O Jean testou a v1.0.0 e nada aparecia: ovos, itens e entidades invisíveis, e a música com efeito ruim. Causas raiz (todas referências, nenhum arquivo faltando):
+
+1. **Itens fora do inventário criativo** — todos os 13 itens usavam o grupo criativo `itemGroup.mahoraga`, que NÃO existe no Bedrock (o original Java tinha esse grupo no lang; no Bedrock os grupos são fixos do jogo). Item com grupo inexistente não aparece no criativo. Corrigido para `itemGroup.name.items` em todos os itens (e no gerador `gen_bp.py`).
+2. **Mahoraga invisível** — o render controller `array.skins` referenciava `Texture.njmaho_plain` / `Texture.njmaho_skin_*`, que NÃO existem nas texturas da entidade (as chaves são `default`, `skin_red`, ...). Textura sem referência = entidade invisível. Corrigido para as chaves reais, na mesma ordem dos índices de variante (e no gerador `gen_rp.py`).
+3. **Portão de Sombra invisível** — a entidade `njmaho:shadow_gate` não tinha bloco `geometry` e o render controller usa `Geometry.default`. Adicionado `geometry.njmaho_wheel`.
+4. **Música com efeito ruim** — `sound_definitions.json` tinha `"njmaho.mahoraga_summon": ["sounds/mahoragasummon.ogg"]` (uma lista solta, não um objeto com `"sounds"`). Esse é o som de invocação/transformação, tocado em 8 lugares. Corrigido para `{"sounds": ["sounds/mahoragasummon.ogg"]}`.
+5. **Validador endurecido** — a checagem de sons aceitava lista solta (foi o que deixou o bug passar). Novas checagens: grupo criativo válido, referências `Texture.*` do render controller resolvendo nas texturas da entidade, toda entidade com geometria existente, todo som bem-formado + arquivo .ogg válido, textura do ovo de spawn no `item_texture.json`.
+
+Validação: 590 PASS / 0 FAIL (o validador novo reprova a v1.0.0 com os bugs acima).
+**IMPORTANTE no celular: apague a v1.0.0 do mundo e dos pacotes antes de instalar a v1.0.1 — um RP antigo em cache pode continuar invisível mesmo com o arquivo novo.**
