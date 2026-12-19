@@ -1,15 +1,21 @@
-# Chastiefol NJ v1.3.0 — Lança Espiritual do King (versão do 0neajx)
+# Chastiefol NJ v1.4.0 — Lança Espiritual do King (versão do 0neajx)
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
 criador para criar uma versão por cima e devolver para ele atualizar.
 
 - Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
-- Arquivo final: `Chastiefol-NJ-v1.3.0.mcaddon` (884 KB, 82 arquivos)
+- Arquivo final: `Chastiefol-NJ-v1.4.0.mcaddon` (899 KB, 85 arquivos)
 - Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
 - API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
 - Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
   instalados juntos sem conflito)
+
+## Novidades da v1.4.0 (correções do teste do Jean + Domínio nos 2 modos + Terremoto/Trono, 2026-12-18)
+
+1. **Urso de Musgo — NUNCA mais no cone de visão (causa raiz final).** A investigação profunda de TODOS os caminhos que colocavam o urso na frente da câmera achou o culpado: o `safeBearSpot` tentava a FRENTE primeiro, e como TODAS as correções eram radiais (empurrar ao longo da direção urso→dono, devolver para um anel centrado no dono), o urso ficava para sempre no cone de visão — nascer na frente + ser empurrado para frente = grudado na cara, e o `dh ~ 0` ainda empurrava PARA A FRENTE. O urso é gigante e a câmera do celular é perto, então qualquer urso na frente domina a tela — e atrás, a menos de 6 blocos, ele tampa a câmera de terceira pessoa. Verificado na documentação: o tame NÃO faz o urso seguir o dono sozinho — seguir é o behavior `follow_owner`, que o urso não tem. Correção: o urso nasce de LADO/ATRÁS (nunca à frente), a guarda de visão o manda PARA O LADO quando ele entra no cone de visão (até 10 blocos) ou na zona da câmera, e o anel de retorno da coleira pula os candidatos à frente. Lutando, não mexe nele de jeito nenhum — o combate é o trabalho dele.
+2. **Domínio do Jardim — agora nos DOIS modos (normal 25 e evoluído 100 blocos).** Voo livre com pulo duplo dentro do domo evoluído também; buffs mais fortes — **Força V + Velocidade III** (era Força III + Velocidade II) para quem está dentro, e os inimigos lá dentro ficam com **Lentidão III + Fraqueza III** (era II); flores e plantações crescem bem mais rápido (32 tentativas evoluído / 20 normal, crescimento de +2 a +5 por vez); o chão dentro do domo é **indestrutível para quem está fora** (quebra e colocação de blocos canceladas, explosões não destroem blocos lá dentro) e o Jean **não toma dano de quem está fora** (a vida volta na hora — o número pode piscar e o empurrão ainda acontece); e **nenhum mob surge lá dentro** — monstros que aparecem dentro do raio são empurrados para fora, mesmo que já estivessem lá quando o domo foi ativado.
+3. **NOVO — Item "Poderes do Domínio" + Terremoto / Trono do Rei.** Enquanto o domo está ativo (2 modos), o item **Poderes do Domínio** aparece no inventário. Usar abre o menu de poderes — por enquanto só o **Terremoto**: 16 blocos do chão ao redor do centro do domo sobem 8 blocos e flutuam, depois voltam ao chão, e um **Trono do Rei** (base dourada 3×3, assento de quartzo, encosto dourado e lanternas do mar) se ergue flutuando a 10 blocos do chão no centro do domo — o Jean senta nele automaticamente (assento montável). Usar o item de novo mostra **Desligar o Trono**: o trono some e o Jean desce com queda suave. Se trocar de forma, morrer ou sair, tudo é restaurado. Limites honestos: o terremoto move blocos REAIS por script guardando a permutação original de cada um (restaura ao fim; blocos de bedrock não são movidos, e se o Jean quebrar um bloco flutuante no meio ele não volta); o trono só coloca blocos onde o atual é ar (não destrói construção); o assento é uma entidade quase invisível (escala 0,01) com o modelo do travesseiro.
 
 ## Novidades da v1.3.0 (correções do teste do Jean + Domínio, 2026-12-18)
 
@@ -54,7 +60,7 @@ Ative as opções de jogabilidade experimental nas configurações do mundo
 | 5 | **Adagas** | 12 adagas flutuantes que atacam monstros sozinhas até 15 blocos | 8 cada (20 evoluída) |
 | 6 | **Yggdra Cloth** | Veste a armadura leve do King (peitoral de verdade): velocidade, força e pulo; **pulo duplo = voo no survival** (espaço sobe, agachar desce, pulo duplo desliga) | efeitos II (IV evoluída) |
 | 7 | **Luminosity** | Esfera luminosa que flutua com você e coloca luz (nível 15) onde ela passa; te dá visão noturna | ilumina o caminho |
-| 8 | **Pollen Garden** | Domo selado de 25 blocos plantado onde você ativou (**100 blocos** com True Spirit Spear ligado): ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso | cura e defesa em área |
+| 8 | **Pollen Garden** | Domo selado de 25 blocos plantado onde você ativou (**100 blocos** com True Spirit Spear ligado): ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso — **mais rápido na v1.4.0**. **Domínio nos 2 modos:** dentro do domo tu voa (pulo duplo), fica com Força V + Velocidade III, os inimigos ficam lentos e fracos, o chão é indestrutível para quem está fora, tu não toma dano de fora e nenhum mob surge lá dentro. O item **Poderes do Domínio** abre o menu do **Terremoto / Trono do Rei** | cura, defesa e domínio em área |
 | 9 | **Travesseiro** | Modo descanso: travesseiro flutua ao seu lado e te cura (regeneração; saturação quando evoluído) | cura passiva |
 | 10 | **True Spirit Spear** | Botão no menu que liga/desliga a **Verdadeira Lança Espiritual**: todas as formas ficam evoluídas — maiores (escala 1,4×–3,4×), mais dano e efeitos mais fortes | toggle, não é uma forma separada |
 
@@ -95,9 +101,10 @@ Ative as opções de jogabilidade experimental nas configurações do mundo
 
 ## Validação
 
-- `python3 validate_nj.py`: **52 PASS / 0 FAIL** (JSONs válidos, manifests, UUIDs,
+- `python3 validate_nj.py`: **142 PASS / 0 FAIL** (JSONs válidos, manifests, UUIDs,
   referências de geometria/textura/animação/render controller/partícula, itens,
-  propriedades e eventos usados no script, as 9 formas + toggle, estrutura do .mcaddon).
+  propriedades e eventos usados no script, as 9 formas + toggle, o item Poderes
+  do Domínio, o assento do trono, as correções do urso e do domínio, estrutura do .mcaddon).
 - `node --check` no `main.js`: OK.
 - `build_nj.py` refaz a versão NJ do zero a partir do original em `~/workspace/chastiefol/`.
 

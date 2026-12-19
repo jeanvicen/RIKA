@@ -10,6 +10,9 @@
     },
     "njking_yggdra_cloth_true": {
       "textures": "textures/items/yggdra_cloth_true"
+    },
+    "njking_dominio": {
+      "textures": "textures/items/nether_star"
     }
   }
 }
