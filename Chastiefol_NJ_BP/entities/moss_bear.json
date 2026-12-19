@@ -150,7 +150,7 @@
       },
       "minecraft:behavior.random_stroll": {
         "priority": 8,
-        "speed_multiplier": 0.6
+        "speed_multiplier": 1.0
       },
       "minecraft:environment_sensor": {
         "triggers": [

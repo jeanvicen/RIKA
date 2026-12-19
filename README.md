@@ -1,15 +1,21 @@
-# Chastiefol NJ v1.4.0 — Lança Espiritual do King (versão do 0neajx)
+# Chastiefol NJ v1.5.0 — Lança Espiritual do King (versão do 0neajx)
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
 criador para criar uma versão por cima e devolver para ele atualizar.
 
 - Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
-- Arquivo final: `Chastiefol-NJ-v1.4.0.mcaddon` (899 KB, 85 arquivos)
+- Arquivo final: `Chastiefol-NJ-v1.5.0.mcaddon` (920 KB, 87 arquivos)
 - Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
 - API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
 - Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
   instalados juntos sem conflito)
+
+## Novidades da v1.5.0 (correções do teste do Jean + Trono celestial, 2026-12-18)
+
+1. **Domo evoluído 100 → 50 blocos.** O Jean achou 50 já bem grande (e renderiza/dá para ver). Mudou a constante `DOME_RADIUS_EVO` (100 → 50) e tudo que depende dela: escala visual da cúpula recalculada (modelo de ~8,2 blocos de raio → escala **6,1×**, visual de ~50 blocos; era 12,2× / 100), anel de partículas, marcadores de borda, selo, domínio e voo. O domo normal continua 25 blocos (escala 3,05×).
+2. **NOVO — Trono do Rei CELESTIAL (o terremoto foi removido).** O poder do item **Poderes do Domínio** agora se chama só **Trono do Rei** — sem os 16 blocos subindo e flutuando. O trono é uma entidade com modelo 3D próprio (`geometry.njking_trono_celestial`, 18 cubos, ~3,4 blocos de altura, textura 256×128): dourado e branco/cristal, com base de degraus, almofada, encosto alto com moldura, asas de cristal nas laterais e um grande cristal flutuando atrás. **O trono GIRA JUNTO com a cabeça do Jean:** um loop a cada 2 ticks lê o yaw do jogador montado (`rider.getRotation().y`) e aplica na rotação da entidade do trono — quando ele vira a cabeça, o trono vira também e ele vê tudo ao redor sentado nele. Sem ninguém montado, o trono gira devagar sozinho (0,5° por tick) para mostrar o modelo. **Limite honesto: só o yaw acompanha — o pitch (olhar para cima/baixo) NÃO inclina o trono**, porque inclinar a entidade junto com o olhar deixaria o Jean sentado deitado/para trás; a entidade continua sempre na vertical. Desligar continua sumindo com o trono e descendo o Jean com queda suave. Bônus: o assento agora fica a 1,05 bloco acima da base (antes o assento era uma entidade de escala 0,01 com o modelo do travesseiro, spawnada dentro do bloco do assento — provavelmente a causa da mensagem "Desconhecido sufocou-se em uma parede" que apareceu no print do Jean).
+3. **Urso de Musgo — a causa raiz do "grudado" era a guarda de visão (v1.4.0).** Investigação de todos os caminhos: o `safeBearSpot`, o anel da coleira (80 blocos) e a guarda de distância estavam certos — o culpado era a guarda de visão da v1.4.0, que teleportava o urso **toda vez que ele estava no cone de visão até 10 blocos**, a cada 10 ticks. Como o jogador olha para o pet o tempo todo, o urso era puxado para o lado sem parar e nunca conseguia ANDAR de verdade: ele tentava passear (`random_stroll`) e era teleportado de volta, parecendo preso/arrastado ao dono. Correção: a guarda agora só age **muito perto (menos de 3,5 blocos)** ou na zona da câmera atrás (menos de 6 blocos), **no máximo 1 vez a cada 10 segundos por urso** (cooldown por urso), e em vez de empurrar radialmente ela manda o urso andar para o lado (9 blocos normal / 10 evoluído). O passeio também ficou mais rápido (`random_stroll` 0,6 → 1,0) para ele vagar de verdade. Um urso a 6–10 blocos na frente agora é um pet normal — não é teleportado. A coleira continua 80 blocos (só volta se estiver muito longe ou noutra dimensão) e lutando não mexe nele de jeito nenhum.
 
 ## Novidades da v1.4.0 (correções do teste do Jean + Domínio nos 2 modos + Terremoto/Trono, 2026-12-18)
 
@@ -60,7 +66,7 @@ Ative as opções de jogabilidade experimental nas configurações do mundo
 | 5 | **Adagas** | 12 adagas flutuantes que atacam monstros sozinhas até 15 blocos | 8 cada (20 evoluída) |
 | 6 | **Yggdra Cloth** | Veste a armadura leve do King (peitoral de verdade): velocidade, força e pulo; **pulo duplo = voo no survival** (espaço sobe, agachar desce, pulo duplo desliga) | efeitos II (IV evoluída) |
 | 7 | **Luminosity** | Esfera luminosa que flutua com você e coloca luz (nível 15) onde ela passa; te dá visão noturna | ilumina o caminho |
-| 8 | **Pollen Garden** | Domo selado de 25 blocos plantado onde você ativou (**100 blocos** com True Spirit Spear ligado): ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso — **mais rápido na v1.4.0**. **Domínio nos 2 modos:** dentro do domo tu voa (pulo duplo), fica com Força V + Velocidade III, os inimigos ficam lentos e fracos, o chão é indestrutível para quem está fora, tu não toma dano de fora e nenhum mob surge lá dentro. O item **Poderes do Domínio** abre o menu do **Terremoto / Trono do Rei** | cura, defesa e domínio em área |
+| 8 | **Pollen Garden** | Domo selado de 25 blocos plantado onde você ativou (**50 blocos** com True Spirit Spear ligado): ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso — **mais rápido na v1.4.0**. **Domínio nos 2 modos:** dentro do domo tu voa (pulo duplo), fica com Força V + Velocidade III, os inimigos ficam lentos e fracos, o chão é indestrutível para quem está fora, tu não toma dano de fora e nenhum mob surge lá dentro. O item **Poderes do Domínio** abre o menu do **Trono do Rei** (celestial, gira com a tua cabeça) | cura, defesa e domínio em área |
 | 9 | **Travesseiro** | Modo descanso: travesseiro flutua ao seu lado e te cura (regeneração; saturação quando evoluído) | cura passiva |
 | 10 | **True Spirit Spear** | Botão no menu que liga/desliga a **Verdadeira Lança Espiritual**: todas as formas ficam evoluídas — maiores (escala 1,4×–3,4×), mais dano e efeitos mais fortes | toggle, não é uma forma separada |
 

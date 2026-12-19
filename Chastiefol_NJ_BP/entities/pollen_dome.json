@@ -31,7 +31,7 @@
       },
       "njking:evolved": {
         "minecraft:scale": {
-          "value": 12.2
+          "value": 6.1
         },
         "minecraft:collision_box": {
           "width": 0.02,

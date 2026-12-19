@@ -8,11 +8,11 @@
   },
   "header": {
     "name": "Chastiefol NJ (BP)",
-    "description": "Chastiefol NJ — versão do 0neajx, baseada na Lança Espiritual Chastiefol de Embermora Studio",
+    "description": "Chastiefol NJ \u2014 vers\u00e3o do 0neajx, baseada na Lan\u00e7a Espiritual Chastiefol de Embermora Studio",
     "uuid": "f0fdaf18-e818-4818-af0b-a6181ea96baa",
     "version": [
       1,
-      4,
+      5,
       0
     ],
     "min_engine_version": [
@@ -27,7 +27,7 @@
       "uuid": "e7c94e6e-dda0-4d98-a9b9-562cd590794c",
       "version": [
         1,
-        4,
+        5,
         0
       ]
     },
@@ -37,7 +37,7 @@
       "uuid": "db18abed-2e62-4c89-9299-061f23a340f9",
       "version": [
         1,
-        4,
+        5,
         0
       ],
       "entry": "scripts/main.js"
