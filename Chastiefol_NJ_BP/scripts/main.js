@@ -13,7 +13,6 @@ const T = {
   orb: "njking:luminosity_orb",
   dome: "njking:pollen_dome",
   pillow: "njking:pillow",
-  seat: "njking:trono_celestial",   // v1.5.0 — o Trono do Rei é uma entidade com modelo 3D próprio
 };
 const CLOTH_ITEM = "njking:yggdra_cloth_armor";
 const CLOTH_TRUE = "njking:yggdra_cloth_armor_true";
@@ -68,7 +67,7 @@ const FORMS = [
   { key: "daggers",   n: 5, name: "Adagas",                desc: "12 adagas guardiãs" },
   { key: "cloth",     n: 6, name: "Yggdra Cloth",          desc: "Armadura leve vestida + manoplas" },
   { key: "luminosity",n: 7, name: "Luminosity",            desc: "Esfera luminosa com anel" },
-  { key: "pollen",    n: 8, name: "Pollen Garden",         desc: "Domo selado + Domínio (2 modos): voo, força e Trono do Rei" },
+  { key: "pollen",    n: 8, name: "Pollen Garden",         desc: "Domo selado + Domínio (2 modos): voo, força e Terremoto" },
   { key: "pillow",    n: 9, name: "Travesseiro",           desc: "Modo descanso" },
 ];
 const FORM_KEYS = FORMS.map((f) => f.key);
@@ -389,24 +388,6 @@ function inViewCone(p, dir, x, z) {
   if (d < 0.001) return true;
   return (dx * dir.x + dz * dir.z) / d > 0.5;
 }
-// ponto DO LADO do jogador (perpendicular à visão), a dist blocos, com chão livre;
-// se os dois lados falharem, tenta atrás. Nunca à frente, nunca em cima do dono.
-function bearSideSpot(player, dist, evo) {
-  const p = player.location;
-  const dir = viewDir2(player);
-  const side = { x: -dir.z, z: dir.x };   // perpendicular (lado direito)
-  const H = evo ? 4 : 3;
-  for (const s of [1, -1]) {
-    const c = { x: p.x + side.x * s * dist, y: p.y, z: p.z + side.z * s * dist };
-    const g = groundBelow(player.dimension, c);
-    if (clearAbove(player.dimension, g, H)) return g;
-  }
-  const back = { x: p.x - dir.x * dist, y: p.y, z: p.z - dir.z * dist };
-  const g2 = groundBelow(player.dimension, back);
-  if (clearAbove(player.dimension, g2, H)) return g2;
-  return null;
-}
-
 // v1.4.0 — ponto de surgimento do urso (a CAUSA RAIZ do "grudado na cara" que
 // sobreviveu às v1.1.0–v1.3.0): o safeBearSpot tentava a FRENTE primeiro, e como
 // TODAS as correções eram radiais (empurrar ao longo da direção urso→dono, ou
@@ -455,7 +436,7 @@ const FORM_MSG = {
 
 function setMode(player, mode) {
   if (player.getComponent("minecraft:riding")) cushion(player, 200);   // evita queda se estiver montado
-  cleanupThrone(player);   // v1.5.0 — trocar de forma desliga o Trono do Rei
+  cleanupQuake(player);   // v1.6.0 — trocar de forma para o Terremoto
   const old = findMine(player, TYPES);
   if (mode !== "cloth") { try { unequipCloth(player); } catch (err) { /* ignora */ } }
   old.forEach((e) => { if (e.typeId === T.orb) clearLight(e.id); });
@@ -510,8 +491,8 @@ function setMode(player, mode) {
         // v1.4.0 — Domínio do Jardim nos DOIS modos (normal 25 e evoluído 50):
         // dentro do domo tu voa com pulo duplo, fica muito mais forte, o chão é
         // indestrutível para quem está fora, os mobs não surgem lá dentro — e o
-        // item "Poderes do Domínio" aparece no teu inventário para o Trono do Rei.
-        player.sendMessage("§6[Domínio do Jardim] §fDentro do domo tu és o rei: voo, Força V, chão selado e mobs não surgem aqui. Usa o item §6Poderes do Domínio§f para o Trono do Rei.");
+        // item "Poderes do Domínio" aparece no teu inventário para o Terremoto.
+        player.sendMessage("§6[Domínio do Jardim] §fDentro do domo tu és o rei: voo, Força V, chão selado e mobs não surgem aqui. Usa o item §6Poderes do Domínio§f para o Terremoto.");
       }
       break;
     case "pillow":
@@ -608,30 +589,28 @@ world.afterEvents.entitySpawn.subscribe((ev) => {
   } catch (err) { console.warn(err); }
 });
 
-// ------------------------------------------------------------------ v1.5.0 — Item "Poderes do Domínio" + Trono do Rei (celestial)
+// ------------------------------------------------------------------ v1.6.0 — Item "Poderes do Domínio" + TERREMOTO (de verdade)
 // O item aparece no inventário enquanto o domo (Pollen Garden) está ativo, nos
-// 2 modos. Usar abre o menu de poderes — por enquanto só o TRONO DO REI. O
-// terremoto da v1.4.0 foi REMOVIDO (sem blocos subindo/flutuando), como o Jean
-// pediu: o poder agora se chama só "Trono do Rei".
+// 2 modos. Usar abre o menu de poderes — agora só o TERREMOTO. O Trono do Rei
+// da v1.5.0 foi REMOVIDO por completo (o Jean pediu): não há mais trono, nem
+// entidade de assento, nem modelo celestial.
 //
-// O trono é uma entidade com modelo 3D próprio (geometry.njking_trono_celestial:
-// dourado, branco e cristal, encosto alto com ponta de cristal e orbes de
-// cristal nos braços) que flutua a 10 blocos do chão no centro do domo. O Jean
-// senta nele (assento montável) e o trono GIRA JUNTO com a cabeça dele: a cada
-// tick a rotação do trono é ajustada para o yaw do jogador montado, então para
-// onde ele olha, o trono vira — dá para ver tudo ao redor sentado no trono. O
-// pitch NÃO inclina o trono (um trono inclinado pareceria errado e poderia
-// atravessar o chão); só o yaw acompanha a cabeça. Sem ninguém sentado, o trono
-// gira devagar sozinho (vitrine celestial). Desligar o trono some com ele e o
-// Jean desce com queda suave.
+// O Terremoto destrói TUDO lá dentro, de verdade: ao ativar, por ~10 segundos
+// o chão do domo racha e é destruído — blocos reais do terreno somem (com
+// partículas de explosão, som e tremor de câmera), formando fissuras que
+// irradiam do centro, e os mobs lá dentro tomam dano. A destruição é REAL e
+// PERMANENTE: os blocos destruídos não voltam (é o que o Jean pediu). Não
+// destrói bedrock, não destrói nada fora do domo, e o domo em si (entidade)
+// não é afetado. O terremoto termina sozinho depois de ~10 s, ou antes se o
+// Jean escolher "Parar o Terremoto" no menu. Trocar de forma, morrer ou sair
+// do mundo também para o tremor (a destruição já feita fica).
 //
-// Limite honesto: o assento da v1.4.0 era uma entidade quase invisível (escala
-// 0,01) colocada DENTRO do bloco de quartzo do trono de blocos (y0+1,4 dentro do
-// bloco que ocupa y0+1 até y0+2) — quase certamente foi ela que morreu com
-// "Desconhecido sufocou-se em uma parede" no print do Jean. Agora não há
-// blocos: o trono É a entidade, então não há onde sufocar. E a coleira não o
-// puxa de volta para o jogador (o trono fica no centro do domo — ver o skip
-// de T.seat no loop da coleira).
+// Limites honestos: o tremor de câmera usa o comando /camerashake via
+// runCommand — só funciona se os comandos (cheats) estiverem ativados no
+// mundo; sem cheats, o terremoto acontece igual, só sem tremer a câmera.
+// O terremoto não destrói os blocos a menos de 2,5 blocos do Jean (para ele
+// não cair num buraco no meio do próprio poder) nem a menos de 3 blocos do
+// centro do domo (onde o domo está plantado).
 function hasDomainItem(player) {
   const inv = player.getComponent("minecraft:inventory").container;
   for (let i = 0; i < inv.size; i++) if (inv.getItem(i)?.typeId === DOMAIN_ITEM) return true;
@@ -643,7 +622,7 @@ function giveDomainItem(player) {
   item.keepOnDeath = true;
   item.lockMode = ItemLockMode.inventory;   // não dá para jogar fora
   item.nameTag = "§6Poderes do Domínio";
-  item.setLore(["§7Usar: abre o menu de poderes do domo", "§7Trono do Rei: o trono celestial"]);
+  item.setLore(["§7Usar: abre o menu de poderes do domo", "§7Terremoto: o chão do domo racha e é destruído"]);
   player.getComponent("minecraft:inventory").container.addItem(item);
 }
 function removeDomainItem(player) {
@@ -651,101 +630,141 @@ function removeDomainItem(player) {
   for (let i = 0; i < inv.size; i++) if (inv.getItem(i)?.typeId === DOMAIN_ITEM) inv.setItem(i, undefined);
 }
 
-const THRONE_HEIGHT = 10;      // altura do trono acima do chão do centro do domo
-const throneState = new Map();  // id do jogador -> { dim, domeId, center, groundY, seat, seatPos, idleYaw, tick }
+const QUAKE_DURATION_TICKS = 200;   // ~10 segundos de terremoto
+const quakeState = new Map();       // id do jogador -> { dim, domeId, center, r, endTick, fissures, fissureIdx, tick }
 
-// some com o trono (o Jean desce com queda suave)
-function cleanupThroneById(playerId) {
-  const st = throneState.get(playerId);
-  if (!st) return false;
-  try { if (st.seat) st.seat.remove(); } catch (err) { /* ignora */ }
-  throneState.delete(playerId);
-  return true;
-}
-function cleanupThrone(player) {
-  if (cleanupThroneById(player.id)) { try { cushion(player, 100); } catch (err) { /* ignora */ } }
-}
-function throneOff(player) {
-  if (!throneState.has(player.id)) return;
-  cleanupThrone(player);
-  player.sendMessage("§6[Trono do Rei] §fO trono se desfez e tu desceste com queda suave.");
+// fissuras: 6 linhas irregulares irradiando do centro do domo até a borda
+function quakeFissures(center, r) {
+  const fissures = [];
+  for (let f = 0; f < 6; f++) {
+    let a = Math.random() * Math.PI * 2;
+    const pts = [];
+    for (let d = 3; d < r - 1; d++) {
+      a += (Math.random() - 0.5) * 0.6;   // zigue-zague
+      pts.push({ x: Math.floor(center.x + Math.cos(a) * d), z: Math.floor(center.z + Math.sin(a) * d) });
+    }
+    fissures.push(pts);
+  }
+  return fissures.flat();
 }
 
-function throneStart(player) {
-  if (throneState.has(player.id)) { player.sendMessage("§6[Trono do Rei] §fO trono já está erguido."); return; }
+// destrói o bloco da superfície em (x, z) — e às vezes o de baixo também.
+// Devolve true se destruiu algo. Nunca destrói bedrock, nunca fora do domo,
+// nunca perto demais do Jean (para ele não cair no buraco) nem do centro.
+function quakeDestroy(dim, x, z, center, r, player) {
+  try {
+    const dx = x + 0.5 - center.x, dz = z + 0.5 - center.z;
+    if (Math.hypot(dx, dz) > r) return false;
+    if (player) {
+      const pdx = x + 0.5 - player.location.x, pdz = z + 0.5 - player.location.z;
+      if (Math.hypot(pdx, pdz) < 2.5) return false;   // não derruba o rei no buraco
+    }
+    if (Math.hypot(dx, dz) < 3) return false;   // não destrói o chão onde o domo está plantado
+    const top = dim.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) });
+    if (!top || top.typeId === "minecraft:air" || top.typeId === "minecraft:bedrock") return false;
+    const loc = top.location;
+    dim.setBlock(loc, "minecraft:air");
+    vfx(dim, "minecraft:explosion_particle", { x: loc.x + 0.5, y: loc.y + 0.5, z: loc.z + 0.5 });
+    if (Math.random() < 0.5) {
+      const below = dim.getBlock({ x: loc.x, y: loc.y - 1, z: loc.z });
+      if (below && below.typeId !== "minecraft:air" && below.typeId !== "minecraft:bedrock") {
+        dim.setBlock({ x: loc.x, y: loc.y - 1, z: loc.z }, "minecraft:air");
+      }
+    }
+    return true;
+  } catch (err) { return false; }
+}
+
+function quakeStart(player) {
+  if (quakeState.has(player.id)) { player.sendMessage("§6[Terremoto] §fO terremoto já está rolando!"); return; }
   if (player.getDynamicProperty("njking:form") !== "pollen") {
-    player.sendMessage("§6[Domínio do Jardim] §fAtiva o Jardim de Pólen primeiro para usar o Trono do Rei.");
+    player.sendMessage("§6[Domínio do Jardim] §fAtiva o Jardim de Pólen primeiro para usar o Terremoto.");
     return;
   }
   const dome = findDome(player);
   if (!dome || !insideDome(dome, player.location)) {
-    player.sendMessage("§6[Domínio do Jardim] §fEntra dentro do domo para usar o Trono do Rei.");
+    player.sendMessage("§6[Domínio do Jardim] §fEntra dentro do domo para usar o Terremoto.");
     return;
   }
-  const dim = player.dimension;
-  const c = dome.location;
-  // o trono fica 10 blocos acima do chão REAL ao redor do centro (não do centro
-  // do domo, que pode ter sido ativado no ar enquanto o Jean voava)
-  const groundY = groundBelow(dim, { x: c.x, y: c.y + 2, z: c.z }).y - 1;
-  const seatPos = { x: Math.floor(c.x) + 0.5, y: groundY + THRONE_HEIGHT, z: Math.floor(c.z) + 0.5 };
-  const seat = dim.spawnEntity(T.seat, seatPos);
-  bind(seat, player);
-  throneState.set(player.id, { dim, domeId: dome.id, center: { x: c.x, y: c.y, z: c.z }, groundY, seat, seatPos, idleYaw: player.getRotation().y, tick: 0 });
-  snd(dim, "beacon.power", seatPos, 1.5, 1.2);
-  snd(dim, "random.levelup", seatPos, 1.0, 1.0);
-  player.sendMessage("§6👑 O Trono do Rei se ergueu! §fTu vais sentar nele agora — usa o item §6Poderes do Domínio§f para desligar quando quiser.");
-  system.runTimeout(() => {
-    try {
-      const st = throneState.get(player.id);
-      if (!st || !st.seat) return;
-      st.seat.getComponent("minecraft:rideable")?.addRider(player);
-    } catch (err) { /* ignora */ }
-  }, 10);
+  const r = domeRadius(dome);   // 25 normal, 50 com True Spirit Spear
+  const center = { x: dome.location.x, y: dome.location.y, z: dome.location.z };
+  quakeState.set(player.id, {
+    dim: player.dimension, domeId: dome.id, center, r,
+    endTick: system.currentTick + QUAKE_DURATION_TICKS,
+    fissures: quakeFissures(center, r), fissureIdx: 0, tick: 0,
+  });
+  player.sendMessage("§6⛰ TERREMOTO! §fO chão do domo está rachando e sendo destruído — tudo lá dentro vai tremer!");
+  player.onScreenDisplay.setActionBar("§6⛰ TERREMOTO §7— o domínio está tremendo");
+  snd(player.dimension, "random.explode", player.location, 1.2, 0.6);
+  try { player.runCommand("camerashake add @s 0.7 1 positional"); } catch (err) { /* sem cheats: sem tremor de câmera */ }
 }
 
-// o trono gira junto com a cabeça do Jean (1 tick por vez): montado, o yaw do
-// trono é o yaw do jogador; sem ninguém sentado, gira devagar sozinho
+function quakeStop(player, silent) {
+  if (!quakeState.has(player.id)) return;
+  quakeState.delete(player.id);
+  if (!silent) {
+    player.sendMessage("§6[Terremoto] §fO tremor parou — a destruição fica, o terreno marcado é para sempre.");
+    player.onScreenDisplay.setActionBar("§6[Terremoto] §7— o tremor passou");
+  }
+}
+function cleanupQuakeById(playerId) { quakeState.delete(playerId); }
+function cleanupQuake(player) { quakeStop(player, true); }
+
+// o terremoto em si: a cada 2 ticks destrói um pedaço das fissuras + pontos
+// aleatórios dentro do domo; a cada 10 ticks os mobs lá dentro tomam dano e a
+// câmera treme (se os comandos estiverem ativados)
 system.runInterval(() => {
-  for (const [playerId, st] of [...throneState.entries()]) {
+  for (const [playerId, st] of [...quakeState.entries()]) {
     const player = world.getAllPlayers().find((p) => p.id === playerId);
     const dome = player ? findDome(player) : undefined;
     if (!player || player.getDynamicProperty("njking:form") !== "pollen" || !dome || dome.id !== st.domeId) {
-      cleanupThroneById(playerId);   // domo sumiu / trocou de forma / jogador saiu
+      quakeState.delete(playerId);   // domo sumiu / trocou de forma / jogador saiu — a destruição fica
       continue;
     }
     st.tick++;
     try {
-      const riders = st.seat.getComponent("minecraft:rideable")?.getRiders() ?? [];
-      const rider = riders.find((r) => r.typeId === "minecraft:player");
-      let yaw;
-      if (rider) {
-        yaw = rider.getRotation().y;   // v1.5.0 — o trono vira junto com a cabeça do Jean
-      } else {
-        st.idleYaw = (st.idleYaw + 0.5) % 360;   // vitrine celestial: gira devagar sem ninguém sentado
-        yaw = st.idleYaw;
+      // fissuras: 12 pontos por ciclo
+      for (let i = 0; i < 12 && st.fissureIdx < st.fissures.length; i++, st.fissureIdx++) {
+        const pt = st.fissures[st.fissureIdx];
+        quakeDestroy(st.dim, pt.x, pt.z, st.center, st.r, player);
       }
-      st.seat.teleport(st.seatPos, { rotation: { x: 0, y: yaw } });
-      if (st.tick % 20 === 0) {
-        vfx(st.dim, "minecraft:totem_particle", { x: st.seatPos.x, y: st.seatPos.y + 1.5, z: st.seatPos.z });
+      // destruição aleatória espalhada dentro do domo: 6 pontos por ciclo
+      for (let i = 0; i < 6; i++) {
+        const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * (st.r - 1);
+        quakeDestroy(st.dim, Math.floor(st.center.x + Math.cos(a) * d), Math.floor(st.center.z + Math.sin(a) * d), st.center, st.r, player);
       }
-    } catch (err) { cleanupThroneById(playerId); }
+      // a cada 10 ticks: mobs lá dentro tomam dano + tremor de câmera + estrondo
+      if (st.tick % 5 === 0) {
+        for (const mob of st.dim.getEntities({ location: st.center, maxDistance: st.r, families: ["monster"] })) {
+          try { if (mob.isValid()) mob.applyDamage(10, { cause: "magic" }); } catch (err) { /* ignora */ }
+        }
+        try { player.runCommand("camerashake add @s 0.5 1 positional"); } catch (err) { /* sem cheats */ }
+        const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * (st.r - 1);
+        snd(st.dim, "random.explode", { x: st.center.x + Math.cos(a) * d, y: st.center.y + 1, z: st.center.z + Math.sin(a) * d }, 0.8, 0.7 + Math.random() * 0.4);
+      }
+      if (system.currentTick >= st.endTick) {
+        quakeState.delete(playerId);
+        player.sendMessage("§6[Terremoto] §fO terremoto passou. O terreno dentro do domo ficou marcado para sempre.");
+        player.onScreenDisplay.setActionBar("§6[Terremoto] §7— o tremor passou");
+      }
+    } catch (err) { quakeState.delete(playerId); }
   }
-}, 1);
+}, 2);
 
 async function showDomainMenu(player) {
-  const active = throneState.has(player.id);
+  const active = quakeState.has(player.id);
   const form = new ActionFormData()
     .title("§6Poderes do Domínio")
     .body(active
-      ? "O Trono do Rei está erguido no centro do domo. Tu és o rei aqui dentro."
+      ? "O TERREMOTO está rolando dentro do domo! O chão está rachando e sendo destruído de verdade."
       : "Dentro do domo, tu és o rei. Escolhe um poder do domínio.");
-  form.button(active ? "§lDesligar o Trono\n§8O trono some e tu desces" : "§l👑 Trono do Rei\n§8O trono celestial se ergue no centro do domo");
+  form.button(active ? "§lParar o Terremoto\n§8O tremor para, a destruição fica" : "§l⛰ Terremoto\n§8O chão do domo racha e é destruído de verdade");
   form.button("§l⚡ Mais poderes\n§8Em breve");
   const res = await form.show(player);
   if (res.canceled) return;
   if (res.selection === 0) {
-    if (active) throneOff(player);
-    else throneStart(player);
+    if (active) quakeStop(player, false);
+    else quakeStart(player);
   }
 }
 
@@ -1232,7 +1251,7 @@ system.runInterval(() => {
         const wasDom = domainOn.get(player.id) === true;
         if (dom && !wasDom) {
           domainOn.set(player.id, true);
-          player.sendMessage("§6[Domínio do Jardim] §fTu és o rei aqui dentro: voo com pulo duplo, força e regeneração — os inimigos ficam lentos e fracos. Usa o item §6Poderes do Domínio§f para o Trono do Rei.");
+          player.sendMessage("§6[Domínio do Jardim] §fTu és o rei aqui dentro: voo com pulo duplo, força e regeneração — os inimigos ficam lentos e fracos. Usa o item §6Poderes do Domínio§f para o Terremoto.");
         } else if (!dom && wasDom) {
           domainOn.set(player.id, false);
           player.sendMessage("§7[Domínio do Jardim] §fTu saiu do domo — o domínio acabou.");
@@ -1528,11 +1547,11 @@ world.afterEvents.entityDie.subscribe((ev) => {
   try {
     if (ev.deadEntity.typeId === "minecraft:player") {
       removeDomesOf(ev.deadEntity.id);
-      cleanupThroneById(ev.deadEntity.id);   // v1.5.0 — o trono some junto
+      cleanupQuakeById(ev.deadEntity.id);   // v1.6.0 — o terremoto para junto
     }
   } catch (err) { /* ignora */ }
 });
-world.afterEvents.playerLeave.subscribe((ev) => { removeDomesOf(ev.playerId); cleanupThroneById(ev.playerId); });
+world.afterEvents.playerLeave.subscribe((ev) => { removeDomesOf(ev.playerId); cleanupQuakeById(ev.playerId); });
 
 // Montaria: troca o comportamento quando alguém sobe/desce da lança
 const lastRiders = new Map();
@@ -1606,7 +1625,7 @@ function glideTo(e, target, rotY) {
 }
 
 // Formas que ficam plantadas / andam sozinhas não são reposicionadas
-const FREE_TYPES = new Set([T.bear, T.sunflower, T.dome, T.seat]);   // v1.5.0: o trono fica no centro do domo
+const FREE_TYPES = new Set([T.bear, T.sunflower, T.dome]);   // formas que não deslizam para perto do dono
 
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
@@ -1718,59 +1737,71 @@ system.runInterval(() => {
 // ou na zona da câmera, no máximo 1 vez a cada 10 s por urso, e o passeio
 // ficou mais rápido (random_stroll 0.6 -> 1.0 no moss_bear.json) para ele
 // vagar de verdade. Um urso a 6-10 blocos na frente é um pet normal.
-const bearGuardCool = new Map();   // v1.5.0 — id do urso -> tick liberado para a guarda teleportar de novo
+// v1.6.0 — o urso AINDA estava "grudado de lado" (vídeo do Jean): a guarda
+// da v1.5.0 teleportava o urso para o LADO do jogador (ponto perpendicular
+// ao olhar, 9-10 blocos) sempre que ele chegava perto ou ficava atrás — e
+// como o "lado" é calculado a partir da câmera, o urso era recolocado no
+// lado dele toda vez que ele virava a cabeça: aparecia colado de frente para
+// a câmera e sumia para longe, em loop. A guarda de teleporte NÃO EXISTE
+// mais: o urso fica onde está e só é movido se estiver muito longe (> 80,
+// coleira), noutra dimensão, no vazio, morto (respawn) ou sufocando. Perto
+// demais, ele ANDA para longe com um impulso suave (applyImpulse), sem
+// teleporte. O ponto "do lado" (bearSideSpot) foi apagado junto.
+const bearNudgeCool = new Map();   // v1.6.0 — id do urso -> tick liberado para o empurrão/resgate de novo
 system.runInterval(() => {
-  if (bearGuardCool.size > 20) {
-    for (const [id, t] of bearGuardCool) if (t < system.currentTick) bearGuardCool.delete(id);
+  if (bearNudgeCool.size > 20) {
+    for (const [id, t] of bearNudgeCool) if (t < system.currentTick) bearNudgeCool.delete(id);
   }
   for (const player of world.getAllPlayers()) {
     const pl = player.location;
     const mine = findMine(player, TYPES);
     mine.forEach((e, i) => {
       if (e.hasTag("njking_ridden")) return;   // montada: não puxa de volta
-      if (e.typeId === T.seat) return;   // v1.5.0 — o trono fica no centro do domo; a coleira não o puxa
       if ((e.typeId === T.sunflower || e.typeId === T.dome) && e.dimension.id === player.dimension.id) return;   // plantado
       const el = e.location;
       const sameDim = e.dimension.id === player.dimension.id;
       const dist = Math.hypot(el.x - pl.x, el.y - pl.y, el.z - pl.z);
       const leash = e.typeId === SPEAR ? LEASH_SPEAR : (e.typeId === T.bear ? BEAR_LEASH : LEASH);
 
-      // Urso: nunca grudado no dono — e NUNCA no cone de visão dele
-      // v1.4.0 — a guarda antiga empurrava o urso RADIALMENTE (ao longo da
-      // direção urso→dono): se o urso estava na frente, era empurrado PARA A
-      // FRENTE e ficava lá para sempre; e o dh ~ 0 empurrava para frente
-      // também. Era o "grudado na cara" que sobreviveu a todas as versões.
-      // Agora a guarda é de VISÃO: se o urso não está lutando e está no cone de
-      // visão (até 10 blocos à frente), muito perto (menos de 2 blocos) ou na
-      // zona da câmera (atrás, a menos de 6 blocos — onde a câmera do celular
-      // fica), ele vai PARA O LADO (perpendicular à visão), nunca para frente.
-      // Lutando, não mexe nele de jeito nenhum — o combate é o trabalho dele.
+      // Urso LIVRE de verdade (v1.6.0) — causa raiz final, confirmada pelo
+      // VÍDEO do Jean: a guarda da v1.5.0 ainda teleportava o urso para um
+      // ponto 9-10 blocos PERPENDICULAR à direção do olhar do jogador sempre
+      // que ele chegava a menos de 3,5 blocos ou ficava atrás do jogador.
+      // Como o ponto "do lado" é calculado a partir da câmera, o urso vivia
+      // sendo recolocado no LADO do Jean — e quando ele virava a cabeça, o
+      // "lado" girava junto: o urso aparecia colado de frente para a câmera
+      // (~14 s do vídeo), sumia para longe (~20 s) e voltava perto (~25 s).
+      // Agora NÃO HÁ MAIS reposicionamento periódico para perto do dono: o
+      // urso fica ONDE ELE ESTÁ — passeando, parado ou lutando. Ele só é
+      // movido se estiver muito longe (> 80 blocos, volta da coleira), noutra
+      // dimensão, no vazio, se morrer (respawn) ou se estiver sufocando dentro
+      // de um bloco. Se ele chegar perto demais do Jean, ele ANDA para longe
+      // sozinho: um impulso suave (applyImpulse) o empurra para longe do
+      // jogador, sem teleporte. Lutando, não mexe nele de jeito nenhum — o
+      // combate é o trabalho dele.
       if (e.typeId === T.bear && sameDim) {
         try {
           const attacking = e.getProperty("njking:attacking") === true;
-          const evoBear = e.getProperty("njking:evolved") === true;
           const dh = Math.hypot(el.x - pl.x, el.z - pl.z);
-          const dir = viewDir2(player);
-          const dot = dh > 0.001 ? ((el.x - pl.x) * dir.x + (el.z - pl.z) * dir.z) / dh : 1;
-          const behindCam = dh < 6 && dot < -0.85;      // atrás, na zona da câmera do celular
-          // v1.5.0 — a guarda antiga teleportava o urso SEMPRE que ele estava no
-          // cone de visão até 10 blocos: o jogador olha para o pet (natural) e o
-          // urso era puxado para o lado a cada 10 ticks — ele nunca conseguia
-          // ANDAR de verdade, vivia sendo teleportado de volta para o lado: era
-          // o "grudado/arrastado" que sobreviveu a todas as versões. Agora a
-          // guarda só age quando o urso está REALMENTE no caminho: muito perto
-          // (menos de 3,5 blocos) ou na zona da câmera — e no máximo 1 vez a
-          // cada 10 segundos por urso, mandando-o para LONGE para o lado (9/10
-          // blocos), para não retriggerar na hora. Um urso a 6-10 blocos na
-          // frente, na visão, é um pet normal — não é "grudado". Andar para o
-          // lado seria o ideal, mas a API estável não tem "andar até um ponto"
-          // para entidades; o teleporte raro + passeio livre é o melhor que o
-          // Bedrock 26.70 permite.
           const now = system.currentTick;
-          if (!attacking && ((dh < 3.5) || behindCam) && now >= (bearGuardCool.get(e.id) ?? 0)) {
-            bearGuardCool.set(e.id, now + 200);   // 10 s sem teleportar este urso de novo
-            const side = bearSideSpot(player, evoBear ? 10 : 9, evoBear);
-            if (side) e.teleport(side);
+          // (a) sufocando dentro de um bloco? sobe até o primeiro ponto livre
+          const headBlock = player.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y), z: Math.floor(el.z) });
+          const chestBlock = player.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y) + 1, z: Math.floor(el.z) });
+          if (((headBlock && headBlock.isSolid) || (chestBlock && chestBlock.isSolid)) && now >= (bearNudgeCool.get(e.id) ?? 0)) {
+            bearNudgeCool.set(e.id, now + 100);   // 5 s sem resgatar de novo
+            let rescued = false;
+            for (let up = 1; up <= 8 && !rescued; up++) {
+              const upLoc = { x: Math.floor(el.x) + 0.5, y: Math.floor(el.y) + up, z: Math.floor(el.z) + 0.5 };
+              if (clearAbove(player.dimension, upLoc, 3)) { e.teleport(upLoc, { dimension: player.dimension }); rescued = true; }
+            }
+            if (!rescued) { const spot = safeBearSpot(player); if (spot) e.teleport(spot, { dimension: player.dimension }); }
+          }
+          // (b) perto demais do Jean? ANDA para longe — impulso suave, sem teleporte
+          else if (!attacking && dh < 2.5 && now >= (bearNudgeCool.get(e.id) ?? 0)) {
+            bearNudgeCool.set(e.id, now + 60);   // 3 s sem empurrar de novo
+            const ux = dh > 0.05 ? (el.x - pl.x) / dh : viewDir2(player).x;
+            const uz = dh > 0.05 ? (el.z - pl.z) / dh : viewDir2(player).z;
+            try { if (typeof e.applyImpulse === "function") e.applyImpulse({ x: ux * 0.35, y: 0.12, z: uz * 0.35 }); } catch (err) { /* sem applyImpulse: o passeio leva ele embora sozinho */ }
           }
         } catch (err) { /* ignora */ }
       }

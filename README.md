@@ -1,15 +1,20 @@
-# Chastiefol NJ v1.5.0 — Lança Espiritual do King (versão do 0neajx)
+# Chastiefol NJ v1.6.0 — Lança Espiritual do King (versão do 0neajx)
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do
 criador para criar uma versão por cima e devolver para ele atualizar.
 
 - Pacotes: `Chastiefol_NJ_BP/` + `Chastiefol_NJ_RP/`
-- Arquivo final: `Chastiefol-NJ-v1.5.0.mcaddon` (920 KB, 87 arquivos)
+- Arquivo final: `Chastiefol-NJ-v1.6.0.mcaddon` (912 KB, 83 arquivos)
 - Alvo: Minecraft Bedrock celular (Play Store), versão 26.70
 - API: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0 (estável, sem Beta)
 - Namespace interno: `njking:` (o original usa `king:` — os dois podem ficar
   instalados juntos sem conflito)
+
+## Novidades da v1.6.0 (correções do teste do Jean em VÍDEO + Terremoto de verdade, 2026-12-18)
+
+1. **Urso de Musgo — LIVRE de verdade (causa raiz final, confirmada pelo vídeo).** O Jean mandou um vídeo de 29 s andando num campo plano: o urso aparece colado de frente para a câmera (~14 s), some para longe (~20 s) e volta perto (~25 s) — aparecendo e sumindo ao redor dele. A causa era a guarda da v1.5.0: ela teleportava o urso para um ponto 9-10 blocos **perpendicular à direção do olhar** do jogador sempre que ele chegava a menos de 3,5 blocos ou ficava atrás do jogador. Como o ponto "do lado" é calculado a partir da câmera, o urso vivia sendo recolocado no **lado** do Jean — e quando ele virava a cabeça, o "lado" girava junto: grudado de lado, em loop. **A guarda de teleporte NÃO EXISTE mais:** o urso fica onde está — passeando, parado ou lutando — e só é movido se estiver muito longe (> 80 blocos, volta da coleira), noutra dimensão, no vazio, se morrer (respawn no lugar da morte) ou se estiver sufocando dentro de um bloco (resgate para cima, até o primeiro ponto livre). Se ele chegar perto demais do Jean (menos de 2,5 blocos), ele **ANDA para longe sozinho** com um impulso suave (`applyImpulse`, confirmado na documentação da API 2.10), sem teleporte. Lutando, não mexe nele de jeito nenhum. O `bearSideSpot` e o `bearGuardCool` foram apagados.
+2. **NOVO — TERREMOTO de verdade (o Trono do Rei foi REMOVIDO por completo).** O Jean pediu: tira o trono, bota um terremoto que destrói tudo. O item **Poderes do Domínio** continua, mas o menu agora tem só o **⛰ Terremoto**. Ao ativar, por **~10 segundos** o chão do domo (25 blocos normal / 50 evoluído) racha e é destruído **de verdade**: 6 fissuras irregulares irradiam do centro até a borda + destruição aleatória espalhada (blocos da superfície somem com partículas de explosão, som e tremor de câmera), e os **mobs lá dentro tomam 10 de dano** a cada segundo. A destruição é **REAL e PERMANENTE** — os blocos destruídos não voltam. Não destrói bedrock, não destrói nada fora do domo, e o domo (entidade) não é afetado. Termina sozinho depois de ~10 s, ou antes com "Parar o Terremoto" no menu. Trocar de forma, morrer ou sair do mundo também para o tremor (a destruição já feita fica). **Limites honestos:** o tremor de câmera usa `/camerashake` via `runCommand` — só funciona se os comandos (cheats) estiverem ativados no mundo; sem cheats o terremoto acontece igual, só sem tremer a câmera. O terremoto não destrói os blocos a menos de 2,5 blocos do Jean (para ele não cair num buraco) nem a menos de 3 blocos do centro do domo (onde o domo está plantado). Arquivos do trono apagados (entidade, modelo 3D, textura, render controller) e todo o código do trono removido.
 
 ## Novidades da v1.5.0 (correções do teste do Jean + Trono celestial, 2026-12-18)
 
@@ -66,7 +71,7 @@ Ative as opções de jogabilidade experimental nas configurações do mundo
 | 5 | **Adagas** | 12 adagas flutuantes que atacam monstros sozinhas até 15 blocos | 8 cada (20 evoluída) |
 | 6 | **Yggdra Cloth** | Veste a armadura leve do King (peitoral de verdade): velocidade, força e pulo; **pulo duplo = voo no survival** (espaço sobe, agachar desce, pulo duplo desliga) | efeitos II (IV evoluída) |
 | 7 | **Luminosity** | Esfera luminosa que flutua com você e coloca luz (nível 15) onde ela passa; te dá visão noturna | ilumina o caminho |
-| 8 | **Pollen Garden** | Domo selado de 25 blocos plantado onde você ativou (**50 blocos** com True Spirit Spear ligado): ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso — **mais rápido na v1.4.0**. **Domínio nos 2 modos:** dentro do domo tu voa (pulo duplo), fica com Força V + Velocidade III, os inimigos ficam lentos e fracos, o chão é indestrutível para quem está fora, tu não toma dano de fora e nenhum mob surge lá dentro. O item **Poderes do Domínio** abre o menu do **Trono do Rei** (celestial, gira com a tua cabeça) | cura, defesa e domínio em área |
+| 8 | **Pollen Garden** | Domo selado de 25 blocos plantado onde você ativou (**50 blocos** com True Spirit Spear ligado): ninguém entra nem sai; cura aliados (regeneração + resistência + absorção), limpa veneno/fraqueza etc., e faz plantações/flores crescerem dentro como farinha de osso — **mais rápido na v1.4.0**. **Domínio nos 2 modos:** dentro do domo tu voa (pulo duplo), fica com Força V + Velocidade III, os inimigos ficam lentos e fracos, o chão é indestrutível para quem está fora, tu não toma dano de fora e nenhum mob surge lá dentro. O item **Poderes do Domínio** abre o menu do **⛰ Terremoto** (o chão do domo racha e é destruído de verdade) | cura, defesa e domínio em área |
 | 9 | **Travesseiro** | Modo descanso: travesseiro flutua ao seu lado e te cura (regeneração; saturação quando evoluído) | cura passiva |
 | 10 | **True Spirit Spear** | Botão no menu que liga/desliga a **Verdadeira Lança Espiritual**: todas as formas ficam evoluídas — maiores (escala 1,4×–3,4×), mais dano e efeitos mais fortes | toggle, não é uma forma separada |
 
