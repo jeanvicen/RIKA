@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njmaho:divine_dog_black",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/divine_dog_black"
+      },
+      "geometry": {
+        "default": "geometry.njmaho_divine_dog"
+      },
+      "animations": {
+        "idle": "animation.njmaho.dog_idle",
+        "howl": "animation.njmaho.dog_howl",
+        "rise": "animation.njmaho.dog_rise",
+        "sink": "animation.njmaho.dog_sink"
+      },
+      "animation_controllers": [
+        {
+          "default": "controller.animation.njmaho.divine_dog"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.njmaho.divine_dog"
+      ]
+    }
+  }
+}

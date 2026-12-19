@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njmaho:toad",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/toad",
+        "ink": "textures/entity/toad_ink"
+      },
+      "geometry": {
+        "default": "geometry.njmaho_toad"
+      },
+      "animations": {
+        "idle": "animation.njmaho.toad_idle",
+        "croak": "animation.njmaho.toad_croak",
+        "rise": "animation.njmaho.toad_rise",
+        "sink": "animation.njmaho.toad_sink"
+      },
+      "animation_controllers": [
+        {
+          "default": "controller.animation.njmaho.toad"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.njmaho.toad"
+      ]
+    }
+  }
+}

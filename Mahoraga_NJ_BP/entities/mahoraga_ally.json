@@ -1,0 +1,110 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "njmaho:mahoraga_ally",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mahoraga",
+          "monster"
+        ]
+      },
+      "minecraft:health": {
+        "value": 500,
+        "max": 500
+      },
+      "minecraft:attack": {
+        "damage": 18
+      },
+      "minecraft:movement": {
+        "value": 0.32
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 3.6
+      },
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:variant": {
+        "value": 0
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 50 : 0"
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:nameable": {
+        "always_show": false,
+        "allow_naming": true
+      },
+      "minecraft:damage_sensor": {
+        "on_damage": {
+          "filters": {
+            "test": "is_family",
+            "subject": "other",
+            "value": "player"
+          },
+          "cause": "all",
+          "deals_damage": true
+        }
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 1,
+        "speed_multiplier": 1.0,
+        "track_target": true
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "within_radius": 30.0,
+        "must_see": false,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "monster"
+            },
+            "max_dist": 30
+          }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 3
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 5,
+        "speed_multiplier": 0.6
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 10.0
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      },
+      "minecraft:behavior.follow_owner": {
+        "priority": 4,
+        "speed_multiplier": 1.1,
+        "start_distance": 9.0,
+        "stop_distance": 3.0
+      },
+      "minecraft:tameable": {
+        "probability": 1.0,
+        "tame_items": [
+          "njmaho:eight_handled_wheel"
+        ]
+      }
+    }
+  }
+}

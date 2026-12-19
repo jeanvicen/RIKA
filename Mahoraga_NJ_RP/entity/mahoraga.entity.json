@@ -1,0 +1,75 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njmaho:mahoraga",
+      "materials": {
+        "default": "entity",
+        "wheel": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/variant_ad_mix",
+        "skin_red": "textures/entity/skins/red",
+        "skin_green": "textures/entity/skins/green",
+        "skin_stone": "textures/entity/skins/stone",
+        "skin_wood": "textures/entity/skins/wood",
+        "skin_dirt": "textures/entity/skins/dirt",
+        "skin_cherry": "textures/entity/skins/cherry",
+        "skin_ice": "textures/entity/skins/ice",
+        "skin_gold": "textures/entity/skins/gold",
+        "skin_black": "textures/entity/skins/black",
+        "skin_diamond": "textures/entity/skins/diamond",
+        "skin_creeper": "textures/entity/skins/creeper",
+        "skin_skeleton": "textures/entity/skins/skeleton",
+        "skin_glass": "textures/entity/skins/glass",
+        "skin_amethyst": "textures/entity/skins/amethyst",
+        "skin_netherite": "textures/entity/skins/netherite",
+        "skin_kintsugi": "textures/entity/skins/kintsugi",
+        "skin_ruin": "textures/entity/skins/ruin",
+        "skin_villager": "textures/entity/skins/villager",
+        "skin_copper": "textures/entity/skins/copper",
+        "skin_ender": "textures/entity/skins/ender",
+        "skin_abyss": "textures/entity/skins/abyss",
+        "skin_storm": "textures/entity/skins/storm",
+        "skin_shirotsuyu": "textures/entity/skins/shirotsuyu",
+        "skin_obsidian": "textures/entity/skins/obsidian",
+        "skin_alienx": "textures/entity/skins/alienx",
+        "skin_slime": "textures/entity/skins/slime",
+        "skin_zombie": "textures/entity/skins/zombie",
+        "skin_fire": "textures/entity/skins/fire",
+        "skin_warden": "textures/entity/skins/warden",
+        "skin_majin": "textures/entity/skins/majin",
+        "skin_suit": "textures/entity/skins/suit",
+        "skin_knight": "textures/entity/skins/knight",
+        "skin_saltmoor": "textures/entity/skins/saltmoor"
+      },
+      "geometry": {
+        "default": "geometry.njmaho_mahoraga"
+      },
+      "animations": {
+        "idle": "animation.njmaho.idle_look",
+        "idle2": "animation.njmaho.idle_flex",
+        "move": "animation.njmaho.move",
+        "sprint": "animation.njmaho.sprint",
+        "punch": "animation.njmaho.punch1",
+        "slash": "animation.njmaho.slash1",
+        "hurt": "animation.njmaho.hurt",
+        "death": "animation.njmaho.death",
+        "summon": "animation.njmaho.summon",
+        "roar": "animation.njmaho.roar"
+      },
+      "animation_controllers": [
+        {
+          "default": "controller.animation.njmaho.mahoraga"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.njmaho.mahoraga"
+      ],
+      "spawn_egg": {
+        "texture": "mahoraga_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "njmaho:eight_handled_wheel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "eight_handled_wheel"
+      },
+      "minecraft:display_name": {
+        "value": "Eight-Handled Wheel"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:creative_category": {
+        "parent": "item",
+        "group": "itemGroup.mahoraga"
+      },
+      "minecraft:use_duration": 1.6
+    }
+  }
+}

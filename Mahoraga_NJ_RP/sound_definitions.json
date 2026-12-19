@@ -1,0 +1,38 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "njmaho.adapt": {
+      "sounds": [
+        "sounds/adapt.ogg"
+      ]
+    },
+    "njmaho.black_flash": {
+      "sounds": [
+        "sounds/black_flash.ogg"
+      ]
+    },
+    "njmaho.theme": {
+      "sounds": [
+        "sounds/mahoraga.ogg"
+      ]
+    },
+    "njmaho.summon": {
+      "sounds": [
+        "sounds/mahoragasummon.ogg"
+      ]
+    },
+    "njmaho.slash": {
+      "sounds": [
+        "sounds/slash.ogg"
+      ]
+    },
+    "njmaho.world_slash": {
+      "sounds": [
+        "sounds/world_slash.ogg"
+      ]
+    },
+    "njmaho.mahoraga_summon": [
+      "sounds/mahoragasummon.ogg"
+    ]
+  }
+}

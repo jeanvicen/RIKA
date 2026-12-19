@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njmaho:wheel_body",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/wheel_gold"
+      },
+      "geometry": {
+        "default": "geometry.njmaho_wheel"
+      },
+      "render_controllers": [
+        "controller.render.njmaho.wheel"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format_version": "1.14.0",
+  "individual_sounds": {
+    "njmaho.adapt": {
+      "sounds": [
+        "sounds/adapt"
+      ]
+    },
+    "njmaho.black_flash": {
+      "sounds": [
+        "sounds/black_flash"
+      ]
+    },
+    "njmaho.theme": {
+      "sounds": [
+        "sounds/mahoraga"
+      ]
+    },
+    "njmaho.summon": {
+      "sounds": [
+        "sounds/mahoragasummon"
+      ]
+    },
+    "njmaho.slash": {
+      "sounds": [
+        "sounds/slash"
+      ]
+    },
+    "njmaho.world_slash": {
+      "sounds": [
+        "sounds/world_slash"
+      ]
+    },
+    "njmaho.mahoraga_summon": {
+      "sounds": [
+        "sounds/mahoragasummon"
+      ]
+    }
+  },
+  "entity_sounds": {
+    "entities": {
+      "njmaho:mahoraga": {
+        "events": {
+          "hurt": {
+            "sound": "njmaho.slash",
+            "volume": 0.6,
+            "pitch": [
+              0.9,
+              1.1
+            ]
+          },
+          "death": {
+            "sound": "njmaho.theme",
+            "volume": 0.8,
+            "pitch": 1.0
+          }
+        }
+      }
+    }
+  }
+}

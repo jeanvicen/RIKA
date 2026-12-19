@@ -1,0 +1,17 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njmaho:shadow_gate",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/wheel_gold"
+      },
+      "render_controllers": [
+        "controller.render.njmaho.wheel"
+      ]
+    }
+  }
+}

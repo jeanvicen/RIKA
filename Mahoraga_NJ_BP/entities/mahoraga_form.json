@@ -1,0 +1,53 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "njmaho:mahoraga_form",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mahoraga",
+          "monster"
+        ]
+      },
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:movement": {
+        "value": 0.0
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 3.6
+      },
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:variant": {
+        "value": 0
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:nameable": {
+        "always_show": false,
+        "allow_naming": false
+      },
+      "minecraft:damage_sensor": {
+        "on_damage": {
+          "cause": "all",
+          "deals_damage": false
+        }
+      }
+    }
+  }
+}

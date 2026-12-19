@@ -1,0 +1,26 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "njmaho:skin_roulette",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "skin_roulette"
+      },
+      "minecraft:display_name": {
+        "value": "Skin Roulette"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:hand_equipped": true,
+      "minecraft:creative_category": {
+        "parent": "item",
+        "group": "itemGroup.mahoraga"
+      },
+      "minecraft:use_duration": 0.2
+    }
+  }
+}
