@@ -1,1 +1,46 @@
-{"chastiefol": {"download_url": "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon", "file_name": "Chastiefol-NJ-v1.8.0.mcaddon", "highlights": ["Urso voltou ao c\u00f3digo 100% original do mod", "Flor do Tempo agora aparece e fica no meio do domo durante o Parar o Tempo", "Parar o Tempo: congela todo mundo no domo, s\u00f3 voc\u00ea se mexe, dano guardado cai de uma vez na volta", "Urso guardi\u00e3o pet livre: mant\u00e9m dist\u00e2ncia sozinho, s\u00f3 vem com inimigo perto ou voc\u00ea atacado"], "version": "1.8.0"}, "mahoraga": {"version": "1.3.10 PT-BR", "download_url": "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.10-pt-br/Mahoraga-Bedrock-1.3.10-PT-BR.mcaddon", "file_name": "Mahoraga-Bedrock-1.3.10-PT-BR.mcaddon", "highlights": ["Tudo em portugu\u00eas brasileiro", "Transforma\u00e7\u00e3o no General Divino sem tempo limite \u2014 fica at\u00e9 voc\u00ea desativar", "Transformado, voc\u00ea resiste a 15% do dano"]}, "gauntlet": {"version": "3 PT-BR", "download_url": "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon", "file_name": "InfinityGauntlet-3-PT-BR.mcaddon", "highlights": ["Tudo em portugu\u00eas brasileiro", "Poderes infinitos sem tempo nem limites \u2014 Parar o Tempo infinito, liga e desliga quando quiser", "Sem queimar a m\u00e3o e poderes ~2x mais fortes"]}}
+{
+  "chastiefol": {
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon",
+    "file_name": "Chastiefol-NJ-v1.8.0.mcaddon",
+    "highlights": [
+      "Urso voltou ao código 100% original do mod",
+      "Flor do Tempo agora aparece e fica no meio do domo durante o Parar o Tempo",
+      "Parar o Tempo: congela todo mundo no domo, só você se mexe, dano guardado cai de uma vez na volta",
+      "Urso guardião pet livre: mantém distância sozinho, só vem com inimigo perto ou você atacado"
+    ],
+    "version": "1.8.0"
+  },
+  "mahoraga": {
+    "version": "1.3.10 PT-BR",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.10-pt-br/Mahoraga-Bedrock-1.3.10-PT-BR.mcaddon",
+    "file_name": "Mahoraga-Bedrock-1.3.10-PT-BR.mcaddon",
+    "highlights": [
+      "Tudo em português brasileiro",
+      "Transformação no General Divino sem tempo limite — fica até você desativar",
+      "Transformado, você resiste a 20% do dano",
+      "Vestir a Roda enche a barrinha de escudo (absorção)"
+    ]
+  },
+  "gauntlet": {
+    "version": "3 PT-BR",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon",
+    "file_name": "InfinityGauntlet-3-PT-BR.mcaddon",
+    "highlights": [
+      "Tudo em português brasileiro",
+      "Poderes infinitos sem tempo nem limites — Parar o Tempo infinito, liga e desliga quando quiser",
+      "Sem queimar a mão e poderes ~2x mais fortes",
+      "Modo Deus: aura colorida, resistência, força, voo e quase imortal com as seis joias juntas"
+    ]
+  },
+  "eternity": {
+    "version": "1 PT-BR",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/eternity-pt-br/Eternity-PT-BR.mcaddon",
+    "file_name": "Eternity-PT-BR.mcaddon",
+    "highlights": [
+      "Tudo em português brasileiro",
+      "Portal do Espaço: mira, abre a fenda e entra andando no seu lugar no espaço",
+      "Reescrever a Realidade agora com o reino do Espaço — super forte lá",
+      "Menu de portais: Espaço, Nether, End e volta — imortal enquanto transformado"
+    ]
+  }
+}
