@@ -148,6 +148,23 @@
         "reach_multiplier": 1.4,
         "cooldown_time": 0.8
       },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 6,
+        "max_dist": 12,
+        "walk_speed_multiplier": 1.0,
+        "sprint_speed_multiplier": 1.0,
+        "max_flee": 16,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 12
+          }
+        ]
+      },
       "minecraft:behavior.random_stroll": {
         "priority": 8,
         "speed_multiplier": 1.0

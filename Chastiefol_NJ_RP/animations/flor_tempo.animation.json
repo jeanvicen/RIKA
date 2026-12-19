@@ -1,0 +1,43 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.njking.flor_tempo.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            "query.anim_time * 2",
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "-35 + math.sin(query.anim_time * 0.8) * 4",
+            0,
+            0
+          ],
+          "scale": [
+            "1 + math.sin(query.anim_time * 1.2) * 0.03",
+            "1 + math.sin(query.anim_time * 1.2) * 0.03",
+            "1 + math.sin(query.anim_time * 1.2) * 0.03"
+          ]
+        },
+        "ponteiro_min": {
+          "rotation": [
+            0,
+            "-query.anim_time * 6",
+            0
+          ]
+        },
+        "ponteiro_hora": {
+          "rotation": [
+            0,
+            "-query.anim_time * 0.5",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

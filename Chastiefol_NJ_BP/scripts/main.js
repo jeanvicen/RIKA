@@ -13,6 +13,7 @@ const T = {
   orb: "njking:luminosity_orb",
   dome: "njking:pollen_dome",
   pillow: "njking:pillow",
+  flower: "njking:flor_tempo",   // v1.7.0 — Flor do Tempo (Parar o Tempo)
 };
 const CLOTH_ITEM = "njking:yggdra_cloth_armor";
 const CLOTH_TRUE = "njking:yggdra_cloth_armor_true";
@@ -23,7 +24,7 @@ const DAGGER_COUNT = 12;   // quantidade de adagas (mude aqui)
 const DIMS = ["overworld", "nether", "the_end"];
 const LEASH = 20;          // adagas (ataque até 15 blocos)
 const LEASH_SPEAR = 20;    // lança (ataque até 15 blocos)
-const BEAR_LEASH = 80;     // urso livre: só volta para perto do dono se estiver MUITO longe — v1.3.0: era 28
+const BEAR_LOST = 150;      // v1.7.0 — urso PERDIDO: só volta se estiver a mais de 150 blocos ou noutra dimensão (era a coleira de 80)
 
 // escala das versões evoluídas (Verdadeira Lança Espiritual) – igual ao BP
 // (o domo NÃO usa este valor: a escala visual dele é 3,05 normal / 6,1 evoluído,
@@ -67,7 +68,7 @@ const FORMS = [
   { key: "daggers",   n: 5, name: "Adagas",                desc: "12 adagas guardiãs" },
   { key: "cloth",     n: 6, name: "Yggdra Cloth",          desc: "Armadura leve vestida + manoplas" },
   { key: "luminosity",n: 7, name: "Luminosity",            desc: "Esfera luminosa com anel" },
-  { key: "pollen",    n: 8, name: "Pollen Garden",         desc: "Domo selado + Domínio (2 modos): voo, força e Terremoto" },
+  { key: "pollen",    n: 8, name: "Pollen Garden",         desc: "Domo selado + Domínio (2 modos): voo, força e Parar o Tempo" },
   { key: "pillow",    n: 9, name: "Travesseiro",           desc: "Modo descanso" },
 ];
 const FORM_KEYS = FORMS.map((f) => f.key);
@@ -436,7 +437,7 @@ const FORM_MSG = {
 
 function setMode(player, mode) {
   if (player.getComponent("minecraft:riding")) cushion(player, 200);   // evita queda se estiver montado
-  cleanupQuake(player);   // v1.6.0 — trocar de forma para o Terremoto
+  cleanupTimeStop(player);   // v1.7.0 — trocar de forma volta o tempo (o dano guardado é aplicado)
   const old = findMine(player, TYPES);
   if (mode !== "cloth") { try { unequipCloth(player); } catch (err) { /* ignora */ } }
   old.forEach((e) => { if (e.typeId === T.orb) clearLight(e.id); });
@@ -491,8 +492,8 @@ function setMode(player, mode) {
         // v1.4.0 — Domínio do Jardim nos DOIS modos (normal 25 e evoluído 50):
         // dentro do domo tu voa com pulo duplo, fica muito mais forte, o chão é
         // indestrutível para quem está fora, os mobs não surgem lá dentro — e o
-        // item "Poderes do Domínio" aparece no teu inventário para o Terremoto.
-        player.sendMessage("§6[Domínio do Jardim] §fDentro do domo tu és o rei: voo, Força V, chão selado e mobs não surgem aqui. Usa o item §6Poderes do Domínio§f para o Terremoto.");
+        // item "Poderes do Domínio" aparece no teu inventário para o Parar o Tempo.
+        player.sendMessage("§6[Domínio do Jardim] §fDentro do domo tu és o rei: voo, Força V, chão selado e mobs não surgem aqui. Usa o item §6Poderes do Domínio§f para Parar o Tempo.");
       }
       break;
     case "pillow":
@@ -589,28 +590,43 @@ world.afterEvents.entitySpawn.subscribe((ev) => {
   } catch (err) { console.warn(err); }
 });
 
-// ------------------------------------------------------------------ v1.6.0 — Item "Poderes do Domínio" + TERREMOTO (de verdade)
+// ------------------------------------------------------------------ v1.7.0 — Item "Poderes do Domínio" + PARAR O TEMPO
 // O item aparece no inventário enquanto o domo (Pollen Garden) está ativo, nos
-// 2 modos. Usar abre o menu de poderes — agora só o TERREMOTO. O Trono do Rei
-// da v1.5.0 foi REMOVIDO por completo (o Jean pediu): não há mais trono, nem
-// entidade de assento, nem modelo celestial.
+// 2 modos. Usar abre o menu de poderes — agora só o PARAR O TEMPO. O Terremoto
+// da v1.6.0 foi REMOVIDO por completo (o Jean pediu): não há mais destruição
+// de terreno, fissuras nem dano em área.
 //
-// O Terremoto destrói TUDO lá dentro, de verdade: ao ativar, por ~10 segundos
-// o chão do domo racha e é destruído — blocos reais do terreno somem (com
-// partículas de explosão, som e tremor de câmera), formando fissuras que
-// irradiam do centro, e os mobs lá dentro tomam dano. A destruição é REAL e
-// PERMANENTE: os blocos destruídos não voltam (é o que o Jean pediu). Não
-// destrói bedrock, não destrói nada fora do domo, e o domo em si (entidade)
-// não é afetado. O terremoto termina sozinho depois de ~10 s, ou antes se o
-// Jean escolher "Parar o Terremoto" no menu. Trocar de forma, morrer ou sair
-// do mundo também para o tremor (a destruição já feita fica).
+// PARAR O TEMPO — como funciona: quando o Jean ativa, o tempo PARA dentro do
+// domo (25 blocos normal / 50 evoluído). Ninguém lá dentro consegue se mexer
+// — nem os outros jogadores, nem os mobs: lentidão/fraqueza/fadiga no máximo
+// + a posição travada (se tentar andar, pular ou cair, volta para o ponto
+// congelado). SÓ o tempo do Jean continua: ele anda, voa e bate normal.
+// Todo dano que ELE der durante a pausa fica GUARDADO: o alvo não perde vida
+// na hora (a vida volta na hora, pelo evento de dano) e o dano é somado por
+// alvo; quando o tempo volta, tudo é aplicado de uma só vez no alvo.
+// O poder é um alternar: ativa para parar, usa o item de novo para voltar o
+// tempo — e volta SOZINHO depois de 30 segundos (segurança, para o tempo
+// nunca ficar parado para sempre). Trocar de forma, morrer ou sair do mundo
+// também volta o tempo (o dano guardado é aplicado se o Jean ainda estiver
+// lá; se ele morreu/saiu, o dano guardado some junto).
 //
-// Limites honestos: o tremor de câmera usa o comando /camerashake via
-// runCommand — só funciona se os comandos (cheats) estiverem ativados no
-// mundo; sem cheats, o terremoto acontece igual, só sem tremer a câmera.
-// O terremoto não destrói os blocos a menos de 2,5 blocos do Jean (para ele
-// não cair num buraco no meio do próprio poder) nem a menos de 3 blocos do
-// centro do domo (onde o domo está plantado).
+// Quando o tempo para, nasce no MEIO DO DOMO uma FLOR GRANDONA com um
+// RELÓGIO DE PONTEIRO no centro (entidade njking:flor_tempo, modelo 3D
+// próprio): girassol dourado gigante com o relógio no disco, ponteiros
+// girando de verdade (animação), flor girando devagar e pulsando. A flor
+// some quando o tempo volta.
+//
+// Limites honestos:
+// - O congelamento trava movimento, pulo, queda, quebra/colocação de blocos
+//   e ataques (fraqueza 255 = dano 0). Mas os jogadores congelados ainda
+//   conseguem OLHAR ao redor (a câmera não trava pela API) e abrir o
+//   inventário/chat — só o corpo para, não a tela.
+// - Dano de ambiente (fogo, afogamento) continua valendo para os congelados;
+//   só o dano do Jean é guardado. Queda não machuca porque a posição trava.
+// - O dano guardado só vale para alvos DENTRO do domo no momento do golpe.
+// - Os ponteiros do relógio giram de verdade (animação por query.anim_time);
+//   a flor "desabrocha" com partículas e som ao nascer, e pulsa enquanto
+//   o tempo está parado.
 function hasDomainItem(player) {
   const inv = player.getComponent("minecraft:inventory").container;
   for (let i = 0; i < inv.size; i++) if (inv.getItem(i)?.typeId === DOMAIN_ITEM) return true;
@@ -622,7 +638,7 @@ function giveDomainItem(player) {
   item.keepOnDeath = true;
   item.lockMode = ItemLockMode.inventory;   // não dá para jogar fora
   item.nameTag = "§6Poderes do Domínio";
-  item.setLore(["§7Usar: abre o menu de poderes do domo", "§7Terremoto: o chão do domo racha e é destruído"]);
+  item.setLore(["§7Usar: abre o menu de poderes do domo", "§7Parar o Tempo: ninguém lá dentro se mexe — só tu"]);
   player.getComponent("minecraft:inventory").container.addItem(item);
 }
 function removeDomainItem(player) {
@@ -630,141 +646,211 @@ function removeDomainItem(player) {
   for (let i = 0; i < inv.size; i++) if (inv.getItem(i)?.typeId === DOMAIN_ITEM) inv.setItem(i, undefined);
 }
 
-const QUAKE_DURATION_TICKS = 200;   // ~10 segundos de terremoto
-const quakeState = new Map();       // id do jogador -> { dim, domeId, center, r, endTick, fissures, fissureIdx, tick }
+const TIME_STOP_MAX_TICKS = 600;   // 30 segundos — o tempo volta sozinho (segurança)
+const TIME_STOP_FX = ["slowness", "weakness", "mining_fatigue"];   // parar, não bater, não quebrar
+// id do jogador -> { ownerId, dim, domeId, center, r, endTick, frozen: Map(id -> {e, x, y, z}), banked: Map(id -> {e, total}) }
+const timeState = new Map();
+// ids de vítimas recebendo o dano guardado agora (o escudo do domo não pode curar esse dano de volta)
+const timePaying = new Set();
 
-// fissuras: 6 linhas irregulares irradiando do centro do domo até a borda
-function quakeFissures(center, r) {
-  const fissures = [];
-  for (let f = 0; f < 6; f++) {
-    let a = Math.random() * Math.PI * 2;
-    const pts = [];
-    for (let d = 3; d < r - 1; d++) {
-      a += (Math.random() - 0.5) * 0.6;   // zigue-zague
-      pts.push({ x: Math.floor(center.x + Math.cos(a) * d), z: Math.floor(center.z + Math.sin(a) * d) });
-    }
-    fissures.push(pts);
+// este jogador está congelado no tempo parado de alguém? (para travar quebra/colocação de blocos)
+function frozenTimeStateOf(player) {
+  for (const st of timeState.values()) {
+    try {
+      if (st.dim.id !== player.dimension.id) continue;
+      if (st.ownerId === player.id) continue;
+      const l = player.location;
+      const h = Math.hypot(l.x - st.center.x, l.z - st.center.z);
+      const dy = Math.max(0, l.y - st.center.y);
+      if (Math.hypot(h, dy) < st.r) return st;
+    } catch (err) { /* ignora */ }
   }
-  return fissures.flat();
+  return undefined;
 }
 
-// destrói o bloco da superfície em (x, z) — e às vezes o de baixo também.
-// Devolve true se destruiu algo. Nunca destrói bedrock, nunca fora do domo,
-// nunca perto demais do Jean (para ele não cair no buraco) nem do centro.
-function quakeDestroy(dim, x, z, center, r, player) {
-  try {
-    const dx = x + 0.5 - center.x, dz = z + 0.5 - center.z;
-    if (Math.hypot(dx, dz) > r) return false;
-    if (player) {
-      const pdx = x + 0.5 - player.location.x, pdz = z + 0.5 - player.location.z;
-      if (Math.hypot(pdx, pdz) < 2.5) return false;   // não derruba o rei no buraco
-    }
-    if (Math.hypot(dx, dz) < 3) return false;   // não destrói o chão onde o domo está plantado
-    const top = dim.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) });
-    if (!top || top.typeId === "minecraft:air" || top.typeId === "minecraft:bedrock") return false;
-    const loc = top.location;
-    dim.setBlock(loc, "minecraft:air");
-    vfx(dim, "minecraft:explosion_particle", { x: loc.x + 0.5, y: loc.y + 0.5, z: loc.z + 0.5 });
-    if (Math.random() < 0.5) {
-      const below = dim.getBlock({ x: loc.x, y: loc.y - 1, z: loc.z });
-      if (below && below.typeId !== "minecraft:air" && below.typeId !== "minecraft:bedrock") {
-        dim.setBlock({ x: loc.x, y: loc.y - 1, z: loc.z }, "minecraft:air");
-      }
-    }
-    return true;
-  } catch (err) { return false; }
-}
-
-function quakeStart(player) {
-  if (quakeState.has(player.id)) { player.sendMessage("§6[Terremoto] §fO terremoto já está rolando!"); return; }
+function timeStart(player) {
+  if (timeState.has(player.id)) { player.sendMessage("§6⏱ [Parar o Tempo] §fO tempo já está parado!"); return; }
   if (player.getDynamicProperty("njking:form") !== "pollen") {
-    player.sendMessage("§6[Domínio do Jardim] §fAtiva o Jardim de Pólen primeiro para usar o Terremoto.");
+    player.sendMessage("§6[Domínio do Jardim] §fAtiva o Jardim de Pólen primeiro para usar o Parar o Tempo.");
     return;
   }
   const dome = findDome(player);
   if (!dome || !insideDome(dome, player.location)) {
-    player.sendMessage("§6[Domínio do Jardim] §fEntra dentro do domo para usar o Terremoto.");
+    player.sendMessage("§6[Domínio do Jardim] §fEntra dentro do domo para usar o Parar o Tempo.");
     return;
   }
   const r = domeRadius(dome);   // 25 normal, 50 com True Spirit Spear
   const center = { x: dome.location.x, y: dome.location.y, z: dome.location.z };
-  quakeState.set(player.id, {
-    dim: player.dimension, domeId: dome.id, center, r,
-    endTick: system.currentTick + QUAKE_DURATION_TICKS,
-    fissures: quakeFissures(center, r), fissureIdx: 0, tick: 0,
-  });
-  player.sendMessage("§6⛰ TERREMOTO! §fO chão do domo está rachando e sendo destruído — tudo lá dentro vai tremer!");
-  player.onScreenDisplay.setActionBar("§6⛰ TERREMOTO §7— o domínio está tremendo");
-  snd(player.dimension, "random.explode", player.location, 1.2, 0.6);
-  try { player.runCommand("camerashake add @s 0.7 1 positional"); } catch (err) { /* sem cheats: sem tremor de câmera */ }
+  const st = {
+    ownerId: player.id, dim: player.dimension, domeId: dome.id, center, r,
+    endTick: system.currentTick + TIME_STOP_MAX_TICKS,
+    frozen: new Map(), banked: new Map(),
+  };
+  timeState.set(player.id, st);
+  // a Flor do Tempo nasce no meio do domo
+  try {
+    const floc = groundBelow(player.dimension, { x: center.x, y: center.y, z: center.z });
+    const flower = summon(player.dimension, T.flower, { x: floc.x, y: floc.y, z: floc.z });
+    st.flowerId = flower.id;
+    for (let i = 0; i < 12; i++) {
+      const a = Math.random() * Math.PI * 2, d = Math.random() * 2;
+      try { player.dimension.spawnParticle("njking:pollen", { x: floc.x + Math.cos(a) * d, y: floc.y + 1 + Math.random() * 3, z: floc.z + Math.sin(a) * d }); }
+      catch (err) { try { player.dimension.spawnParticle("minecraft:totem_particle", { x: floc.x, y: floc.y + 2, z: floc.z }); } catch (err2) { /* ignora */ } }
+    }
+  } catch (err) { /* sem flor: o tempo para mesmo assim */ }
+  player.sendMessage("§6⏱ O TEMPO PAROU! §fNinguém lá dentro se mexe — só tu. Bate à vontade: todo dano fica guardado e atinge quando o tempo voltar. (Volta sozinho em 30 s.)");
+  player.onScreenDisplay.setActionBar("§6⏱ O TEMPO PAROU §7— só tu te mexes lá dentro");
+  snd(player.dimension, "random.orb", player.location, 1.2, 0.6);
 }
 
-function quakeStop(player, silent) {
-  if (!quakeState.has(player.id)) return;
-  quakeState.delete(player.id);
+// trava uma entidade no lugar: efeitos no máximo + volta para o ponto congelado se tentar se mexer
+function freezeEntity(st, e) {
+  try {
+    if (!e || !e.isValid()) return;
+    for (const fxId of TIME_STOP_FX) {
+      try { e.addEffect(fxId, 40, { amplifier: 255, showParticles: false }); } catch (err) { /* ignora */ }
+    }
+    const rec = st.frozen.get(e.id);
+    const l = e.location;
+    if (!rec) { st.frozen.set(e.id, { e, x: l.x, y: l.y, z: l.z }); return; }
+    const moved = Math.hypot(l.x - rec.x, l.z - rec.z);
+    const fell = Math.abs(l.y - rec.y);
+    if (moved > 0.4 || fell > 0.4) {
+      try { e.teleport({ x: rec.x, y: rec.y, z: rec.z }, { keepVelocity: false }); } catch (err) { /* ignora */ }
+      try { e.clearVelocity(); } catch (err) { /* ignora */ }
+    }
+  } catch (err) { /* ignora */ }
+}
+
+// o tempo volta: aplica o dano guardado de uma vez, tira a flor e descongela todo mundo
+function timeResume(player, silent) {
+  const st = timeState.get(player.id);
+  if (!st) return;
+  timeState.delete(player.id);
+  let totalBanked = 0, hits = 0;
+  for (const [id, rec] of [...st.banked.entries()]) {
+    try {
+      const e = rec.e;
+      if (!e || !e.isValid()) continue;
+      if (e.dimension.id !== st.dim.id) continue;
+      totalBanked += rec.total; hits++;
+      timePaying.add(id);
+      system.runTimeout(() => timePaying.delete(id), 5);
+      try { e.applyDamage(rec.total, { cause: "entityAttack", damagingEntity: player }); } catch (err) { /* ignora */ }
+    } catch (err) { /* ignora */ }
+  }
+  // tira a Flor do Tempo
+  try {
+    for (const f of st.dim.getEntities({ type: T.flower })) {
+      if (f.id === st.flowerId || f.getTags().includes("owner_" + player.id)) f.remove();
+    }
+  } catch (err) { /* ignora */ }
+  // tira os efeitos de congelamento de quem estava parado
+  for (const [id, rec] of [...st.frozen.entries()]) {
+    try {
+      const e = rec.e;
+      if (e && e.isValid()) for (const fxId of TIME_STOP_FX) { try { e.removeEffect(fxId); } catch (err) { /* ignora */ } }
+    } catch (err) { /* ignora */ }
+  }
   if (!silent) {
-    player.sendMessage("§6[Terremoto] §fO tremor parou — a destruição fica, o terreno marcado é para sempre.");
-    player.onScreenDisplay.setActionBar("§6[Terremoto] §7— o tremor passou");
+    if (hits > 0) player.sendMessage(`§6⏱ O TEMPO VOLTOU! §f${hits} ${hits === 1 ? "alvo levou" : "alvos levaram"} ${totalBanked} de dano guardado de uma só vez!`);
+    else player.sendMessage("§6⏱ O TEMPO VOLTOU! §fTudo voltou a se mexer.");
+    player.onScreenDisplay.setActionBar("§6⏱ O tempo voltou §7— o dano guardado atingiu!");
+    snd(player.dimension, "random.orb", player.location, 1.0, 1.3);
   }
 }
-function cleanupQuakeById(playerId) { quakeState.delete(playerId); }
-function cleanupQuake(player) { quakeStop(player, true); }
+function cleanupTimeStop(player) { timeResume(player, true); }
+function cleanupTimeStopById(playerId) {
+  // dono morreu ou saiu: o tempo volta sem aplicar o dano guardado e sem mensagem
+  const st = timeState.get(playerId);
+  if (!st) return;
+  timeState.delete(playerId);
+  try {
+    for (const f of st.dim.getEntities({ type: T.flower })) {
+      if (f.id === st.flowerId || f.getTags().includes("owner_" + playerId)) f.remove();
+    }
+  } catch (err) { /* ignora */ }
+}
 
-// o terremoto em si: a cada 2 ticks destrói um pedaço das fissuras + pontos
-// aleatórios dentro do domo; a cada 10 ticks os mobs lá dentro tomam dano e a
-// câmera treme (se os comandos estiverem ativados)
+// o tempo parado em si: a cada 2 ticks congela todo mundo lá dentro (menos o dono) e volta sozinho aos 30 s
 system.runInterval(() => {
-  for (const [playerId, st] of [...quakeState.entries()]) {
+  for (const [playerId, st] of [...timeState.entries()]) {
     const player = world.getAllPlayers().find((p) => p.id === playerId);
     const dome = player ? findDome(player) : undefined;
     if (!player || player.getDynamicProperty("njking:form") !== "pollen" || !dome || dome.id !== st.domeId) {
-      quakeState.delete(playerId);   // domo sumiu / trocou de forma / jogador saiu — a destruição fica
+      if (player) timeResume(player, true);   // domo sumiu / trocou de forma
+      else cleanupTimeStopById(playerId);   // jogador saiu — sem dano guardado, sem mensagem
       continue;
     }
-    st.tick++;
+    if (system.currentTick >= st.endTick) {
+      timeResume(player, false);   // 30 s — volta sozinho
+      continue;
+    }
     try {
-      // fissuras: 12 pontos por ciclo
-      for (let i = 0; i < 12 && st.fissureIdx < st.fissures.length; i++, st.fissureIdx++) {
-        const pt = st.fissures[st.fissureIdx];
-        quakeDestroy(st.dim, pt.x, pt.z, st.center, st.r, player);
+      const dim = st.dim;
+      // outros jogadores lá dentro (menos o dono)
+      for (const pl of dim.getPlayers({ location: st.center, maxDistance: st.r })) {
+        if (pl.id === playerId) continue;
+        freezeEntity(st, pl);
       }
-      // destruição aleatória espalhada dentro do domo: 6 pontos por ciclo
-      for (let i = 0; i < 6; i++) {
-        const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * (st.r - 1);
-        quakeDestroy(st.dim, Math.floor(st.center.x + Math.cos(a) * d), Math.floor(st.center.z + Math.sin(a) * d), st.center, st.r, player);
+      // mobs e outras entidades com vida lá dentro — menos as formas do dono (TYPES: domo, flor, etc.)
+      for (const e of dim.getEntities({ location: st.center, maxDistance: st.r })) {
+        if (TYPES.includes(e.typeId)) continue;
+        if (!e.getComponent("minecraft:health")) continue;
+        freezeEntity(st, e);
       }
-      // a cada 10 ticks: mobs lá dentro tomam dano + tremor de câmera + estrondo
-      if (st.tick % 5 === 0) {
-        for (const mob of st.dim.getEntities({ location: st.center, maxDistance: st.r, families: ["monster"] })) {
-          try { if (mob.isValid()) mob.applyDamage(10, { cause: "magic" }); } catch (err) { /* ignora */ }
+      // a flor sumiu (ex.: /kill)? nasce outra no meio do domo
+      try {
+        const flowers = dim.getEntities({ type: T.flower, tags: ["owner_" + playerId] });
+        if (!flowers.length) {
+          const floc = groundBelow(dim, { x: st.center.x, y: st.center.y, z: st.center.z });
+          const flower = summon(dim, T.flower, { x: floc.x, y: floc.y, z: floc.z });
+          st.flowerId = flower.id;
         }
-        try { player.runCommand("camerashake add @s 0.5 1 positional"); } catch (err) { /* sem cheats */ }
-        const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * (st.r - 1);
-        snd(st.dim, "random.explode", { x: st.center.x + Math.cos(a) * d, y: st.center.y + 1, z: st.center.z + Math.sin(a) * d }, 0.8, 0.7 + Math.random() * 0.4);
-      }
-      if (system.currentTick >= st.endTick) {
-        quakeState.delete(playerId);
-        player.sendMessage("§6[Terremoto] §fO terremoto passou. O terreno dentro do domo ficou marcado para sempre.");
-        player.onScreenDisplay.setActionBar("§6[Terremoto] §7— o tremor passou");
-      }
-    } catch (err) { quakeState.delete(playerId); }
+      } catch (err) { /* ignora */ }
+    } catch (err) { timeResume(player, true); }
   }
 }, 2);
 
+// v1.7.0 — DANO GUARDADO do Parar o Tempo: o que o dono bater durante a pausa
+// não machuca na hora — a vida do alvo volta na hora e o dano é somado por
+// alvo, para cair tudo de uma vez quando o tempo voltar. Só vale para dano
+// do DONO (quem parou o tempo) em alvos DENTRO do domo.
+world.afterEvents.entityHurt.subscribe((ev) => {
+  try {
+    const victim = ev.hurtEntity;
+    const src = ev.damageSource?.damagingEntity;
+    if (!victim || !src || src.typeId !== "minecraft:player") return;
+    const st = timeState.get(src.id);
+    if (!st) return;   // quem bateu não parou o tempo
+    const vl = victim.location;
+    const h = Math.hypot(vl.x - st.center.x, vl.z - st.center.z);
+    const dy = Math.max(0, vl.y - st.center.y);
+    if (Math.hypot(h, dy) >= st.r) return;   // alvo fora do domo: dano normal, não guarda
+    const hc = victim.getComponent("minecraft:health");
+    if (hc) hc.setCurrentValue(Math.min(hc.effectiveMax, hc.currentValue + ev.damage));   // vida volta na hora
+    const rec = st.banked.get(victim.id) ?? { e: victim, total: 0 };
+    rec.e = victim;
+    rec.total += ev.damage;
+    st.banked.set(victim.id, rec);
+    try { victim.onScreenDisplay.setActionBar("§6⏱ Tempo parado §7— esse dano vai cair quando o tempo voltar..."); } catch (err) { /* só jogador vê */ }
+  } catch (err) { /* ignora */ }
+});
+
 async function showDomainMenu(player) {
-  const active = quakeState.has(player.id);
+  const active = timeState.has(player.id);
   const form = new ActionFormData()
     .title("§6Poderes do Domínio")
     .body(active
-      ? "O TERREMOTO está rolando dentro do domo! O chão está rachando e sendo destruído de verdade."
+      ? "⏱ O TEMPO ESTÁ PARADO dentro do domo! Ninguém lá dentro se mexe — só tu. Todo dano que tu deres agora fica guardado e atinge de uma vez quando o tempo voltar."
       : "Dentro do domo, tu és o rei. Escolhe um poder do domínio.");
-  form.button(active ? "§lParar o Terremoto\n§8O tremor para, a destruição fica" : "§l⛰ Terremoto\n§8O chão do domo racha e é destruído de verdade");
+  form.button(active ? "§l⏱ Voltar o Tempo\n§8O tempo volta e todo o dano guardado atinge de uma vez" : "§l⏱ Parar o Tempo\n§8Ninguém lá dentro se mexe — só tu. Teus socos ficam guardados");
   form.button("§l⚡ Mais poderes\n§8Em breve");
   const res = await form.show(player);
   if (res.canceled) return;
   if (res.selection === 0) {
-    if (active) quakeStop(player, false);
-    else quakeStart(player);
+    if (active) timeResume(player, false);
+    else timeStart(player);
   }
 }
 
@@ -903,7 +989,7 @@ system.runInterval(() => {
         if (bear.location.y < -58) {
           const tag = bear.getTags().find((t) => t.startsWith("owner_"));
           const owner = tag ? world.getAllPlayers().find((pl) => "owner_" + pl.id === tag) : undefined;
-          if (owner) bear.teleport(safeBearSpot(owner), { dimension: owner.dimension });   // v1.2.0: nunca em cima do dono
+          if (owner) { const spot = farBearSpot(owner) ?? safeBearSpot(owner); if (spot) bear.teleport(spot, { dimension: owner.dimension }); }   // v1.7.0: resgate do vazio volta LONGE (25-30 blocos), nunca em cima do dono
         }
       } catch (err) { /* chunk descarregado */ }
     }
@@ -1251,7 +1337,7 @@ system.runInterval(() => {
         const wasDom = domainOn.get(player.id) === true;
         if (dom && !wasDom) {
           domainOn.set(player.id, true);
-          player.sendMessage("§6[Domínio do Jardim] §fTu és o rei aqui dentro: voo com pulo duplo, força e regeneração — os inimigos ficam lentos e fracos. Usa o item §6Poderes do Domínio§f para o Terremoto.");
+          player.sendMessage("§6[Domínio do Jardim] §fTu és o rei aqui dentro: voo com pulo duplo, força e regeneração — os inimigos ficam lentos e fracos. Usa o item §6Poderes do Domínio§f para Parar o Tempo.");
         } else if (!dom && wasDom) {
           domainOn.set(player.id, false);
           player.sendMessage("§7[Domínio do Jardim] §fTu saiu do domo — o domínio acabou.");
@@ -1503,12 +1589,12 @@ function domeBreakBlocked(player, blockLoc) {
 }
 try {
   world.beforeEvents.playerBreakBlock.subscribe((ev) => {
-    try { if (domeBreakBlocked(ev.player, ev.block.location)) ev.cancel = true; } catch (err) { /* ignora */ }
+    try { if (frozenTimeStateOf(ev.player) || domeBreakBlocked(ev.player, ev.block.location)) ev.cancel = true; } catch (err) { /* ignora */ }
   });
 } catch (err) { /* beforeEvents indisponível nesta versão */ }
 try {
   world.beforeEvents.playerPlaceBlock.subscribe((ev) => {
-    try { if (domeBreakBlocked(ev.player, ev.block.location)) ev.cancel = true; } catch (err) { /* ignora */ }
+    try { if (frozenTimeStateOf(ev.player) || domeBreakBlocked(ev.player, ev.block.location)) ev.cancel = true; } catch (err) { /* ignora */ }
   });
 } catch (err) { /* ignora */ }
 try {
@@ -1534,6 +1620,7 @@ world.afterEvents.entityHurt.subscribe((ev) => {
     const src = ev.damageSource.damagingEntity;
     if (!src || src.id === victim.id) return;   // sem atacante (queda, efeito...) ou dano próprio: não é "de fora"
     if (src.typeId.startsWith("njking:")) return;   // formas do próprio Jean não contam
+    if (timePaying.has(victim.id)) return;   // v1.7.0 — é o dano guardado do Parar o Tempo sendo aplicado: não cura de volta
     if (victim.getDynamicProperty("njking:form") !== "pollen") return;
     const dome = findDome(victim);
     if (!dome || !insideDome(dome, victim.location)) return;
@@ -1547,11 +1634,11 @@ world.afterEvents.entityDie.subscribe((ev) => {
   try {
     if (ev.deadEntity.typeId === "minecraft:player") {
       removeDomesOf(ev.deadEntity.id);
-      cleanupQuakeById(ev.deadEntity.id);   // v1.6.0 — o terremoto para junto
+      cleanupTimeStopById(ev.deadEntity.id);   // v1.7.0 — morreu: o tempo volta (sem dano guardado)
     }
   } catch (err) { /* ignora */ }
 });
-world.afterEvents.playerLeave.subscribe((ev) => { removeDomesOf(ev.playerId); cleanupQuakeById(ev.playerId); });
+world.afterEvents.playerLeave.subscribe((ev) => { removeDomesOf(ev.playerId); cleanupTimeStopById(ev.playerId); });
 
 // Montaria: troca o comportamento quando alguém sobe/desce da lança
 const lastRiders = new Map();
@@ -1625,7 +1712,7 @@ function glideTo(e, target, rotY) {
 }
 
 // Formas que ficam plantadas / andam sozinhas não são reposicionadas
-const FREE_TYPES = new Set([T.bear, T.sunflower, T.dome]);   // formas que não deslizam para perto do dono
+const FREE_TYPES = new Set([T.bear, T.sunflower, T.dome, T.flower]);   // formas que não deslizam para perto do dono
 
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
@@ -1747,99 +1834,111 @@ system.runInterval(() => {
 // coleira), noutra dimensão, no vazio, morto (respawn) ou sufocando. Perto
 // demais, ele ANDA para longe com um impulso suave (applyImpulse), sem
 // teleporte. O ponto "do lado" (bearSideSpot) foi apagado junto.
-const bearNudgeCool = new Map();   // v1.6.0 — id do urso -> tick liberado para o empurrão/resgate de novo
+//
+// v1.7.0 — o urso AINDA estava "preso em mim" (o Jean testou a v1.6.0 e disse
+// que NADA mudou). Comparação DIRETA com o ORIGINAL, linha por linha:
+//   ORIGINAL: o urso TEM minecraft:behavior.follow_owner (prioridade 5,
+//   velocidade 1.2, começa a 9 blocos, para a 3) + tameable + tame() no
+//   bind() + coleira de 28 blocos (anel a 5) + nasce a 2,5 blocos à frente.
+//   Ou seja: NO ORIGINAL o urso é, POR DESENHO, um pet seguidor que fica
+//   grudado a 3-9 blocos do dono — o "grudado" É o comportamento original.
+//   NJ v1.1 tirou o follow_owner e a coleira foi para 80, mas o urso é um
+//   GIGANTE (modelo com ~2,8 blocos de comprimento, focinho a 1,8 blocos
+//   à frente / 3,0 evoluído, 2,1 blocos de altura / 3,6 evoluído, caixa de
+//   colisão 1,9x2,1 / 3,2x3,6) e o random_stroll só passeia ~10 blocos ao
+//   redor de onde ele está. Todas as medidas de distância eram da ORIGEM da
+//   entidade — um urso "a 6 blocos" está VISUALMENTE a 2-4 blocos, e na
+//   câmera de terceira pessoa do celular ele enche a tela. No campinho onde
+//   o Jean testa, o urso nunca sai de perto dele. Nenhum teleporte restava
+//   na v1.6.0 — o "grudado" era tamanho + passeio curto, não teleporte.
+//   CORREÇÃO ESTRUTURAL (mecanismo vanilla, sem teleporte): o urso agora
+//   tem minecraft:behavior.avoid_mob_type no moss_bear.json (prioridade 6,
+//   igual ao da jaguatirica) — quando NÃO está lutando, ele mesmo ANDA para
+//   longe de qualquer jogador a menos de 12 blocos; lutando, o melee_attack
+//   (prioridade 4) vence e ele ataca. E a coleira de script ACABOU para o
+//   urso: sem anel de retorno, sem empurrão, sem nudge. Ele só é movido se
+//   estiver PERDIDO (> 150 blocos ou noutra dimensão — volta a 25-30 blocos,
+//   num ponto livre, nunca perto) ou sufocando (sobe até o ponto livre).
+//   Resgate do vazio e respawn na morte continuam (longe do dono).
+const bearRescueCool = new Map();   // v1.7.0 — id do urso -> tick liberado para o resgate (sufoco / perdido) de novo
+
+// v1.7.0 — ponto LONGE do dono para o resgate do urso perdido / do vazio:
+// 25-30 blocos, fora do cone de visão, com altura livre. Nunca perto.
+function farBearSpot(player) {
+  const evo = isEvolved(player);
+  const R = 25 + Math.floor(Math.random() * 6);   // 25-30 blocos
+  const H = evo ? 4 : 3;
+  const p = player.location;
+  const dir = viewDir2(player);
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2 + Math.random() * 0.5;
+    const cx = p.x + Math.cos(a) * R, cz = p.z + Math.sin(a) * R;
+    if (inViewCone(p, dir, cx, cz)) continue;   // fora do cone de visão
+    const g = groundBelow(player.dimension, { x: cx, y: p.y, z: cz });
+    if (clearAbove(player.dimension, g, H)) return g;
+  }
+  const g = groundBelow(player.dimension, { x: p.x + R, y: p.y, z: p.z });
+  return clearAbove(player.dimension, g, H) ? g : null;
+}
 system.runInterval(() => {
-  if (bearNudgeCool.size > 20) {
-    for (const [id, t] of bearNudgeCool) if (t < system.currentTick) bearNudgeCool.delete(id);
+  if (bearRescueCool.size > 20) {
+    for (const [id, t] of bearRescueCool) if (t < system.currentTick) bearRescueCool.delete(id);
   }
   for (const player of world.getAllPlayers()) {
     const pl = player.location;
     const mine = findMine(player, TYPES);
     mine.forEach((e, i) => {
       if (e.hasTag("njking_ridden")) return;   // montada: não puxa de volta
-      if ((e.typeId === T.sunflower || e.typeId === T.dome) && e.dimension.id === player.dimension.id) return;   // plantado
+      if ((e.typeId === T.sunflower || e.typeId === T.dome || e.typeId === T.flower) && e.dimension.id === player.dimension.id) return;   // plantado
       const el = e.location;
       const sameDim = e.dimension.id === player.dimension.id;
       const dist = Math.hypot(el.x - pl.x, el.y - pl.y, el.z - pl.z);
-      const leash = e.typeId === SPEAR ? LEASH_SPEAR : (e.typeId === T.bear ? BEAR_LEASH : LEASH);
-
-      // Urso LIVRE de verdade (v1.6.0) — causa raiz final, confirmada pelo
-      // VÍDEO do Jean: a guarda da v1.5.0 ainda teleportava o urso para um
-      // ponto 9-10 blocos PERPENDICULAR à direção do olhar do jogador sempre
-      // que ele chegava a menos de 3,5 blocos ou ficava atrás do jogador.
-      // Como o ponto "do lado" é calculado a partir da câmera, o urso vivia
-      // sendo recolocado no LADO do Jean — e quando ele virava a cabeça, o
-      // "lado" girava junto: o urso aparecia colado de frente para a câmera
-      // (~14 s do vídeo), sumia para longe (~20 s) e voltava perto (~25 s).
-      // Agora NÃO HÁ MAIS reposicionamento periódico para perto do dono: o
-      // urso fica ONDE ELE ESTÁ — passeando, parado ou lutando. Ele só é
-      // movido se estiver muito longe (> 80 blocos, volta da coleira), noutra
-      // dimensão, no vazio, se morrer (respawn) ou se estiver sufocando dentro
-      // de um bloco. Se ele chegar perto demais do Jean, ele ANDA para longe
-      // sozinho: um impulso suave (applyImpulse) o empurra para longe do
-      // jogador, sem teleporte. Lutando, não mexe nele de jeito nenhum — o
-      // combate é o trabalho dele.
-      if (e.typeId === T.bear && sameDim) {
+      // Urso LIVRE — pet NPC de verdade (v1.7.0): SEM coleira, SEM empurrão,
+      // SEM anel de retorno. A distância dele do dono agora é o behavior
+      // vanilla avoid_mob_type no moss_bear.json (ele mesmo anda para longe
+      // de qualquer jogador a menos de 12 blocos quando não está lutando).
+      // O script só mexe no urso em 2 casos: (a) sufocando dentro de um
+      // bloco — sobe até o primeiro ponto livre; (b) PERDIDO (mais de 150
+      // blocos ou noutra dimensão) — volta LONGE, a 25-30 blocos, num ponto
+      // livre fora do cone de visão, nunca perto do dono. Perto do dono ele
+      // fica por conta própria: passeia (random_stroll), luta sozinho
+      // (melee + nearest_attackable_target) e defende o dono (owner_hurt_*).
+      if (e.typeId === T.bear) {
         try {
-          const attacking = e.getProperty("njking:attacking") === true;
-          const dh = Math.hypot(el.x - pl.x, el.z - pl.z);
           const now = system.currentTick;
-          // (a) sufocando dentro de um bloco? sobe até o primeiro ponto livre
-          const headBlock = player.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y), z: Math.floor(el.z) });
-          const chestBlock = player.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y) + 1, z: Math.floor(el.z) });
-          if (((headBlock && headBlock.isSolid) || (chestBlock && chestBlock.isSolid)) && now >= (bearNudgeCool.get(e.id) ?? 0)) {
-            bearNudgeCool.set(e.id, now + 100);   // 5 s sem resgatar de novo
-            let rescued = false;
-            for (let up = 1; up <= 8 && !rescued; up++) {
-              const upLoc = { x: Math.floor(el.x) + 0.5, y: Math.floor(el.y) + up, z: Math.floor(el.z) + 0.5 };
-              if (clearAbove(player.dimension, upLoc, 3)) { e.teleport(upLoc, { dimension: player.dimension }); rescued = true; }
+          // (a) sufocando? peito/cabeça dentro de bloco sólido — sobe até o ponto livre
+          // (o bloco dos pés NÃO conta: é o chão onde ele está pisando)
+          const chestBlock = e.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y) + 1, z: Math.floor(el.z) });
+          const headBlock = e.dimension.getBlock({ x: Math.floor(el.x), y: Math.floor(el.y) + 2, z: Math.floor(el.z) });
+          if ((chestBlock && chestBlock.isSolid) || (headBlock && headBlock.isSolid)) {
+            if (now >= (bearRescueCool.get(e.id) ?? 0)) {
+              bearRescueCool.set(e.id, now + 100);   // 5 s sem resgatar de novo
+              let rescued = false;
+              for (let up = 1; up <= 8 && !rescued; up++) {
+                const upLoc = { x: Math.floor(el.x) + 0.5, y: Math.floor(el.y) + up, z: Math.floor(el.z) + 0.5 };
+                if (clearAbove(e.dimension, upLoc, 3)) { e.teleport(upLoc, { dimension: e.dimension }); rescued = true; }
+              }
+              if (!rescued) { const spot = farBearSpot(player); if (spot) e.teleport(spot, { dimension: player.dimension }); }
             }
-            if (!rescued) { const spot = safeBearSpot(player); if (spot) e.teleport(spot, { dimension: player.dimension }); }
+            return;
           }
-          // (b) perto demais do Jean? ANDA para longe — impulso suave, sem teleporte
-          else if (!attacking && dh < 2.5 && now >= (bearNudgeCool.get(e.id) ?? 0)) {
-            bearNudgeCool.set(e.id, now + 60);   // 3 s sem empurrar de novo
-            const ux = dh > 0.05 ? (el.x - pl.x) / dh : viewDir2(player).x;
-            const uz = dh > 0.05 ? (el.z - pl.z) / dh : viewDir2(player).z;
-            try { if (typeof e.applyImpulse === "function") e.applyImpulse({ x: ux * 0.35, y: 0.12, z: uz * 0.35 }); } catch (err) { /* sem applyImpulse: o passeio leva ele embora sozinho */ }
+          // (b) perdido? muito longe ou noutra dimensão — volta LONGE (25-30 blocos)
+          if (!sameDim || dist > BEAR_LOST) {
+            if (now >= (bearRescueCool.get(e.id) ?? 0)) {
+              bearRescueCool.set(e.id, now + 200);   // 10 s sem resgatar de novo
+              const spot = farBearSpot(player);
+              if (spot) e.teleport(spot, { dimension: player.dimension });
+            }
           }
         } catch (err) { /* ignora */ }
+        return;   // urso por perto: NÃO mexe — ele passeia e luta por conta própria
       }
 
+      const leash = e.typeId === SPEAR ? LEASH_SPEAR : LEASH;
       if (sameDim && dist <= leash) return;
       const a = (i / Math.max(mine.length, 1)) * Math.PI * 2;
-      const ground = e.typeId === T.bear || e.typeId === T.sunflower;
+      const ground = e.typeId === T.sunflower;
       try {
-        if (e.typeId === T.bear) {
-          // v1.4.0 — urso LIVRE: a coleira antiga (28 blocos) puxava o urso de
-          // volta a cada 10 ticks para um anel a 5 blocos do dono — e como o dono
-          // anda mais rápido do que o urso passeia (0,32 x 0,6), o urso era
-          // teleportado o tempo todo para junto do dono: era o "arrastado" que o
-          // Jean via. Agora o urso só volta se estiver a mais de 80 blocos (ou
-          // noutra dimensão), num anel a 10 blocos (12 evoluído) num ponto livre.
-          // Perto do dono ele fica por conta própria: passeia (random_stroll),
-          // luta sozinho (melee + nearest_attackable_target) e defende o dono.
-          // v1.4.0 — o anel de retorno também nunca cai no cone de visão: os
-          // candidatos à frente são pulados, e só viram último recurso se não
-          // houver nenhum ponto de lado/atrás livre.
-          const evoBear = e.getProperty("njking:evolved") === true;
-          const R = evoBear ? 12 : 10;
-          const dir = viewDir2(player);
-          let fallback = null;
-          for (let k = 0; k < 8; k++) {
-            const ang = a + k * Math.PI / 4;
-            const cx = pl.x + Math.cos(ang) * R, cz = pl.z + Math.sin(ang) * R;
-            const cand = groundBelow(player.dimension, { x: cx, y: pl.y, z: cz });
-            if (!clearAbove(player.dimension, cand, evoBear ? 4 : 3)) continue;
-            const dot = Math.cos(ang) * dir.x + Math.sin(ang) * dir.z;
-            if (dot > 0.3) { if (!fallback) fallback = cand; continue; }   // frente: só em último caso
-            e.teleport(cand, { dimension: player.dimension });
-            fallback = null;
-            break;
-          }
-          if (fallback) e.teleport(fallback, { dimension: player.dimension });
-          return;
-        }
         let target = { x: pl.x + Math.cos(a) * 1.5, y: pl.y + (ground ? 0 : 1.8), z: pl.z + Math.sin(a) * 1.5 };
         // se o ponto estiver dentro de um bloco sólido, usa a posição do jogador
         const blk = player.dimension.getBlock(target);

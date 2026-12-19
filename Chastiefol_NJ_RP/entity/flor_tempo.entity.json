@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:flor_tempo",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/njking_flor_tempo"
+      },
+      "geometry": {
+        "default": "geometry.njking_flor_tempo"
+      },
+      "animations": {
+        "idle": "animation.njking.flor_tempo.idle"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_flor"
+      ]
+    }
+  }
+}

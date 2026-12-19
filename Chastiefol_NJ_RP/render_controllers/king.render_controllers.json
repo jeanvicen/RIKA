@@ -19,6 +19,17 @@
       "textures": [
         "Array.skins[query.property('njking:evolved') ? 1 : 0]"
       ]
+    },
+    "controller.render.njking_flor": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
     }
   }
 }
