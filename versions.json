@@ -18,7 +18,7 @@
       "Tudo em português brasileiro",
       "Transformação no General Divino sem tempo limite — fica até você desativar",
       "Transformado, você resiste a 20% do dano",
-      "Vestir a Roda enche a barrinha de escudo (absorção)"
+      "Vestir a Roda não dá mais escudo — você fica humano normal e a armadura cresce com a adaptação, até virar netherite"
     ]
   },
   "gauntlet": {
@@ -30,16 +30,6 @@
       "Poderes infinitos sem tempo nem limites — Parar o Tempo infinito, liga e desliga quando quiser",
       "Sem queimar a mão e poderes ~2x mais fortes",
       "Modo Deus: aura colorida, resistência, força, voo e quase imortal com as seis joias juntas"
-    ]
-  },
-  "godwand": {
-    "version": "1.0.0 NJ",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/godwand-nj-v1.0.0/GodWand-NJ.mcaddon",
-    "file_name": "GodWand-NJ.mcaddon",
-    "highlights": [
-      "Conversão fiel do mod Java God Wand v1.10.5 para Bedrock",
-      "As 13 magias numa varinha só — Santuário Carmesim, Supernova, Fuga, Roxo e mais",
-      "Tudo em português brasileiro, controles pelo toque no celular"
     ]
   }
 }
