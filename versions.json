@@ -11,14 +11,14 @@
     "version": "1.8.0"
   },
   "mahoraga": {
-    "version": "1.3.10 PT-BR",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.10-pt-br/Mahoraga-Bedrock-1.3.10-PT-BR.mcaddon",
-    "file_name": "Mahoraga-Bedrock-1.3.10-PT-BR.mcaddon",
+    "version": "1.3.13 PT-BR",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.13-pt-br/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
+    "file_name": "Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
     "highlights": [
-      "Tudo em português brasileiro",
-      "Transformação no General Divino sem tempo limite — fica até você desativar",
-      "Transformado, você resiste a 20% do dano",
-      "Vestir a Roda não dá mais escudo — você fica humano normal e a armadura cresce com a adaptação, até virar netherite"
+      "Boss em escala 2x: o Mahoraga autônomo agora é o dobro do tamanho",
+      "Modo boss autônomo evoluído: invoca e ele luta sozinho — você fica protegido e volta vivo se ele cair",
+      "Tudo em português brasileiro, transformação no General Divino sem tempo limite",
+      "Armadura por adaptação mantida: sem escudo, a proteção cresce com a adaptação até virar netherite"
     ]
   },
   "gauntlet": {
