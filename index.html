@@ -297,7 +297,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Todos os mods do @0neajx num lugar só. Toca no mod e baixa direto no Minecraft.</p>
-    <p class="counters">11 mods • 10 de Minecraft • 1 de Roblox</p>
+    <p class="counters">10 mods • 9 de Minecraft • 1 de Roblox</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -342,11 +342,7 @@
         </a>
         <a class="card" href="#/mod/anelangelical">
           <img class="card-photo" src="images/anel-angelical.jpg" alt="Anel Angelical" loading="lazy">
-          <div class="card-info"><h3>Anel Angelical</h3><span class="ver" data-ver="anelangelical">v1.3.0</span></div>
-        </a>
-        <a class="card" href="#/mod/divineaegis">
-          <img class="card-photo" src="images/divine-aegis.jpg" alt="Divine Aegis" loading="lazy">
-          <div class="card-info"><h3>Divine Aegis</h3><span class="ver" data-ver="divineaegis">v1.2.0</span></div>
+          <div class="card-info"><h3>Anel Angelical</h3><span class="ver" data-ver="anelangelical">v2.0.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -628,33 +624,17 @@ var MODS = {
   },
   anelangelical: {
     name: "Anel Angelical", game: "Minecraft Bedrock", photo: "images/anel-angelical.jpg",
-    version: "1.3.0",
-    download: "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v1.3.0/Anel-Angelical-v1.3.0.mcaddon",
-    file: "Anel-Angelical-v1.3.0.mcaddon",
-    size: 27141,
-    desc: "O aro angelical de Dragon Ball Super — agora com o Cajado Cósmico Angelical de 35 de dano: equipe o anel, voe como um anjo e lute com o cajado, mas cuidado com a Forma Demoníaca após 25 eliminações.",
-    credit: "inspirado no aro angelical de Dragon Ball Super",
+    version: "2.0.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v2.0.0/Anel-Angelical-v2.0.0.mcaddon",
+    file: "Anel-Angelical-v2.0.0.mcaddon",
+    size: 38644,
+    desc: "O anel do anjo Whis e a roupa do Deus da Destruição Bills num mod só, interligados: o anjo vê a vida do Bills num painelzinho embaixo dos corações e morre junto se ele morrer.",
+    credit: "inspirado no anjo Whis e no Deus da Destruição Bills, de Dragon Ball Super",
     highlights: [
-      "Cajado Cósmico Angelical: 35 de dano, durabilidade quase infinita, modelo 3D com esfera cósmica",
-      "O cajado volta pro teu inventário depois do respawn, sem duplicar",
-      "Voo angelical: equipe o anel e toque 2x no pulo pra voar igual no Criativo",
-      "Cuidado: após 25 eliminações tu vira a Forma Demoníaca pra sempre e perde a proteção"
-    ],
-    dynamic: true
-  },
-  divineaegis: {
-    name: "Divine Aegis", game: "Minecraft Bedrock", photo: "images/divine-aegis.jpg",
-    version: "1.2.0",
-    download: "https://github.com/jeanvicen/RIKA/releases/download/divine-aegis-v1.2.0/Divine-Aegis-v1.2.0.mcaddon",
-    file: "Divine-Aegis-v1.2.0.mcaddon",
-    size: 16908,
-    desc: "A roupa do Deus da Destruição Bills de Dragon Ball: vista o Vestuário do Guardião Violeta e use o Núcleo de Controle Divino — 4 poderes sem recarga, transformação, Instinto Superior e voo.",
-    credit: "inspirado no Deus da Destruição Bills, de Dragon Ball Super",
-    highlights: [
-      "Hakai: remove criaturas e desintegra blocos no trajeto",
-      "Ki da Destruição (14 de dano), Esfera Gigantesca (40 de dano) e Onda Divina (24 de dano)",
-      "Transformação Deus da Destruição com aura violeta + Instinto Superior que desvia de ataques",
-      "Voo com pulo duplo e 10% de redução de dano passiva"
+      "VÍNCULO: o anjo vê a vida do Bills num painelzinho embaixo dos corações, só pro anjo",
+      "Se o Bills morrer, o anjo morre junto — o vínculo é a única coisa que mata o anjo",
+      "Cajado Cósmico de 35 de dano + colete do Bills com Hakai, Ki, Esfera e Onda",
+      "Transformação Deus da Destruição, Instinto Superior, voo e Forma Demoníaca"
     ],
     dynamic: true
   },
@@ -925,7 +905,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "anelangelical", "divineaegis"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "anelangelical"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1003,7 +983,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "anelangelical", "divineaegis"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "anelangelical"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
