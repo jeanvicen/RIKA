@@ -75,5 +75,16 @@
       "Voo angelical: equipe o anel e toque 2x no pulo pra voar igual no Criativo",
       "Cuidado: após 25 eliminações tu vira a Forma Demoníaca pra sempre e perde a proteção"
     ]
+  },
+  "divineaegis": {
+    "version": "1.2.0",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/divine-aegis-v1.2.0/Divine-Aegis-v1.2.0.mcaddon",
+    "file_name": "Divine-Aegis-v1.2.0.mcaddon",
+    "highlights": [
+      "Hakai: remove criaturas e desintegra blocos no trajeto",
+      "Ki da Destruição (14 de dano), Esfera Gigantesca (40 de dano) e Onda Divina (24 de dano)",
+      "Transformação Deus da Destruição com aura violeta + Instinto Superior que desvia de ataques",
+      "Voo com pulo duplo e 10% de redução de dano passiva"
+    ]
   }
 }
