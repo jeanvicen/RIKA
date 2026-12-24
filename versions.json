@@ -66,18 +66,5 @@
    "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos",
    "Animação de tocar o violino melhorada"
   ]
- },
- "anelangelical": {
-  "version": "2.0.5",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v2.0.5/Anel-Angelical-v2.0.5.mcaddon",
-  "file_name": "Anel-Angelical-v2.0.5.mcaddon",
-  "highlights": [
-   "Aura LIGADA por padrão: proteção e barreira ativas na hora que equipa o anel",
-   "Menu do anjo com botão de voo: Ligar/Desligar Voo",
-   "Roupa do Bills VISÍVEL: o colete voltou pras posições certas do corpo",
-   "Cajado da Whis em 3D de verdade: haste azul com dourado, orbe escuro com anel azul-claro, 35 de dano",
-   "Voo infinito pros dois — anjo e Bills voam igual criativo",
-   "4 poderes do Bills de volta e acertando (Ki, Esfera, Hakai, Onda)"
-  ]
  }
 }
