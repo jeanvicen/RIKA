@@ -225,6 +225,23 @@
   .dl-steps li{margin-bottom:8px}
   .dl-steps b{color:var(--gold)}
   /* ---------- aplicativo: barrinha de carregamento + notificação de update ---------- */
+  /* ---------- tela de carregamento na entrada ---------- */
+  #splash{
+    position:fixed;inset:0;z-index:200;background:#060606;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    transition:opacity .5s ease;
+  }
+  #splash.done{opacity:0;pointer-events:none}
+  #splash img{
+    width:110px;height:110px;border-radius:26px;object-fit:cover;
+    border:3px solid rgba(212,175,55,.55);
+    box-shadow:0 0 0 5px rgba(212,175,55,.12),0 10px 30px rgba(212,175,55,.25);
+  }
+  .splash-name{color:#fff;font-weight:900;letter-spacing:5px;font-size:22px;margin:8px 0 0}
+  .splash-sub{color:var(--gold);font-weight:700;font-size:15px;margin:0}
+  .splash-bar{width:180px;height:4px;border-radius:999px;background:#1c1c1c;overflow:hidden;margin-top:14px}
+  .splash-bar span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-dark));transition:width .9s ease}
+  .foot-note{color:var(--gray-text);font-size:13px;text-align:center;margin-top:22px;line-height:1.6}
   #loadbar{
     position:fixed;top:0;left:0;height:3px;width:0%;z-index:90;opacity:0;
     background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-dark));
@@ -264,6 +281,14 @@
 </style>
 </head>
 <body>
+
+<div id="splash" aria-hidden="true">
+  <img src="images/icon-192.png" alt="">
+  <p class="splash-name">NJ MODS</p>
+  <p class="splash-sub">@0neajx</p>
+  <div class="splash-bar"><span id="splashFill"></span></div>
+</div>
+<noscript><style>#splash{display:none}</style></noscript>
 
 <div id="loadbar" aria-hidden="true"></div>
 <header class="hero">
@@ -324,6 +349,31 @@
         </a>
       </div>
     </section>
+
+    <section id="sobre">
+      <div class="sec-head"><h2>Sobre o app</h2><span class="sec-kicker">Premium · testado</span></div>
+      <p class="lead">O NJ Mods é o aplicativo oficial dos mods do @0neajx. Todo mod passa por teste antes de entrar no app — só entra o que funciona de verdade no celular.</p>
+      <div class="steps">
+        <div class="step"><span class="n">★</span><h3>Mods testados</h3><p>Cada mod é testado no celular antes de ser publicado aqui. Nada de mod quebrado ou pela metade.</p></div>
+        <div class="step"><span class="n">↻</span><h3>Atualiza sozinho</h3><p>Com o app instalado, as novidades chegam automaticamente: quando um mod atualiza, aparece um aviso no app e o card ganha o selo NOVO.</p></div>
+        <div class="step"><span class="n">✦</span><h3>Premium</h3><p>O app é pago, uma vez só, e sem propaganda: tu paga na Play Store e usa todos os mods que já estão aqui e os que entrarem depois.</p></div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="sec-head"><h2>Contato</h2><span class="sec-kicker">Fala com o criador</span></div>
+      <p class="lead">Quer pedir um mod, dar uma opinião ou falar direto comigo? Me chama no WhatsApp — quem responde é o próprio criador.</p>
+      <div class="linklist">
+        <a class="linkrow" href="https://wa.me/5543996017028?text=Ol%C3%A1!%20Vim%20pelo%20app%20NJ%20Mods" target="_blank" rel="noopener">
+          <span><b>WhatsApp do Jean</b><span class="sub2">+55 (43) 99601-7028 · responde o próprio criador</span></span>
+          <span><span class="ok">chamar ✓</span> <span class="arrow">›</span></span>
+        </a>
+        <a class="linkrow" href="https://wa.me/5543996017028?text=Quero%20enviar%20um%20mod%20para%20o%20NJ%20Mods" target="_blank" rel="noopener">
+          <span><b>Enviar um mod</b><span class="sub2">Manda o arquivo .mcaddon + uma descrição e uma foto — se passar no teste, ele entra no app</span></span>
+          <span><span class="ok">enviar ✓</span> <span class="arrow">›</span></span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -356,6 +406,22 @@
             <span><span class="ok">no ar ✓</span> <span class="arrow">›</span></span>
           </a>
         </div>
+      </section>
+
+      <section id="legal">
+        <h2>Legal</h2>
+        <p class="lead">As regras do app, em português claro.</p>
+        <div class="linklist">
+          <a class="linkrow" href="privacy.html">
+            <span><b>Política de Privacidade</b><span class="sub2">O que o app coleta (nada) e como teus dados são tratados</span></span>
+            <span><span class="arrow">›</span></span>
+          </a>
+          <a class="linkrow" href="terms.html">
+            <span><b>Termos de Uso</b><span class="sub2">Regras de uso, dos mods e do pagamento</span></span>
+            <span><span class="arrow">›</span></span>
+          </a>
+        </div>
+        <p class="foot-note">NJ Mods · @0neajx · Ivaiporã–PR<br>Contato: +55 (43) 99601-7028</p>
       </section>
     </div>
   </footer>
@@ -842,6 +908,7 @@ if(finePointer && !reducedMotion){
 /* ---------- notificação quando um mod é atualizado ---------- */
 var updateBanner = document.getElementById("updateBanner");
 var updateQueue = [];
+var swUpdateReg = null; /* quando tem nova versão do app esperando, o botão vira "Atualizar" */
 function showUpdateBanner(){
   if(!updateQueue.length) return;
   var first = updateQueue[0];
@@ -873,6 +940,10 @@ function checkModUpdates(json){
   }
 }
 document.getElementById("updateView").addEventListener("click", function(){
+  if(swUpdateReg && swUpdateReg.waiting){
+    swUpdateReg.waiting.postMessage({type: "SKIP_WAITING"});
+    return;
+  }
   var first = updateQueue[0];
   updateBanner.hidden = true;
   if(first) location.hash = "#/mod/" + first.slug;
@@ -897,11 +968,51 @@ function runLoadbar(){
   }, 550);
 }
 
+/* ---------- tela de carregamento na entrada ---------- */
+(function(){
+  var splash = document.getElementById("splash");
+  var fill = document.getElementById("splashFill");
+  var t0 = Date.now();
+  var done = false;
+  function hide(){
+    if(done) return;
+    done = true;
+    fill.style.width = "100%";
+    var wait = Math.max(0, 1000 - (Date.now() - t0));
+    setTimeout(function(){
+      splash.classList.add("done");
+      setTimeout(function(){ splash.remove(); }, 600);
+    }, wait);
+  }
+  if(document.readyState === "complete"){ hide(); }
+  else { window.addEventListener("load", hide); }
+  setTimeout(hide, 3500); /* segurança: nunca trava a entrada */
+})();
+
 /* ---------- vira aplicativo: service worker + botão instalar ---------- */
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      function watchUpdate(){
+        if(reg.waiting && navigator.serviceWorker.controller){ showSwUpdate(reg); }
+      }
+      reg.addEventListener("updatefound", function(){
+        var nw = reg.installing;
+        if(!nw) return;
+        nw.addEventListener("statechange", function(){
+          if(nw.state === "installed" && navigator.serviceWorker.controller){ showSwUpdate(reg); }
+        });
+      });
+      watchUpdate();
+    }).catch(function(){});
   });
+  navigator.serviceWorker.addEventListener("controllerchange", function(){ location.reload(); });
+}
+function showSwUpdate(reg){
+  swUpdateReg = reg;
+  document.getElementById("updateText").textContent = "Nova versão do app disponível — toca pra atualizar agora.";
+  document.getElementById("updateView").textContent = "Atualizar";
+  updateBanner.hidden = false;
 }
 var deferredInstall = null;
 var installBtn = document.getElementById("installBtn");

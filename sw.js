@@ -1,11 +1,13 @@
 /* NJ Mods — service worker: app abre até sem internet depois da primeira visita.
    Estratégia: navegação e versions.json sempre pela rede (pra atualização aparecer
    na hora); imagens e ícones pelo cache. Nunca guarda resposta com erro. */
-const CACHE = "njmods-v1";
+const CACHE = "njmods-v2";
 const SHELL = [
   "./",
   "index.html",
   "manifest.json",
+  "privacy.html",
+  "terms.html",
   "images/icon-192.png",
   "images/icon-512.png",
   "images/icon-maskable-512.png",
@@ -30,6 +32,10 @@ self.addEventListener("activate", (e) => {
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("fetch", (e) => {
