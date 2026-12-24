@@ -148,6 +148,20 @@
   .vf-handle{position:absolute;left:4px;top:4px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
   .vf-status{color:var(--gold);font-weight:700;text-align:center;margin:8px 0}
   .vf-note{color:var(--gray-text);font-size:13px;text-align:center;margin-top:10px}
+  .vf-steps{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-top:2px}
+  .vf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px}
+  .vf-tile{aspect-ratio:1;border-radius:12px;background:#1c1c1c;border:1px solid #2a2a2a;cursor:pointer;padding:0;color:#111;font-size:22px;font-weight:900}
+  .vf-tile.gold{background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark))}
+  .vf-tile.picked{outline:2px solid #fff;outline-offset:-2px}
+  .vf-tile.wrong{animation:vfshake .3s ease}
+  @keyframes vfshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .vf-pads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px}
+  .vf-pad{aspect-ratio:1;border-radius:12px;background:#1c1c1c;border:1px solid #2a2a2a;cursor:pointer;padding:0}
+  .vf-pad.lit{background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));box-shadow:0 0 18px rgba(212,175,55,.55)}
+  .vf-msg{color:#fff;font-weight:700;text-align:center;margin:8px 0;min-height:20px}
+  .vf-msg.err{color:var(--gold)}
+  .set-link{color:#fff;text-decoration:none}
+  .set-link .set-arrow{color:var(--gold);font-size:22px;font-weight:900;flex:none}
   .set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #222}
   .set-row b{display:block;font-size:15px}
   .set-sub{display:block;color:var(--gray-text);font-size:13px;margin-top:2px}
@@ -533,12 +547,24 @@
   <div class="dl-card" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
     <button type="button" class="dl-close" id="verifyClose" aria-label="Fechar">✕</button>
     <h3 id="verifyTitle">Verificação</h3>
-    <p class="dl-file">Pra proteger os mods contra cópia e bots, confirma que você é humano antes de baixar.</p>
-    <div class="vf-track" id="vfTrack">
-      <span class="vf-fill" id="vfFill"></span>
-      <span class="vf-hint" id="vfHint">Arrasta até o fim →</span>
-      <span class="vf-handle" id="vfHandle">›</span>
+    <p class="vf-steps" id="vfSteps">Verificação 1 de 3</p>
+    <p class="dl-file">Pra proteger os mods contra cópia e bots, prova que você é humano em 3 joguinhos antes de baixar.</p>
+    <div id="vfStage1">
+      <div class="vf-track" id="vfTrack">
+        <span class="vf-fill" id="vfFill"></span>
+        <span class="vf-hint" id="vfHint">Arrasta até o fim →</span>
+        <span class="vf-handle" id="vfHandle">›</span>
+      </div>
     </div>
+    <div id="vfStage2" hidden>
+      <p class="dl-file" style="margin-top:12px">Toca em <b>todos os quadrados dourados</b> — e em nenhum outro.</p>
+      <div class="vf-grid" id="vfTiles"></div>
+    </div>
+    <div id="vfStage3" hidden>
+      <p class="dl-file" style="margin-top:12px" id="vfSeqHint">Presta atenção na sequência…</p>
+      <div class="vf-pads" id="vfPads"></div>
+    </div>
+    <p class="vf-msg" id="vfMsg"></p>
     <p class="vf-status" id="vfStatus" hidden>Verificando…</p>
     <p class="vf-note">O download começa assim que a verificação terminar.</p>
   </div>
@@ -549,18 +575,22 @@
   <div class="dl-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <button type="button" class="dl-close" id="settingsClose" aria-label="Fechar">✕</button>
     <h3 id="settingsTitle">Configurações</h3>
-    <div class="set-row">
-      <div><b>Animações</b><span class="set-sub">Movimento dos cards e da vitrine</span></div>
-      <label class="switch"><input type="checkbox" id="setAnim" checked><span></span></label>
-    </div>
-    <div class="set-row">
-      <div><b>Vitrine de mods</b><span class="set-sub">Mostra o carrossel com os mods no topo</span></div>
-      <label class="switch"><input type="checkbox" id="setCoverflow" checked><span></span></label>
-    </div>
-    <div class="set-row">
-      <div><b>Verificação humana</b><span class="set-sub" id="verifyStatusLine">Ainda não verificado nesta sessão</span></div>
-      <button type="button" class="btn-ghost" id="reverifyBtn">Verificar de novo</button>
-    </div>
+    <a class="set-row set-link" href="terms.html">
+      <div><b>Direitos autorais</b><span class="set-sub">Os mods são dos seus criadores — não reposte como se fosse seu</span></div>
+      <span class="set-arrow">›</span>
+    </a>
+    <a class="set-row set-link" href="https://wa.me/5543996017028" target="_blank" rel="noopener">
+      <div><b>Direitos do criador</b><span class="set-sub">Criado por @0neajx — fala com ele no WhatsApp</span></div>
+      <span class="set-arrow">›</span>
+    </a>
+    <a class="set-row set-link" href="privacy.html">
+      <div><b>Política de Privacidade</b><span class="set-sub">O que o app coleta (nada) e como seus dados ficam</span></div>
+      <span class="set-arrow">›</span>
+    </a>
+    <a class="set-row set-link" href="terms.html">
+      <div><b>Termos de Uso</b><span class="set-sub">Como usar os mods e o que pode e não pode fazer</span></div>
+      <span class="set-arrow">›</span>
+    </a>
     <p class="vf-note">NJ Mods · @0neajx</p>
   </div>
 </div>
@@ -1132,32 +1162,37 @@ function runLoadbar(){
   }, 550);
 }
 
-/* ---------- verificação de humano antes do download ---------- */
+/* ---------- verificação de humano antes do download: 3 joguinhos ---------- */
 var verifySheet = document.getElementById("verifySheet");
 var dlPending = null;
 function isHumanVerified(){
   try{ return sessionStorage.getItem("njmods-human") === "1"; }catch(e){ return false; }
 }
-function showVerify(m){
-  dlPending = m;
-  resetVfSlider();
-  verifySheet.hidden = false;
-}
-function resetVfSlider(){
-  var handle = document.getElementById("vfHandle");
-  var fill = document.getElementById("vfFill");
-  var hint = document.getElementById("vfHint");
-  handle.style.left = "4px"; fill.style.width = "0%";
-  hint.textContent = "Arrasta até o fim →";
-  document.getElementById("vfStatus").hidden = true;
-}
-(function(){
+var showVerify = (function(){
   var track = document.getElementById("vfTrack");
   var handle = document.getElementById("vfHandle");
   var fill = document.getElementById("vfFill");
   var hint = document.getElementById("vfHint");
   var status = document.getElementById("vfStatus");
-  var dragging = false, verified = false;
+  var msg = document.getElementById("vfMsg");
+  var tilesBox = document.getElementById("vfTiles");
+  var padsBox = document.getElementById("vfPads");
+  var seqHint = document.getElementById("vfSeqHint");
+  var dragging = false, sliderDone = false;
+  var tilesLock = false, tilesPicked = 0, tilesTotal = 0;
+  var pads = [], seq = [], seqIdx = 0, seqInput = false, seqLock = false, seqRun = 0;
+
+  function setMsg(t, err){ msg.textContent = t || ""; msg.classList.toggle("err", !!err); }
+  function setStage(n){
+    document.getElementById("vfSteps").textContent = "Verificação " + n + " de 3";
+    document.getElementById("vfStage1").hidden = n !== 1;
+    document.getElementById("vfStage2").hidden = n !== 2;
+    document.getElementById("vfStage3").hidden = n !== 3;
+    if(n === 1) resetSlider();
+    if(n === 2) buildTiles();
+    if(n === 3) startSeq();
+  }
+  /* --- etapa 1: arrastar até o fim --- */
   function setRatio(r){
     r = Math.max(0, Math.min(1, r));
     var max = Math.max(1, track.clientWidth - handle.offsetWidth - 8);
@@ -1165,81 +1200,148 @@ function resetVfSlider(){
     fill.style.width = (r * 100) + "%";
     return r;
   }
+  function resetSlider(){
+    dragging = false; sliderDone = false;
+    setRatio(0);
+    hint.textContent = "Arrasta até o fim →";
+  }
   function onMove(e){
-    if(!dragging || verified) return;
+    if(!dragging || sliderDone) return;
     var rect = track.getBoundingClientRect();
     var cx = e.clientX;
     if(cx === undefined && e.touches && e.touches[0]) cx = e.touches[0].clientX;
     var r = setRatio((cx - rect.left - handle.offsetWidth / 2) / Math.max(1, rect.width - handle.offsetWidth - 8));
-    if(r >= 0.95){ finish(); }
-  }
-  function finish(){
-    verified = true;
-    dragging = false;
-    setRatio(1);
-    hint.textContent = "Verificado ✓";
-    status.hidden = false;
-    status.textContent = "Verificando…";
-    setTimeout(function(){
-      try{ sessionStorage.setItem("njmods-human", "1"); }catch(e){}
-      status.textContent = "Verificado ✓ — você é humano.";
-      setTimeout(function(){
-        verifySheet.hidden = true;
-        verified = false;
-        var m = dlPending; dlPending = null;
-        updateVerifyStatus();
-        if(m) startDownload(m);
-      }, 500);
-    }, 1400);
+    if(r >= 0.95){
+      sliderDone = true; dragging = false;
+      setRatio(1);
+      hint.textContent = "Passou ✓";
+      setTimeout(function(){ setStage(2); }, 450);
+    }
   }
   track.addEventListener("pointerdown", function(e){
-    if(verified) return;
+    if(sliderDone) return;
     dragging = true;
     try{ track.setPointerCapture(e.pointerId); }catch(err){}
     onMove(e);
   });
   track.addEventListener("pointermove", onMove);
-  track.addEventListener("pointerup", function(){ if(!verified){ dragging = false; setRatio(0); } });
-  track.addEventListener("pointercancel", function(){ dragging = false; if(!verified) setRatio(0); });
+  track.addEventListener("pointerup", function(){ if(!sliderDone){ dragging = false; setRatio(0); } });
+  track.addEventListener("pointercancel", function(){ dragging = false; if(!sliderDone) setRatio(0); });
+  /* --- etapa 2: toca nos quadrados dourados --- */
+  function buildTiles(){
+    tilesLock = false; tilesPicked = 0; tilesTotal = 4;
+    tilesBox.innerHTML = "";
+    var gold = {};
+    while(Object.keys(gold).length < 4) gold[Math.floor(Math.random() * 12)] = true;
+    for(var i = 0; i < 12; i++){
+      (function(i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "vf-tile" + (gold[i] ? " gold" : "");
+        b.setAttribute("aria-label", "Quadrado " + (i + 1));
+        b.addEventListener("click", function(){ onTile(b, !!gold[i]); });
+        tilesBox.appendChild(b);
+      })(i);
+    }
+  }
+  function onTile(btn, isGold){
+    if(tilesLock) return;
+    if(isGold){
+      if(btn.classList.contains("picked")) return;
+      btn.classList.add("picked");
+      btn.textContent = "✓";
+      tilesPicked++;
+      if(tilesPicked >= tilesTotal){
+        tilesLock = true;
+        setTimeout(function(){ setStage(3); }, 450);
+      }
+    } else {
+      tilesLock = true;
+      btn.classList.add("wrong");
+      setMsg("Errou — tenta de novo", true);
+      setTimeout(function(){ setMsg(""); buildTiles(); }, 800);
+    }
+  }
+  /* --- etapa 3: repete a sequência --- */
+  function buildPads(){
+    padsBox.innerHTML = "";
+    pads = [];
+    for(var i = 0; i < 4; i++){
+      (function(i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "vf-pad";
+        b.setAttribute("aria-label", "Botão " + (i + 1));
+        b.addEventListener("click", function(){ onPad(i); });
+        padsBox.appendChild(b);
+        pads.push(b);
+      })(i);
+    }
+  }
+  function lightPad(i, on){ if(pads[i]) pads[i].classList.toggle("lit", !!on); }
+  function startSeq(){
+    seqRun++;
+    var run = seqRun;
+    seq = [];
+    for(var i = 0; i < 4; i++) seq.push(Math.floor(Math.random() * 4));
+    seqIdx = 0; seqInput = false; seqLock = false;
+    seqHint.textContent = "Presta atenção na sequência…";
+    seq.forEach(function(pad, k){
+      setTimeout(function(){ if(run !== seqRun) return; lightPad(pad, true); }, 600 + k * 700);
+      setTimeout(function(){ if(run !== seqRun) return; lightPad(pad, false); }, 600 + k * 700 + 450);
+    });
+    setTimeout(function(){
+      if(run !== seqRun) return;
+      seqHint.textContent = "Agora repete a sequência";
+      seqInput = true;
+    }, 600 + seq.length * 700 + 200);
+  }
+  function onPad(i){
+    if(!seqInput || seqLock) return;
+    lightPad(i, true);
+    setTimeout(function(){ lightPad(i, false); }, 250);
+    if(i === seq[seqIdx]){
+      seqIdx++;
+      if(seqIdx >= seq.length) finishAll();
+    } else {
+      seqLock = true; seqInput = false;
+      setMsg("Errou — tenta de novo", true);
+      setTimeout(function(){ setMsg(""); startSeq(); }, 900);
+    }
+  }
+  function finishAll(){
+    seqInput = false;
+    status.hidden = false;
+    status.textContent = "Verificado ✓ — você é humano.";
+    try{ sessionStorage.setItem("njmods-human", "1"); }catch(e){}
+    setTimeout(function(){
+      verifySheet.hidden = true;
+      var m = dlPending; dlPending = null;
+      resetSlider();
+      if(m) startDownload(m);
+    }, 600);
+  }
+  function closeVerify(){
+    seqRun++;
+    verifySheet.hidden = true;
+    dlPending = null;
+  }
+  document.getElementById("verifyClose").addEventListener("click", closeVerify);
+  document.getElementById("verifyBackdrop").addEventListener("click", closeVerify);
+  buildPads();
+  return function(m){
+    dlPending = m;
+    setMsg("");
+    status.hidden = true;
+    setStage(1);
+    verifySheet.hidden = false;
+  };
 })();
-document.getElementById("verifyClose").addEventListener("click", function(){ verifySheet.hidden = true; dlPending = null; });
-document.getElementById("verifyBackdrop").addEventListener("click", function(){ verifySheet.hidden = true; dlPending = null; });
 
-/* ---------- configurações ---------- */
-function updateVerifyStatus(){
-  var line = document.getElementById("verifyStatusLine");
-  if(line) line.textContent = isHumanVerified() ? "Verificado nesta sessão ✓" : "Ainda não verificado nesta sessão";
-}
-function applySettings(){
-  var anim = true, cf = true;
-  try{
-    anim = localStorage.getItem("njmods-anim") !== "0";
-    cf = localStorage.getItem("njmods-coverflow") !== "0";
-  }catch(e){}
-  document.body.classList.toggle("no-anim", !anim);
-  var cfs = document.getElementById("coverflow");
-  if(cfs) cfs.style.display = cf ? "" : "none";
-  var sa = document.getElementById("setAnim"); if(sa) sa.checked = anim;
-  var sc = document.getElementById("setCoverflow"); if(sc) sc.checked = cf;
-  updateVerifyStatus();
-}
-document.getElementById("settingsBtn").addEventListener("click", function(){ applySettings(); document.getElementById("settingsSheet").hidden = false; });
+/* ---------- configurações (só direitos e privacidade) ---------- */
+document.getElementById("settingsBtn").addEventListener("click", function(){ document.getElementById("settingsSheet").hidden = false; });
 document.getElementById("settingsClose").addEventListener("click", function(){ document.getElementById("settingsSheet").hidden = true; });
 document.getElementById("settingsBackdrop").addEventListener("click", function(){ document.getElementById("settingsSheet").hidden = true; });
-document.getElementById("setAnim").addEventListener("change", function(e){
-  try{ localStorage.setItem("njmods-anim", e.target.checked ? "1" : "0"); }catch(err){}
-  applySettings();
-});
-document.getElementById("setCoverflow").addEventListener("change", function(e){
-  try{ localStorage.setItem("njmods-coverflow", e.target.checked ? "1" : "0"); }catch(err){}
-  applySettings();
-});
-document.getElementById("reverifyBtn").addEventListener("click", function(){
-  document.getElementById("settingsSheet").hidden = true;
-  try{ sessionStorage.removeItem("njmods-human"); }catch(e){}
-  showVerify(null);
-});
-applySettings();
 
 /* ---------- tela de carregamento na entrada ---------- */
 (function(){
