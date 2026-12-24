@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="NJ Mods">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <title>NJ MODS — @0neajx</title>
-<meta name="description" content="Todos os mods do @0neajx num lugar só. Toca no mod e baixa direto no Minecraft.">
+<meta name="description" content="Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.">
 <style>
   :root{
     --bg:#060606;
@@ -136,8 +136,29 @@
   .cf-dot{width:9px;height:9px;border-radius:999px;background:#333;border:0;padding:0;cursor:pointer;transition:width .3s ease,background .3s ease}
   .cf-dot.on{width:26px;background:var(--gold)}
   .cf-open{display:block;margin:16px auto 0}
-  @media (max-width:520px){.cf-stage{height:300px}.cf-card{width:min(205px,70vw)}}
+  @media (max-width:520px){.cf-stage{height:300px}.cf-card{width:min(205px,70vw)}.cf-nav{width:48px;height:48px}.cf-dot{width:12px;height:12px}.cf-dot.on{width:30px}}
   @media (prefers-reduced-motion: reduce){.cf-card{transition:none}}
+
+  /* ---------- verificação de humano + configurações ---------- */
+  header{position:relative}
+  .btn-settings{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--dark-line);background:#111;color:#fff;font-size:20px;cursor:pointer;z-index:5}
+  .vf-track{position:relative;height:52px;border-radius:999px;background:#1c1c1c;border:1px solid #2a2a2a;overflow:hidden;margin:16px 0 8px;touch-action:none}
+  .vf-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,var(--gold-light),var(--gold));opacity:.35}
+  .vf-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;font-weight:700;pointer-events:none}
+  .vf-handle{position:absolute;left:4px;top:4px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
+  .vf-status{color:var(--gold);font-weight:700;text-align:center;margin:8px 0}
+  .vf-note{color:var(--gray-text);font-size:13px;text-align:center;margin-top:10px}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #222}
+  .set-row b{display:block;font-size:15px}
+  .set-sub{display:block;color:var(--gray-text);font-size:13px;margin-top:2px}
+  .switch{position:relative;flex:none;width:52px;height:30px}
+  .switch input{opacity:0;width:0;height:0}
+  .switch span{position:absolute;inset:0;border-radius:999px;background:#333;transition:background .25s ease;cursor:pointer}
+  .switch span:before{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s ease}
+  .switch input:checked + span{background:var(--gold)}
+  .switch input:checked + span:before{transform:translateX(22px)}
+  body.no-anim .cf-card,body.no-anim .card{transition:none !important}
+  body.no-anim .reveal{opacity:1 !important;translate:0 0 !important;transition:none !important}
 
   /* ---------- página de detalhe ---------- */
   #detailView{padding:26px 0 10px}
@@ -309,10 +330,11 @@
 <div id="loadbar" aria-hidden="true"></div>
 <header class="hero">
   <div class="wrap">
+    <button type="button" class="btn-settings" id="settingsBtn" aria-label="Configurações">⚙</button>
     <img class="avatar" src="images/icon-192.png" alt="NJ Mods">
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
-    <p class="tagline">Todos os mods do @0neajx num lugar só. Toca no mod e baixa direto no Minecraft.</p>
+    <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
     <p class="counters">9 mods • 9 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
@@ -320,7 +342,7 @@
 
 <div id="homeView">
   <main class="wrap">
-    <section id="coverflow" class="reveal">
+    <section id="coverflow">
       <div class="sec-head"><h2>Escolhe teu mod</h2><span class="sec-kicker">Em 3D</span></div>
       <p class="lead">Arrasta pro lado e escolhe em 3D — toca no card do meio pra abrir o mod.</p>
       <div class="cf-stage" id="cfStage" aria-roledescription="carrossel" aria-label="Escolhe teu mod"></div>
@@ -411,7 +433,7 @@
         <h2>Como instalar</h2>
         <p class="lead">Do download até o jogo, do jeito que realmente acontece no celular.</p>
         <div class="steps">
-          <div class="step"><span class="n">01</span><h3>Baixa o arquivo</h3><p>Toca no botão de download do mod e acompanha o progresso na janelinha do próprio site. O arquivo tem alguns MB, então espera terminar sem fechar a página.</p></div>
+          <div class="step"><span class="n">01</span><h3>Baixa o arquivo</h3><p>Toca no botão de download do mod, confirma a verificação de humano e acompanha o progresso na janelinha do próprio site. O arquivo tem alguns MB, então espera terminar sem fechar a página.</p></div>
           <div class="step"><span class="n">02</span><h3>Abre com o Minecraft</h3><p>Quando o download terminar, toca no arquivo baixado. O celular vai perguntar com o que abrir: escolhe Minecraft. Se não aparecer a opção, abre o arquivo pela pasta Downloads do gerenciador de arquivos.</p></div>
           <div class="step"><span class="n">03</span><h3>Espera importar</h3><p>O Minecraft abre sozinho e começa a importar o mod. Espera aparecer &ldquo;Importação concluída&rdquo; na tela — não fecha o jogo no meio.</p></div>
           <div class="step"><span class="n">04</span><h3>Ativa no mundo</h3><p>Cria um mundo novo (ou edita um que tu já tem), vai em Pacotes de Comportamento e Pacotes de Recursos e ativa os dois pacotes do mod. Pronto, é só entrar e jogar.</p></div>
@@ -423,7 +445,7 @@
         <p class="lead">Código-fonte e projetos do @0neajx no GitHub.</p>
         <div class="linklist">
           <a class="linkrow" href="https://github.com/jeanvicen/RIKA" target="_blank" rel="noopener">
-            <span><b>Mods de Minecraft — repositório RIKA</b><span class="sub2">github.com/jeanvicen/RIKA · Chastiefol NJ e Hacknd</span></span>
+            <span><b>Mods de Minecraft — repositório RIKA</b><span class="sub2">github.com/jeanvicen/RIKA · todos os mods de Minecraft</span></span>
             <span><span class="ok">no ar ✓</span> <span class="arrow">›</span></span>
           </a>
           <a class="linkrow" href="https://github.com/jeanvicen" target="_blank" rel="noopener">
@@ -505,6 +527,43 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dl-sheet" id="verifySheet" hidden>
+  <div class="dl-backdrop" id="verifyBackdrop"></div>
+  <div class="dl-card" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+    <button type="button" class="dl-close" id="verifyClose" aria-label="Fechar">✕</button>
+    <h3 id="verifyTitle">Verificação</h3>
+    <p class="dl-file">Pra proteger os mods contra cópia e bots, confirma que você é humano antes de baixar.</p>
+    <div class="vf-track" id="vfTrack">
+      <span class="vf-fill" id="vfFill"></span>
+      <span class="vf-hint" id="vfHint">Arrasta até o fim →</span>
+      <span class="vf-handle" id="vfHandle">›</span>
+    </div>
+    <p class="vf-status" id="vfStatus" hidden>Verificando…</p>
+    <p class="vf-note">O download começa assim que a verificação terminar.</p>
+  </div>
+</div>
+
+<div class="dl-sheet" id="settingsSheet" hidden>
+  <div class="dl-backdrop" id="settingsBackdrop"></div>
+  <div class="dl-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <button type="button" class="dl-close" id="settingsClose" aria-label="Fechar">✕</button>
+    <h3 id="settingsTitle">Configurações</h3>
+    <div class="set-row">
+      <div><b>Animações 3D</b><span class="set-sub">Inclinação dos cards e movimento da vitrine</span></div>
+      <label class="switch"><input type="checkbox" id="setAnim" checked><span></span></label>
+    </div>
+    <div class="set-row">
+      <div><b>Vitrine 3D</b><span class="set-sub">Mostra o carrossel "Escolhe teu mod" no topo</span></div>
+      <label class="switch"><input type="checkbox" id="setCoverflow" checked><span></span></label>
+    </div>
+    <div class="set-row">
+      <div><b>Verificação humana</b><span class="set-sub" id="verifyStatusLine">Ainda não verificado nesta sessão</span></div>
+      <button type="button" class="btn-ghost" id="reverifyBtn">Verificar de novo</button>
+    </div>
+    <p class="vf-note">NJ Mods · @0neajx</p>
+  </div>
+</div>
 
 <script>
 var MODS = {
@@ -767,6 +826,7 @@ function showDlDone(m){
   });
 }
 function startDownload(m){
+  if(!isHumanVerified()){ showVerify(m); return; }
   dlCurrent = m;
   /* o arquivo começa a baixar de verdade agora, dentro do toque do usuário */
   triggerNativeDownload(m.download, m.file);
@@ -867,7 +927,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .catch(function(){ /* sem rede ou JSON fora do ar: mantém os fallbacks embutidos */ });
 
 /* ---------- vitrine 3D: coverflow pra escolher o mod ---------- */
-(function(){
+try{ (function(){
   var stage = document.getElementById("cfStage");
   if(!stage) return;
   var gridCards = document.querySelectorAll("#minecraft .grid a.card[href^=\"#/mod/\"]");
@@ -958,7 +1018,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   });
   stage.addEventListener("pointercancel", function(){ dragX = null; });
   layout();
-})();
+})(); }catch(e){}
 
 /* ---------- animações 3D: tilt + brilho que segue o dedo/mouse ---------- */
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -966,6 +1026,7 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
 if(finePointer && !reducedMotion){
   document.querySelectorAll(".card").forEach(function(card){
     card.addEventListener("pointermove", function(e){
+      if(document.body.classList.contains("no-anim")) return;
       var r = card.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width;
       var py = (e.clientY - r.top) / r.height;
@@ -1000,6 +1061,10 @@ if(finePointer && !reducedMotion){
     });
   }, {threshold: 0.12});
   els.forEach(function(el){ io.observe(el); });
+  /* segurança: se o observador travar no celular, nada fica invisível */
+  setTimeout(function(){
+    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){ el.classList.add("in"); });
+  }, 1200);
 })();
 
 /* ---------- notificação quando um mod é atualizado ---------- */
@@ -1065,6 +1130,115 @@ function runLoadbar(){
   }, 550);
 }
 
+/* ---------- verificação de humano antes do download ---------- */
+var verifySheet = document.getElementById("verifySheet");
+var dlPending = null;
+function isHumanVerified(){
+  try{ return sessionStorage.getItem("njmods-human") === "1"; }catch(e){ return false; }
+}
+function showVerify(m){
+  dlPending = m;
+  resetVfSlider();
+  verifySheet.hidden = false;
+}
+function resetVfSlider(){
+  var handle = document.getElementById("vfHandle");
+  var fill = document.getElementById("vfFill");
+  var hint = document.getElementById("vfHint");
+  handle.style.left = "4px"; fill.style.width = "0%";
+  hint.textContent = "Arrasta até o fim →";
+  document.getElementById("vfStatus").hidden = true;
+}
+(function(){
+  var track = document.getElementById("vfTrack");
+  var handle = document.getElementById("vfHandle");
+  var fill = document.getElementById("vfFill");
+  var hint = document.getElementById("vfHint");
+  var status = document.getElementById("vfStatus");
+  var dragging = false, verified = false;
+  function setRatio(r){
+    r = Math.max(0, Math.min(1, r));
+    var max = Math.max(1, track.clientWidth - handle.offsetWidth - 8);
+    handle.style.left = (4 + r * max) + "px";
+    fill.style.width = (r * 100) + "%";
+    return r;
+  }
+  function onMove(e){
+    if(!dragging || verified) return;
+    var rect = track.getBoundingClientRect();
+    var cx = e.clientX;
+    if(cx === undefined && e.touches && e.touches[0]) cx = e.touches[0].clientX;
+    var r = setRatio((cx - rect.left - handle.offsetWidth / 2) / Math.max(1, rect.width - handle.offsetWidth - 8));
+    if(r >= 0.95){ finish(); }
+  }
+  function finish(){
+    verified = true;
+    dragging = false;
+    setRatio(1);
+    hint.textContent = "Verificado ✓";
+    status.hidden = false;
+    status.textContent = "Verificando…";
+    setTimeout(function(){
+      try{ sessionStorage.setItem("njmods-human", "1"); }catch(e){}
+      status.textContent = "Verificado ✓ — você é humano.";
+      setTimeout(function(){
+        verifySheet.hidden = true;
+        verified = false;
+        var m = dlPending; dlPending = null;
+        updateVerifyStatus();
+        if(m) startDownload(m);
+      }, 500);
+    }, 1400);
+  }
+  track.addEventListener("pointerdown", function(e){
+    if(verified) return;
+    dragging = true;
+    try{ track.setPointerCapture(e.pointerId); }catch(err){}
+    onMove(e);
+  });
+  track.addEventListener("pointermove", onMove);
+  track.addEventListener("pointerup", function(){ if(!verified){ dragging = false; setRatio(0); } });
+  track.addEventListener("pointercancel", function(){ dragging = false; if(!verified) setRatio(0); });
+})();
+document.getElementById("verifyClose").addEventListener("click", function(){ verifySheet.hidden = true; dlPending = null; });
+document.getElementById("verifyBackdrop").addEventListener("click", function(){ verifySheet.hidden = true; dlPending = null; });
+
+/* ---------- configurações ---------- */
+function updateVerifyStatus(){
+  var line = document.getElementById("verifyStatusLine");
+  if(line) line.textContent = isHumanVerified() ? "Verificado nesta sessão ✓" : "Ainda não verificado nesta sessão";
+}
+function applySettings(){
+  var anim = true, cf = true;
+  try{
+    anim = localStorage.getItem("njmods-anim") !== "0";
+    cf = localStorage.getItem("njmods-coverflow") !== "0";
+  }catch(e){}
+  document.body.classList.toggle("no-anim", !anim);
+  var cfs = document.getElementById("coverflow");
+  if(cfs) cfs.style.display = cf ? "" : "none";
+  var sa = document.getElementById("setAnim"); if(sa) sa.checked = anim;
+  var sc = document.getElementById("setCoverflow"); if(sc) sc.checked = cf;
+  updateVerifyStatus();
+}
+document.getElementById("settingsBtn").addEventListener("click", function(){ applySettings(); document.getElementById("settingsSheet").hidden = false; });
+document.getElementById("settingsClose").addEventListener("click", function(){ document.getElementById("settingsSheet").hidden = true; });
+document.getElementById("settingsBackdrop").addEventListener("click", function(){ document.getElementById("settingsSheet").hidden = true; });
+document.getElementById("setAnim").addEventListener("change", function(e){
+  try{ localStorage.setItem("njmods-anim", e.target.checked ? "1" : "0"); }catch(err){}
+  applySettings();
+});
+document.getElementById("setCoverflow").addEventListener("change", function(e){
+  try{ localStorage.setItem("njmods-coverflow", e.target.checked ? "1" : "0"); }catch(err){}
+  applySettings();
+});
+document.getElementById("reverifyBtn").addEventListener("click", function(){
+  document.getElementById("settingsSheet").hidden = true;
+  try{ sessionStorage.removeItem("njmods-human"); }catch(e){}
+  showVerify(null);
+});
+applySettings();
+
 /* ---------- tela de carregamento na entrada ---------- */
 (function(){
   var splash = document.getElementById("splash");
@@ -1126,6 +1300,13 @@ installBtn.addEventListener("click", function(){
 window.addEventListener("appinstalled", function(){ installBtn.hidden = true; });
 
 route();
+</script>
+<script>
+/* segurança: se o script principal travar, a tela de carregamento some sozinha */
+setTimeout(function(){
+  var s = document.getElementById("splash");
+  if(s){ s.style.transition = "opacity .5s ease"; s.style.opacity = "0"; s.style.pointerEvents = "none"; setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 600); }
+}, 4000);
 </script>
 </body>
 </html>
