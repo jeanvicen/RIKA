@@ -297,7 +297,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Todos os mods do @0neajx num lugar só. Toca no mod e baixa direto no Minecraft.</p>
-    <p class="counters">9 mods • 8 de Minecraft • 1 de Roblox</p>
+    <p class="counters">10 mods • 9 de Minecraft • 1 de Roblox</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -339,6 +339,10 @@
         <a class="card" href="#/mod/heavenspell">
           <img class="card-photo" src="images/heaven-spell.jpg" alt="HEAVEN Spell" loading="lazy">
           <div class="card-info"><h3>HEAVEN Spell</h3><span class="ver" data-ver="heavenspell">v6.0.0</span></div>
+        </a>
+        <a class="card" href="#/mod/anelangelical">
+          <img class="card-photo" src="images/anel-angelical.jpg" alt="Anel Angelical" loading="lazy">
+          <div class="card-info"><h3>Anel Angelical</h3><span class="ver" data-ver="anelangelical">v1.1.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -618,6 +622,22 @@ var MODS = {
     ],
     dynamic: true
   },
+  anelangelical: {
+    name: "Anel Angelical", game: "Minecraft Bedrock", photo: "images/anel-angelical.jpg",
+    version: "1.1.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v1.1.0/Anel-Angelical-v1.1.0.mcaddon",
+    file: "Anel-Angelical-v1.1.0.mcaddon",
+    size: 19460,
+    desc: "O aro angelical de Dragon Ball Super: equipe o anel na cabeça e ganhe proteção divina — dano cancelado, regeneração e uma barreira invisível que afasta mobs e bloqueia projéteis.",
+    credit: "inspirado no aro angelical de Dragon Ball Super",
+    highlights: [
+      "Aro 3D luminoso flutuando ao redor do pescoço, igual o do Whis",
+      "Enquanto equipado, todo dano a você é cancelado + regeneração e resistência ao fogo",
+      "Agache 2x rápido: abre o menu e ativa a barreira de aura invisível",
+      "A barreira afasta mobs, bloqueia projéteis e limpa efeitos negativos"
+    ],
+    dynamic: true
+  },
   njgp: {
     name: "NJ GP", game: "Roblox", photo: "images/nj-gp.jpg",
     version: "3.7",
@@ -885,7 +905,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "anelangelical"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -963,7 +983,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "anelangelical"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
