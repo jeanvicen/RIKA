@@ -1,81 +1,79 @@
 {
-  "chastiefol": {
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon",
-    "file_name": "Chastiefol-NJ-v1.8.0.mcaddon",
-    "highlights": [
-      "Urso voltou ao código 100% original do mod",
-      "Flor do Tempo agora aparece e fica no meio do domo durante o Parar o Tempo",
-      "Parar o Tempo: congela todo mundo no domo, só você se mexe, dano guardado cai de uma vez na volta",
-      "Urso guardião pet livre: mantém distância sozinho, só vem com inimigo perto ou você atacado"
-    ],
-    "version": "1.8.0"
-  },
-  "mahoraga": {
-    "version": "1.3.13 PT-BR",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.13-pt-br/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
-    "file_name": "Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
-    "highlights": [
-      "Boss em escala 2x: o Mahoraga autônomo agora é o dobro do tamanho",
-      "Modo boss autônomo evoluído: invoca e ele luta sozinho — você fica protegido e volta vivo se ele cair",
-      "Tudo em português brasileiro, transformação no General Divino sem tempo limite",
-      "Armadura por adaptação mantida: sem escudo, a proteção cresce com a adaptação até virar netherite"
-    ]
-  },
-  "gauntlet": {
-    "version": "3 PT-BR",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon",
-    "file_name": "InfinityGauntlet-3-PT-BR.mcaddon",
-    "highlights": [
-      "Tudo em português brasileiro",
-      "Poderes infinitos sem tempo nem limites — Parar o Tempo infinito, liga e desliga quando quiser",
-      "Sem queimar a mão e poderes ~2x mais fortes",
-      "Modo Deus: aura colorida, resistência, força, voo e quase imortal com as seis joias juntas"
-    ]
-  },
-  "legendaryfight": {
-    "version": "1.0.0",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/legendary-fight-v1.0.0/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
-    "file_name": "LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
-    "highlights": [
-      "4 espadas lendárias: Will of King, Rage of Flame, Darknight Pursuiters e Blood Blade",
-      "Parry que cura, combos, dash e dodge — boneco de treino incluído",
-      "Corações originais do Minecraft — sem a barra verde de vida",
-      "Skins normais no multiplayer, sem todo mundo virar Steve"
-    ]
-  },
-  "voidscythe": {
-    "version": "0.0.1",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/void-scythe-v0.0.1/Void-Scythe-v0.0.1.mcaddon",
-    "file_name": "Void-Scythe-v0.0.1.mcaddon",
-    "highlights": [
-      "5 poderes: Void Reap, Abyssal Rift, Soul Harvest, Void Collapse e Void Sever",
-      "16 de dano e 3.667 de durabilidade — espada encantável",
-      "Segurar a foice dá visão noturna e velocidade",
-      "Receita de fim de jogo: cristal do End, estrela do Nether, elytra e cabeça de dragão"
-    ]
-  },
-  "heavenspell": {
-    "version": "6.2.0",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.2.0/Heaven-Spell-v6.2.0.mcaddon",
-    "file_name": "Heaven-Spell-v6.2.0.mcaddon",
-    "highlights": [
-      "Toca o violino: cinemática de 30 segundos com câmera de filme e música própria",
-      "1000 de dano — tudo que estiver no raio morre de uma vez, até players",
-      "Destrói o terreno num raio de 90 blocos + uma trincheira de 110 blocos na tua frente",
-      "Névoa roxa caindo do céu enquanto a música toca",
-      "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos",
-      "Baús, portas, camas e blocos importantes nunca são destruídos"
-    ]
-  },
-  "anelangelical": {
-    "version": "2.0.3",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v2.0.3/Anel-Angelical-v2.0.3.mcaddon",
-    "file_name": "Anel-Angelical-v2.0.3.mcaddon",
-    "highlights": [
-      "VÍNCULO: o anjo vê a vida do Bills num painelzinho embaixo dos corações, só pro anjo",
-      "Se o Bills morrer, o anjo morre junto — o vínculo é a única coisa que mata o anjo",
-      "Voo angelical sem cheats: pulo duplo pra voar, segura pulo pra subir",
-      "Barreira do anjo + Aura Violeta e Instinto Superior do Bills"
-    ]
-  }
+ "chastiefol": {
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon",
+  "file_name": "Chastiefol-NJ-v1.8.0.mcaddon",
+  "highlights": [
+   "Urso voltou ao código 100% original do mod",
+   "Flor do Tempo agora aparece e fica no meio do domo durante o Parar o Tempo",
+   "Parar o Tempo: congela todo mundo no domo, só você se mexe, dano guardado cai de uma vez na volta",
+   "Urso guardião pet livre: mantém distância sozinho, só vem com inimigo perto ou você atacado"
+  ],
+  "version": "1.8.0"
+ },
+ "mahoraga": {
+  "version": "1.3.13 PT-BR",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.13-pt-br/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
+  "file_name": "Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
+  "highlights": [
+   "Boss em escala 2x: o Mahoraga autônomo agora é o dobro do tamanho",
+   "Modo boss autônomo evoluído: invoca e ele luta sozinho — você fica protegido e volta vivo se ele cair",
+   "Tudo em português brasileiro, transformação no General Divino sem tempo limite",
+   "Armadura por adaptação mantida: sem escudo, a proteção cresce com a adaptação até virar netherite"
+  ]
+ },
+ "gauntlet": {
+  "version": "3 PT-BR",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon",
+  "file_name": "InfinityGauntlet-3-PT-BR.mcaddon",
+  "highlights": [
+   "Tudo em português brasileiro",
+   "Poderes infinitos sem tempo nem limites — Parar o Tempo infinito, liga e desliga quando quiser",
+   "Sem queimar a mão e poderes ~2x mais fortes",
+   "Modo Deus: aura colorida, resistência, força, voo e quase imortal com as seis joias juntas"
+  ]
+ },
+ "legendaryfight": {
+  "version": "1.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/legendary-fight-v1.0.0/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
+  "file_name": "LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
+  "highlights": [
+   "4 espadas lendárias: Will of King, Rage of Flame, Darknight Pursuiters e Blood Blade",
+   "Parry que cura, combos, dash e dodge — boneco de treino incluído",
+   "Corações originais do Minecraft — sem a barra verde de vida",
+   "Skins normais no multiplayer, sem todo mundo virar Steve"
+  ]
+ },
+ "voidscythe": {
+  "version": "0.0.1",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/void-scythe-v0.0.1/Void-Scythe-v0.0.1.mcaddon",
+  "file_name": "Void-Scythe-v0.0.1.mcaddon",
+  "highlights": [
+   "5 poderes: Void Reap, Abyssal Rift, Soul Harvest, Void Collapse e Void Sever",
+   "16 de dano e 3.667 de durabilidade — espada encantável",
+   "Segurar a foice dá visão noturna e velocidade",
+   "Receita de fim de jogo: cristal do End, estrela do Nether, elytra e cabeça de dragão"
+  ]
+ },
+ "heavenspell": {
+  "version": "6.3.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.3.0/Heaven-Spell-v6.3.0.mcaddon",
+  "file_name": "Heaven-Spell-v6.3.0.mcaddon",
+  "highlights": [
+   "Menu de músicas: segura o violino e agacha 2x pra trocar de música",
+   "Demons: encanta todos os bichos num raio de 50 blocos — viram teus escravos até morrer",
+   "Música Padrão: 1000 de dano, cratera de 90 blocos + trincheira de 110",
+   "Animação de tocar o violino melhorada"
+  ]
+ },
+ "anelangelical": {
+  "version": "2.0.4",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v2.0.4/Anel-Angelical-v2.0.4.mcaddon",
+  "file_name": "Anel-Angelical-v2.0.4.mcaddon",
+  "highlights": [
+   "Roupa do Bills VISÍVEL: o colete voltou pras posições certas do corpo",
+   "Cajado da Whis em 3D de verdade: haste azul com dourado, orbe escuro com anel azul-claro, 35 de dano",
+   "Voo infinito pros dois — anjo e Bills voam igual criativo",
+   "4 poderes do Bills de volta e acertando (Ki, Esfera, Hakai, Onda)"
+  ]
+ }
 }

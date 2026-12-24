@@ -123,6 +123,22 @@
     .detail-photo.pop{animation:none}
   }
 
+  /* ---------- vitrine 3D: escolhe o mod ---------- */
+  .cf-stage{position:relative;height:330px;perspective:1200px;transform-style:preserve-3d;overflow:hidden;touch-action:pan-y}
+  .cf-card{position:absolute;left:50%;top:8px;width:min(230px,66vw);background:#0d0d0d;border:1px solid var(--dark-line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:#fff;transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .55s ease,box-shadow .55s ease,border-color .55s ease;will-change:transform}
+  .cf-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#111;pointer-events:none}
+  .cf-card .cf-info{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+  .cf-card .cf-info h3{font-size:15.5px;font-weight:800;line-height:1.25;min-width:0;overflow-wrap:break-word}
+  .cf-card.cf-active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,55,.55),0 18px 50px rgba(0,0,0,.65)}
+  .cf-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+  .cf-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--dark-line);background:#111;color:var(--gold);font-size:24px;line-height:1;cursor:pointer;flex:none}
+  .cf-dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+  .cf-dot{width:9px;height:9px;border-radius:999px;background:#333;border:0;padding:0;cursor:pointer;transition:width .3s ease,background .3s ease}
+  .cf-dot.on{width:26px;background:var(--gold)}
+  .cf-open{display:block;margin:16px auto 0}
+  @media (max-width:520px){.cf-stage{height:300px}.cf-card{width:min(205px,70vw)}}
+  @media (prefers-reduced-motion: reduce){.cf-card{transition:none}}
+
   /* ---------- página de detalhe ---------- */
   #detailView{padding:26px 0 10px}
   .back{
@@ -304,6 +320,18 @@
 
 <div id="homeView">
   <main class="wrap">
+    <section id="coverflow" class="reveal">
+      <div class="sec-head"><h2>Escolhe teu mod</h2><span class="sec-kicker">Em 3D</span></div>
+      <p class="lead">Arrasta pro lado e escolhe em 3D — toca no card do meio pra abrir o mod.</p>
+      <div class="cf-stage" id="cfStage" aria-roledescription="carrossel" aria-label="Escolhe teu mod"></div>
+      <div class="cf-controls">
+        <button type="button" class="cf-nav" id="cfPrev" aria-label="Mod anterior">‹</button>
+        <div class="cf-dots" id="cfDots" role="tablist" aria-label="Escolher mod"></div>
+        <button type="button" class="cf-nav" id="cfNext" aria-label="Próximo mod">›</button>
+      </div>
+      <button type="button" class="btn-dl cf-open" id="cfOpen">Ver o mod</button>
+    </section>
+
     <section id="minecraft">
       <div class="sec-head"><h2>Mods de Minecraft</h2><span class="sec-kicker">Minecraft Bedrock · celular</span></div>
       <p class="lead">Baixa o arquivo, abre com o Minecraft e ativa no mundo. Versão mais nova de cada mod, direto no botão.</p>
@@ -338,11 +366,11 @@
         </a>
         <a class="card" href="#/mod/heavenspell">
           <img class="card-photo" src="images/heaven-spell.jpg" alt="HEAVEN Spell" loading="lazy">
-          <div class="card-info"><h3>HEAVEN Spell</h3><span class="ver" data-ver="heavenspell">v6.2.0</span></div>
+          <div class="card-info"><h3>HEAVEN Spell</h3><span class="ver" data-ver="heavenspell">v6.3.0</span></div>
         </a>
         <a class="card" href="#/mod/anelangelical">
           <img class="card-photo" src="images/anel-angelical.jpg" alt="Anel Angelical" loading="lazy">
-          <div class="card-info"><h3>Anel Angelical</h3><span class="ver" data-ver="anelangelical">v2.0.3</span></div>
+          <div class="card-info"><h3>Anel Angelical</h3><span class="ver" data-ver="anelangelical">v2.0.4</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -591,35 +619,37 @@ var MODS = {
   },
   heavenspell: {
     name: "HEAVEN Spell", game: "Minecraft Bedrock", photo: "images/heaven-spell.jpg",
-    version: "6.2.0",
-    download: "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.2.0/Heaven-Spell-v6.2.0.mcaddon",
-    file: "Heaven-Spell-v6.2.0.mcaddon",
-    size: 1103341,
-    desc: "Toca o violino e solta o feitiço do céu: uma cinemática de 30 segundos com 1000 de dano destrói o terreno num raio de 90 blocos + uma trincheira de 110 blocos, com névoa roxa caindo do céu — e depois o feitiço de cura devolve tudo ao lugar.",
+    version: "6.3.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.3.0/Heaven-Spell-v6.3.0.mcaddon",
+    file: "Heaven-Spell-v6.3.0.mcaddon",
+    size: 1105423,
+    desc: "Toca o violino e solta o feitiço do céu: agora o violino tem 2 músicas — segura e agacha 2x pra trocar. A Padrão destrói o terreno num raio de 90 blocos com 1000 de dano; a Demons encanta todos os bichos num raio de 50 blocos e eles viram teus escravos até morrer.",
     credit: "por yogamerz",
     highlights: [
-      "Toca o violino: cinemática de 30 segundos com câmera de filme e música própria",
-      "1000 de dano — tudo que estiver no raio morre de uma vez, até players",
-      "Destrói o terreno num raio de 90 blocos + uma trincheira de 110 blocos na tua frente",
+      "Menu de músicas: segura o violino e agacha 2x pra trocar de música",
+      "Demons: encanta todos os bichos num raio de 50 blocos — viram teus escravos até morrer",
+      "Música Padrão: 1000 de dano, cratera de 90 blocos + trincheira de 110",
       "Névoa roxa caindo do céu enquanto a música toca",
       "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos",
-      "Baús, portas, camas e blocos importantes nunca são destruídos"
+      "Animação de tocar o violino melhorada"
     ],
     dynamic: true
   },
   anelangelical: {
     name: "Anel Angelical", game: "Minecraft Bedrock", photo: "images/anel-angelical.jpg",
-    version: "2.0.3",
-    download: "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v2.0.3/Anel-Angelical-v2.0.3.mcaddon",
-    file: "Anel-Angelical-v2.0.3.mcaddon",
-    size: 25013,
-    desc: "O anel do anjo Whis e a roupa do Deus da Destruição Bills num mod só, interligados: o anjo vê a vida do Bills num painelzinho embaixo dos corações e morre junto se ele morrer. Versão do ChatGPT pra teste — sem cajado e sem poderes de dano.",
+    version: "2.0.4",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v2.0.4/Anel-Angelical-v2.0.4.mcaddon",
+    file: "Anel-Angelical-v2.0.4.mcaddon",
+    size: 37173,
+    desc: "O anel do anjo Whis e a roupa do Deus da Destruição Bills num mod só, interligados: o anjo vê a vida do Bills num painelzinho embaixo dos corações e morre junto se ele morrer. Roupa do Bills visível, cajado da Whis em 3D de verdade e voo infinito pros dois.",
     credit: "inspirado no anjo Whis e no Deus da Destruição Bills, de Dragon Ball Super",
     highlights: [
+      "Roupa do Bills VISÍVEL: o colete voltou pras posições certas do corpo",
+      "Cajado da Whis em 3D de verdade: haste azul com dourado, orbe escuro com anel azul-claro, 35 de dano",
+      "Voo infinito pros dois — anjo e Bills voam igual criativo",
+      "4 poderes do Bills de volta e acertando (Ki, Esfera, Hakai, Onda)",
       "VÍNCULO: o anjo vê a vida do Bills num painelzinho embaixo dos corações, só pro anjo",
-      "Se o Bills morrer, o anjo morre junto — o vínculo é a única coisa que mata o anjo",
-      "Voo angelical sem cheats: pulo duplo pra voar, segura pulo pra subir",
-      "Barreira do anjo + Aura Violeta e Instinto Superior do Bills"
+      "Se o Bills morrer, o anjo morre junto — o vínculo é a única coisa que mata o anjo"
     ],
     dynamic: true
   }
@@ -835,6 +865,100 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
     }
   })
   .catch(function(){ /* sem rede ou JSON fora do ar: mantém os fallbacks embutidos */ });
+
+/* ---------- vitrine 3D: coverflow pra escolher o mod ---------- */
+(function(){
+  var stage = document.getElementById("cfStage");
+  if(!stage) return;
+  var gridCards = document.querySelectorAll("#minecraft .grid a.card[href^=\"#/mod/\"]");
+  if(!gridCards.length) return;
+  var items = [];
+  gridCards.forEach(function(a){
+    var slug = a.getAttribute("href").replace("#/mod/", "");
+    var img = a.querySelector("img");
+    var name = a.querySelector("h3");
+    var ver = a.querySelector(".ver");
+    items.push({slug: slug, photo: img ? img.getAttribute("src") : "", alt: img ? img.getAttribute("alt") : "", name: name ? name.textContent : slug, ver: ver ? ver.textContent : ""});
+  });
+  var n = items.length, current = 0;
+  var dotsBox = document.getElementById("cfDots");
+  var openBtn = document.getElementById("cfOpen");
+  items.forEach(function(it, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cf-card";
+    b.setAttribute("aria-label", it.name);
+    var img = document.createElement("img");
+    img.src = it.photo; img.alt = it.alt; img.loading = "lazy";
+    var info = document.createElement("div");
+    info.className = "cf-info";
+    var h = document.createElement("h3");
+    h.textContent = it.name;
+    var v = document.createElement("span");
+    v.className = "ver";
+    v.setAttribute("data-ver", it.slug);
+    v.textContent = it.ver;
+    info.appendChild(h); info.appendChild(v);
+    b.appendChild(img); b.appendChild(info);
+    b.addEventListener("click", function(){
+      if(i === current){ location.hash = "#/mod/" + it.slug; }
+      else { goTo(i); }
+    });
+    stage.appendChild(b);
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "cf-dot";
+    d.setAttribute("role", "tab");
+    d.setAttribute("aria-label", it.name);
+    d.addEventListener("click", function(){ goTo(i); });
+    dotsBox.appendChild(d);
+  });
+  var cards = stage.querySelectorAll(".cf-card");
+  var dots = dotsBox.querySelectorAll(".cf-dot");
+  function layout(){
+    cards.forEach(function(el, i){
+      var off = i - current;
+      if(Math.abs(off) > 2){
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+        el.style.visibility = "hidden";
+        el.classList.remove("cf-active");
+        return;
+      }
+      el.style.visibility = "visible";
+      el.style.pointerEvents = "auto";
+      el.style.opacity = String(1 - Math.abs(off) * 0.3);
+      el.style.zIndex = String(100 - Math.abs(off));
+      el.style.transform = "translate(-50%, 0) translateX(" + (off * 58) + "%) translateZ(" + (-Math.abs(off) * 130) + "px) rotateY(" + (off * -42) + "deg) scale(" + (1 - Math.abs(off) * 0.12) + ")";
+      if(off === 0){ el.classList.add("cf-active"); } else { el.classList.remove("cf-active"); }
+    });
+    dots.forEach(function(d, i){ d.classList.toggle("on", i === current); });
+    openBtn.textContent = "Ver o " + items[current].name;
+  }
+  function goTo(i){
+    current = Math.max(0, Math.min(n - 1, i));
+    layout();
+  }
+  document.getElementById("cfPrev").addEventListener("click", function(){ goTo(current - 1); });
+  document.getElementById("cfNext").addEventListener("click", function(){ goTo(current + 1); });
+  openBtn.addEventListener("click", function(){ location.hash = "#/mod/" + items[current].slug; });
+  document.addEventListener("keydown", function(e){
+    if(document.getElementById("homeView").hidden) return;
+    if(e.key === "ArrowLeft") goTo(current - 1);
+    if(e.key === "ArrowRight") goTo(current + 1);
+  });
+  var dragX = null;
+  stage.addEventListener("pointerdown", function(e){ dragX = e.clientX; });
+  stage.addEventListener("pointerup", function(e){
+    if(dragX === null) return;
+    var dx = e.clientX - dragX;
+    dragX = null;
+    if(dx < -40) goTo(current + 1);
+    else if(dx > 40) goTo(current - 1);
+  });
+  stage.addEventListener("pointercancel", function(){ dragX = null; });
+  layout();
+})();
 
 /* ---------- animações 3D: tilt + brilho que segue o dedo/mouse ---------- */
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
