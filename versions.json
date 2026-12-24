@@ -31,5 +31,16 @@
       "Sem queimar a mão e poderes ~2x mais fortes",
       "Modo Deus: aura colorida, resistência, força, voo e quase imortal com as seis joias juntas"
     ]
+  },
+  "legendaryfight": {
+    "version": "1.0.0",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/legendary-fight-v1.0.0/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
+    "file_name": "LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
+    "highlights": [
+      "4 espadas lendárias: Will of King, Rage of Flame, Darknight Pursuiters e Blood Blade",
+      "Parry que cura, combos, dash e dodge — boneco de treino incluído",
+      "Corações originais do Minecraft — sem a barra verde de vida",
+      "Skins normais no multiplayer, sem todo mundo virar Steve"
+    ]
   }
 }
