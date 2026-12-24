@@ -66,14 +66,14 @@
     ]
   },
   "anelangelical": {
-    "version": "1.2.0",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v1.2.0/Anel-Angelical-v1.2.0.mcaddon",
-    "file_name": "Anel-Angelical-v1.2.0.mcaddon",
+    "version": "1.3.0",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/anel-angelical-v1.3.0/Anel-Angelical-v1.3.0.mcaddon",
+    "file_name": "Anel-Angelical-v1.3.0.mcaddon",
     "highlights": [
+      "Cajado Cósmico Angelical: 35 de dano, durabilidade quase infinita, modelo 3D com esfera cósmica",
+      "O cajado volta pro teu inventário depois do respawn, sem duplicar",
       "Voo angelical: equipe o anel e toque 2x no pulo pra voar igual no Criativo",
-      "A barreira só protege com a aura ativada — desligada, tu toma dano normal",
-      "Cuidado: após 25 eliminações tu vira a Forma Demoníaca pra sempre e perde a proteção",
-      "Aro 3D luminoso flutuando ao redor do pescoço, igual o do Whis"
+      "Cuidado: após 25 eliminações tu vira a Forma Demoníaca pra sempre e perde a proteção"
     ]
   }
 }
