@@ -55,16 +55,16 @@
   ]
  },
  "heavenspell": {
-  "version": "6.3.1",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.3.1/Heaven-Spell-v6.3.1.mcaddon",
-  "file_name": "Heaven-Spell-v6.3.1.mcaddon",
+  "version": "6.4.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.4.0/Heaven-Spell-v6.4.0.mcaddon",
+  "file_name": "Heaven-Spell-v6.4.0.mcaddon",
   "highlights": [
+   "Demons guarda-costas: olho roxo, eles correm pra te proteger e batem em quem te atacar",
+   "Sem teleporte: os bichos vêm correndo de longe, andando normal, e ficam espalhados até 50 blocos",
+   "Sem briga eles agem normal — o encanto é infinito, não expira",
    "Menu de músicas: segura o violino e agacha 2x pra trocar de música",
-   "Demons: encanta todos os bichos num raio de 50 blocos — viram teus escravos até morrer",
    "Música Padrão: 1000 de dano, cratera de 90 blocos + trincheira de 110",
-   "Névoa roxa caindo do céu enquanto a música toca",
-   "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos",
-   "Animação de tocar o violino melhorada"
+   "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos"
   ]
  }
 }
