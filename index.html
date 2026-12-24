@@ -59,11 +59,20 @@
 
   .card{
     display:block;background:var(--panel);color:var(--ink);
-    border-radius:18px;overflow:hidden;text-decoration:none;
+    border-radius:18px;overflow:hidden;text-decoration:none;position:relative;
     box-shadow:0 6px 24px rgba(0,0,0,.45);
     transition:transform .18s ease,box-shadow .18s ease;
+    transform-style:preserve-3d;
+    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
   }
-  .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 32px rgba(212,175,55,.28);outline:none}
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    transition:opacity .25s ease;
+    background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%);
+  }
+  .card:hover::after,.card:focus-visible::after{opacity:1}
+  .card:hover,.card:focus-visible{--ty:-3px;box-shadow:0 12px 32px rgba(212,175,55,.28);outline:none}
+  .card:active{--ty:0px}
   .card-photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#111}
   .card-info{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;padding:14px 16px;flex-wrap:wrap}
   .card-info h3{font-size:16.5px;font-weight:800;line-height:1.25;min-width:0;overflow-wrap:break-word}
@@ -71,6 +80,43 @@
     flex:0 0 auto;font-size:12px;font-weight:800;white-space:nowrap;
     padding:5px 11px;border-radius:999px;color:#0a0a0a;
     background:linear-gradient(135deg,var(--gold-light),var(--gold) 50%,var(--gold-dark));
+    background-size:200% 100%;animation:shimmer 3.5s linear infinite;
+  }
+  @keyframes shimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
+  .avatar{animation:floaty 5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .btn-dl{position:relative;overflow:hidden}
+  .btn-dl::before{
+    content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-20deg);transition:left .6s ease;
+  }
+  .btn-dl:hover::before{left:130%}
+  .grid{perspective:1000px}
+  .reveal{opacity:0;translate:0 18px;transition:opacity .6s ease,translate .6s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;translate:0 0}
+  .detail-photo.pop{animation:detailIn .45s ease both}
+  @keyframes detailIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .soon-card{cursor:default}
+  .soon-photo{
+    aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
+    background:repeating-linear-gradient(45deg,#0d0d0d 0 14px,#111 14px 28px);
+    border:2px dashed rgba(212,175,55,.6);border-radius:18px 18px 0 0;
+  }
+  .soon-photo span{
+    font-size:64px;font-weight:900;color:var(--gold);
+    text-shadow:0 0 24px rgba(212,175,55,.55);animation:floaty 4s ease-in-out infinite;
+  }
+  .soon-ver{background:#262626;color:var(--gold);animation:none}
+  .credit{
+    color:var(--gray-text);font-size:13.5px;line-height:1.6;margin:-8px 0 22px;
+    padding-left:12px;border-left:2px solid var(--gold);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .avatar,.ver,.soon-photo span{animation:none}
+    .card{transition:none}
+    .reveal{opacity:1;translate:0 0;transition:none}
+    .detail-photo.pop{animation:none}
   }
 
   /* ---------- página de detalhe ---------- */
@@ -130,8 +176,7 @@
   footer h2{font-size:22px;font-weight:800;margin-bottom:6px}
   footer h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;margin-top:6px;
     background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-dark))}
-  .steps{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 40px}
-  @media (min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 40px}
   .step{background:var(--dark-card);border:1px solid var(--dark-line);border-radius:16px;padding:18px}
   .step .n{
     display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;
@@ -149,10 +194,7 @@
   .linkrow b{display:block;font-size:15.5px}
   .linkrow .sub2{display:block;color:var(--gray-text);font-size:13.5px;margin-top:3px}
   .linkrow .ok{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:13.5px}
-  .linkrow .ok.dead{color:#777}
   .linkrow .arrow{color:var(--gold);font-size:20px;font-weight:700}
-  .credits{margin-top:40px;text-align:center;color:var(--gray-text);font-size:13.5px;line-height:1.7}
-  .credits b{color:#fff}
 
   /* ---------- toast ---------- */
   .toast{
@@ -204,6 +246,10 @@
           <img class="card-photo" src="images/demon-vamp.jpg" alt="Demon Vamp" loading="lazy">
           <div class="card-info"><h3>Demon Vamp</h3><span class="ver" data-ver="demonvamp">v1.0.0</span></div>
         </a>
+        <div class="card soon-card" aria-label="Mais mods em breve">
+          <div class="soon-photo"><span>?</span></div>
+          <div class="card-info"><h3>Mais mods em breve</h3><span class="ver soon-ver">Em breve</span></div>
+        </div>
       </div>
     </section>
 
@@ -223,17 +269,18 @@
     <div class="wrap">
       <section id="instalar">
         <h2>Como instalar</h2>
-        <p class="lead">Mods de Minecraft Bedrock no celular, em três passos.</p>
+        <p class="lead">Do download até o jogo, do jeito que realmente acontece no celular.</p>
         <div class="steps">
-          <div class="step"><span class="n">01</span><h3>Baixa o arquivo</h3><p>Toca no botão de baixar do mod que tu quer. O arquivo cai direto no teu celular.</p></div>
-          <div class="step"><span class="n">02</span><h3>Abre com o Minecraft</h3><p>Toca no arquivo baixado e escolhe abrir com o Minecraft. Ele importa os pacotes sozinho.</p></div>
-          <div class="step"><span class="n">03</span><h3>Ativa no mundo</h3><p>Cria ou edita um mundo e ativa os pacotes de comportamento e recursos do mod.</p></div>
+          <div class="step"><span class="n">01</span><h3>Baixa o arquivo</h3><p>Toca no botão de download do mod. O arquivo tem alguns MB, então espera baixar tudo sem fechar a página — no Wi-Fi vai rapidinho.</p></div>
+          <div class="step"><span class="n">02</span><h3>Abre com o Minecraft</h3><p>Quando o download terminar, toca no arquivo baixado. O celular vai perguntar com o que abrir: escolhe Minecraft. Se não aparecer a opção, abre o arquivo pela pasta Downloads do gerenciador de arquivos.</p></div>
+          <div class="step"><span class="n">03</span><h3>Espera importar</h3><p>O Minecraft abre sozinho e começa a importar o mod. Espera aparecer &ldquo;Importação concluída&rdquo; na tela — não fecha o jogo no meio.</p></div>
+          <div class="step"><span class="n">04</span><h3>Ativa no mundo</h3><p>Cria um mundo novo (ou edita um que tu já tem), vai em Pacotes de Comportamento e Pacotes de Recursos e ativa os dois pacotes do mod. Pronto, é só entrar e jogar.</p></div>
         </div>
       </section>
 
       <section id="links">
         <h2>Links certos</h2>
-        <p class="lead">Conferidos em 18/12/2026. O endereço antigo do site morreu — usa só esses aqui.</p>
+        <p class="lead">Código-fonte e projetos do @0neajx no GitHub.</p>
         <div class="linklist">
           <a class="linkrow" href="https://github.com/jeanvicen/RIKA" target="_blank" rel="noopener">
             <span><b>Mods de Minecraft — repositório RIKA</b><span class="sub2">github.com/jeanvicen/RIKA · Chastiefol NJ e Hacknd</span></span>
@@ -247,16 +294,8 @@
             <span><b>GitHub do Jean</b><span class="sub2">github.com/jeanvicen · todos os projetos</span></span>
             <span><span class="ok">no ar ✓</span> <span class="arrow">›</span></span>
           </a>
-          <div class="linkrow" aria-label="Link antigo fora do ar">
-            <span><b>Site antigo (ANTHROXIA)</b><span class="sub2">jeanvicen.github.io/ANTHROXIA — esse aqui morreu quando o repositório virou o RIKA. Não usa mais.</span></span>
-            <span class="ok dead">404 ✕</span>
-          </div>
         </div>
       </section>
-
-      <p class="credits"><b>NJ MODS</b> — feito pelo Jean, <b>@0neajx</b>.<br>
-      Chastiefol NJ é a versão NJ do Chastiefol original da Embermora Studio, com crédito mantido.<br>
-      Mahoraga Bedrock PT-BR é a tradução do add-on original de TheDemonTuan.</p>
     </div>
   </footer>
 </div>
@@ -274,6 +313,7 @@
     </div>
     <p class="detail-desc" id="dDesc"></p>
     <ul class="detail-highlights" id="dHighlights"></ul>
+    <p class="credit" id="dCredit" hidden></p>
     <div id="dActions"></div>
   </main>
 </div>
@@ -289,7 +329,8 @@ var MODS = {
     version: "1.8.0",
     download: "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon",
     file: "Chastiefol-NJ-v1.8.0.mcaddon",
-    desc: "A Lança Espiritual do King, versão NJ — as 9 formas completas, agora com o Parar o Tempo no domínio.",
+    desc: "A Lança Espiritual do King, versão NJ: as 9 formas, o urso guardião de musgo, o domo do Jardim de Pólen e o Parar o Tempo com a Flor do Tempo no meio.",
+    credit: "Inspiração: Chastiefol original da Embermora Studio — versão NJ feita pelo @0neajx com autorização do criador.",
     highlights: [
       "Urso voltou ao código 100% original do mod",
       "Flor do Tempo agora aparece e fica no meio do domo durante o Parar o Tempo",
@@ -304,6 +345,7 @@ var MODS = {
     download: "https://github.com/jeanvicen/RIKA/releases/download/hacknd-v3.4.0/Hacknd_0_gztx.zip",
     file: "Hacknd_0_gztx.zip",
     desc: "Uma maldição que faz tudo por você: invoque o espírito de fumaça preta, dê uma ordem e ele luta, constrói, vira veículo e até exército — é só mandar.",
+    credit: "Mod original criado do zero pelo @0neajx.",
     highlights: [
       "Uma maldição gigante de fumaça preta que surge do chão quando você invoca e some quando dispensa",
       "Você dá a ordem e ela faz: luta corpo a corpo, constrói, vira helicóptero, titã e exército",
@@ -317,7 +359,8 @@ var MODS = {
     version: "1.3.13 PT-BR",
     download: "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.13-pt-br/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
     file: "Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
-    desc: "Versão em português do add-on Bedrock 'Mahoraga: Wheel of Adaptation' v1.3.13 (original de TheDemonTuan) — vista a Roda da Adaptação, sobreviva aos golpes para adaptar e transforme-se no General Divino, agora com o boss autônomo em escala 2x.",
+    desc: "A versão em português do 'Mahoraga: Wheel of Adaptation' v1.3.13: veste a Roda da Adaptação, aguenta os golpes pra adaptar e vira o General Divino — agora com o boss autônomo em escala 2x.",
+    credit: "Inspiração: add-on original 'Mahoraga: Wheel of Adaptation' de TheDemonTuan — tradução e adaptação PT-BR por @0neajx.",
     highlights: [
       "Boss em escala 2x: o Mahoraga autônomo agora é o dobro do tamanho",
       "Modo boss autônomo evoluído: invoca e ele luta sozinho — você fica protegido e volta vivo se ele cair",
@@ -331,7 +374,8 @@ var MODS = {
     version: "3 PT-BR",
     download: "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon",
     file: "InfinityGauntlet-3-PT-BR.mcaddon",
-    desc: "Pacote PT-BR v3 do add-on Bedrock Infinity Gauntlet (mod original v5.0.0) — as seis joias, poderes infinitos, sem queimar a mão, poderes ~2x mais fortes.",
+    desc: "Pacote PT-BR v3 do Infinity Gauntlet (mod original v5.0.0): as seis joias, poderes infinitos, sem queimar a mão e ~2x mais fortes.",
+    credit: "Tradução e adaptação PT-BR por @0neajx.",
     highlights: [
       "Tudo em português brasileiro",
       "Poderes infinitos sem tempo nem limites — Parar o Tempo infinito, liga e desliga quando quiser",
@@ -345,7 +389,8 @@ var MODS = {
     version: "1.0.0",
     download: null,
     file: null,
-    desc: "A espada demoníaca do 0neajx: inquebrável, ela começa fraca e evolui devorando as almas de tudo que você mata — quanto mais almas, mais forte ela fica e mais poderes desbloqueia, até o nível 100.",
+    desc: "A espada demoníaca do 0neajx: inquebrável, começa com 1 de dano e evolui devorando almas — a cada nível mais forte, até o nível 100 virar o Cristal Demon com a Armadura Demoníaca.",
+    credit: "Mod original criado pelo @0neajx.",
     highlights: [
       "Espada Demon Vamp inquebrável — começa com 1 de dano e evolui até 30",
       "Coleta almas de tudo que você mata e desbloqueia poderes",
@@ -357,7 +402,8 @@ var MODS = {
     version: "3.7",
     download: null,
     file: null,
-    desc: "Painel preto e dourado, compacto pro celular, só com poderes do teu próprio personagem.",
+    desc: "Painel preto e dourado, compacto pro celular: Fly, velocidade, pulo e mais — só no teu personagem, só nos teus jogos e servidores privados.",
+    credit: "Painel original criado pelo @0neajx.",
     highlights: [
       "Fly, velocidade, pulo e mais — só no teu personagem",
       "Painel compacto feito pro celular",
@@ -384,12 +430,17 @@ var detailView = document.getElementById("detailView");
 function renderDetail(slug){
   var m = MODS[slug];
   if(!m) return false;
-  document.getElementById("dPhoto").src = m.photo;
-  document.getElementById("dPhoto").alt = m.name;
+  var ph = document.getElementById("dPhoto");
+  ph.src = m.photo;
+  ph.alt = m.name;
+  ph.classList.remove("pop"); void ph.offsetWidth; ph.classList.add("pop");
   document.getElementById("dGame").textContent = m.game;
   document.getElementById("dName").textContent = m.name;
   document.getElementById("dVer").textContent = "v" + m.version;
   document.getElementById("dDesc").textContent = m.desc;
+  var cr = document.getElementById("dCredit");
+  if(m.credit){ cr.textContent = m.credit; cr.hidden = false; }
+  else { cr.hidden = true; }
   var ul = document.getElementById("dHighlights");
   ul.innerHTML = "";
   m.highlights.forEach(function(h){
@@ -527,6 +578,48 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
     }
   })
   .catch(function(){ /* sem rede ou JSON fora do ar: mantém os fallbacks embutidos */ });
+
+/* ---------- animações 3D: tilt + brilho que segue o dedo/mouse ---------- */
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+if(finePointer && !reducedMotion){
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--ry", ((px - 0.5) * 2 * 10).toFixed(2) + "deg");
+      card.style.setProperty("--rx", ((0.5 - py) * 2 * 10).toFixed(2) + "deg");
+      card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+    });
+    card.addEventListener("pointerleave", function(){
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
+}
+
+/* ---------- entrada suave ao rolar ---------- */
+(function(){
+  var els = document.querySelectorAll(".grid .card, .sec-head, .lead, .step, .linkrow");
+  if(reducedMotion || !("IntersectionObserver" in window)){
+    els.forEach(function(el){ el.classList.add("in"); });
+    return;
+  }
+  els.forEach(function(el){
+    el.classList.add("reveal");
+    var sibs = el.parentElement ? el.parentElement.children : [];
+    var idx = Array.prototype.indexOf.call(sibs, el);
+    el.style.transitionDelay = (Math.min(Math.max(idx, 0), 5) * 70) + "ms";
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.12});
+  els.forEach(function(el){ io.observe(el); });
+})();
 
 route();
 </script>
