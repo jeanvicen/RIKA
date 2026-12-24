@@ -297,7 +297,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Todos os mods do @0neajx num lugar só. Toca no mod e baixa direto no Minecraft.</p>
-    <p class="counters">10 mods • 9 de Minecraft • 1 de Roblox</p>
+    <p class="counters">9 mods • 9 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -351,17 +351,6 @@
       </div>
     </section>
 
-    <section id="roblox">
-      <div class="sec-head"><h2>Roblox</h2><span class="sec-kicker">Painel NJ GP</span></div>
-      <p class="lead">O painel do @0neajx pro Roblox — copia o código, executa e joga.</p>
-      <div class="grid">
-        <a class="card" href="#/mod/njgp">
-          <img class="card-photo" src="images/nj-gp.jpg" alt="NJ GP" loading="lazy">
-          <div class="card-info"><h3>NJ GP</h3><span class="ver" data-ver="njgp">v3.7</span></div>
-        </a>
-      </div>
-    </section>
-
     <section id="sobre">
       <div class="sec-head"><h2>Sobre o app</h2><span class="sec-kicker">Premium · testado</span></div>
       <p class="lead">O NJ Mods é o aplicativo oficial dos mods do @0neajx. Todo mod passa por teste antes de entrar no app — só entra o que funciona de verdade no celular.</p>
@@ -407,10 +396,6 @@
         <div class="linklist">
           <a class="linkrow" href="https://github.com/jeanvicen/RIKA" target="_blank" rel="noopener">
             <span><b>Mods de Minecraft — repositório RIKA</b><span class="sub2">github.com/jeanvicen/RIKA · Chastiefol NJ e Hacknd</span></span>
-            <span><span class="ok">no ar ✓</span> <span class="arrow">›</span></span>
-          </a>
-          <a class="linkrow" href="https://github.com/jeanvicen/njpainel" target="_blank" rel="noopener">
-            <span><b>NJ GP — repositório njpainel</b><span class="sub2">github.com/jeanvicen/njpainel · painel do Roblox</span></span>
             <span><span class="ok">no ar ✓</span> <span class="arrow">›</span></span>
           </a>
           <a class="linkrow" href="https://github.com/jeanvicen" target="_blank" rel="noopener">
@@ -494,8 +479,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-var LOADSTRING = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/jeanvicen/njpainel/main/NJ_GP.lua"))()';
-
 var MODS = {
   chastiefol: {
     name: "Chastiefol NJ", game: "Minecraft Bedrock", photo: "images/chastiefol-nj.jpg",
@@ -639,20 +622,6 @@ var MODS = {
       "Barreira do anjo + Aura Violeta e Instinto Superior do Bills"
     ],
     dynamic: true
-  },
-  njgp: {
-    name: "NJ GP", game: "Roblox", photo: "images/nj-gp.jpg",
-    version: "3.7",
-    download: null,
-    file: null,
-    desc: "Painel preto e dourado, compacto pro celular: Fly, velocidade, pulo e mais — só no teu personagem, só nos teus jogos e servidores privados.",
-    credit: "Painel original criado pelo @0neajx.",
-    highlights: [
-      "Fly, velocidade, pulo e mais — só no teu personagem",
-      "Painel compacto feito pro celular",
-      "Só funciona nos teus jogos e servidores privados"
-    ],
-    loadstring: true
   }
 };
 
@@ -693,39 +662,7 @@ function renderDetail(slug){
   });
   var box = document.getElementById("dActions");
   box.innerHTML = "";
-  if(m.loadstring){
-    var codeBox = document.createElement("div");
-    codeBox.className = "code-box";
-    var p = document.createElement("p");
-    p.textContent = "Código pra colar e executar";
-    var code = document.createElement("code");
-    code.id = "loadstring";
-    code.textContent = LOADSTRING;
-    codeBox.appendChild(p);
-    codeBox.appendChild(code);
-    box.appendChild(codeBox);
-    var row = document.createElement("div");
-    row.className = "btn-row";
-    var copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.className = "btn-dl";
-    copyBtn.id = "copyBtn";
-    copyBtn.textContent = "Copiar o código";
-    copyBtn.addEventListener("click", copyLoadstring);
-    row.appendChild(copyBtn);
-    var repo = document.createElement("a");
-    repo.className = "btn-ghost";
-    repo.href = "https://github.com/jeanvicen/njpainel";
-    repo.target = "_blank";
-    repo.rel = "noopener";
-    repo.textContent = "Ver o código no GitHub ↗";
-    row.appendChild(repo);
-    box.appendChild(row);
-    var note = document.createElement("p");
-    note.className = "file-note";
-    note.textContent = "Cola o código, executa e o painel abre.";
-    box.appendChild(note);
-  } else if(m.download){
+  if(m.download){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "btn-dl";
@@ -847,31 +784,6 @@ document.getElementById("dlOpen").addEventListener("click", function(){
   triggerNativeDownload(dlCurrent.download, dlCurrent.file);
   showToast("Quando o download terminar, toca em Abrir e escolhe o Minecraft.");
 });
-
-function copyLoadstring(){
-  var btn = document.getElementById("copyBtn");
-  function done(){
-    showToast("Código copiado! Cola lá e executa.");
-    if(btn) btn.textContent = "Copiado ✓";
-    setTimeout(function(){ if(btn) btn.textContent = "Copiar o código"; }, 2400);
-  }
-  function fallback(){
-    var ta = document.createElement("textarea");
-    ta.value = LOADSTRING;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); done(); }
-    catch(e){ showToast("Não deu pra copiar — segura o dedo no código e copia na mão."); }
-    document.body.removeChild(ta);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(LOADSTRING).then(done, fallback);
-  } else {
-    fallback();
-  }
-}
 
 function route(){
   runLoadbar();
