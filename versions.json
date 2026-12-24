@@ -42,5 +42,16 @@
       "Corações originais do Minecraft — sem a barra verde de vida",
       "Skins normais no multiplayer, sem todo mundo virar Steve"
     ]
+  },
+  "voidscythe": {
+    "version": "0.0.1",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/void-scythe-v0.0.1/Void-Scythe-v0.0.1.mcaddon",
+    "file_name": "Void-Scythe-v0.0.1.mcaddon",
+    "highlights": [
+      "5 poderes: Void Reap, Abyssal Rift, Soul Harvest, Void Collapse e Void Sever",
+      "16 de dano e 3.667 de durabilidade — espada encantável",
+      "Segurar a foice dá visão noturna e velocidade",
+      "Receita de fim de jogo: cristal do End, estrela do Nether, elytra e cabeça de dragão"
+    ]
   }
 }

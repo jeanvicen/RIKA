@@ -297,7 +297,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Todos os mods do @0neajx num lugar só. Toca no mod e baixa direto no Minecraft.</p>
-    <p class="counters">7 mods • 6 de Minecraft • 1 de Roblox</p>
+    <p class="counters">8 mods • 7 de Minecraft • 1 de Roblox</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -331,6 +331,10 @@
         <a class="card" href="#/mod/legendaryfight">
           <img class="card-photo" src="images/legendary-fight.jpg" alt="Legendary Fight" loading="lazy">
           <div class="card-info"><h3>Legendary Fight</h3><span class="ver" data-ver="legendaryfight">v1.0.0</span></div>
+        </a>
+        <a class="card" href="#/mod/voidscythe">
+          <img class="card-photo" src="images/void-scythe.jpg" alt="Void Scythe" loading="lazy">
+          <div class="card-info"><h3>Void Scythe</h3><span class="ver" data-ver="voidscythe">v0.0.1</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -576,6 +580,22 @@ var MODS = {
       "Parry que cura, combos, dash e dodge — boneco de treino incluído",
       "Corações originais do Minecraft — sem a barra verde de vida",
       "Skins normais no multiplayer, sem todo mundo virar Steve"
+    ],
+    dynamic: true
+  },
+  voidscythe: {
+    name: "Void Scythe", game: "Minecraft Bedrock", photo: "images/void-scythe.jpg",
+    version: "0.0.1",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/void-scythe-v0.0.1/Void-Scythe-v0.0.1.mcaddon",
+    file: "Void-Scythe-v0.0.1.mcaddon",
+    size: 67100,
+    desc: "Uma foice do vazio com 5 poderes: marca o inimigo e explode a marca, abre uma fenda que puxa tudo pra dentro, cada abate te deixa mais forte, e a ultimate é uma explosão do vazio ao teu redor. Receita de fim de jogo.",
+    credit: "por ytaun",
+    highlights: [
+      "5 poderes: Void Reap, Abyssal Rift, Soul Harvest, Void Collapse e Void Sever",
+      "16 de dano e 3.667 de durabilidade — espada encantável",
+      "Segurar a foice dá visão noturna e velocidade",
+      "Receita de fim de jogo: cristal do End, estrela do Nether, elytra e cabeça de dragão"
     ],
     dynamic: true
   },
@@ -846,7 +866,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -924,7 +944,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
