@@ -55,12 +55,13 @@
     ]
   },
   "heavenspell": {
-    "version": "6.0.0",
-    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.0.0/Heaven-Spell-v6.0.0.mcaddon",
-    "file_name": "Heaven-Spell-v6.0.0.mcaddon",
+    "version": "6.1.0",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.1.0/Heaven-Spell-v6.1.0.mcaddon",
+    "file_name": "Heaven-Spell-v6.1.0.mcaddon",
     "highlights": [
       "Toca o violino: cinemática de 24 segundos com câmera de filme e música própria",
-      "Destrói o terreno num raio de 20 blocos + uma trincheira de 26 blocos na tua frente",
+      "100 de dano nos monstros + 5 segundos de fogo — mata quase tudo de uma vez",
+      "Destrói o terreno num raio de 40 blocos + uma trincheira de 60 blocos na tua frente",
       "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos",
       "Baús, portas, camas e blocos importantes nunca são destruídos"
     ]
