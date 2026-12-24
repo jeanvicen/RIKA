@@ -297,7 +297,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Todos os mods do @0neajx num lugar só. Toca no mod e baixa direto no Minecraft.</p>
-    <p class="counters">8 mods • 7 de Minecraft • 1 de Roblox</p>
+    <p class="counters">9 mods • 8 de Minecraft • 1 de Roblox</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -335,6 +335,10 @@
         <a class="card" href="#/mod/voidscythe">
           <img class="card-photo" src="images/void-scythe.jpg" alt="Void Scythe" loading="lazy">
           <div class="card-info"><h3>Void Scythe</h3><span class="ver" data-ver="voidscythe">v0.0.1</span></div>
+        </a>
+        <a class="card" href="#/mod/heavenspell">
+          <img class="card-photo" src="images/heaven-spell.jpg" alt="HEAVEN Spell" loading="lazy">
+          <div class="card-info"><h3>HEAVEN Spell</h3><span class="ver" data-ver="heavenspell">v6.0.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -595,6 +599,22 @@ var MODS = {
       "16 de dano e 3.667 de durabilidade — espada encantável",
       "Segurar a foice dá visão noturna e velocidade",
       "Receita de fim de jogo: cristal do End, estrela do Nether, elytra e cabeça de dragão"
+    ],
+    dynamic: true
+  },
+  heavenspell: {
+    name: "HEAVEN Spell", game: "Minecraft Bedrock", photo: "images/heaven-spell.jpg",
+    version: "6.0.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.0.0/Heaven-Spell-v6.0.0.mcaddon",
+    file: "Heaven-Spell-v6.0.0.mcaddon",
+    size: 1101885,
+    desc: "Toca o violino e solta o feitiço do céu: uma cinemática de 24 segundos destrói o terreno num raio de 20 blocos com chamas, brasas e blocos voando — e depois o feitiço de cura devolve tudo ao lugar.",
+    credit: "por yogamerz",
+    highlights: [
+      "Toca o violino: cinemática de 24 segundos com câmera de filme e música própria",
+      "Destrói o terreno num raio de 20 blocos + uma trincheira de 26 blocos na tua frente",
+      "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos",
+      "Baús, portas, camas e blocos importantes nunca são destruídos"
     ],
     dynamic: true
   },
@@ -865,7 +885,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -943,7 +963,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;

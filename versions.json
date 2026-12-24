@@ -53,5 +53,16 @@
       "Segurar a foice dá visão noturna e velocidade",
       "Receita de fim de jogo: cristal do End, estrela do Nether, elytra e cabeça de dragão"
     ]
+  },
+  "heavenspell": {
+    "version": "6.0.0",
+    "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.0.0/Heaven-Spell-v6.0.0.mcaddon",
+    "file_name": "Heaven-Spell-v6.0.0.mcaddon",
+    "highlights": [
+      "Toca o violino: cinemática de 24 segundos com câmera de filme e música própria",
+      "Destrói o terreno num raio de 20 blocos + uma trincheira de 26 blocos na tua frente",
+      "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos",
+      "Baús, portas, camas e blocos importantes nunca são destruídos"
+    ]
   }
 }
