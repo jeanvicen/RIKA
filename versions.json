@@ -90,20 +90,20 @@
   ]
  },
  "pactocelestial": {
-  "version": "3.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v3.0.0/Pacto_Celestial_v3_0_l8fr.mcaddon",
-  "file_name": "Pacto_Celestial_v3_0_l8fr.mcaddon",
+  "version": "3.2.1",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v3.2.1/Pacto_Celestial_v3_2_1_mt17.mcaddon",
+  "file_name": "Pacto_Celestial_v3_2_1_mt17.mcaddon",
   "highlights": [
-   "NOVO: Cajado Celestial abre portais — sala branca com mesa, cadeiras e café",
-   "Nova transformação: Instinto Celestial — desvia de tudo por 60s",
-   "Novos poderes: Cura Celestial e Aura Infinita",
+   "NOVO: roda visual de poderes — menus em roda com botões",
+   "Cajado Celestial abre portais — sala branca com mesa, cadeiras e café",
+   "3 transformações: Ira Carmesim, Ruína Suprema e Instinto Celestial",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
  "demonblood": {
-  "version": "1.3",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v1.3.0/Demon_Blood_Race_v1.3_2_emxf.mcaddon",
-  "file_name": "Demon_Blood_Race_v1.3_2_emxf.mcaddon",
+  "version": "1.3.3",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v1.3.3/Demon_Blood_Race_v1_3_3_0_287u.mcaddon",
+  "file_name": "Demon_Blood_Race_v1_3_3_0_287u.mcaddon",
   "highlights": [
    "Transforme-se em Oni de Sangue vestindo os Chifres de Sangue",
    "Ferramentas de sangue: machado derruba a árvore inteira, picareta e pá quebram 4x4",
