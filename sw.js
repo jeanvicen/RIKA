@@ -1,7 +1,7 @@
 /* NJ Mods — service worker: app abre até sem internet depois da primeira visita.
    Estratégia: navegação e versions.json sempre pela rede (pra atualização aparecer
    na hora); imagens e ícones pelo cache. Nunca guarda resposta com erro. */
-const CACHE = "njmods-v29";
+const CACHE = "njmods-v30";
 const SHELL = [
   "./",
   "index.html",
@@ -22,6 +22,7 @@ const SHELL = [
   "images/heaven-spell.jpg",
   "images/aot-titans.jpg",
   "images/villager-news.jpg",
+  "images/pacto-celestial.jpg",
   "images/divine-aegis.jpg"
 ];
 

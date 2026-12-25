@@ -349,7 +349,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">10 mods • 10 de Minecraft</p>
+    <p class="counters">11 mods • 11 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -411,6 +411,10 @@
         <a class="card" href="#/mod/villagernews">
           <img class="card-photo" src="images/villager-news.jpg" alt="Villager News (dublado)" loading="lazy">
           <div class="card-info"><h3>Villager News (dublado)</h3><span class="ver" data-ver="villagernews">v1.0.9</span></div>
+        </a>
+        <a class="card" href="#/mod/pactocelestial">
+          <img class="card-photo" src="images/pacto-celestial.jpg" alt="Pacto Celestial" loading="lazy">
+          <div class="card-info"><h3>Pacto Celestial</h3><span class="ver" data-ver="pactocelestial">v2.7</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -689,6 +693,21 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  pactocelestial: {
+    name: "Pacto Celestial", game: "Minecraft Bedrock", photo: "images/pacto-celestial.jpg",
+    version: "2.7",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v2.7.0/Pacto_Celestial_v2_7_ldfm.mcaddon",
+    file: "Pacto_Celestial_v2_7_ldfm.mcaddon",
+    size: 53702,
+    desc: "O anjo e o Deus da Destruição num pacto só: veste a Auréola do Anjo e o Traje do Deus da Destruição, firma o pacto e a vida do anjo passa a depender do deus. Voo, transformações e poderes com auras de luz, rubra e negra.",
+    highlights: [
+      "Pacto: a vida do anjo depende do deus — se o deus morrer, o anjo morre junto",
+      "Voo livre e 2 transformações: Ira Carmesim e Ruína Suprema",
+      "Poderes no menu: Esfera da Ruína, Aura Intocável e mais",
+      "Precisa de Beta APIs ligado no mundo"
+    ],
+    dynamic: true
   }
 };
 
@@ -887,7 +906,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1064,7 +1083,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
