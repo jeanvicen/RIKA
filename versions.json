@@ -66,5 +66,16 @@
    "Sem briga eles agem normal — o encanto é infinito, não expira",
    "Menu de músicas: segura o violino e agacha 2x pra trocar de música"
   ]
+ },
+ "aottitans": {
+  "version": "1.0.5",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/aot-codys-titans-v1.0.5/Aot-Codys-Titans-v1.0.5.mcaddon",
+  "file_name": "Aot-Codys-Titans-v1.0.5.mcaddon",
+  "highlights": [
+   "Vira um dos 9 Titãs, cada um com os poderes dele",
+   "Titãs Puros vagando e equipamento ODM pra voar entre os prédios",
+   "Revólver e sniper além das espadas",
+   "Precisa de Beta APIs ligado no mundo"
+  ]
  }
 }
