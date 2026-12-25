@@ -90,13 +90,13 @@
   ]
  },
  "pactocelestial": {
-  "version": "3.2.1",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v3.2.1/Pacto_Celestial_v3_2_1_mt17.mcaddon",
-  "file_name": "Pacto_Celestial_v3_2_1_mt17.mcaddon",
+  "version": "4.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v4.0.0/Pacto_Celestial_v4_0_0_4n60.mcaddon",
+  "file_name": "Pacto_Celestial_v4_0_0_4n60.mcaddon",
   "highlights": [
-   "NOVO: roda visual de poderes — menus em roda com botões",
-   "Cajado Celestial abre portais — sala branca com mesa, cadeiras e café",
-   "3 transformações: Ira Carmesim, Ruína Suprema e Instinto Celestial",
+   "NOVO: transformações Dragon Ball — SSJ, SSJ2, SSJ3, SSJ4, Deus e Instinto Superior",
+   "NOVO: 8 poderes — Kamehameha, Final Flash, Big Bang, Genkidama, Hakai e mais",
+   "O cabelo muda de verdade na transformação (vai no lugar do capacete)",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
