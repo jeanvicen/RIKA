@@ -349,7 +349,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">11 mods • 11 de Minecraft</p>
+    <p class="counters">12 mods • 12 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -415,6 +415,10 @@
         <a class="card" href="#/mod/pactocelestial">
           <img class="card-photo" src="images/pacto-celestial.jpg" alt="Pacto Celestial" loading="lazy">
           <div class="card-info"><h3>Pacto Celestial</h3><span class="ver" data-ver="pactocelestial">v3.0</span></div>
+        </a>
+        <a class="card" href="#/mod/demonblood">
+          <img class="card-photo" src="images/demon-blood.jpg" alt="Demon Blood Race" loading="lazy">
+          <div class="card-info"><h3>Demon Blood Race</h3><span class="ver" data-ver="demonblood">v1.1</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -708,6 +712,21 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  demonblood: {
+    name: "Demon Blood Race", game: "Minecraft Bedrock", photo: "images/demon-blood.jpg",
+    version: "1.1",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v1.1.0/Demon_Blood_Race_v1.1_1_whhl.mcaddon",
+    file: "Demon_Blood_Race_v1.1_1_whhl.mcaddon",
+    size: 46405,
+    desc: "Vire um Oni de sangue: vista os Chifres de Sangue e a Esfera de Sangue aparece — espada, machado, picareta e pá de sangue na sua mão. O machado derruba a árvore inteira, picareta e pá quebram 4x4 e a Foice Dema acerta todo mundo perto do alvo. Feito por @0neajx.",
+    highlights: [
+      "Transforme-se em Oni de Sangue vestindo os Chifres de Sangue",
+      "Ferramentas de sangue: machado derruba a árvore inteira, picareta e pá quebram 4x4",
+      "Foice Dema acerta todos perto do alvo",
+      "Precisa de Beta APIs ligado no mundo"
+    ],
+    dynamic: true
   }
 };
 
@@ -906,7 +925,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1083,7 +1102,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;

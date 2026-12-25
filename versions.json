@@ -99,5 +99,16 @@
    "Novos poderes: Cura Celestial e Aura Infinita",
    "Precisa de Beta APIs ligado no mundo"
   ]
+ },
+ "demonblood": {
+  "version": "1.1",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v1.1.0/Demon_Blood_Race_v1.1_1_whhl.mcaddon",
+  "file_name": "Demon_Blood_Race_v1.1_1_whhl.mcaddon",
+  "highlights": [
+   "Transforme-se em Oni de Sangue vestindo os Chifres de Sangue",
+   "Ferramentas de sangue: machado derruba a árvore inteira, picareta e pá quebram 4x4",
+   "Foice Dema acerta todos perto do alvo",
+   "Precisa de Beta APIs ligado no mundo"
+  ]
  }
 }
