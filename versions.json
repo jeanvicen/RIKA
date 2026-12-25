@@ -55,16 +55,16 @@
   ]
  },
  "heavenspell": {
-  "version": "6.4.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.4.0/Heaven-Spell-v6.4.0.mcaddon",
-  "file_name": "Heaven-Spell-v6.4.0.mcaddon",
+  "version": "6.4.1",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.4.1/Heaven-Spell-v6.4.1.mcaddon",
+  "file_name": "Heaven-Spell-v6.4.1.mcaddon",
   "highlights": [
+   "Câmera da destruição suave: sem travar nem balançar rápido",
    "Demons guarda-costas: olho roxo, eles correm pra te proteger e batem em quem te atacar",
+   "Fogo da destruição com dano: roxo 16, azul 50 — quem tem o violino não queima",
    "Sem teleporte: os bichos vêm correndo de longe, andando normal, e ficam espalhados até 50 blocos",
    "Sem briga eles agem normal — o encanto é infinito, não expira",
-   "Menu de músicas: segura o violino e agacha 2x pra trocar de música",
-   "Música Padrão: 1000 de dano, cratera de 90 blocos + trincheira de 110",
-   "Agachado + usar: o feitiço de cura devolve todos os blocos destruídos"
+   "Menu de músicas: segura o violino e agacha 2x pra trocar de música"
   ]
  }
 }
