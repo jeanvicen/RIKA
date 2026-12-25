@@ -879,7 +879,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1056,7 +1056,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
@@ -1300,28 +1300,44 @@ var showVerify = (function(){
 
 /* ---------- vira aplicativo: service worker + botão instalar ---------- */
 if("serviceWorker" in navigator){
+  var swReloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if(swReloading) return;
+    swReloading = true;
+    location.reload();
+  });
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("sw.js").then(function(reg){
-      function watchUpdate(){
-        if(reg.waiting && navigator.serviceWorker.controller){ showSwUpdate(reg); }
+      /* o app atualiza sozinho: achou versão nova, ativa na hora e recarrega — sem tocar em nada */
+      function showSwUpdating(){
+        document.getElementById("updateText").textContent = "Nova versão do app instalada — atualizando…";
+        document.getElementById("updateView").hidden = true;
+        updateBanner.hidden = false;
       }
+      function activateWaiting(){
+        if(reg.waiting && navigator.serviceWorker.controller){
+          showSwUpdating();
+          reg.waiting.postMessage({type: "SKIP_WAITING"});
+        }
+      }
+      function checkUpdate(){ reg.update().catch(function(){}); }
       reg.addEventListener("updatefound", function(){
         var nw = reg.installing;
         if(!nw) return;
         nw.addEventListener("statechange", function(){
-          if(nw.state === "installed" && navigator.serviceWorker.controller){ showSwUpdate(reg); }
+          if(nw.state === "installed" && navigator.serviceWorker.controller){
+            showSwUpdating();
+            nw.postMessage({type: "SKIP_WAITING"});
+          }
         });
       });
-      watchUpdate();
+      activateWaiting();
+      checkUpdate();
+      setInterval(checkUpdate, 60000); /* confere de minuto em minuto com o app aberto */
+      document.addEventListener("visibilitychange", function(){ if(!document.hidden) checkUpdate(); });
+      window.addEventListener("focus", checkUpdate);
     }).catch(function(){});
   });
-  navigator.serviceWorker.addEventListener("controllerchange", function(){ location.reload(); });
-}
-function showSwUpdate(reg){
-  swUpdateReg = reg;
-  document.getElementById("updateText").textContent = "Nova versão do app disponível — toca pra atualizar agora.";
-  document.getElementById("updateView").textContent = "Atualizar";
-  updateBanner.hidden = false;
 }
 var deferredInstall = null;
 var installBtn = document.getElementById("installBtn");
