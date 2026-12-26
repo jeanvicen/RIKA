@@ -101,13 +101,13 @@
   ]
  },
  "demonblood": {
-  "version": "1.4.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v1.4.0/Demon_Blood_Race_v1.4.0_0_1pk0.mcaddon",
-  "file_name": "Demon_Blood_Race_v1.4.0_0_1pk0.mcaddon",
+  "version": "2.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v2.0.0/Demon_Blood_Race_v2_0_0_1_tsfa.mcaddon",
+  "file_name": "Demon_Blood_Race_v2_0_0_1_tsfa.mcaddon",
   "highlights": [
-   "NOVO na v1.4: OS PODERES CHEGARAM — 24 poderes em 5 categorias",
-   "Exército de sangue: Soldado, Cavaleiro, Arqueiro e Guardião",
-   "Domínio Sanguíneo próprio, Fúria, Olho e Evolução com XP",
+   "NOVO na v2.0: o Reino de Sangue — NPCs com profissões, famílias e trono",
+   "Rei Amaldiçoado: Forma Líquida, Asas e Garras juntas, sem custo",
+   "Maldição de Sangue acorda quando você está quase morrendo",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
