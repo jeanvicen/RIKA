@@ -90,13 +90,13 @@
   ]
  },
  "pactocelestial": {
-  "version": "5.0.2",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v5.0.2/Pacto_Celestial_v5_0_2_cs2z.mcaddon",
-  "file_name": "Pacto_Celestial_v5_0_2_cs2z.mcaddon",
+  "version": "6.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v6.0.0/Pacto_Celestial_v6_0_0_5q97.mcaddon",
+  "file_name": "Pacto_Celestial_v6_0_0_5q97.mcaddon",
   "highlights": [
-   "NOVO na v5.0.2: 42 formas novas — Vegeta, Broly, Black, Fãs e Destruidor",
-   "50 transformações no total, cada uma com cabelo, aura e 3 poderes próprios",
-   "NOVO: Auréola Suprema, asas e mantos",
+   "NOVO na v6.0: 96 sons próprios — gritos de transformação e sons de cada poder",
+   "Cabelos de todas as 50 formas refeitos, bem mais detalhados",
+   "50 transformações: Vegeta, Broly, Black, Fãs e Destruidor",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
