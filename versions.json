@@ -110,5 +110,16 @@
    "Foice Dema acerta todos perto do alvo",
    "Precisa de Beta APIs ligado no mundo"
   ]
+ },
+ "varinhamagica": {
+  "version": "1.1",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/varinha-magica-sound-v1.1/VarinhaMagica__1__1_4art.mcaddon",
+  "file_name": "VarinhaMagica__1__1_4art.mcaddon",
+  "highlights": [
+   "8 magias numa roda redonda — agache com a varinha pra escolher",
+   "Fogo, Raio, Gelo, Meteoro, Vácuo, Teleporte, Cura e Escudo",
+   "Buraco negro e meteoro com efeitos sonoros",
+   "Precisa de Beta APIs ligado no mundo"
+  ]
  }
 }
