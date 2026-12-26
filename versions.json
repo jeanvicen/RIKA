@@ -90,13 +90,13 @@
   ]
  },
  "pactocelestial": {
-  "version": "4.1.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v4.1.0/Pacto_Celestial_v4_1_0_1_0wt3.mcaddon",
-  "file_name": "Pacto_Celestial_v4_1_0_1_0wt3.mcaddon",
+  "version": "4.3.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v4.3.0/Pacto_Celestial_v4_3_0_0_c54a.mcaddon",
+  "file_name": "Pacto_Celestial_v4_3_0_0_c54a.mcaddon",
   "highlights": [
-   "NOVO na v4.1: transformação com espirais, raios, chamas e pedras flutuando",
-   "Voo nativo agora — o anjo também voa (com trapaças + Education)",
-   "Menu em lista de volta: /scriptevent cel:menu lista (roda: ... roda)",
+   "NOVO na v4.3: 46 poderes — cada forma tem seu próprio conjunto",
+   "NOVO: Transmissão (teleporte instantâneo) e Hakai em todas as formas",
+   "Esferas de energia agora são 3D de verdade (12 cores)",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
