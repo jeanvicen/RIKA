@@ -90,13 +90,13 @@
   ]
  },
  "pactocelestial": {
-  "version": "4.3.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v4.3.0/Pacto_Celestial_v4_3_0_0_c54a.mcaddon",
-  "file_name": "Pacto_Celestial_v4_3_0_0_c54a.mcaddon",
+  "version": "5.0.2",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v5.0.2/Pacto_Celestial_v5_0_2_cs2z.mcaddon",
+  "file_name": "Pacto_Celestial_v5_0_2_cs2z.mcaddon",
   "highlights": [
-   "NOVO na v4.3: 46 poderes — cada forma tem seu próprio conjunto",
-   "NOVO: Transmissão (teleporte instantâneo) e Hakai em todas as formas",
-   "Esferas de energia agora são 3D de verdade (12 cores)",
+   "NOVO na v5.0.2: 42 formas novas — Vegeta, Broly, Black, Fãs e Destruidor",
+   "50 transformações no total, cada uma com cabelo, aura e 3 poderes próprios",
+   "NOVO: Auréola Suprema, asas e mantos",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
