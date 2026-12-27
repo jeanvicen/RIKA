@@ -55,16 +55,14 @@
   ]
  },
  "heavenspell": {
-  "version": "6.4.1",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v6.4.1/Heaven-Spell-v6.4.1.mcaddon",
-  "file_name": "Heaven-Spell-v6.4.1.mcaddon",
+  "version": "12.2",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v12.2/Heaven-Spell-v12_2_9ytr.mcaddon",
+  "file_name": "Heaven-Spell-v12_2_9ytr.mcaddon",
   "highlights": [
-   "Câmera da destruição suave: sem travar nem balançar rápido",
-   "Demons guarda-costas: olho roxo, eles correm pra te proteger e batem em quem te atacar",
-   "Fogo da destruição com dano: roxo 16, azul 50 — quem tem o violino não queima",
-   "Sem teleporte: os bichos vêm correndo de longe, andando normal, e ficam espalhados até 50 blocos",
-   "Sem briga eles agem normal — o encanto é infinito, não expira",
-   "Menu de músicas: segura o violino e agacha 2x pra trocar de música"
+   "NOVO na v12.2: Sino Celestial — o mundo flutua e o Grito Sônico",
+   "Expansão de Domínio: dimensão própria, o Santuário Celestial",
+   "Edições do @0neajx — músicas de Bach em domínio público",
+   "Precisa de Beta APIs ligado no mundo"
   ]
  },
  "aottitans": {
