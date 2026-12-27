@@ -99,13 +99,13 @@
   ]
  },
  "demonblood": {
-  "version": "3.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v3.0.0/Demon_Blood_Race_v3_0_0_0_qkkc.mcaddon",
-  "file_name": "Demon_Blood_Race_v3_0_0_0_qkkc.mcaddon",
+  "version": "4.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v4.0.0/Demon_Blood_Race_v4_0_0_0_72vy.mcaddon",
+  "file_name": "Demon_Blood_Race_v4_0_0_0_72vy.mcaddon",
   "highlights": [
-   "NOVO na v3.0: o sangue tem vida própria — instintos que te curam sozinhos",
-   "Infecção de sangue se espalha pelo mundo (dá pra parar e curar)",
-   "NPCs constroem uma cidade inteira + Colosso de Sangue",
+   "NOVO na v4.0: Larvas de Sangue — entram nos bichos e eles viram Abominações",
+   "O povo age como jogador: coleta, constrói a casa e doa",
+   "Obras colossais no menu de construção + proteção antes do golpe",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
