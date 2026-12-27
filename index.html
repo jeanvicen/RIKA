@@ -349,7 +349,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">13 mods • 13 de Minecraft</p>
+    <p class="counters">14 mods • 14 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -423,6 +423,10 @@
         <a class="card" href="#/mod/varinhamagica">
           <img class="card-photo" src="images/varinha-magica.jpg" alt="Varinha Mágica Sound" loading="lazy">
           <div class="card-info"><h3>Varinha Mágica Sound</h3><span class="ver" data-ver="varinhamagica">v1.1</span></div>
+        </a>
+        <a class="card" href="#/mod/soberanoestelar">
+          <img class="card-photo" src="images/soberano-estelar.jpg" alt="Soberano Estelar" loading="lazy">
+          <div class="card-info"><h3>Soberano Estelar</h3><span class="ver" data-ver="soberanoestelar">v1.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -746,6 +750,21 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  soberanoestelar: {
+    name: "Soberano Estelar", game: "Minecraft Bedrock", photo: "images/soberano-estelar.jpg",
+    version: "1.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/soberano-estelar-v1.0.0/SoberanoEstelar_1_dv6g.mcaddon",
+    file: "SoberanoEstelar_1_dv6g.mcaddon",
+    size: 2894300,
+    desc: "Poderes cósmicos: agache 2x ou use o Orbe do Soberano pra abrir o menu circular — Formas, Ataques, Domínio, Construir, Extras e Música. Supernova, Buraco Negro, Meteoros, Raio, Trovões, Teleporte, Cura, Escudo e Prisão. Sentinelas Aladas te guardam, o Infinito Estrelado é o teu domínio, e tu constrói o Palácio, a Torre das Estrelas e a Arena do Torneio. Com 12 músicas originais.",
+    highlights: [
+      "Poderes cósmicos: Supernova, Buraco Negro, Meteoros e Trovões",
+      "Menu circular: Formas, Ataques, Domínio, Construir e Música",
+      "Sentinelas Aladas, Infinito Estrelado e construções cósmicas",
+      "Precisa de Beta APIs ligado no mundo"
+    ],
+    dynamic: true
   }
 };
 
@@ -944,7 +963,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "varinhamagica", "soberanoestelar"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1121,7 +1140,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "varinhamagica", "soberanoestelar"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
