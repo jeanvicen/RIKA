@@ -101,13 +101,13 @@
   ]
  },
  "demonblood": {
-  "version": "2.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v2.0.0/Demon_Blood_Race_v2_0_0_1_tsfa.mcaddon",
-  "file_name": "Demon_Blood_Race_v2_0_0_1_tsfa.mcaddon",
+  "version": "3.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v3.0.0/Demon_Blood_Race_v3_0_0_0_qkkc.mcaddon",
+  "file_name": "Demon_Blood_Race_v3_0_0_0_qkkc.mcaddon",
   "highlights": [
-   "NOVO na v2.0: o Reino de Sangue — NPCs com profissões, famílias e trono",
-   "Rei Amaldiçoado: Forma Líquida, Asas e Garras juntas, sem custo",
-   "Maldição de Sangue acorda quando você está quase morrendo",
+   "NOVO na v3.0: o sangue tem vida própria — instintos que te curam sozinhos",
+   "Infecção de sangue se espalha pelo mundo (dá pra parar e curar)",
+   "NPCs constroem uma cidade inteira + Colosso de Sangue",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
