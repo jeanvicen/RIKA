@@ -97,5 +97,27 @@
    "50 transformações: Vegeta, Broly, Black, Fãs e Destruidor",
    "Precisa de Beta APIs ligado no mundo"
   ]
+ },
+ "demonblood": {
+  "version": "6.1.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v6.1.0/Demon_Blood_Race_v6_1_0_1_05dn.mcaddon",
+  "file_name": "Demon_Blood_Race_v6_1_0_1_05dn.mcaddon",
+  "highlights": [
+   "NOVO na v6.1: vire qualquer bicho, monstro ou bloco — você ganha a vida e os poderes da forma",
+   "Raposa de Nove Caudas: nível 1 corre de quatro, nível 2 vira a besta gigante com Bomba da Besta",
+   "Poderes da Mão de Deus em versão de sangue + Maldição de Sangue que luta com você",
+   "Precisa de Beta APIs ligado no mundo"
+  ]
+ },
+ "godcaster": {
+  "version": "1.0.17",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/god-caster-v1.0.17/godcaster-addon-pvp-players_2_h4oi.mcaddon",
+  "file_name": "godcaster-addon-pvp-players_2_h4oi.mcaddon",
+  "highlights": [
+   "13 artes na barra de técnicas: Hollow Purple, Crimson Shrine, Ice Domain e mais",
+   "Cada arte tem vários jeitos de usar — toque, segurar, agachar e agachar-segurando",
+   "Domínios, gelo que prende, portais e chuva de espadas do céu",
+   "Precisa de Beta APIs ligado no mundo"
+  ]
  }
 }
