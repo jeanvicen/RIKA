@@ -99,13 +99,13 @@
   ]
  },
  "demonblood": {
-  "version": "6.1.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v6.1.0/Demon_Blood_Race_v6_1_0_1_05dn.mcaddon",
-  "file_name": "Demon_Blood_Race_v6_1_0_1_05dn.mcaddon",
+  "version": "6.2.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v6.2.0/Demon_Blood_Race_v6_2_0_0_0vum.mcaddon",
+  "file_name": "Demon_Blood_Race_v6_2_0_0_0vum.mcaddon",
   "highlights": [
-   "NOVO na v6.1: vire qualquer bicho, monstro ou bloco — você ganha a vida e os poderes da forma",
-   "Raposa de Nove Caudas: nível 1 corre de quatro, nível 2 vira a besta gigante com Bomba da Besta",
-   "Poderes da Mão de Deus em versão de sangue + Maldição de Sangue que luta com você",
+   "NOVO na v6.2: Castelo Infinito — dimensão própria onde dá pra construir, plantar e morar",
+   "Celestiais: quem bebe o sangue do rei vira herdeiro, patente 12 até 1",
+   "Expansões de Domínio: 3 vazios sem fim + 3 que copiam o lugar e trocam o bioma",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
