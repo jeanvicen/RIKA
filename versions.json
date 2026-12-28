@@ -99,14 +99,14 @@
   ]
  },
  "demonblood": {
-  "version": "5.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v5.0.0/Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
-  "file_name": "Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
+  "version": "6.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v6.0.0/Demon_Blood_Race_v6_0_0.mcaddon",
+  "file_name": "Demon_Blood_Race_v6_0_0.mcaddon",
   "highlights": [
-   "NOVO na v5.0: Titã de Sangue — você some dentro de um corpo gigante",
-   "Catálogo com 60+ itens: comidas, armas, arremessáveis e relíquias",
-   "Coração da Infecção vivo cria o bioma de sangue + armadura de cristal",
-   "Precisa de Beta APIs ligado no mundo"
+   "NOVO na v6.0: Maldição de Sangue, que te abraça, te protege e fica furiosa",
+   "Todos os poderes da Mão de Deus em versão de sangue, dentro da Esfera",
+   "103 transformações: animais, monstros e blocos, com as habilidades de cada um",
+   "Minecraft 1.26.30 ou mais novo. Se o domínio não abrir, liga Beta APIs no mundo"
   ]
  },
  "varinhamagica": {

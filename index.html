@@ -251,6 +251,65 @@
   .linkrow .ok{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:13.5px}
   .linkrow .arrow{color:var(--gold);font-size:20px;font-weight:700}
 
+  /* ---------- identidade: título em pixel e quina de bloco ---------- */
+  @font-face{font-family:"Jersey 10";src:url("fonts/jersey-10.woff2") format("woff2");font-weight:400;font-display:swap}
+  :root{--px:6px}
+  .topbar .avatar,.ver,.card,.cf-card,.detail-photo,.gallery img,.soon-photo,.btn-dl{
+    --quina:polygon(0 calc(2*var(--px)),var(--px) calc(2*var(--px)),var(--px) var(--px),calc(2*var(--px)) var(--px),calc(2*var(--px)) 0,
+      calc(100% - 2*var(--px)) 0,calc(100% - 2*var(--px)) var(--px),calc(100% - var(--px)) var(--px),calc(100% - var(--px)) calc(2*var(--px)),100% calc(2*var(--px)),
+      100% calc(100% - 2*var(--px)),calc(100% - var(--px)) calc(100% - 2*var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - 2*var(--px)) calc(100% - var(--px)),calc(100% - 2*var(--px)) 100%,
+      calc(2*var(--px)) 100%,calc(2*var(--px)) calc(100% - var(--px)),var(--px) calc(100% - var(--px)),var(--px) calc(100% - 2*var(--px)),0 calc(100% - 2*var(--px)));
+  }
+  h1,.sec-head h2,.card-info h3,.cf-card .cf-info h3,.detail-head h2,.feat strong,.step h3,.splash-name{font-family:"Jersey 10",system-ui,sans-serif;font-weight:400;letter-spacing:.4px}
+  header.hero{text-align:left;padding:14px 0}
+  .topbar{display:flex;align-items:center;gap:14px}
+  .topbar .avatar{width:56px;height:56px;margin:0;border:0;border-radius:0;clip-path:var(--quina);--px:3px;box-shadow:none;animation:none}
+  .topbar .brand{flex:1;min-width:0}
+  header.hero h1{font-size:36px;letter-spacing:1px;line-height:1}
+  header.hero .handle{font-size:15px;margin-top:4px}
+  .topbar .btn-settings{position:static;flex:none;width:44px;height:44px}
+  .topbar .btn-install{margin:0;padding:10px 14px}
+  .feat{display:block;position:relative;overflow:hidden;text-decoration:none;min-height:min(62vh,520px);background:#160205}
+  .feat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 22%}
+  .feat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060606 4%,rgba(6,6,6,.72) 38%,transparent 78%)}
+  .feat-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:min(62vh,520px);padding-bottom:24px}
+  .feat strong{font-size:clamp(58px,11vw,112px);line-height:.95;margin:12px 0 10px}
+  .feat-txt{max-width:46ch;font-size:16.5px;line-height:1.5;color:#f0f0f0}
+  .feat-btn{margin-top:18px}
+  .tagline{max-width:56ch;margin-top:22px;color:#e8e8e8;font-size:16px;line-height:1.55}
+  .sec-head h2{font-size:38px;line-height:1}
+  .step h3{font-size:24px}
+  .splash-name{font-size:32px}
+  .sec-head h2::after{display:none}
+  .sec-head{flex-wrap:wrap;gap:4px 12px}
+  .ver{border-radius:0;clip-path:var(--quina);--px:2px;padding:6px 11px;background:var(--gold);animation:none}
+  .soon-ver{background:#262626}
+  .card,.cf-card,.detail-photo,.gallery img,.soon-photo{border-radius:0;clip-path:var(--quina)}
+  .card{background:#141414;color:#fff;box-shadow:none}
+  .card-photo{aspect-ratio:1/1}
+  .card-info{position:absolute;left:0;right:0;bottom:0;padding:64px 14px 14px;background:linear-gradient(0deg,rgba(0,0,0,.92) 20%,transparent)}
+  .card-info h3{font-size:26px;line-height:.95}
+  .card:hover,.card:focus-visible{box-shadow:none}
+  .card:hover .card-photo,.card:focus-visible .card-photo{filter:brightness(1.12)}
+  .card:focus-visible h3{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+  .soon-photo{aspect-ratio:1/1;border:0}
+  .cf-card.cf-active{box-shadow:none;border-color:transparent}
+  .cf-card .cf-info h3{font-size:24px;line-height:1}
+  .btn-dl{border-radius:0;clip-path:var(--quina);--px:4px;box-shadow:none;background:var(--gold);border:0}
+  .btn-dl::before{display:none}
+  .btn-dl:focus-visible{outline:none;background:#fff}
+  .feat:focus-visible .feat-btn{background:#fff}
+  .detail-head h2{font-size:clamp(44px,8vw,68px);line-height:1}
+  .detail-desc{white-space:pre-line;max-width:66ch;margin-top:26px}
+  #dActions .btn-dl{width:100%;cursor:pointer}
+  .gallery{display:grid;gap:18px;margin-top:30px}
+  .gallery img{width:100%;height:auto;display:block}
+  .gallery figcaption,.gallery-note{color:var(--gray-text);font-size:14.5px;margin-top:8px}
+  .gallery-note{margin:0;grid-column:1/-1}
+  .credit{margin:0 0 22px;padding:0;border:0}
+  @media (min-width:700px){.gallery{grid-template-columns:1fr 1fr}#dActions .btn-dl{max-width:420px}#dActions .file-note{text-align:left}}
+  @media (min-width:768px){.card-info h3{font-size:32px}}
+
   /* ---------- toast ---------- */
   /* ---------- abinha de download (dentro do próprio site) ---------- */
   .dl-sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
@@ -343,19 +402,29 @@
 
 <div id="loadbar" aria-hidden="true"></div>
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap topbar">
+    <img class="avatar" src="images/icon-192.png" alt="" width="56" height="56">
+    <div class="brand">
+      <h1>NJ MODS</h1>
+      <p class="handle">@0neajx</p>
+    </div>
+    <button type="button" class="btn-install" id="installBtn" hidden>Instalar o app</button>
     <a class="btn-settings" href="settings.html" aria-label="Configurações">⚙</a>
-    <img class="avatar" src="images/icon-192.png" alt="NJ Mods">
-    <h1>NJ MODS</h1>
-    <p class="handle">@0neajx</p>
-    <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">14 mods • 14 de Minecraft</p>
-    <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
 
 <div id="homeView">
+  <a class="feat" href="#/mod/demonblood">
+    <img src="images/demon-blood.jpg" alt="">
+    <span class="feat-body wrap">
+      <span class="ver">Atualizado para <span data-ver="demonblood">v6.0.0</span></span>
+      <strong>Demon Blood Race</strong>
+      <span class="feat-txt">Uma maldição que te protege, dois domínios, 103 transformações e os poderes da Mão de Deus em sangue.</span>
+      <span class="btn-dl feat-btn">Ver o mod</span>
+    </span>
+  </a>
   <main class="wrap">
+    <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. São 14: toca em um e baixa.</p>
     <section id="coverflow">
       <div class="sec-head"><h2>Os mods</h2></div>
       <p class="lead">Arrasta pro lado pra ver todos — toca no do meio pra abrir e baixar.</p>
@@ -418,7 +487,7 @@
         </a>
         <a class="card" href="#/mod/demonblood">
           <img class="card-photo" src="images/demon-blood.jpg" alt="Demon Blood Race" loading="lazy">
-          <div class="card-info"><h3>Demon Blood Race</h3><span class="ver" data-ver="demonblood">v5.0.0</span></div>
+          <div class="card-info"><h3>Demon Blood Race</h3><span class="ver" data-ver="demonblood">v6.0.0</span></div>
         </a>
         <a class="card" href="#/mod/varinhamagica">
           <img class="card-photo" src="images/varinha-magica.jpg" alt="Varinha Mágica Sound" loading="lazy">
@@ -474,10 +543,11 @@
       </div>
       <span class="ver" id="dVer"></span>
     </div>
-    <p class="detail-desc" id="dDesc"></p>
     <ul class="detail-highlights" id="dHighlights"></ul>
-    <p class="credit" id="dCredit" hidden></p>
     <div id="dActions"></div>
+    <div class="gallery" id="dGallery" hidden></div>
+    <p class="detail-desc" id="dDesc"></p>
+    <p class="credit" id="dCredit" hidden></p>
   </main>
 </div>
 
@@ -721,16 +791,23 @@ var MODS = {
   },
   demonblood: {
     name: "Demon Blood Race", game: "Minecraft Bedrock", photo: "images/demon-blood.jpg",
-    version: "5.0.0",
-    download: "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v5.0.0/Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
-    file: "Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
-    size: 737177,
-    desc: "Vire um Oni de sangue: vista os Chifres de Sangue e a Esfera de Sangue aparece — espada, machado, picareta e pá de sangue na sua mão. O machado derruba a árvore inteira, picareta e pá quebram 4x4 e a Foice Dema acerta todo mundo perto do alvo. Na v1.4, OS PODERES CHEGARAM: 24 poderes em 5 categorias, exército de sangue, Domínio Sanguíneo próprio, Fúria, Olho e Evolução com XP. Na v2.0, o mod virou um reino: NPCs de sangue com 12 profissões que trabalham, conversam, têm filhos e defendem o rei — e você senta no trono. Na v3.0, o sangue tem vida própria: instintos automáticos que fecham teus ferimentos, te seguram vivo e devolvem a fúria guardada. Na v4.0: Larvas de Sangue rastejam até os bichos, entram neles e eles estouram numa Abominação. O povo agora age como jogador — coleta, constrói a própria casa bloco por bloco e doa. Obras colossais no menu de construção e proteção que age antes do golpe. Na v5.0: o Titã de Sangue — você some dentro de um corpo gigante que anda e ataca com você. O Coração da Infecção vive, bate e cria o bioma de sangue com chuva, cinzas e criaturas. Catálogo com mais de 60 itens de sangue: comidas, armas, arremessáveis e relíquias, armadura de cristal completa (resistência acima da netherite), e tudo que é feito de sangue volta sozinho quando quebra. Feito por @0neajx.",
+    version: "6.0.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v6.0.0/Demon_Blood_Race_v6_0_0.mcaddon",
+    file: "Demon_Blood_Race_v6_0_0.mcaddon",
+    size: 26581152,
+    desc: "Vista os Chifres de Sangue e o sangue passa a ser seu: ele luta, protege, constrói e obedece. A Esfera de Sangue aparece na mão e abre o painel de poderes.\n\nA Maldição de Sangue fica atrás de você, te enrola com o tentáculo de fumaça e segura o golpe que ia te matar. Quando ela está quase morrendo, vira sangue puro e parte pra cima.\n\nSão dois domínios. O Paraíso Manchado é um céu branco sem fim, com chão espelhado e manchas de sangue. A catedral do trono puxa todo mundo pra dentro e faz ajoelhar. Nenhum dos dois pode ser quebrado.\n\nCom os chifres e nada na mão, agache duas vezes pra abrir as transformações. Seu nome some e você ganha as habilidades da forma.\n\nO Coração agora bate, cria casulo e cresce devagar. Cada bicho infectado vira uma criatura diferente, e nenhuma delas te ataca. Os NPCs têm nome, profissão e personalidade: pra você é tudo de graça, os outros jogadores pagam.\n\nTem também katana nova, armas gigantes refeitas, armadura, asas e 8 construções novas, com palácio, navio, ponte e labirinto. Feito por @0neajx.",
+    credit: "Os poderes da Mão de Deus vêm do Hand of God: adaptação Bedrock de TheDemonTuan, mod Java original de ONIKOOX.",
+    gallery: [
+      ["images/demon-blood-maldicao.jpg", "A Maldição de Sangue no Paraíso Manchado"],
+      ["images/demon-blood-trono.jpg", "A catedral do trono"],
+      ["images/demon-blood-maldicao-furia.jpg", "A Maldição enfurecida"],
+      ["images/demon-blood-navio.jpg", "O navio, uma das 8 construções novas"]
+    ],
     highlights: [
-      "NOVO na v5.0: Titã de Sangue — você some dentro de um corpo gigante",
-      "Catálogo com 60+ itens: comidas, armas, arremessáveis e relíquias",
-      "Coração da Infecção vivo cria o bioma de sangue + armadura de cristal",
-      "Precisa de Beta APIs ligado no mundo"
+      "NOVO na v6.0: Maldição de Sangue, que te abraça, te protege e fica furiosa",
+      "Todos os poderes da Mão de Deus em versão de sangue, dentro da Esfera",
+      "103 transformações: animais, monstros e blocos, com as habilidades de cada um",
+      "Minecraft 1.26.30 ou mais novo. Se o domínio não abrir, liga Beta APIs no mundo"
     ],
     dynamic: true
   },
@@ -791,6 +868,21 @@ function renderDetail(slug){
   document.getElementById("dName").textContent = m.name;
   document.getElementById("dVer").textContent = "v" + m.version;
   document.getElementById("dDesc").textContent = m.desc;
+  var gal = document.getElementById("dGallery");
+  gal.innerHTML = "";
+  gal.hidden = !m.gallery;
+  (m.gallery || []).forEach(function(g){
+    var fig = document.createElement("figure"), im = document.createElement("img"), cap = document.createElement("figcaption");
+    im.src = g[0]; im.alt = g[1]; im.loading = "lazy"; im.width = 960; im.height = 540;
+    cap.textContent = g[1];
+    fig.appendChild(im); fig.appendChild(cap); gal.appendChild(fig);
+  });
+  if(m.gallery){
+    var nota = document.createElement("p");
+    nota.className = "gallery-note";
+    nota.textContent = "Imagens montadas com os modelos do mod, fora do jogo.";
+    gal.appendChild(nota);
+  }
   var cr = document.getElementById("dCredit");
   if(m.credit){ cr.textContent = m.credit; cr.hidden = false; }
   else { cr.hidden = true; }
@@ -1096,7 +1188,7 @@ if(finePointer && !reducedMotion){
 
 /* ---------- entrada suave ao rolar ---------- */
 (function(){
-  var els = document.querySelectorAll(".grid .card, .sec-head, .lead, .step, .linkrow");
+  var els = document.querySelectorAll(".step, .linkrow"); /* os mods aparecem na hora */
   if(reducedMotion || !("IntersectionObserver" in window)){
     els.forEach(function(el){ el.classList.add("in"); });
     return;
