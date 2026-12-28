@@ -349,7 +349,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">13 mods • 13 de Minecraft</p>
+    <p class="counters">14 mods • 14 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -423,6 +423,10 @@
         <a class="card" href="#/mod/varinhamagica">
           <img class="card-photo" src="images/varinha-magica.jpg" alt="Varinha Mágica Sound" loading="lazy">
           <div class="card-info"><h3>Varinha Mágica Sound</h3><span class="ver" data-ver="varinhamagica">v1.1</span></div>
+        </a>
+        <a class="card" href="#/mod/handofgod">
+          <img class="card-photo" src="images/hand-of-god.jpg" alt="Hand of God" loading="lazy">
+          <div class="card-info"><h3>Hand of God</h3><span class="ver" data-ver="handofgod">v1.3.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -744,6 +748,21 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  handofgod: {
+    name: "Hand of God", game: "Minecraft Bedrock", photo: "images/hand-of-god.jpg",
+    version: "1.3.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/hand-of-god-v1.3.0/hand-of-god-addon-1-3-0_0_sff9.mcaddon",
+    file: "hand-of-god-addon-1-3-0_0_sff9.mcaddon",
+    size: 37131479,
+    desc: "Remake Bedrock do mod Java Hand of God, de ONIKOOX: vista o Manto de Deus e ganhe a Mão de Deus — 34 poderes numa barra de técnicas (dois agachamentos abrem a barra). Telecinese, Fênix, Tempo, Singularidade, a Mão de Deus gigante descendo do céu, o Dedo do Julgamento, os Seis Braços de Asura e o Deus de Mil Braços. Cada poder tem o seu item de foco e a sua própria forma de usar. Os poderes aparecem em inglês no jogo.",
+    highlights: [
+      "34 poderes divinos: Telecinese, Fênix, Tempo, Singularidade e mais",
+      "A Mão de Deus gigante desce do céu e esmaga tudo",
+      "Barra de técnicas com 2 agachamentos + Manto de Deus",
+      "Precisa de Beta APIs ligado no mundo"
+    ],
+    dynamic: true
   }
 };
 
@@ -942,7 +961,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "varinhamagica"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "varinhamagica", "handofgod"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1119,7 +1138,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "varinhamagica"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "varinhamagica", "handofgod"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
