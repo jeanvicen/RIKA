@@ -1,0 +1,17 @@
+pack.name=Fúria Astral NJ
+pack.description=Universo original de guerreiros astrais
+entity.nja:errante.name=Errante de Ferrugem
+entity.nja:duelista.name=Duelista do Cometa
+entity.nja:colosso.name=Colosso de Basalto
+entity.nja:devorador.name=Nhar, o Devora-Auroras
+entity.nja:clone.name=Eco Astral
+entity.nja:sentinela.name=Sentinela do Vazio
+entity.nja:escolta.name=Escolta Celeste
+entity.nja:baleia.name=Cethyr, a Baleia das Auroras
+entity.nja:capsula.name=Cápsula das Auroras
+entity.nja:estilhaco.name=Estilhaço de Aurora
+entity.nja:fx.name=Energia
+item.spawn_egg.entity.nja:errante.name=Invocar Errante de Ferrugem
+item.spawn_egg.entity.nja:duelista.name=Invocar Duelista do Cometa
+item.spawn_egg.entity.nja:colosso.name=Invocar Colosso de Basalto
+item.spawn_egg.entity.nja:devorador.name=Invocar Nhar, o Devora-Auroras

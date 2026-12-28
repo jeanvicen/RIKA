@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","minecraft:client_entity":{"description":{"identifier":"nja:estilhaco","materials":{"traje":"entity_emissive_alpha"},"textures":{"traje":"textures/nja/fx/22"},"geometry":{"traje":"geometry.nja.estilhaco"},"render_controllers":["controller.render.nja.traje"],"animations":{"b":"animation.nja.estilhaco"},"scripts":{"animate":["b"]}}}}

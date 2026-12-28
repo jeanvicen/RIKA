@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nja:capsula","menu_category":{"category":"items"}},"components":{"minecraft:icon":"nja_capsula","minecraft:display_name":{"value":"§bCápsula das Auroras§r\n§7Com os 9 estilhaços: chama Cethyr"},"minecraft:max_stack_size":1}}}

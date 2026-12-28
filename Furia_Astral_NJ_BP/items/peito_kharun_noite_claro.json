@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nja:peito_kharun_noite_claro","menu_category":{"category":"none"}},"components":{"minecraft:icon":"nja_peito_kharun_noite","minecraft:display_name":{"value":"§6Manto Azul-Noite"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.chest","protection":8},"minecraft:glint":false}}}

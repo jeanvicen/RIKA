@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nja:perna_celeste_ocre","menu_category":{"category":"none"}},"components":{"minecraft:icon":"nja_perna_celeste_ocre","minecraft:display_name":{"value":"§6Saiote Ocre"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.legs","protection":6},"minecraft:glint":false}}}

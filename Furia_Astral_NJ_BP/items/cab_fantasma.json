@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nja:cab_fantasma","menu_category":{"category":"none"}},"components":{"minecraft:icon":"nja_cab_fantasma","minecraft:display_name":{"value":"§6Fantasma"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.head","protection":3},"minecraft:glint":false}}}

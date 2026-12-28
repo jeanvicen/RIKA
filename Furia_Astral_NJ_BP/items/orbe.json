@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nja:orbe","menu_category":{"category":"items"}},"components":{"minecraft:icon":"nja_orbe","minecraft:display_name":{"value":"§6Orbe de Poder§r\n§7Agache 2x: abrir roda\n§7Usar: soltar o poder"},"minecraft:max_stack_size":1,"minecraft:can_destroy_in_creative":false}}}

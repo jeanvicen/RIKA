@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nja:perna_kharun_noite","menu_category":{"category":"none"}},"components":{"minecraft:icon":"nja_perna_kharun_noite","minecraft:display_name":{"value":"§6Calça Azul-Noite"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.legs","protection":6},"minecraft:glint":false}}}

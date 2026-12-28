@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nja:peito_celeste_ametista_medio","menu_category":{"category":"none"}},"components":{"minecraft:icon":"nja_peito_celeste_ametista","minecraft:display_name":{"value":"§6Vestes Ametista"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.chest","protection":8},"minecraft:glint":false}}}

@@ -1,0 +1,51 @@
+// Pedidos a Cethyr: lista pronta + texto livre em portugues.
+import { world, system, ItemStack, ItemTypes } from "@minecraft/server";
+import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { NS, tenta, som, part, forma, alvos, podeFerir, V } from "./base.js";
+import { devolve, est, kiMax } from "./estado.js";
+import { cura } from "./golpes.js";
+
+const PT = { diamante: "diamond", esmeralda: "emerald", ouro: "gold_ingot", ferro: "iron_ingot", netherita: "netherite_ingot", netherite: "netherite_ingot", carvao: "coal", redstone: "redstone", lapis: "lapis_lazuli", cobre: "copper_ingot", ametista: "amethyst_shard", quartzo: "quartz", maca: "apple", "maca dourada": "golden_apple", "maca encantada": "enchanted_golden_apple", "maca notch": "enchanted_golden_apple", pao: "bread", carne: "cooked_beef", bife: "cooked_beef", bolo: "cake", cenoura: "carrot", "cenoura dourada": "golden_carrot", batata: "potato", trigo: "wheat", madeira: "oak_log", tabua: "oak_planks", pedra: "stone", terra: "dirt", areia: "sand", vidro: "glass", obsidiana: "obsidian", tijolo: "brick_block", la: "white_wool", tocha: "torch", cama: "red_bed", bau: "chest", bigorna: "anvil", "mesa de encantamento": "enchanting_table", farol: "beacon", sinalizador: "beacon", elytra: "elytra", elitro: "elytra", totem: "totem_of_undying", tridente: "trident", perola: "ender_pearl", "perola do ender": "ender_pearl", "olho do ender": "ender_eye", foguete: "firework_rocket", flecha: "arrow", arco: "bow", besta: "crossbow", escudo: "shield", sela: "saddle", livro: "book", "estrela do nether": "nether_star", dinamite: "tnt", tnt: "tnt", balde: "bucket", "balde de lava": "lava_bucket", "balde de agua": "water_bucket", espada: "netherite_sword", picareta: "netherite_pickaxe", machado: "netherite_axe", pa: "netherite_shovel", enxada: "netherite_hoe", capacete: "netherite_helmet", peitoral: "netherite_chestplate", calca: "netherite_leggings", bota: "netherite_boots", "espada de diamante": "diamond_sword", "picareta de diamante": "diamond_pickaxe", "bloco de diamante": "diamond_block", "bloco de ouro": "gold_block", "bloco de ferro": "iron_block", "bloco de esmeralda": "emerald_block", "bloco de netherita": "netherite_block", mapa: "empty_map", bussola: "compass", relogio: "clock", ovo: "egg", "ovo de dragao": "dragon_egg", concha: "nautilus_shell", garrafa: "glass_bottle", experiencia: "experience_bottle", slime: "slime_ball", polvora: "gunpowder", osso: "bone", linha: "string", couro: "leather", papel: "paper", acucar: "sugar", melancia: "melon_slice", abobora: "pumpkin", cacto: "cactus", bambu: "bamboo", gelo: "ice", neve: "snow", esponja: "sponge", glowstone: "glowstone", lanterna: "lantern", caldeirao: "cauldron", fornalha: "furnace" };
+const limpa = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_: ]/g, " ").replace(/\s+/g, " ").trim();
+const sing = (w) => w.replace(/oes$/, "ao").replace(/(r|z)es$/, "$1").replace(/s$/, "");
+function da(p, id, n) { const t = ItemTypes.get(id); if (!t) return 0; n = Math.max(1, Math.min(2304, n)); let r = n; while (r > 0) { const it = new ItemStack(t, 1), k = Math.min(r, it.maxAmount); it.amount = k; devolve(p, it); r -= k; if (it.maxAmount === 1 && n - r >= 27) break; } return n - r; }
+const ef = (p, l, t = 24000) => l.forEach(([e, a]) => tenta(() => p.addEffect(e, t, { amplifier: a, showParticles: false })));
+const PRONTOS = [
+  ["Riqueza", "128 diamantes, 64 esmeraldas e 16 netheritas", (p) => { da(p, "minecraft:diamond", 128); da(p, "minecraft:emerald", 64); da(p, "minecraft:netherite_ingot", 16); return "Riqueza até cansar o braço"; }],
+  ["Corpo invencível", "20 min de resistência, regeneração e proteção a fogo", (p) => { ef(p, [["resistance", 3], ["regeneration", 3], ["fire_resistance", 0], ["absorption", 9]]); return "Seu corpo esqueceu o que é dor"; }],
+  ["Energia sem fim", "energia infinita por 20 min", (p) => { est(p).infinito = Date.now() + 1200000; est(p).ki = kiMax(est(p)); return "Sua energia não acaba por 20 minutos"; }],
+  ["Sabedoria", "50 níveis de experiência", (p) => { p.addLevels(50); return "Cinquenta níveis de uma vez"; }],
+  ["Voltar da queda", "leva você e seus itens de volta ao lugar da última morte", (p) => { const m = tenta(() => JSON.parse(p.getDynamicProperty(NS + "morte") ?? "null")); if (!m) { da(p, "minecraft:totem_of_undying", 10); return "Você nunca caiu. Fica com 10 totens"; } p.teleport(m.l, { dimension: world.getDimension(m.d) }); return "De volta ao lugar da queda"; }],
+  ["Paz", "some com todos os hostis num raio de 128 blocos", (p) => `${paz(p)} hostis viraram poeira de aurora`],
+  ["Relíquias", "elytra, tridente, farol, 5 totens e 5 maçãs encantadas", (p) => { for (const [i, n] of [["elytra", 1], ["trident", 1], ["beacon", 1], ["totem_of_undying", 5], ["enchanted_golden_apple", 5], ["firework_rocket", 64]]) da(p, "minecraft:" + i, n); return "Um baú de lenda"; }],
+  ["Arsenal", "conjunto completo de netherita", (p) => { for (const i of ["sword", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots"]) da(p, "minecraft:netherite_" + i, 1); return "Netherita da cabeça aos pés"; }],
+  ["Amanhecer", "sol e céu limpo", (p) => { world.setTimeOfDay(0); tenta(() => p.dimension.setWeather("Clear", 24000)); return "amanhecer"; }],
+];
+function paz(p) { const l = p.dimension.getEntities({ location: p.location, maxDistance: 128, families: ["monster"] }); let n = 0; for (const e of l) if (podeFerir(p, e)) { part(p.dimension, "brilho", e.location, forma("aurora").a1, { n: 10, r: .8, v: 1 }); tenta(() => { e.remove(); n++; }); } return n; }
+/** entende um pedido escrito; devolve a resposta ou undefined se nao entendeu */
+export function realiza(p, texto) {
+  const t = limpa(texto); if (!t) return undefined; const nm = t.match(/\b(\d{1,4})\b/), n = nm ? Number(nm[1]) : undefined, tem = (...w) => w.some((x) => new RegExp(`\\b${x}`).test(t));
+  if (tem("amanhec", "de dia", "sol\\b", "dia\\b")) { world.setTimeOfDay(0); return "amanhecer"; } if (tem("noite", "anoitec")) { world.setTimeOfDay(14000); return "noite"; }
+  if (tem("tempestade", "trovao", "raios")) { p.dimension.setWeather("Thunder", 12000); return "O céu rachou"; } if (tem("chuva", "chover")) { p.dimension.setWeather("Rain", 12000); return "Que chova"; } if (tem("ceu limpo", "para.* chuva", "tempo bom")) { p.dimension.setWeather("Clear", 24000); return "Céu limpo"; }
+  if (tem("nivel", "niveis", "xp\\b", "sabedoria") || (tem("experiencia") && !tem("garrafa"))) { const q = Math.min(1000, n ?? 50); p.addLevels(q); return `${q} níveis`; }
+  if (tem("mata", "elimina", "acaba com", "paz\\b", "some com", "limpa os")) return `${paz(p)} hostis viraram poeira de aurora`;
+  if (tem("imortal", "invencivel", "vida eterna")) return PRONTOS[1][2](p); if (tem("energia", "ki\\b", "poder infinito")) return PRONTOS[2][2](p); if (tem("rico", "riqueza", "dinheiro", "milionari")) return PRONTOS[0][2](p); if (tem("arsenal", "armadura completa", "full netherit")) return PRONTOS[7][2](p);
+  if (tem("cura", "vida cheia", "saude")) { cura(p, 9999); ef(p, [["regeneration", 3], ["saturation", 0]], 600); return "Novo em folha"; }
+  if (tem("forca", "forte\\b")) { ef(p, [["strength", 9]]); return "Força por 20 minutos"; } if (tem("velocidade", "rapido", "correr")) { ef(p, [["speed", 4]]); return "Velocidade por 20 minutos"; } if (tem("respirar", "debaixo d")) { ef(p, [["water_breathing", 0], ["conduit_power", 0]]); return "A água agora é sua casa"; }
+  if (tem("cavalo", "cachorro", "lobo", "gato", "golem", "aldeao", "aldeoes", "vaca", "ovelha", "porco", "galinha", "papagaio", "axolote", "panda")) { const M = { cavalo: "horse", cachorro: "wolf", lobo: "wolf", gato: "cat", golem: "iron_golem", aldeao: "villager_v2", aldeoes: "villager_v2", vaca: "cow", ovelha: "sheep", porco: "pig", galinha: "chicken", papagaio: "parrot", axolote: "axolotl", panda: "panda" }; const k = Object.keys(M).find((x) => t.includes(x)), q = Math.min(16, n ?? 1); for (let i = 0; i < q; i++) { const e = tenta(() => p.dimension.spawnEntity("minecraft:" + M[k], V.add(p.location, { x: 1.5, y: .2, z: (i % 4) - 1.5 }))); if (e) tenta(() => e.getComponent("minecraft:tameable")?.tame(p)); } return `${q} ${k}(s) para fazer companhia`; }
+  // itens: nome em portugues (maior expressao primeiro) ou identificador do jogo
+  const lista = t.split(" "), s = ` ${lista.map(sing).join(" ")} `, orig = ` ${t} `; const k = Object.keys(PT).sort((a, b) => b.length - a.length).find((x) => s.includes(` ${x.split(" ").map(sing).join(" ")} `) || orig.includes(` ${x} `));
+  let id = k && "minecraft:" + PT[k]; if (!id) for (const w of [lista.filter((x) => !/^\d+$/.test(x)).join("_"), ...lista]) { const q = w.includes(":") ? w : "minecraft:" + w; if (w.length > 2 && tenta(() => ItemTypes.get(q))) { id = q; break; } }
+  if (id && !/command_block|structure_block|barrier|jigsaw|^nja:cab_|^nja:peito|^nja:perna|^nja:bota|^minecraft:air$/.test(id)) { const q = da(p, id, n ?? (new ItemStack(id, 1).maxAmount === 1 ? 1 : 64)); if (q) return `${q}x ${k ?? id.replace("minecraft:", "").replace(/_/g, " ")}`; }
+  return undefined;
+}
+export async function pergunta(p) {
+  for (let v = 0; v < 6; v++) {
+    const f = new ActionFormData().title("§3O pedido").body("§fCethyr espera. Escolha um desejo pronto ou escreva o seu com suas palavras.").button("§5Escrever meu pedido\n§8qualquer coisa"); for (const [a, b] of PRONTOS) f.button(`§1${a}\n§8${b}`);
+    const r = await f.show(p); if (r.canceled) { if (r.cancelationReason === "UserBusy") { await new Promise((ok) => system.runTimeout(() => ok(undefined), 20)); continue; } return undefined; }
+    if (r.selection > 0) return PRONTOS[r.selection - 1][2](p);
+    const m = await new ModalFormData().title("§3Meu pedido").textField("Fale o que você quer.\n§7Exemplos: 64 diamantes · quero ficar forte · 3 lobos · elytra · 100 níveis · que amanheça", "eu desejo...").show(p); if (m.canceled) continue;
+    const resp = realiza(p, String(m.formValues?.[0] ?? "")); if (resp) return resp; p.sendMessage("§bCethyr inclina a cabeça: §7“Esse eu não entendi. Tente com outras palavras, ou o nome do item.”"); som(p.dimension, "baleia", p.location, 1, 1.6);
+  }
+  return undefined;
+}
