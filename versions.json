@@ -97,38 +97,5 @@
    "50 transformações: Vegeta, Broly, Black, Fãs e Destruidor",
    "Precisa de Beta APIs ligado no mundo"
   ]
- },
- "demonblood": {
-  "version": "5.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v5.0.0/Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
-  "file_name": "Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
-  "highlights": [
-   "NOVO na v5.0: Titã de Sangue — você some dentro de um corpo gigante",
-   "Catálogo com 60+ itens: comidas, armas, arremessáveis e relíquias",
-   "Coração da Infecção vivo cria o bioma de sangue + armadura de cristal",
-   "Precisa de Beta APIs ligado no mundo"
-  ]
- },
- "varinhamagica": {
-  "version": "1.1",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/varinha-magica-sound-v1.1/VarinhaMagica__1__1_4art.mcaddon",
-  "file_name": "VarinhaMagica__1__1_4art.mcaddon",
-  "highlights": [
-   "8 magias numa roda redonda — agache com a varinha pra escolher",
-   "Fogo, Raio, Gelo, Meteoro, Vácuo, Teleporte, Cura e Escudo",
-   "Buraco negro e meteoro com efeitos sonoros",
-   "Precisa de Beta APIs ligado no mundo"
-  ]
- },
- "handofgod": {
-  "version": "1.3.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/hand-of-god-v1.3.0/hand-of-god-addon-1-3-0_0_sff9.mcaddon",
-  "file_name": "hand-of-god-addon-1-3-0_0_sff9.mcaddon",
-  "highlights": [
-   "34 poderes divinos: Telecinese, Fênix, Tempo, Singularidade e mais",
-   "A Mão de Deus gigante desce do céu e esmaga tudo",
-   "Barra de técnicas com 2 agachamentos + Manto de Deus",
-   "Precisa de Beta APIs ligado no mundo"
-  ]
  }
 }
