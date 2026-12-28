@@ -99,13 +99,13 @@
   ]
  },
  "demonblood": {
-  "version": "4.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v4.0.0/Demon_Blood_Race_v4_0_0_0_72vy.mcaddon",
-  "file_name": "Demon_Blood_Race_v4_0_0_0_72vy.mcaddon",
+  "version": "5.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v5.0.0/Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
+  "file_name": "Demon_Blood_Race_v5_0_0_0_kgtd.mcaddon",
   "highlights": [
-   "NOVO na v4.0: Larvas de Sangue — entram nos bichos e eles viram Abominações",
-   "O povo age como jogador: coleta, constrói a casa e doa",
-   "Obras colossais no menu de construção + proteção antes do golpe",
+   "NOVO na v5.0: Titã de Sangue — você some dentro de um corpo gigante",
+   "Catálogo com 60+ itens: comidas, armas, arremessáveis e relíquias",
+   "Coração da Infecção vivo cria o bioma de sangue + armadura de cristal",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
