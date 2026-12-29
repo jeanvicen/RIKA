@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","minecraft:client_entity":{"description":{"identifier":"nyu:lotus","materials":{"default":"entity_emissive_alpha"},"textures":{"default":"textures/nyu/lotus"},"geometry":{"default":"geometry.nyu.lotus"},"render_controllers":["controller.render.nyu.padrao"],"animations":{"vida":"animation.nyu.lotus.vida"},"scripts":{"animate":["vida"],"scale":"2.4"}}}}

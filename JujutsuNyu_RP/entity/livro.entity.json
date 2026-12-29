@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","minecraft:client_entity":{"description":{"identifier":"nyu:livro","materials":{"default":"entity_emissive_alpha"},"textures":{"default":"textures/nyu/livro"},"geometry":{"default":"geometry.nyu.livro"},"render_controllers":["controller.render.nyu.padrao"],"animations":{"vida":"animation.nyu.livro.vida"},"scripts":{"animate":["vida"],"scale":"2.2"}}}}

@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nyu:coracao_vivo","menu_category":{"category":"items"}},"components":{"minecraft:icon":"nyu_coracao_vivo","minecraft:display_name":{"value":"item.nyu:coracao_vivo"},"minecraft:max_stack_size":1,"minecraft:interact_button":"Plantar","minecraft:rarity":"epic"}}}

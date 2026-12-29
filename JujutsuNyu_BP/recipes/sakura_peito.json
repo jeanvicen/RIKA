@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"nyu:sakura_peito"},"tags":["crafting_table"],"pattern":["L L","LNL","LLL"],"key":{"L":{"item":"minecraft:pink_wool"},"N":{"item":"nyu:nucleo"}},"unlock":{"context":"AlwaysUnlocked"},"result":{"item":"nyu:sakura_peito","count":1}}}

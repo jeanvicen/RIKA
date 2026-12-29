@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"nyu:lanca"},"tags":["crafting_table"],"pattern":["  D"," S ","N  "],"key":{"D":{"item":"minecraft:diamond"},"S":{"item":"minecraft:bell"},"N":{"item":"nyu:nucleo"}},"unlock":{"context":"AlwaysUnlocked"},"result":{"item":"nyu:lanca_sino","count":1}}}

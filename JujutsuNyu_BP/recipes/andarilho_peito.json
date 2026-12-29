@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"nyu:andarilho_peito"},"tags":["crafting_table"],"pattern":["L L","LNL","LLL"],"key":{"L":{"item":"minecraft:green_wool"},"N":{"item":"nyu:nucleo"}},"unlock":{"context":"AlwaysUnlocked"},"result":{"item":"nyu:andarilho_peito","count":1}}}

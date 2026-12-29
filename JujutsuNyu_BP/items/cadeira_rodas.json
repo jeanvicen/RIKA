@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nyu:cadeira_rodas","menu_category":{"category":"items"}},"components":{"minecraft:icon":"nyu_cadeira_rodas","minecraft:display_name":{"value":"item.nyu:cadeira_rodas"},"minecraft:max_stack_size":1,"minecraft:interact_button":"Colocar"}}}

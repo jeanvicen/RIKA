@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nyu:faixa","menu_category":{"category":"items"}},"components":{"minecraft:icon":"nyu_faixa","minecraft:display_name":{"value":"item.nyu:faixa"},"minecraft:max_stack_size":32}}}

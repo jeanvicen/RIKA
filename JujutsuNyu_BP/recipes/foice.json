@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"nyu:foice"},"tags":["crafting_table"],"pattern":["DDD","  N","  G"],"key":{"D":{"item":"minecraft:diamond"},"N":{"item":"nyu:nucleo"},"G":{"item":"minecraft:stick"}},"unlock":{"context":"AlwaysUnlocked"},"result":{"item":"nyu:foice_lua","count":1}}}

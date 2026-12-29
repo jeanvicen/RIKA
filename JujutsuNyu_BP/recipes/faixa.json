@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"nyu:faixa"},"tags":["crafting_table"],"pattern":["LLL"," P "],"key":{"L":{"tag":"minecraft:wool"},"P":{"item":"minecraft:paper"}},"unlock":{"context":"AlwaysUnlocked"},"result":{"item":"nyu:faixa","count":6}}}

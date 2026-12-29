@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"nyu:ovo_larva","menu_category":{"category":"items"}},"components":{"minecraft:icon":"nyu_ovo_larva","minecraft:display_name":{"value":"item.nyu:ovo_larva"},"minecraft:max_stack_size":16,"minecraft:interact_button":"Arremessar"}}}

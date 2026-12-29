@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"nyu:lamen"},"tags":["crafting_table"],"pattern":["BTO"," V "],"key":{"B":{"item":"minecraft:beetroot"},"T":{"item":"minecraft:wheat"},"O":{"item":"minecraft:egg"},"V":{"item":"minecraft:bowl"}},"unlock":{"context":"AlwaysUnlocked"},"result":{"item":"nyu:lamen_vermelho","count":1}}}

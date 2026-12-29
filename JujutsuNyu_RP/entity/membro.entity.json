@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","minecraft:client_entity":{"description":{"identifier":"nyu:membro","materials":{"default":"entity_emissive_alpha"},"textures":{"default":"textures/nyu/membro"},"geometry":{"default":"geometry.nyu.membro"},"render_controllers":["controller.render.nyu.padrao"],"animations":{"vida":"animation.nyu.membro.cair"},"scripts":{"animate":["vida"]}}}}

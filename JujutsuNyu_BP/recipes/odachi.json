@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"nyu:odachi"},"tags":["crafting_table"],"pattern":[" BB"," DB","N  "],"key":{"B":{"item":"minecraft:bone_block"},"D":{"item":"minecraft:diamond"},"N":{"item":"nyu:nucleo"}},"unlock":{"context":"AlwaysUnlocked"},"result":{"item":"nyu:odachi_ossada","count":1}}}

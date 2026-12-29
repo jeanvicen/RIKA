@@ -1,0 +1,1 @@
+{"format_version":"1.16.100","minecraft:fog_settings":{"description":{"identifier":"nyu:nevoa_invertido"},"distance":{"air":{"fog_start":60,"fog_end":200,"fog_color":"#2a1838","render_distance_type":"fixed"},"weather":{"fog_start":60,"fog_end":200,"fog_color":"#2a1838","render_distance_type":"fixed"}}}}
