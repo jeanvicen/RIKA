@@ -182,6 +182,31 @@ def espadas(pos):
     g.malha('bola', q, uvs=U); g.osso('luzes', 'item', c); g.centro('luzes', c, (5.9, .3, .3), 'luz_rosa', rot=(0, 0, 20)); an['luzes'] = {"rotation": ["q.life_time*70", "q.life_time*50", 0]}; an['bola'] = {"rotation": [0, "q.life_time*40", 0], "position": [0, "math.sin(q.life_time*110)*0.35", 0]}; petalas_soltas(g, an, 'item', c, 4.1, 5, tam=1.5, vel=80, alt=1.4); g.centro('item', (-6, 13, 0), (0, 0, 0), 'cristal'); out['orbe'] = (g, an)
     return out
 
+# ---------- asas gigantes ----------
+def asas_gigantes(pos):
+    """asas de sakura maiores que ele: ombro, braco e ponta, com penas-petala em tres camadas. -> (modelo, {estado: animacao})"""
+    g = Geo('asas_gigantes', pos, 16, 11, 1.8); g.osso('body', None, (0, 24, 0)); E = {k: {} for k in ('chao', 'paira', 'plana', 'mergulho')}; L = 'q.life_time'
+    V = dict(chao=(46, 0), paira=(330, 1), plana=(150, .32), mergulho=(700, .06))
+    for s, l in ((1, 'e'), (-1, 'd')):
+        x, y, z = s * 1.6, 20.5, 2.6; pai = 'body'; mx = x
+        for k, (comp, sobe, n) in enumerate(((13, 24, 3), (17, 4, 4), (14, -26, 6))):
+            b = g.osso(f'g{k}_{l}', pai, (mx, y, z), (0, 0, s * -sobe if k == 0 else s * (24 if k == 1 else 22))); e = 2.4 - k * .5
+            g.cubo(b, (min(mx, mx + s * comp), y - e / 2, z - e / 2), (comp, e, e), ('casca_flor', 'casca_flor', 'casca_clara')[k]); g.centro(b, (mx + s * comp * .5, y + .8, z), (comp * .9, 2.2, 3), 'petalas_claras' if k % 2 else 'petalas', rot=(20, 0, 0)); g.centro(b, (mx, y + .4, z), (4.6 - k * .7,) * 3, 'petalas', rot=(20, 40, 10)); g.centro(b, (mx + s * comp * .3, y + 1, z - 1.6), (5.4, 5.4, .02), 'flor', rot=(-10, 0, s * 20))
+            for i in range(n):
+                px = mx + s * comp * (i + .6) / n; c = (15, 23, 31)[k] - (abs(i - 2) * 1.6 if k == 2 else 0) + i * (1.4 if k < 2 else 0); ab = s * (i / n * 12 + (0, 8, 14)[k] + (i * 11 if k == 2 else 0)); w = (5, 6, 6.4)[k]
+                q = g.osso(f'p{k}{i}_{l}', b, (px, y, z + .4 + (i % 2) * .5), (0, 0, ab)); zz = z + .4 + (i % 2) * .5; m = c * .5
+                g.cubo(q, (px - w * .36, y - m, zz - .25), (w * .72, m + .6, .5), 'petalas' if (i + k) % 2 else 'petalas_escuras'); t = g.osso(f'q{k}{i}_{l}', q, (px, y - m, zz)); g.cubo(t, (px - w / 2, y - c * .86, zz - .2), (w, c * .36 + .4, .4), 'petalas_claras'); g.cubo(t, (px - w * .38, y - c, zz - .15), (w * .76, c * .16, .3), 'petalas_brancas')
+                if k < 2 or i % 2 == 0: g.centro(q, (px, y - 2.6, zz - .7), (w * 1.05, c * .34, .02), 'penugem')
+                for est, (vel, f) in V.items():
+                    at = -40 - k * 26 - i * 9; E[est][q] = {"rotation": [f"{(4, 0, -26, -52)[list(V).index(est)]}+math.sin({L}*{vel}+{at})*{r3(3 + f * (9 + k * 3))}", 0, f"{s * (-9 if est == 'chao' else 5 if est == 'plana' else 0)}+math.sin({L}*{r3(vel * .5)}+{i * 24})*2"]}; E[est][t] = {"rotation": [f"{(3, 0, -10, -14)[list(V).index(est)]}+math.sin({L}*{vel}+{at - 50})*{r3(4 + f * (15 + k * 4))}", 0, 0]}
+            for est, (vel, f) in V.items():
+                z0 = dict(chao=(-34, -30, -36), paira=(-20, -8, -4), plana=(-8, 2, 5), mergulho=(-16, -10, -8))[est][k]; y0 = dict(chao=(-34, -18, -10), paira=(-14, -4, 0), plana=(-20, -6, -6), mergulho=(-60, -12, -6))[est][k]; amp = (30, 17, 21)[k] * f + (2.4, 2, 2)[k]
+                E[est][b] = {"rotation": [0, f"{s * y0}+{s}*math.sin({L}*{vel}+{60 - k * 40})*{r3(3 + f * 9)}", f"{s * z0}+{s}*math.sin({L}*{vel}-{k * 52})*{r3(amp)}"]}
+            mx += s * comp; pai = b
+    petalas_soltas(g, E['chao'], 'body', (0, 14, 6), 22, 10, tam=2.2, vel=58, alt=10)
+    for est in ('paira', 'plana', 'mergulho'): E[est].update({k: v for k, v in E['chao'].items() if k.startswith('solta')})
+    return g, E
+ABRIR_ASAS = {**{f'g{k}_{l}': {"scale": {"0.0": [.05] * 3, "0.25": [.3] * 3, f"{.5 + k * .06:.2f}": [1.14] * 3, "0.80": [1] * 3}} for k in range(1) for l in 'ed'}}
 # ---------- armadura de cristal de sakura ----------
 def armadura(pos, peca):
     """conjunto feito do minerio: placas de laca escura com cristal por cima"""
@@ -213,16 +238,24 @@ PECAS = ('elmo', 'peito', 'calca', 'bota')
 # ---------- chapeu voador e espada guardia (entidades) ----------
 def chapeu_voador(pos):
     """o chapeu cresce, vira de boca para cima e vira uma rede que flutua"""
-    g, _ = chapeu(pos); g.nome = 'chapeu_voador'; g.d['identifier'] = 'geometry.njsakura.chapeu_voador'; g.d['visible_bounds_width'] = 10; g.d['visible_bounds_height'] = 6
-    m = g.idx['palha']['poly_mesh']; k = 2.9; cy = 29.2
-    m['positions'] = [[r3(x * k), r3((8.2 - (y - cy)) * k * .62 - 1), r3(z * k)] for x, y, z in m['positions']]; m['normals'] = [[a, r3(-b), c] for a, b, c in m['normals']]; m['polys'] = [p[::-1] for p in m['polys']]
-    g.o = [{"name": "raiz", "pivot": [0, 0, 0]}, {"name": "disco", "parent": "raiz", "pivot": [0, 8, 0], "poly_mesh": m}]; an = {'raiz': {"position": [0, "math.sin(q.life_time*70)*1.4", 0], "rotation": ["math.sin(q.life_time*52)*1.6", 0, "math.sin(q.life_time*43)*1.6"]}}
-    e = Geo('chapeu_voador_enfeite', pos, 10, 6, 1); e.osso('raiz', None, (0, 0, 0)); ae = dict(an); R = 14.4 * k
-    for i in range(26): a = i * math.tau / 26; c = (math.sin(a) * R, 14.6 + (i % 3) * .5, math.cos(a) * R); s = 5 + (i * 7 % 5); e.centro('raiz', c, (s, s * .55, s), 'petalas' if i % 3 else 'petalas_claras', rot=(i * 23 % 40 - 20, i * 37, 0)); (e.centro('raiz', (c[0], c[1] + 2.4, c[2]), (8, .02, 8), 'flor', rot=(i * 13 % 30 - 15, i * 40, 0)) if i % 2 else None)
-    for i in range(13): a = i * 2.4; r = 4.6 * math.sqrt(i); e.centro('raiz', (math.sin(a) * r, 3.6 + r * .22, math.cos(a) * r), (13, 5, 13), ('pano_rosa', 'petalas_brancas', 'petalas_claras')[i % 3], rot=(0, i * 29, 0))
-    e.centro('raiz', (0, 10, 24), (18, 6, 9), 'pano_branco', rot=(20, 0, 0)); e.centro('raiz', (0, 10, 24), (18.6, 1.4, 9.4), 'ouro', rot=(20, 0, 0))
-    for i in range(6): a = i * math.tau / 6 + .5; o = e.osso(f'pend{i}', 'raiz', (math.sin(a) * R, 14, math.cos(a) * R), (0, math.degrees(a), 0)); fita(e, ae, f'fita{i}_', o, (math.sin(a) * R, 14, math.cos(a) * R), 3.4, 5, 5.5, ['obi', 'petalas_claras', 'petalas', 'petalas_claras', 'penugem'], 8, 95, i * 60, 6, 26, 14, 5, .2)
-    petalas_soltas(e, ae, 'raiz', (0, 12, 0), 52, 12, tam=4, vel=40, alt=9); return (g, an), (e, ae)
+    g, _ = chapeu(pos); g.nome = 'chapeu_voador'; g.d['identifier'] = 'geometry.njsakura.chapeu_voador'; g.d['visible_bounds_width'] = 6; g.d['visible_bounds_height'] = 6
+    MV = "q.property('njsakura:modo')"; m = g.idx['palha']['poly_mesh']; k = 1.52; cy = 29.2
+    m['positions'] = [[r3(x * k), r3((8.2 - (y - cy)) * k * .5), r3(z * k)] for x, y, z in m['positions']]; m['normals'] = [[a, r3(-b), c] for a, b, c in m['normals']]; m['polys'] = [p[::-1] for p in m['polys']]
+    g.o = [{"name": "raiz", "pivot": [0, 0, 0]}, {"name": "disco", "parent": "raiz", "pivot": [0, 4, 0], "poly_mesh": m}]; an = {'raiz': {"position": [0, "math.sin(q.life_time*70)*1.1", 0], "rotation": [f"math.sin(q.life_time*52)*({MV}==1?7:1.8)-math.min(q.ground_speed,8)*0.9", f"({MV}==2?q.life_time*22:({MV}==3?math.sin(q.life_time*30)*26:0))", f"math.sin(q.life_time*{43})*({MV}==1?9:1.8)"]}}
+    e = Geo('chapeu_voador_enfeite', pos, 6, 5, .8); e.osso('raiz', None, (0, 0, 0)); ae = dict(an); R = 14.4 * k
+    for i in range(20): a = i * math.tau / 20; c = (math.sin(a) * R, 6.6 + (i % 3) * .3, math.cos(a) * R); s = 2.8 + (i * 7 % 5) * .45; e.centro('raiz', c, (s, s * .55, s), 'petalas' if i % 3 else 'petalas_claras', rot=(i * 23 % 40 - 20, i * 37, 0)); (e.centro('raiz', (c[0], c[1] + 1.3, c[2]), (4.4, .02, 4.4), 'flor', rot=(i * 13 % 30 - 15, i * 40, 0)) if i % 2 else None)
+    for i in range(13): a = i * 2.4; r = 3.4 * math.sqrt(i); e.centro('raiz', (math.sin(a) * r, 1.9 + r * .16, math.cos(a) * r), (7.4, 2.4, 7.4), ('pano_rosa', 'petalas_brancas', 'petalas_claras')[i % 3], rot=(0, i * 29, 0))
+    e.centro('raiz', (0, 5.4, 13.4), (10, 3, 5), 'pano_branco', rot=(16, 0, 0)); e.centro('raiz', (0, 5.4, 13.4), (10.4, .8, 5.3), 'ouro', rot=(16, 0, 0))
+    for i in range(6): a = i * math.tau / 6 + .5; o = e.osso(f'pend{i}', 'raiz', (math.sin(a) * R, 6, math.cos(a) * R), (0, math.degrees(a), 0)); fita(e, ae, f'fita{i}_', o, (math.sin(a) * R, 6, math.cos(a) * R), 1.9, 5, 3.2, ['obi', 'petalas_claras', 'petalas', 'petalas_claras', 'penugem'], 8, 95, i * 60, 6, 26, 14, 5, .15)
+    petalas_soltas(e, ae, 'raiz', (0, 7, 0), 29, 10, tam=2.4, vel=40, alt=6); return (g, an), (e, ae)
+def chapeu_guarda(pos):
+    """o chapeu solto: gira no ar em volta dele, vira disco cortante no ataque e escudo na defesa (njsakura:modo 0 ronda, 1 ataque, 2 escudo)"""
+    M = "q.property('njsakura:modo')"; g, _ = chapeu(pos); g.nome = 'chapeu_guarda'; g.d['identifier'] = 'geometry.njsakura.chapeu_guarda'; g.d['visible_bounds_width'] = 7; g.d['visible_bounds_height'] = 6; m = g.idx['palha']['poly_mesh']; m['positions'] = [[x, r3(y - 29.2 + 6), z] for x, y, z in m['positions']]
+    g.o = [{"name": "raiz", "pivot": [0, 0, 0]}, {"name": "tomba", "parent": "raiz", "pivot": [0, 6, 0]}, {"name": "disco", "parent": "tomba", "pivot": [0, 6, 0], "poly_mesh": m}]
+    an = {'raiz': {"position": [0, "math.sin(q.life_time*110)*1.6", 0], "rotation": [f"-q.property('njsakura:inclina')*({M}==1)", 0, 0]}, 'tomba': {"rotation": [f"({M}==2?78:({M}==1?10:math.sin(q.life_time*64)*12))", 0, f"({M}==0?math.sin(q.life_time*82)*14:0)"], "scale": f"({M}==2?1.7:({M}==1?1.35:1))"}, 'disco': {"rotation": [0, f"q.life_time*({M}==1?1440:({M}==2?260:150))", 0]}}
+    e = Geo('chapeu_guarda_enfeite', pos, 7, 6, 1); e.osso('raiz'); e.osso('tomba', 'raiz', (0, 6, 0)); e.osso('disco', 'tomba', (0, 6, 0)); ae = dict(an); R = 15
+    for i in range(9): a = i * 40; b = e.osso(f'lam{i}', 'disco', (0, 6, 0), (0, a, 0)); q = e.osso(f'lam{i}p', b, (0, 6, -R)); e.cubo(q, (-2.2, 5.6, -R - 9), (4.4, .6, 10), 'lamina_sakura', rot=(0, 34, 0), piv=(0, 6, -R)); ae[q] = {"scale": f"({M}==1?1:0.01)"}; e.centro(b, (0, 6.4, -R + .6), (3.4, 1.8, 3.4), 'petalas' if i % 2 else 'petalas_claras', rot=(0, i * 30, 0))
+    e.centro('disco', (6.5, 9, -5.5), (6.4, .02, 6.4), 'flor', rot=(-30, 0, -28)); e.centro('disco', (-5, 9.6, 5), (5, .02, 5), 'flor', rot=(28, 0, 24)); petalas_soltas(e, ae, 'raiz', (0, 6, 0), 19, 8, tam=2.4, vel=170, alt=4); return (g, an), (e, ae)
 def espada_guardia(pos):
     """espada que flutua: a lamina aponta para a frente (-z) e o osso mira decide para onde ela olha"""
     g = Geo('espada_guardia', pos, 7, 7, 1); an = {}; g.osso('raiz', None, (0, 16, 0)); g.osso('mira', 'raiz', (0, 16, 0)); g.osso('item', 'mira', (0, 16, 0), (90, 0, 0)); I = 'item'

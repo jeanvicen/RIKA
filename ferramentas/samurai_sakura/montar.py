@@ -1,0 +1,277 @@
+"""Monta o Samurai Sakura: python3 montar.py [pasta de saida]. Gera as duas pastas do mod e o .mcaddon."""
+import json, os, re, shutil, sys, zipfile
+from geo import Geo
+import arte, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte
+VERSAO = [1, 0, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
+BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
+UUID = dict(rp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10001', rpm='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10002', bp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10003', bpd='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10004', bps='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10005')
+def limpa(o):
+    """a conta nunca leva dois sinais seguidos: o jogo le '--' errado"""
+    if isinstance(o, str) and ('--' in o or '+-' in o): return re.sub(r'\+\s*-', '-', re.sub(r'--', '+', o)) if 'q.' in o or 'v.' in o or 'math.' in o else o
+    if isinstance(o, dict): return {k: limpa(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return [limpa(v) for v in o]
+    return o
+def grava(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf8') as f: json.dump(limpa(d), f, ensure_ascii=False, separators=(',', ':'))
+def imagem(p, im): os.makedirs(os.path.dirname(p), exist_ok=True); im.save(p, optimize=True)
+for d in (BP, RP): shutil.rmtree(d, ignore_errors=True) if d == RP else [shutil.rmtree(f'{BP}/{x}', ignore_errors=True) for x in ('items', 'entities', 'blocks', 'features', 'feature_rules', 'recipes', 'loot_tables', 'structures', 'texts')]
+A = arte.atlas(); pos = A.pos; TEX = 'textures/njsakura/'
+imagem(RP + '/' + TEX + 'atlas.png', A.im); imagem(RP + '/' + TEX + 'chapeu.png', arte.chapeu()); ceu = arte.ceu(); imagem(RP + '/' + TEX + 'ceu.png', ceu.convert('RGBA')); folha, neve = arte.particulas(); imagem(RP + '/' + TEX + 'p_petalas.png', folha); imagem(RP + '/' + TEX + 'p_nevoa.png', neve)
+ICONES = AQUI + '/base/icones'; os.makedirs(RP + '/' + TEX + 'icones', exist_ok=True); [shutil.copy(f'{ICONES}/{f}', RP + '/' + TEX + 'icones/' + f) for f in os.listdir(ICONES)]
+imagem(RP + '/' + TEX + 'icones/cristal_sakura.png', blocos_arte.cristal_item()); imagem(RP + '/' + TEX + 'icones/petala.png', blocos_arte.petala_item())
+icp = blocos_arte.pacote(ceu, ICONES); imagem(RP + '/pack_icon.png', icp); imagem(BP + '/pack_icon.png', icp)
+ANIM, LANG, ITEX = {}, {}, {}
+def anim(n, ossos, loop=True, **k): ANIM['animation.njsakura.' + n] = {"loop": loop, **k, "bones": ossos}
+def geo(g): grava(f'{RP}/models/entity/{g.nome}.geo.json', g.json()); return f'geometry.njsakura.{g.nome}'
+MAT, GLI = 'entity_emissive_alpha', {"enchanted": "entity_alphatest_glint"}
+# ---------- itens ----------
+def item(n, tela, icone, comp, cat='equipment', tags=None, escondido=False, versao='1.21.120'):
+    ITEX['njsakura_' + icone] = {"textures": TEX + 'icones/' + icone}
+    c = {"minecraft:icon": 'njsakura_' + icone, "minecraft:display_name": {"value": tela}, "minecraft:max_stack_size": 1, **comp}
+    if tags: c["minecraft:tags"] = {"tags": tags}
+    grava(f'{BP}/items/{n}.json', {"format_version": versao, "minecraft:item": {"description": {"identifier": N + n, "menu_category": {"category": "none" if escondido else cat}}, "components": c}})
+FORMA = "q.equipped_item_any_tag('slot.armor.chest','njsakura:forma')"
+def attach(n, geos, anims, esconde=None, setup='', pre=None, primeira=True, extra=None):
+    """geos: [(geometria, textura)]"""
+    nomes = ['default', 'sobre']; G = {nomes[i]: g for i, (g, _) in enumerate(geos)}; T = {nomes[i]: t for i, (_, t) in enumerate(geos)}; T['enchanted'] = 'textures/misc/enchanted_item_glint'
+    An = {f'a{i}': 'animation.njsakura.' + a for i, a in enumerate(anims)}; L = list(An)
+    if primeira: An['p'] = 'animation.njsakura.some'; L.append({'p': 'c.is_first_person' + (f' || {esconde}' if esconde else '')})
+    if extra: An.update({k: 'animation.njsakura.' + a for k, (a, _) in extra.items()}); L += [{k: q} for k, (_, q) in extra.items()]
+    S = {"animate": L}
+    if setup: S["parent_setup"] = setup
+    if pre: S["pre_animation"] = pre
+    grava(f'{RP}/attachables/{n}.json', {"format_version": "1.10.0", "minecraft:attachable": {"description": {"identifier": N + n, "materials": {"default": MAT, **GLI}, "textures": T, "geometry": G, "animations": An, "scripts": S, "render_controllers": ["controller.render.njsakura.simples"] + (["controller.render.njsakura.sobre"] if len(geos) > 1 else [])}}})
+anim('some', {b: {"scale": 0} for b in ('root', 'body', 'head', 'rightArm', 'leftArm', 'rightLeg', 'leftLeg')})
+AT, CH = TEX + 'atlas', TEX + 'chapeu'
+CAMADAS = {'head': 'v.helmet_layer_visible=0.0;', 'chest': 'v.chest_layer_visible=0.0;', 'legs': 'v.leg_layer_visible=0.0;', 'feet': 'v.boot_layer_visible=0.0;'}; TODAS = ''.join(CAMADAS.values())
+def vestir(slot, prot=0, **k): return {"minecraft:wearable": {"slot": f'slot.armor.{slot}', "protection": prot, **k}}
+# chapeu
+for n, costas, tela in (('chapeu', False, 'Chapéu do Samurai Sakura'), ('chapeu_costas', True, 'Chapéu do Samurai Sakura (nas costas)')):
+    g, a = vestes.chapeu(pos, costas); g.nome = n; e, ae = vestes.chapeu_enfeites(pos, costas); e.nome = n + '_enfeite'; anim(n, a); anim(n + '_enfeite', ae)
+    item(n, '§d' + tela, 'chapeu', {**vestir('head', 4), "minecraft:rarity": "epic", "minecraft:fire_resistant": True}, escondido=costas); attach(n, [(geo(g), CH), (geo(e), AT)], [n, n + '_enfeite'], FORMA, CAMADAS['head'])
+# roupas
+def asas(n): return {'asa_d': [0, 24 * n, 22 * n]}
+anim('semasa', {"asas": {"scale": 0}})
+bate = "(q.is_on_ground?0:1)"
+ga, Ea = vestes.asas_gigantes(pos); GA = geo(ga); [anim('asas_' + k, v) for k, v in Ea.items()]; ANIM['animation.njsakura.asas_abrem'] = {"loop": "hold_on_last_frame", "animation_length": .8, "bones": vestes.ABRIR_ASAS}
+VOO_ = "math.min(q.modified_move_speed,1)"; est_ = lambda a, tr: {"animations": [a], "transitions": tr, "blend_transition": .4}
+grava(RP + '/animation_controllers/njsakura.animation_controllers.json', {"format_version": "1.10.0", "animation_controllers": {"controller.animation.njsakura.asas": {"initial_state": "chao", "states": {"chao": est_('w_chao', [{"mergulho": "!q.is_on_ground && q.vertical_speed<-9"}, {"plana": f"!q.is_on_ground && {VOO_}>0.55"}, {"paira": "!q.is_on_ground"}]), "paira": est_('w_paira', [{"chao": "q.is_on_ground"}, {"mergulho": "q.vertical_speed<-9"}, {"plana": f"{VOO_}>0.55"}]), "plana": est_('w_plana', [{"chao": "q.is_on_ground"}, {"mergulho": "q.vertical_speed<-9"}, {"paira": f"{VOO_}<0.35"}]), "mergulho": est_('w_mergulho', [{"chao": "q.is_on_ground"}, {"paira": "q.vertical_speed>-6"}])}}}})
+def poe_asas(n):
+    p = f'{RP}/attachables/{n}.json'; d = json.load(open(p)); D = d['minecraft:attachable']['description']; D['animations'].update({**{'w_' + k: 'animation.njsakura.asas_' + k for k in Ea}, 'w': 'controller.animation.njsakura.asas', 'w_abre': 'animation.njsakura.asas_abrem'}); D['scripts']['animate'] += ['w', 'w_abre']; grava(p, d)
+anim('asas_batem', {k: {"rotation": [0, f"{s * y}+{s}*math.sin(q.life_time*(q.is_on_ground?70:560)+{f})*(4+{bate}*34)", f"{s * z}+{s}*math.sin(q.life_time*(q.is_on_ground?70:560)+{f + 40})*(3+{bate}*12)"]} for k, s, y, z, f in (('asa_d', 1, 24, 22, 0), ('asa_e', -1, 24, 22, 0), ('asa_d2', 1, -14, 20, 50), ('asa_e2', -1, -14, 20, 50))})
+for c, e in vestes.ESTILOS.items():
+    g, a = vestes.roupa(pos, c); G = geo(g); anim('roupa_' + c, a)
+    for s, asa in (('', False), ('_asas', True)): item(f'roupa_{c}{s}', f"§d{e['nome']}{' com Asas' if asa else ''}", 'roupa_' + c, {**vestir('chest', 9), "minecraft:rarity": "rare"}, escondido=asa); attach(f'roupa_{c}{s}', [(G, AT)] + ([(GA, AT)] if asa else []), ['roupa_' + c, 'semasa'], None, CAMADAS['chest']); asa and poe_asas(f'roupa_{c}{s}')
+    for p, slot, prot, tela in (('hakama', 'legs', 7, 'Hakama'), ('tabi', 'feet', 4, 'Tabi')): g, a = getattr(vestes, p)(pos, c); anim(f'{p}_{c}', a); item(f'{p}_{c}', f"§d{tela}: {e['nome']}", f'{p}_{c}', {**vestir(slot, prot), "minecraft:rarity": "rare"}); attach(f'{p}_{c}', [(geo(g), AT)], [f'{p}_{c}'], FORMA, CAMADAS[slot])
+g, a = vestes.so_asas(pos); anim('so_asas', a); item('asas', '§dAsas de Pétalas', 'asas', vestir('chest', 3), escondido=True); attach('asas', [(GA, AT)], [], None, ''); poe_asas('asas')
+for p, slot, prot, tela in (('elmo', 'head', 5, 'Kabuto'), ('peito', 'chest', 11, 'Peitoral'), ('calca', 'legs', 8, 'Saiote'), ('bota', 'feet', 5, 'Suneate')):
+    g, a = vestes.armadura(pos, p); anim('cristal_' + p, a); item('cristal_' + p, f'§d{tela} de Cristal Sakura', 'cristal_' + p, {**vestir(slot, prot), "minecraft:durability": {"max_durability": 1400}, "minecraft:enchantable": {"slot": f"armor_{dict(head='head', chest='torso', legs='legs', feet='feet')[slot]}", "value": 18}, "minecraft:repairable": {"repair_items": [{"items": [N + 'cristal_sakura'], "repair_amount": 400}]}}); attach('cristal_' + p, [(geo(g), AT)], ['cristal_' + p], FORMA if slot != 'chest' else None, CAMADAS[slot])
+# espadas e bola de cristal
+anim('pose.espada3', {"pose": {"rotation": [72, 0, 0]}}); anim('pose.espada1', {"pose": {"rotation": [67.44, 32.89, -118.15], "scale": .62}}); anim('pose.orbe3', {"pose": {"rotation": [20, -90, 0], "position": [0, -3.6, -2], "scale": .95}}); anim('pose.orbe1', {"pose": {"rotation": [33.61, 9.15, -116.55], "position": [2, -4.5, -1], "scale": .62}})
+ESPADAS = dict(espada_sakura=('Espada Sakura', 16), nodachi_noite=('Nodachi da Noite', 18), tsurugi_aurora=('Tsurugi da Aurora', 15), odachi_carmesim=('Ōdachi Carmesim', 20), naginata_petala=('Naginata das Pétalas', 14), espada_viva=('Lâmina Viva', 30))
+for n, (g, a) in vestes.espadas(pos).items():
+    anim(n, a); G = geo(g); o = n == 'orbe'
+    if o: item(n, '§dCristal da Noite Florida', 'orbe', {"minecraft:rarity": "epic", "minecraft:allow_off_hand": True, "minecraft:can_destroy_in_creative": False})
+    else: item(n, '§d' + ESPADAS[n][0], n, {"minecraft:hand_equipped": True, "minecraft:damage": ESPADAS[n][1], "minecraft:can_destroy_in_creative": False, "minecraft:rarity": "epic", "minecraft:enchantable": {"slot": "sword", "value": 20}, "minecraft:swing_duration": {"value": .3} if False else None}, escondido=n == 'espada_viva', tags=['minecraft:is_sword', 'njsakura:lamina'])
+    k = 'orbe' if o else 'espada'; attach(n, [(G, AT)], [n], None, '', None, False, {'mao': (f'pose.{k}3', '!c.is_first_person'), 'olho': (f'pose.{k}1', 'c.is_first_person')})
+for f in os.listdir(BP + '/items'):   # tira campos vazios
+    d = json.load(open(f'{BP}/items/{f}', encoding='utf8')); c = d['minecraft:item']['components']; [c.pop(k) for k in list(c) if c[k] is None]; grava(f'{BP}/items/{f}', d)
+item('cristal_sakura', 'Cristal de Sakura', 'cristal_sakura', {"minecraft:max_stack_size": 64, "minecraft:glint": True, "minecraft:rarity": "rare"}, 'items'); item('petala', 'Pétala Encantada', 'petala', {"minecraft:max_stack_size": 64}, 'items', escondido=True)
+# transformacoes
+ESCONDE = dict(protection=10, hides_player_location=True)
+arq, FORMAS = formas.tudo()
+for p, d in arq.items(): grava(f'{RP}/{p}', d)
+for n, im in formas.texturas().items(): imagem(f'{RP}/{TEX}forma/{n}.png', im)
+def forma(n, tela, slot='chest', tags=('njsakura:forma',)): item(n, tela, 'petala', {"minecraft:wearable": {"slot": f'slot.armor.{slot}', **ESCONDE}}, tags=list(tags), escondido=True)
+for n in FORMAS: forma('forma_' + n, 'Forma')
+CAMDEUS = {}
+for k, (tela, f, esc) in criaturas.DEUSES.items():
+    g, a = criaturas.deus(k, pos, f); anim('deus_' + k, a); anim('escala_' + k, {"root": {"scale": esc}}); forma('deus_' + k, '§d' + tela); attach('deus_' + k, [(geo(g), AT)], ['deus_' + k, 'escala_' + k], None, TODAS)
+g, a = furia.raposa(pos); anim('deus_furia', a); anim('escala_furia', {"root": {"scale": furia.ESCALA}}); forma('deus_furia', '§cRaposa da Fúria'); attach('deus_furia', [(geo(g), AT)], ['deus_furia', 'escala_furia'], None, TODAS, furia.PRE)
+for i in range(1, 10):
+    g, a = furia.manto(pos, i); anim(f'furia_{i}', a); ANIM[f'animation.njsakura.furia_nasce_{i}'] = furia.nascer(i, 8); forma(f'furia_{i}', f'§cFúria {i}', 'head', ('njsakura:furia',)); attach(f'furia_{i}', [(geo(g), AT)], [f'furia_{i}', f'furia_nasce_{i}'], FORMA, CAMADAS['head'], furia.PRE)
+g, a = criaturas.avatar(pos); anim('avatar', a); forma('avatar', '§dAvatar da Cerejeira'); attach('avatar', [(geo(g), AT)], ['avatar'], None, TODAS)
+# ---------- entidades ----------
+def cliente(n, geos, anims, pre=None, escala='1', rc=None, mat=MAT, extra=None, tex=AT):
+    d = {"identifier": N + n, "materials": {"default": mat}, "textures": {"default": tex}, "geometry": geos if isinstance(geos, dict) else {"default": geos}, "animations": {f'a{i}': 'animation.njsakura.' + a for i, a in enumerate(anims)}, "scripts": {"animate": [f'a{i}' for i in range(len(anims))], "scale": escala}, "render_controllers": rc or ["controller.render.njsakura.simples"]}
+    if isinstance(tex, dict): d['textures'] = tex
+    if pre: d['scripts']['pre_animation'] = pre
+    if extra: d['animations'].update({k: 'animation.njsakura.' + v for k, v in extra.items()})
+    grava(f'{RP}/entity/{n}.entity.json', {"format_version": "1.10.0", "minecraft:client_entity": {"description": d}})
+B = lambda padrao=False: {"type": "bool", "default": padrao, "client_sync": True}
+I = lambda a, b, p=0: {"type": "int", "range": [a, b], "default": p, "client_sync": True}
+F = lambda a, b, p=0.0: {"type": "float", "range": [float(a), float(b)], "default": float(p), "client_sync": True}
+def entidade(n, comp, props=None, grupos=None, eventos=None, versao='1.26.30', invocavel=True):
+    e = {"description": {"identifier": N + n, "is_spawnable": False, "is_summonable": invocavel}, "components": comp}
+    if props: e['description']['properties'] = {N + k: v for k, v in props.items()}
+    if grupos: e['component_groups'] = {N + k: v for k, v in grupos.items()}
+    if eventos: e['events'] = {(k if ':' in k else N + k): v for k, v in eventos.items()}
+    grava(f'{BP}/entities/{n}.json', {"format_version": versao, "minecraft:entity": e})
+PARADO = {"minecraft:health": {"value": 1, "max": 1}, "minecraft:collision_box": {"width": .05, "height": .05}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]}, "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False}, "minecraft:knockback_resistance": {"value": 1}, "minecraft:fire_immune": {}, "minecraft:persistent": {}}
+PV = dict(some=B(), modo=I(0, 9), inclina=F(-90, 90), tam=F(0, 64, 1), escala=F(.05, 16, 1))
+VISUAIS = []
+def visual(n, ga, extras=(), nome=None):
+    g, a = ga; nome = nome or n; g.nome = nome; anim(nome, a); G = geo(g); VISUAIS.append(nome)
+    entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
+anim('mira', {"raiz": {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}})
+MIRA = {'corte', 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante'}
+EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos)
+for n, ga in EF.items(): visual(n, ga, ('mira',) if n in MIRA else ())
+visual('espada_guardia', vestes.espada_guardia(pos), ('mira',))
+# a maldicao: parada + golpes por cima
+g, a = criaturas.maldicao(pos); anim('maldicao', a); G = geo(g); GM = criaturas.golpes_maldicao(); [ANIM.__setitem__('animation.njsakura.maldicao.' + k, v) for k, v in GM.items()]; VISUAIS.append('maldicao')
+entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
+# ceu do jardim
+c = json.load(open(AQUI + '/base/ceu.geo.json')); c['minecraft:geometry'][0]['description']['identifier'] = 'geometry.njsakura.ceu'; grava(RP + '/models/entity/ceu.geo.json', c); VISUAIS.append('ceu')
+anim('ceu_gira', {"ceu": {"rotation": [0, "q.life_time*0.25", 0]}}); entidade('ceu', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('ceu', 'geometry.njsakura.ceu', ['ceu_gira'], escala="q.property('njsakura:some')?0.001:1.65", rc=["controller.render.njsakura.ceu"], tex=TEX + 'ceu')
+# servos
+ALIADO = {"minecraft:persistent": {}, "minecraft:tameable": {"probability": 1.0}, "minecraft:fire_immune": {}, "minecraft:behavior.float": {"priority": 0}, "minecraft:damage_sensor": {"triggers": [{"cause": "fall", "deals_damage": "no"}, {"on_damage": {"filters": {"any_of": [{"test": "is_family", "subject": "other", "value": "player"}, {"test": "is_family", "subject": "other", "value": "njsakura_aliado"}]}}, "deals_damage": "no"}]}}
+def luta(dano, vel=1.3, alcance=1.6, dist=20): return {"minecraft:attack": {"damage": dano}, "minecraft:behavior.melee_attack": {"priority": 3, "speed_multiplier": vel, "track_target": True, "reach_multiplier": alcance}, "minecraft:behavior.owner_hurt_by_target": {"priority": 1}, "minecraft:behavior.owner_hurt_target": {"priority": 2}, "minecraft:behavior.hurt_by_target": {"priority": 3, "entity_types": [{"filters": {"test": "is_family", "subject": "other", "value": "monster"}}]}, "minecraft:behavior.nearest_attackable_target": {"priority": 4, "must_see": True, "reselect_targets": True, "entity_types": [{"filters": {"test": "is_family", "subject": "other", "value": "monster"}, "max_dist": dist}]}, "minecraft:follow_range": {"value": dist + 8, "max": dist + 8}}
+CHAO = {"minecraft:physics": {}, "minecraft:movement.basic": {}, "minecraft:jump.static": {}, "minecraft:navigation.walk": {"can_path_over_water": True, "can_sink": False, "avoid_damage_blocks": True}, "minecraft:variable_max_auto_step": {"base_value": 1.0625, "controlled_value": 1.0625, "jump_prevented_value": 0.5625}}
+def servo(n, tela, ga, vida, dano, caixa, vel, assento=None, voa=False, escala=1.):
+    g, a = ga; g.nome = n; anim(n, a); G = geo(g); LANG[f'entity.{N}{n}.name'] = tela
+    comp = {"minecraft:type_family": {"family": ["njsakura_aliado", "njsakura_servo", "mob"]}, "minecraft:health": {"value": vida, "max": vida}, "minecraft:collision_box": {"width": caixa[0], "height": caixa[1]}, "minecraft:knockback_resistance": {"value": .8}, "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False}, **ALIADO, **luta(dano, alcance=max(1.5, caixa[0] * 1.3), dist=30 if voa else 20)}
+    segue = {"minecraft:behavior.follow_owner": {"priority": 5, "speed_multiplier": 1.2, "start_distance": 12, "stop_distance": 5 if not voa else 8, "can_teleport": True}}
+    if voa:
+        comp.update({"minecraft:physics": {"has_gravity": False}, "minecraft:can_fly": {}, "minecraft:jump.static": {}})
+        solto = {"minecraft:movement": {"value": vel}, "minecraft:flying_speed": {"value": .18}, "minecraft:movement.fly": {}, "minecraft:navigation.fly": {"can_path_over_water": True, "can_path_from_air": True, "can_sink": False}, "minecraft:behavior.random_fly": {"priority": 8, "xz_dist": 12, "y_dist": 4, "y_offset": 4, "speed_multiplier": .9, "can_land_on_trees": False, "avoid_damage_blocks": True}, **segue}
+        monta = {"minecraft:movement": {"value": .06}, "minecraft:flying_speed": {"value": .06}, "minecraft:movement.hover": {}, "minecraft:free_camera_controlled": {"strafe_speed_modifier": .8, "backwards_movement_modifier": .5}, "minecraft:vertical_movement_action": {"vertical_velocity": .7}, "minecraft:behavior.player_ride_tamed": {"priority": 0}, "minecraft:body_rotation_always_follows_head": {}}
+    else:
+        comp.update(CHAO); solto = {"minecraft:movement": {"value": vel}, "minecraft:behavior.random_stroll": {"priority": 8, "speed_multiplier": .6}, **segue}
+        monta = {"minecraft:movement": {"value": vel * 1.15}, "minecraft:input_ground_controlled": {}, "minecraft:behavior.player_ride_tamed": {"priority": 0}, "minecraft:can_power_jump": {}, "minecraft:horse.jump_strength": {"value": 1.0}}
+    grupos = dict(solto=solto, parado={"minecraft:movement": {"value": 0}}, montado=monta); troca = lambda e: {"remove": {"component_groups": [N + k for k in grupos if k != e]}, "add": {"component_groups": [N + e]}}
+    ev = {"minecraft:entity_spawned": {"add": {"component_groups": [N + 'solto']}}, "seguir": troca('solto'), "ficar": troca('parado'), "montou": troca('montado')}
+    if assento: comp["minecraft:rideable"] = {"seat_count": len(assento), "family_types": ["player"], "interact_text": "Montar", "pull_in_entities": False, "crouching_skip_interact": True, "on_rider_enter_event": N + 'montou', "on_rider_exit_event": N + 'seguir', "seats": [{"position": list(p), "third_person_camera_radius": 9.0 if voa else 5.0, "camera_relax_distance_smoothing": 5.0, "min_rider_count": i, "max_rider_count": len(assento)} for i, p in enumerate(assento)]}
+    entidade(n, comp, dict(modo=I(0, 9), escala=F(.05, 16, escala)), grupos, ev); cliente(n, G, [n, 'nasce_servo'], escala="q.property('njsakura:escala')")
+anim('nasce_servo', {"raiz": {"scale": {"0.0": [.01, .01, .01], "0.7": [.01, .01, .01], "1.05": [1.15, 1.2, 1.15], "1.25": [.96, .95, .96], "1.4": [1, 1, 1]}, "rotation": {"0.0": [0, -540, 0], "0.7": [0, -360, 0], "1.3": [0, 0, 0]}}}, 'hold_on_last_frame', animation_length=1.4)
+Q = criaturas.quadrupede
+servo('cavaleiro', 'Cavaleiro de Pétalas', criaturas.cavaleiro(pos), 90, 14, (.8, 2.1), .3); servo('arqueira', 'Arqueira das Flores', criaturas.arqueira(pos), 60, 8, (.7, 2), .3); servo('golem', 'Golem Cerejeira', criaturas.golem(pos), 260, 30, (2.2, 3.6), .24)
+servo('lobo', 'Lobo de Pétalas', Q(pos, 'lobo', (7, 7, 15), 9, (5, -35), (6.4, 6, 6), ('pelo', 'pelo_branco', 'petalas_claras'), (4, 2.6, 4), orelha=(3.4, 2)), 60, 10, (1, 1.3), .36, [(0, 1.05, -.1)])
+servo('tigre', 'Tigre de Pétalas', Q(pos, 'tigre', (9, 9, 20), 9, (4, -50), (8, 7.4, 7), ('petalas', 'petalas_claras', 'petalas_brancas'), (6, 1.8, 4), pata=3.6, orelha=(2.2, 2.4), focinho=(3, 4)), 100, 18, (1.3, 1.5), .36, [(0, 1.15, -.1)])
+servo('cervo', 'Cervo Sagrado', Q(pos, 'cervo', (7, 8, 15), 14, (11, -22), (5, 5.4, 7), ('pelo', 'pelo_branco', 'casca'), (2, 2.4, 2.4), pata=2.2, chifre=.8, orelha=(3, 1.6), focinho=(3.4, 2.8)), 70, 10, (1.1, 1.8), .38, [(0, 1.4, 0)])
+servo('cavalo', 'Cavalo de Pétalas', Q(pos, 'cavalo', (10, 10, 22), 13, (14, -32), (6, 6.4, 10), ('petalas_brancas', 'petalas_claras', 'casca_flor'), (5, 3, 5), pata=3.2, crina=7, orelha=(2.6, 1.6), focinho=(5, 4.4)), 90, 12, (1.4, 1.7), .4, [(0, 1.45, .1)])
+servo('fenix', 'Fênix Sakura', criaturas.fenix(pos), 120, 16, (1.8, 1.8), .34, [(0, 1.3, 0)], True, 1.4); servo('dragao', 'Dragão de Pétalas', criaturas.dragao(pos), 420, 34, (3, 2.8), .4, [(0, 2.5, -1.2), (0, 2.4, .8)], True, 1.6)
+# chapeu que voa: ele deita em cima
+(g, a), (e, ae) = vestes.chapeu_voador(pos); anim('chapeu_voador', a); anim('chapeu_voador_enfeite', {k: v for k, v in ae.items() if k != 'raiz'}); anim('chapeu_cresce', {"raiz": {"scale": {"0.0": [.3, .3, .3], "0.35": [.42, .3, .42], "0.7": [1.18, .8, 1.18], "0.9": [.92, 1.12, .92], "1.1": [1.03, .97, 1.03], "1.3": [1, 1, 1]}, "rotation": {"0.0": [180, 0, 0], "0.35": [180, 360, 0], "0.7": [0, 900, 0], "1.1": [0, 1080, 0]}}}, 'hold_on_last_frame', animation_length=1.3); LANG[f'entity.{N}chapeu_voador.name'] = 'Chapéu Voador'
+MONTA_AR = {"minecraft:movement": {"value": .05}, "minecraft:flying_speed": {"value": .05}, "minecraft:movement.hover": {}, "minecraft:free_camera_controlled": {"strafe_speed_modifier": .9, "backwards_movement_modifier": .6}, "minecraft:vertical_movement_action": {"vertical_velocity": .5}, "minecraft:behavior.player_ride_tamed": {"priority": 0}, "minecraft:body_rotation_always_follows_head": {}}
+entidade('chapeu_voador', {"minecraft:type_family": {"family": ["njsakura_aliado", "inanimate"]}, "minecraft:health": {"value": 200, "max": 200}, "minecraft:collision_box": {"width": 1.9, "height": .45}, "minecraft:physics": {"has_gravity": False}, "minecraft:can_fly": {}, "minecraft:jump.static": {}, "minecraft:persistent": {}, "minecraft:fire_immune": {}, "minecraft:is_tamed": {}, "minecraft:knockback_resistance": {"value": 1}, "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False}, "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]}, **MONTA_AR,
+    "minecraft:rideable": {"seat_count": 1, "family_types": ["player"], "interact_text": "Deitar no chapéu", "pull_in_entities": False, "seats": [{"position": [0, .3, 0], "third_person_camera_radius": 5.5, "camera_relax_distance_smoothing": 5.0}]}}, PV)
+cliente('chapeu_voador', {"default": geo(g), "sobre": geo(e)}, ['chapeu_voador', 'chapeu_voador_enfeite', 'chapeu_cresce'], rc=["controller.render.njsakura.simples", "controller.render.njsakura.sobre"], tex={"default": CH, "sobre": AT}, escala="q.property('njsakura:escala')")
+(g, a), (e, ae) = vestes.chapeu_guarda(pos); anim('chapeu_guarda', a); anim('chapeu_guarda_enfeite', {k: v for k, v in ae.items() if k not in a}); VISUAIS.append('chapeu_guarda')
+entidade('chapeu_guarda', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('chapeu_guarda', {"default": geo(g), "sobre": geo(e)}, ['chapeu_guarda', 'chapeu_guarda_enfeite'], rc=["controller.render.njsakura.simples", "controller.render.njsakura.sobre"], tex={"default": CH, "sobre": AT}, escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
+# gente da vila
+Gs = []
+for i, of in enumerate(povo.OFICIOS):
+    for m in (0, 1): g, a = povo.pessoa(pos, i, m); anim(g.nome, a); Gs.append((g.nome, geo(g)))
+TRAB = "(q.property('njsakura:acao')==1?1:0)"; FALA = "(q.property('njsakura:acao')==2?1:0)"; GOLPE = "math.sin(math.clamp(v.attack_time,0,1)*180)"
+anim('povo_gesto', {"braco_d": {"rotation": [f"-{TRAB}*(70+math.sin(q.life_time*520)*48)-{GOLPE}*95-{FALA}*(50+math.sin(q.life_time*200)*18)", f"-{GOLPE}*24", 0]}, "braco_e": {"rotation": [f"-{TRAB}*24-{FALA}*(30+math.sin(q.life_time*170+90)*16)", 0, 0]}, "corpo": {"rotation": [f"{TRAB}*(10+math.sin(q.life_time*520)*7)+{GOLPE}*10", 0, 0]}, "cabeca": {"rotation": [f"q.target_x_rotation+{TRAB}*14+{FALA}*math.sin(q.life_time*300)*4", "q.target_y_rotation", 0]}, "raiz": {"position": [0, "math.abs(v.passo)*0.02-(q.property('njsakura:acao')==3?5:0)", 0]}})
+LANG[f'entity.{N}aldeao.name'] = 'Morador da Vila Sakura'
+gen = {"minecraft:movement": {"value": .28}, "minecraft:navigation.walk": {"can_path_over_water": True, "can_open_doors": True, "can_pass_doors": True, "avoid_damage_blocks": True}, "minecraft:behavior.open_door": {"priority": 6, "close_door_after": True}}
+grupos = {"trabalho": {"minecraft:movement": {"value": 0}}, "guerra": {**gen, **luta(12, 1.25, 1.7, 26), "minecraft:behavior.random_stroll": {"priority": 8, "speed_multiplier": .7}}, "segue": {**gen, **luta(12, 1.25, 1.7, 22), "minecraft:behavior.follow_owner": {"priority": 5, "speed_multiplier": 1.25, "start_distance": 7, "stop_distance": 3, "can_teleport": True}}, "crianca": {**gen, "minecraft:scale": {"value": .62}, "minecraft:behavior.random_stroll": {"priority": 7, "speed_multiplier": 1.3, "interval": 40}}}
+troca = lambda e: {"remove": {"component_groups": [N + k for k in grupos if k != e]}, "add": {"component_groups": [N + e]}}
+entidade('aldeao', {"minecraft:type_family": {"family": ["njsakura_aliado", "njsakura_povo", "mob"]}, "minecraft:health": {"value": 80, "max": 80}, "minecraft:collision_box": {"width": .6, "height": 1.85}, **{k: v for k, v in CHAO.items() if 'navigation' not in k}, **{k: v for k, v in ALIADO.items()}, "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False}, "minecraft:nameable": {"always_show": False, "allow_name_tag_renaming": False}, "minecraft:behavior.look_at_player": {"priority": 9, "look_distance": 7}, "minecraft:breathable": {"breathes_water": True, "breathes_air": True}, "minecraft:interact": {"interactions": [{"interact_text": "Conversar", "on_interact": {"filters": {"test": "is_family", "subject": "other", "value": "player"}, "event": N + 'nada', "target": "self"}}]}},
+    dict(oficio=I(0, 13), mulher=B(), andando=B(), acao=I(0, 5)), grupos, {"minecraft:entity_spawned": {"add": {"component_groups": [N + 'trabalho']}}, "nada": {}, "trabalhar": troca('trabalho'), "guardar": troca('guerra'), "acompanhar": troca('segue'), "brincar": troca('crianca')})
+cliente('aldeao', {n: G for n, G in Gs}, ['povo_gesto', *[]], pre=["v.passo=q.property('njsakura:andando')?math.sin(q.life_time*560)*34:math.sin(q.modified_distance_moved*38)*math.min(q.modified_move_speed*1.4,1)*42;"], rc=["controller.render.njsakura.povo"])
+d = json.load(open(RP + '/entity/aldeao.entity.json')); D = d['minecraft:client_entity']['description']
+for i, (n, _) in enumerate(Gs): D['animations'][n] = 'animation.njsakura.' + n; D['scripts']['animate'].append({n: f"q.property('njsakura:oficio')*2+q.property('njsakura:mulher')=={i}"})
+grava(RP + '/entity/aldeao.entity.json', d)
+grava(RP + '/render_controllers/njsakura.render_controllers.json', {"format_version": "1.10.0", "render_controllers": {
+    "controller.render.njsakura.simples": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}, "controller.render.njsakura.sobre": {"geometry": "Geometry.sobre", "materials": [{"*": "Material.default"}], "textures": ["Texture.sobre"]}, "controller.render.njsakura.ceu": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"], "ignore_lighting": True},
+    "controller.render.njsakura.povo": {"arrays": {"geometries": {"Array.g": [f'Geometry.{n}' for n, _ in Gs]}}, "geometry": "Array.g[q.property('njsakura:oficio')*2+q.property('njsakura:mulher')]", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}}})
+# ---------- animacoes do jogador ----------
+ANIM.update(animacoes.tudo())
+porarq = {}
+for k, v in ANIM.items(): porarq.setdefault('jogador' if '.j.' in k else 'geral', {})[k] = v
+for k, v in porarq.items(): grava(f'{RP}/animations/{k}.animation.json', {"format_version": "1.8.0", "animations": v})
+# ---------- particulas ----------
+def particula(n, taxa, forma, vida, tam, mov, quad=(0, 0), tex='p_petalas', cor=None, mat='particles_alpha', emissor=None, quadros=True, luz=False):
+    u = [32 * quad[0], 0] if tex == 'p_petalas' else [0, 0]; T = [256, 64] if tex == 'p_petalas' else [64, 64]; S = [32, 32] if tex == 'p_petalas' else [64, 64]
+    uv = {"texture_width": T[0], "texture_height": T[1], "flipbook": {"base_UV": [0, 0], "size_UV": S, "step_UV": [32, 0], "frames_per_second": 9, "max_frame": 4, "stretch_to_lifetime": False, "loop": True}} if quadros else {"texture_width": T[0], "texture_height": T[1], "uv": u, "uv_size": S}
+    c = {"minecraft:emitter_lifetime_once": {"active_time": emissor or .1}, **taxa, **forma, "minecraft:particle_lifetime_expression": {"max_lifetime": vida}, "minecraft:particle_appearance_billboard": {"size": [tam, tam], "facing_camera_mode": "rotate_xyz", "uv": uv}, **mov}
+    if cor: c["minecraft:particle_appearance_tinting"] = {"color": cor}
+    if luz: c["minecraft:particle_appearance_lighting"] = {}
+    grava(f'{RP}/particles/{n}.json', {"format_version": "1.10.0", "particle_effect": {"description": {"identifier": N + n, "basic_render_parameters": {"material": mat, "texture": TEX + tex}}, "components": c}})
+inst = lambda n: {"minecraft:emitter_rate_instant": {"num_particles": n}}; ponto = lambda v='[0,0,0]': {"minecraft:emitter_shape_point": {}}
+esf = lambda r, d='outwards', sup=False: {"minecraft:emitter_shape_sphere": {"radius": r, "direction": d, "surface_only": sup}}; caixa = lambda x, y, z: {"minecraft:emitter_shape_box": {"half_dimensions": [x, y, z], "direction": ["math.random(-1,1)", "math.random(-0.4,0.6)", "math.random(-1,1)"]}}
+dis = lambda x, y, z: {"minecraft:emitter_shape_disc": {"radius": x, "plane_normal": "y", "surface_only": True, "direction": "outwards"}}
+din = lambda v, ac=(0, -1.2, 0), dr=1.2, gira=True: {"minecraft:particle_initial_speed": v, "minecraft:particle_motion_dynamic": {"linear_acceleration": list(ac), "linear_drag_coefficient": dr}, **({"minecraft:particle_initial_spin": {"rotation": "math.random(0,360)", "rotation_rate": "math.random(-160,160)"}} if gira else {})}
+cai = {"minecraft:particle_motion_parametric": {"relative_position": ["math.sin(v.particle_age*50+v.particle_random_2*360)*1.4+v.particle_age*0.6", "-v.particle_age*(0.75+v.particle_random_3*0.6)", "math.cos(v.particle_age*44+v.particle_random_1*360)*1.4"], "rotation": "v.particle_random_4*360+v.particle_age*70"}}
+z = lambda a, b: f"({a}+v.particle_random_1*{b})"
+particula('petala', inst(1), esf(.3), 'math.random(1.2,2.4)', z(.06, .07), din('math.random(0.2,0.9)')); particula('petalas', inst(8), esf(.7), 'math.random(1.2,2.6)', z(.07, .08), din('math.random(0.6,2.4)'))
+particula('estouro', inst(46), esf(.5), 'math.random(1.2,3)', z(.08, .1), din('math.random(4,11)', (0, -2.4, 0), 2.2)); particula('explosao', inst(120), esf(1.4), 'math.random(1.6,3.6)', z(.1, .14), din('math.random(8,22)', (0, -2, 0), 2))
+particula('chuva', inst(26), caixa(16, 8, 16), 'math.random(5,8)', z(.06, .07), cai); particula('chuva_farta', inst(70), caixa(30, 14, 30), 'math.random(7,11)', z(.08, .1), cai)
+particula('rastro', inst(3), esf(.35), 'math.random(0.7,1.5)', z(.05, .06), din('math.random(0.1,0.5)', (0, -.5, 0))); particula('onda', inst(64), dis(1, 0, 0), 'math.random(0.7,1.3)', z(.09, .09), din('math.random(13,17)', (0, .6, 0), 2.4))
+particula('redemoinho', inst(40), {"minecraft:emitter_shape_point": {}}, '1.5', z(.07, .08), {"minecraft:particle_motion_parametric": {"relative_position": ["math.cos(v.particle_age*520+v.particle_random_1*360)*(1.7-v.particle_age*0.95)", "v.particle_random_2*2.4+v.particle_age*0.5", "math.sin(v.particle_age*520+v.particle_random_1*360)*(1.7-v.particle_age*0.95)"], "rotation": "v.particle_age*400"}})
+particula('redemoinho_grande', inst(120), {"minecraft:emitter_shape_point": {}}, '2.4', z(.12, .14), {"minecraft:particle_motion_parametric": {"relative_position": ["math.cos(v.particle_age*360+v.particle_random_1*360)*(6-v.particle_age*2)", "v.particle_random_2*9+v.particle_age", "math.sin(v.particle_age*360+v.particle_random_1*360)*(6-v.particle_age*2)"], "rotation": "v.particle_age*400"}})
+particula('junta', inst(30), esf(3.4, 'inwards', True), '0.55', z(.07, .07), din('6', (0, 0, 0), 0)); particula('flor', inst(3), esf(.5), 'math.random(1.4,2.4)', z(.12, .1), din('math.random(0.3,1)', (0, -.7, 0)), (4, 0), quadros=False)
+particula('brilho', inst(3), esf(.5), 'math.random(0.5,1)', "(0.12+v.particle_random_1*0.12)*math.sin(v.particle_age/v.particle_lifetime*180)", din('math.random(0.05,0.3)', (0, .3, 0), 1, False), (6, 0), quadros=False, cor=[1, .82, .92, 1], mat='particles_add')
+particula('luz', inst(1), ponto(), '0.5', "0.9*(1-v.particle_age/v.particle_lifetime)", din('0', (0, 0, 0), 0, False), (5, 0), quadros=False, cor=[1, .5, .74, 1], mat='particles_add'); particula('anel', inst(1), ponto(), '0.55', "0.3+v.particle_age*7", din('0', (0, 0, 0), 0, False), (7, 0), quadros=False, cor=[1, .7, .85, "1-v.particle_age/v.particle_lifetime"])
+particula('nevoa', inst(5), caixa(3, 1, 3), 'math.random(4,7)', "1.6+v.particle_random_1*1.8+v.particle_age*0.3", {"minecraft:particle_initial_speed": "math.random(0.1,0.35)", "minecraft:particle_motion_dynamic": {"linear_acceleration": [.05, .02, 0]}}, tex='p_nevoa', quadros=False, cor=[1, .93, .96, "math.sin(v.particle_age/v.particle_lifetime*180)*0.55"], mat='particles_blend'); particula('nevoa_densa', inst(16), caixa(9, 2.4, 9), 'math.random(5,9)', "2.6+v.particle_random_1*2.6", {"minecraft:particle_initial_speed": "math.random(0.1,0.4)", "minecraft:particle_motion_dynamic": {"linear_acceleration": [.06, .02, .03]}}, tex='p_nevoa', quadros=False, cor=[1, .92, .96, "math.sin(v.particle_age/v.particle_lifetime*180)*0.7"], mat='particles_blend')
+particula('furia', inst(5), esf(.6), 'math.random(0.5,1.1)', z(.07, .08), din('math.random(0.4,1.4)', (0, 3.4, 0), 1.2), cor=[1, .42, .55, 1]); particula('corrida', inst(6), caixa(.4, .1, .4), 'math.random(0.6,1.3)', z(.07, .07), din('math.random(0.8,2.2)', (0, 1, 0), 1.8))
+# ---------- neblinas ----------
+def nevoa(n, a, b, cor): grava(f'{RP}/fogs/{n}.json', {"format_version": "1.16.100", "minecraft:fog_settings": {"description": {"identifier": N + n}, "distance": {m: {"fog_start": a if m != 'water' else 0, "fog_end": b if m != 'water' else 50, "fog_color": cor, "render_distance_type": "fixed"} for m in ('air', 'weather', 'water')}}})
+nevoa('jardim', 110, 380, '#fbdfea'); nevoa('veu', 2, 26, '#f6e6ee'); nevoa('furia', 26, 120, '#a8325c')
+# ---------- blocos ----------
+TERR, FLIP, SOM = {}, [], {"format_version": "1.21.40"}
+def tb(n, im, quadros=1):
+    imagem(f'{RP}/{TEX}blocos/{n}.png', im); TERR['njsakura_' + n] = {"textures": TEX + 'blocos/' + n}
+    if quadros > 1: FLIP.append({"flipbook_texture": TEX + 'blocos/' + n, "atlas_tile": 'njsakura_' + n, "ticks_per_frame": 4, "blend_frames": True})
+def ladr(t): x, y = pos[t]; return A.im.crop((x, y, x + 32, y + 32))
+from PIL import Image
+def opaco(im): im = im.convert('RGBA'); im.putalpha(255); return im
+tb('petalas', opaco(ladr('petalas'))); tb('petalas_claras', opaco(ladr('petalas_claras'))); topo, lado, terra = blocos_arte.grama(); tb('grama_topo', topo); tb('grama_lado', lado); tb('grama_baixo', terra); tb('cristal', blocos_arte.cristal(), 16); tb('minerio', blocos_arte.minerio('stone.png', 1), 16); tb('minerio_fundo', blocos_arte.minerio('deepslate/deepslate.png', 2), 16)
+def bloco(n, tela, tex, som, seg, luz=0, cor='#f4a0c4', loot=None, ferramenta=None, cat='nature', expl=6):
+    m = {"*": {"texture": 'njsakura_' + tex, "render_method": "opaque"}} if isinstance(tex, str) else {k: {"texture": 'njsakura_' + v, "render_method": "opaque"} for k, v in tex.items()}
+    c = {"minecraft:geometry": "minecraft:geometry.full_block", "minecraft:material_instances": m, "minecraft:destructible_by_mining": {"seconds_to_destroy": seg, **({"item_specific_speeds": [{"item": {"tags": "q.any_tag('minecraft:is_pickaxe')"}, "destroy_speed": seg / 5}]} if ferramenta else {})}, "minecraft:destructible_by_explosion": {"explosion_resistance": expl}, "minecraft:map_color": cor}
+    if luz: c["minecraft:light_emission"] = luz
+    if loot: c["minecraft:loot"] = loot
+    grava(f'{BP}/blocks/{n}.json', {"format_version": "1.21.120", "minecraft:block": {"description": {"identifier": N + n, "menu_category": {"category": cat}}, "components": c}}); SOM[N + n] = {"sound": som}; LANG[f'tile.{N}{n}.name'] = tela
+bloco('petalas', 'Bloco de Pétalas', 'petalas', 'cherry_leaves', .4); bloco('petalas_claras', 'Bloco de Pétalas Claras', 'petalas_claras', 'cherry_leaves', .4, cor='#ffd6e6'); bloco('grama_florida', 'Grama Florida', {'up': 'grama_topo', 'down': 'grama_baixo', '*': 'grama_lado'}, 'grass', .6, cor='#8cc070'); bloco('cristal', 'Bloco de Cristal Sakura', 'cristal', 'amethyst_block', 2.5, 12, '#ff9ac4')
+bloco('minerio', 'Minério de Sakura', 'minerio', 'stone', 6, 9, loot='loot_tables/njsakura/minerio.json', ferramenta=True); bloco('minerio_fundo', 'Minério de Sakura Profundo', 'minerio_fundo', 'deepslate', 8, 9, loot='loot_tables/njsakura/minerio.json', ferramenta=True)
+grava(BP + '/loot_tables/njsakura/minerio.json', {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": N + 'cristal_sakura', "functions": [{"function": "set_count", "count": {"min": 2, "max": 4}}]}]}]})
+for n, troca_, lo, hi, it in (('minerio', ['minecraft:stone', 'minecraft:andesite', 'minecraft:granite', 'minecraft:diorite'], 0, 90, 7), ('minerio_fundo', ['minecraft:deepslate', 'minecraft:tuff'], -60, 4, 8)):
+    grava(f'{BP}/features/{n}_feature.json', {"format_version": "1.17.0", "minecraft:ore_feature": {"description": {"identifier": f'{N}{n}_feature'}, "count": 6, "replace_rules": [{"places_block": N + n, "may_replace": troca_}]}})
+    grava(f'{BP}/feature_rules/{n}_rule.json', {"format_version": "1.13.0", "minecraft:feature_rules": {"description": {"identifier": f'{N}{n}_rule', "places_feature": f'{N}{n}_feature'}, "conditions": {"placement_pass": "underground_pass", "minecraft:biome_filter": [{"test": "has_biome_tag", "operator": "==", "value": "overworld"}]}, "distribution": {"iterations": it, "coordinate_eval_order": "zyx", "x": {"distribution": "uniform", "extent": [0, 15]}, "y": {"distribution": "uniform", "extent": [lo, hi]}, "z": {"distribution": "uniform", "extent": [0, 15]}}}})
+# ---------- receitas ----------
+def receita(n, pad, chave, sai=None, q=1):
+    ing = {k: {"item": v if ':' in v else N + v} for k, v in chave.items()}; grava(f'{BP}/recipes/{n}.json', {"format_version": "1.20.10", "minecraft:recipe_shaped": {"description": {"identifier": N + n}, "tags": ["crafting_table"], "pattern": pad, "key": ing, "unlock": [next(iter(ing.values()))], "result": {"item": N + (sai or n), "count": q}}})
+M = 'minecraft:'; X = 'cristal_sakura'
+receita('chapeu', [' F ', 'PPP'], {'P': M + 'wheat', 'F': M + 'cherry_sapling'}); receita('orbe', [' X ', 'XOX', ' X '], {'X': X, 'O': M + 'obsidian'})
+receita('espada_sakura', ['X', 'X', 'G'], {'X': X, 'G': M + 'stick'}); receita('nodachi_noite', ['  X', ' X ', 'GC '], {'X': X, 'G': M + 'stick', 'C': M + 'coal'}); receita('tsurugi_aurora', [' X ', ' X ', 'OGO'], {'X': X, 'G': M + 'stick', 'O': M + 'gold_ingot'}); receita('odachi_carmesim', ['XR', 'XR', 'G '], {'X': X, 'G': M + 'stick', 'R': M + 'redstone'}); receita('naginata_petala', ['  X', ' G ', 'G  '], {'X': X, 'G': M + 'stick'})
+receita('cristal_elmo', ['XXX', 'X X'], {'X': X}); receita('cristal_peito', ['X X', 'XXX', 'XXX'], {'X': X}); receita('cristal_calca', ['XXX', 'X X', 'X X'], {'X': X}); receita('cristal_bota', ['X X', 'X X'], {'X': X})
+CORES = dict(noite='black', primavera='white', carmesim='red', jade='green', violeta='purple', imperador='yellow', kitsune='light_gray', aurora='blue')
+for c, w in CORES.items(): L = f'{M}{w}_wool'; receita('roupa_' + c, ['L L', 'LXL', 'LLL'], {'L': L, 'X': X}); receita('hakama_' + c, ['LXL', 'L L', 'L L'], {'L': L, 'X': X}); receita('tabi_' + c, ['L L', 'X X'], {'L': L, 'X': X})
+receita('cristal', ['XXX', 'XXX', 'XXX'], {'X': X})
+# ---------- estruturas ----------
+CAT = {}
+for k, (tela, grupo, f) in estruturas.CATALOGO.items():
+    o = f(); w, h, d = o.v.shape; T = []
+    for arqv, dx, dz, dados in estruturas.partes(o, k): p = f'{BP}/structures/njsakura/{arqv}.mcstructure'; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(dados); T.append([arqv, dx, dz])
+    CAT[k] = dict(nome=tela, grupo=grupo, tam=[w, h, d], partes=T)
+o, info = estruturas.dominio(); T = []
+for arqv, dx, dz, dados in estruturas.partes(o, 'dominio'): open(f'{BP}/structures/njsakura/{arqv}.mcstructure', 'wb').write(dados); T.append([arqv, dx, dz])
+DOM = dict(partes=T, **info)
+# ---------- dados para os scripts ----------
+def js(n, d): return f'export const {n} = {json.dumps(d, ensure_ascii=False)};\n'
+os.makedirs(BP + '/scripts', exist_ok=True)
+open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if 'animation_length' in v}) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
+if os.path.isdir(AQUI + '/scripts'): [shutil.copy(f'{AQUI}/scripts/{f}', f'{BP}/scripts/{f}') for f in os.listdir(AQUI + '/scripts') if f.endswith('.js')]
+# ---------- fechamento ----------
+grava(RP + '/textures/item_texture.json', {"resource_pack_name": "njsakura", "texture_name": "atlas.items", "texture_data": ITEX}); grava(RP + '/textures/terrain_texture.json', {"resource_pack_name": "njsakura", "texture_name": "atlas.terrain", "padding": 8, "num_mip_levels": 4, "texture_data": TERR}); grava(RP + '/textures/flipbook_textures.json', FLIP); grava(RP + '/blocks.json', SOM)
+DESC = 'Vista o chapéu de palha e vire o Samurai Sakura: pétalas, espada, fúria de 10 caudas, vilas e o Jardim Infinito. Por @0neajx'
+for d, x in ((BP, DESC), (RP, DESC)):
+    os.makedirs(d + '/texts', exist_ok=True); json.dump(["pt_BR", "en_US"], open(d + '/texts/languages.json', 'w'))
+    for l in ('pt_BR', 'en_US'): open(f'{d}/texts/{l}.lang', 'w', encoding='utf8').write('\n'.join([f'pack.name={NOME}', f'pack.description={x}'] + ([f'{k}={v}' for k, v in LANG.items()] if d == RP else [])) + '\n')
+META = {"authors": ["@0neajx"], "generated_with": {"nj_mods": ["1.0.0"]}, "product_type": "addon"}
+cab = lambda u: {"name": NOME, "description": DESC, "uuid": u, "version": VERSAO, "min_engine_version": [1, 26, 30]}
+grava(RP + '/manifest.json', {"format_version": 2, "header": cab(UUID['rp']), "modules": [{"type": "resources", "uuid": UUID['rpm'], "version": VERSAO}], "metadata": META})
+grava(BP + '/manifest.json', {"format_version": 2, "header": cab(UUID['bp']), "modules": [{"type": "data", "uuid": UUID['bpd'], "version": VERSAO}, {"type": "script", "language": "javascript", "uuid": UUID['bps'], "entry": "scripts/main.js", "version": VERSAO}], "dependencies": [{"uuid": UUID['rp'], "version": VERSAO}, {"module_name": "@minecraft/server", "version": "2.8.0"}, {"module_name": "@minecraft/server-ui", "version": "2.1.0"}], "metadata": META})
+grava(RP + '/textures/textures_list.json', sorted(os.path.relpath(os.path.join(r, f), RP)[:-4] for r, _, fs in os.walk(RP + '/textures') for f in fs if f.endswith('.png')))
+saida = f"{RAIZ}/Samurai_Sakura_NJ_v{'.'.join(map(str, VERSAO))}.mcaddon"
+with zipfile.ZipFile(saida, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z_:
+    for d in (BP, RP):
+        for r, _, fs in os.walk(d):
+            for f in sorted(fs): p = os.path.join(r, f); z_.write(p, os.path.relpath(p, RAIZ))
+print('ok', len(ITEX), 'icones', len(ANIM), 'animacoes', len(VISUAIS), 'visuais', round(os.path.getsize(saida) / 1e6, 2), 'MB')
