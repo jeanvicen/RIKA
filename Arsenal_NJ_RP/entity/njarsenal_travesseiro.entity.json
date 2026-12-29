@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njarsenal:travesseiro",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/njarsenal/travesseiro"
+      },
+      "geometry": {
+        "default": "geometry.njarsenal.travesseiro"
+      },
+      "animations": {
+        "travesseiro": "animation.njarsenal.travesseiro"
+      },
+      "scripts": {
+        "initialize": [
+          "v.at=0;",
+          "v.vel=0;",
+          "v.inc=0;",
+          "v.rol=0;",
+          "v.yo=0;"
+        ],
+        "pre_animation": [
+          "v.k=math.min(1,q.delta_time*5);",
+          "v.at=v.at+((q.property('njarsenal:ativo')?1:0)-v.at)*v.k;",
+          "v.vel=v.vel+(math.clamp(q.ground_speed/9,0,1)-v.vel)*v.k;",
+          "v.inc=v.inc+(math.clamp(q.vertical_speed*-3+v.vel*6,-24,24)*v.at-v.inc)*v.k;",
+          "v.dy=math.min_angle(q.body_y_rotation-v.yo);",
+          "v.yo=q.body_y_rotation;",
+          "v.rol=v.rol+(math.clamp(v.dy*3.5,-24,24)*v.at-v.rol)*v.k;"
+        ],
+        "animate": [
+          "travesseiro"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.padrao"
+      ]
+    }
+  }
+}

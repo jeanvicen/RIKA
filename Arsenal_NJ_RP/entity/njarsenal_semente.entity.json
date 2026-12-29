@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njarsenal:semente",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/njarsenal/chao"
+      },
+      "geometry": {
+        "default": "geometry.njarsenal.semente"
+      },
+      "animations": {
+        "semente": "animation.njarsenal.semente"
+      },
+      "scripts": {
+        "animate": [
+          "semente"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.padrao"
+      ]
+    }
+  }
+}

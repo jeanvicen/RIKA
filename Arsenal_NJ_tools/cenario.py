@@ -1,0 +1,190 @@
+"""Domínio (céu em cubemap com buraco negro, chão ritual, monólitos, anéis), esfera de abertura, míssil e travesseiro."""
+from base import *
+import numpy as np, arte, armas
+from PIL import Image, ImageDraw, ImageFilter
+from modelos_armas import ent, controle, conv
+CEL = arte.CEL
+
+# ---------------------------------------------------------------- céu
+def _ondas(d, s, n=26, f0=2.0, dob=1.0):
+    r = np.random.default_rng(s); v = np.zeros(d.shape[:-1])
+    for i in range(n):
+        k = r.normal(size=3); k /= np.linalg.norm(k); f = f0 * 2 ** (i / n * 3.2) * dob
+        v += np.sin(d @ k * f + r.uniform(0, 6.28)) / (f / f0) ** .75
+    return v / 3.2
+def ceu():
+    N = 512; g = (np.arange(N) + .5) / N; V, U = np.meshgrid(g, g, indexing="ij"); a, b, o = 2 * U - 1, 1 - 2 * V, np.ones((N, N))
+    # posição (em espaço bb: x invertido) de cada texel visto por DENTRO do cubo
+    F = [("sul", np.dstack([-a, b, o])), ("norte", np.dstack([a, b, -o])), ("oeste", np.dstack([-o, b, -a])), ("leste", np.dstack([o, b, a])),
+         ("topo", np.dstack([-a, o, -b])), ("fundo", np.dstack([-a, -o, b]))]
+    S = np.zeros((N * 2, N * 3, 4), "uint8")
+    r = np.random.default_rng(3); est = r.normal(size=(170, 3)); est[:, 1] = abs(est[:, 1]); est /= np.linalg.norm(est, axis=1)[:, None]; tam = r.pareto(2.2, 170) * .0016 + .0022
+    cores = np.array([[190, 215, 255], [255, 235, 205], [255, 190, 235], [170, 240, 255]], float)[r.integers(0, 4, 170)]
+    torres = np.repeat(r.random(180) ** 2.2, 1); gigantes = r.random(180) > .93
+    for i, (_, P0) in enumerate(F):
+        d = P0 / np.linalg.norm(P0, axis=2, keepdims=True); baixo = d[..., 1] < 0; e = d.copy(); e[..., 1] = abs(e[..., 1])
+        w = np.dstack([_ondas(e, 11), _ondas(e, 12), _ondas(e, 13)]); q = e + w * .22
+        n1 = 1 - abs(_ondas(q, 21, f0=2.6)); n2 = 1 - abs(_ondas(q, 22, f0=3.1)); n3 = _ondas(q, 23, f0=5)
+        y = e[..., 1:2]; c = np.array([5, 6, 20.]) + np.array([58, 22, 104.]) * np.exp(-y * 5) + np.array([10, 60, 92.]) * np.exp(-y * 14)
+        c = c + np.array([205, 40, 190.]) * (np.clip(n1 - .35, 0, 1) ** 2.6 * 1.7)[..., None] + np.array([30, 150, 255.]) * (np.clip(n2 - .4, 0, 1) ** 3 * 1.9)[..., None]
+        c = c * (.72 + .5 * np.clip(n3, -1, 1))[..., None].clip(.3, 1.3)
+        c += (np.random.default_rng(50 + i).random((N, N)) > .9975)[..., None] * 190.
+        for s, t, k in zip(est, tam, cores):
+            ang = np.arccos(np.clip(e @ s, -1, 1)); c += k * (np.exp(-(ang / t) ** 2) * 1.3 + np.exp(-ang / (t * 3)) * .28)[..., None]
+        bh = np.array([0, .36, -1.]); bh /= np.linalg.norm(bh); tx = np.array([1., 0, 0]); tx = tx * .96 + np.array([0, .28, 0]); tx -= bh * (tx @ bh); tx /= np.linalg.norm(tx); ty = np.cross(tx, bh); ty *= np.sign(ty[1])
+        fr = e @ bh; A = np.where(fr > .1, e @ tx / np.maximum(fr, .1), 9); B = np.where(fr > .1, e @ ty / np.maximum(fr, .1), 9); R = np.hypot(A, B)
+        c = c + np.array([255, 150, 70.]) * (np.exp(-np.abs(R - .2) * 7) * .55)[..., None]
+        arco = np.exp(-((R - .245) / .032) ** 2) * (.55 + .45 * np.clip(B / .2, -1, 1)) + np.exp(-((R - .19) / .008) ** 2) * 1.5
+        c = np.where((R < .185)[..., None], 2., c) + np.array([255, 196, 120.]) * arco[..., None] * 1.15
+        E = np.hypot(A, B / .13); faixa = np.clip((E - .2) / .05, 0, 1) * np.clip((.78 - E) / .5, 0, 1); listra = .72 + .28 * np.sin(E * 95 + 3 * np.sin(E * 31))
+        dop = 1 - .45 * np.clip(A / .6, -1, 1); vis = np.where((B > 0) & (R < .185), 0, 1)
+        c = c * (1 - .75 * faixa * vis)[..., None] + (np.array([255, 170, 80.]) + np.array([0, 60, 130.]) * np.clip((.42 - E) / .2, 0, 1)[..., None]) * (faixa * listra * dop * 1.35 * vis)[..., None]
+        az = (np.degrees(np.arctan2(e[..., 0], e[..., 2])) % 360) / 2; k = az.astype(int); fr2 = az - k; el = np.degrees(np.arcsin(e[..., 1]))
+        h = 1.5 + torres[k] * 9 + gigantes[k] * 9 * (1 - abs(fr2 - .5) * 1.6); s = el < h; borda = s & ((h - el < .28) | (fr2 < .04) | (fr2 > .96))
+        jan = s & (((el * 2.6) % 1) > .55) & (((az * 9) % 1) > .5) & (np.random.default_rng(8).random((180 * 9 + 9, 120))[(az * 9).astype(int), np.clip((el * 2.6).astype(int), 0, 119)] > .72)
+        c = np.where(s[..., None], np.array([7, 7, 18.]), c); c = np.where(borda[..., None], np.array([46, 70, 150.]), c)
+        c = np.where(jan[..., None], np.where((k % 3 == 0)[..., None], np.array([255, 170, 70.]), np.array([70, 220, 255.])), c)
+        c = np.where(baixo[..., None], c * .42 + np.array([4, 6, 16.]), c)
+        S[(i // 3) * N:(i // 3 + 1) * N, (i % 3) * N:(i % 3 + 1) * N] = np.dstack([np.clip(c, 0, 255), np.full((N, N), 10)]).astype("uint8")
+    return Image.fromarray(S, "RGBA")
+def geo_ceu():
+    H, e = 44 * 16, 1
+    L = [("sul", "north", (0, 0, H), (2 * H, 2 * H, e)), ("norte", "south", (0, 0, -H), (2 * H, 2 * H, e)), ("oeste", "east", (H, 0, 0), (e, 2 * H, 2 * H)),
+         ("leste", "west", (-H, 0, 0), (e, 2 * H, 2 * H)), ("topo", "down", (0, H, 0), (2 * H, e, 2 * H)), ("fundo", "up", (0, -H, 0), (2 * H, e, 2 * H))]
+    return geo(f"geometry.{NS}.ceu", [osso("ceu", (0, 0, 0), None, [cubo(((i % 3) * 512 + .5, (i // 3) * 512 + .5, 511, 511), c, t, faces=(f,)) for i, (_, f, c, t) in enumerate(L)])], 1536, 1024, (180, 180, (0, 0, 0)))
+
+CH = {}
+def tex_chao():
+    A = np.zeros((1024, 1024, 4), "uint8"); A[:768, :768] = arte.circulo_magico(768, (90, 205, 255), 5).astype("uint8"); at = np.asarray(arte.atlas)
+    CH["circ"] = (0, 0, 768, 768); A[768:1024, :256] = arte.circulo_magico(256, (255, 190, 70), 9).astype("uint8"); CH["circ2"] = (0, 768, 256, 256)
+    for i, n in enumerate(("preto", "tech", "c_ciano", "c_roxo", "c_dourado", "b_ciano", "b_roxo", "b_dourado", "galaxia", "ouro", "carbono", "vidro", "vazio")):
+        x, y, w, h = CEL[n]; A[i * 64:i * 64 + 64, 768:832] = at[y:y + h, x:x + w]; CH[n] = (768, i * 64, 64, 64)
+    return Image.fromarray(A, "RGBA")
+def geo_chao():
+    B = [osso("disco", (0, 1, 0), None, [cubo(CH["circ"], (0, 1, 0), (52 * 16, 0, 52 * 16), faces=("up",))]), osso("disco2", (0, 3, 0), None, [cubo(CH["circ2"], (0, 3, 0), (13 * 16, 0, 13 * 16), faces=("up",))]),
+         osso("teto", (0, 40 * 16, 0), None, [cubo(CH["circ2"], (0, 40 * 16, 0), (40 * 16, 0, 40 * 16), faces=("up", "down"))])]
+    for i in range(12):
+        a = math.radians(i * 30 + 15); R = 29 * 16; x, z = R * math.sin(a), R * math.cos(a); h = (170, 250, 130)[i % 3]; g = ("ciano", "roxo", "dourado")[i % 3]
+        B.append(osso(f"m{i}", (x, h / 2, z), None, [cubo(CH["preto"], (x, h / 2, z), (44, h, 26)), cubo(CH["c_" + g], (x, h / 2, z), (30, h * .86, 27)), cubo(CH["c_" + g], (x, h / 2, z), (45, h * .7, 14)),
+            cubo(CH["ouro"], (x, h + 3, z), (50, 6, 32)), cubo(CH["b_" + g], (x, h + 14, z), (12, 12, 12), (45, 0, 45)), cubo(CH["b_" + g], (x, h + 320, z), (2.4, 600, 2.4))], rotation=[0, -math.degrees(a) , 0]))
+    for j, (R, h, n, g) in enumerate(((31 * 16, 60, 20, "ciano"), (35 * 16, 330, 22, "roxo"), (26 * 16, 470, 18, "dourado"))):
+        cs = []
+        for i in range(n):
+            a = i * 360 / n; L = 2 * math.pi * R / n * .62
+            cs += [cubo(CH["tech"], (0, h, R), (L, 14, 8), (0, a, 0), (0, h, 0)), cubo(CH["c_" + g], (0, h, R), (L * .9, 9, 9.4), (0, a, 0), (0, h, 0))]
+        B.append(osso(f"anel{j}", (0, h, 0), None, cs))
+    r = np.random.default_rng(4)
+    for i in range(16):
+        a, R, h, t = r.uniform(0, 6.28), r.uniform(20, 36) * 16, r.uniform(60, 420), r.uniform(8, 24); p = (R * math.sin(a), h, R * math.cos(a))
+        B.append(osso(f"d{i}", p, None, [cubo(CH["carbono" if i % 2 else "vidro"], p, (t, t * 1.5, t), (r.uniform(0, 90), r.uniform(0, 90), 0)), cubo(CH["c_ciano"], p, (t * .8, t * .5, t * 1.1), (r.uniform(0, 90), 40, 0))]))
+    return geo(f"geometry.{NS}.chao", B, 1024, 1024, (180, 180, (0, 0, 0)))
+def anim_chao():
+    s = "math.clamp(q.life_time/1.4,0,1)"; sub = lambda a: f"math.sin(math.clamp((q.life_time-{a})/1.1,0,1)*90)"; f = f"(1-math.clamp(v.sa/0.8,0,1))"
+    B = {"disco": {"rotation": [0, "q.life_time*3", 0], "scale": f"math.sin({s}*90)*{f}"}, "disco2": {"rotation": [0, "-q.life_time*14", 0], "scale": f"math.sin({s}*90)*{f}"}, "teto": {"rotation": [0, "q.life_time*9", 0], "scale": f"{sub(.8)}*{f}"}}
+    for i in range(12): B[f"m{i}"] = {"position": [0, f"-300*(1-{sub(.3 + i * .07)})+math.sin(q.life_time*40+{i * 60})*5-300*(1-{f})", 0]}
+    for j in range(3): B[f"anel{j}"] = {"rotation": [f"math.sin(q.life_time*{11 + j * 3})*{(5, 16, 11)[j]}", f"q.life_time*{(9, -13, 21)[j]}", f"math.cos(q.life_time*{13 - j * 2})*{(5, 14, 11)[j]}"], "scale": f"{sub(.5 + j * .25)}*{f}"}
+    for i in range(16): B[f"d{i}"] = {"rotation": [f"q.life_time*{9 + i}", f"q.life_time*{17 - i * 2}", 0], "position": [0, f"math.sin(q.life_time*{20 + i * 3}+{i * 50})*14", 0], "scale": f"{sub(.6)}*{f}"}
+    return {"loop": True, "bones": B}
+
+# ---------------------------------------------------------------- esfera de abertura / implosão
+def geo_semente():
+    B = [osso("raiz", (0, 0, 0))]
+    for i, rt in enumerate(((0, 0, 0), (45, 0, 0), (0, 45, 0), (0, 0, 45), (35, 45, 0), (0, 35, 45))):
+        B.append(osso(f"k{i}", (0, 0, 0), "raiz", [cubo(CH["galaxia" if i % 2 else "vazio"], (0, 0, 0), (22, 22, 22), rt)]))
+    for i in range(4):
+        B.append(osso(f"o{i}", (0, 0, 0), "raiz", [cubo(CH["circ" if i % 2 else "circ2"], (0, 0, 0), (54 + i * 7, 0, 54 + i * 7), faces=("up", "down"))], rotation=[(0, 70, 35, -50)[i], i * 45, 0]))
+    return geo(f"geometry.{NS}.semente", B, 1024, 1024, (90, 90, (0, 0, 0)))
+def anim_semente():
+    e = f"({P('modo')}?(24*math.pow(1-math.clamp(q.life_time/1.1,0,1),2)+0.05):(0.35+0.25*math.sin(q.life_time*700)*math.clamp(1-q.life_time,0,1)+math.pow(math.clamp((q.life_time-0.7)/0.9,0,1),3)*26))"
+    B = {"raiz": {"rotation": [0, "q.life_time*200", 0], "scale": e}}
+    for i in range(6): B[f"k{i}"] = {"rotation": [f"q.life_time*{60 + i * 23}", f"q.life_time*{(-1) ** i * (90 + i * 17)}", 0]}
+    for i in range(4): B[f"o{i}"] = {"rotation": [f"q.life_time*{40 + i * 31}", f"q.life_time*{160 - i * 50}", 0]}
+    return {"loop": True, "bones": B}
+
+# ---------------------------------------------------------------- míssil da chuva
+def geo_missil():
+    m = armas.M().tubo("prata", 0, 0, -14, 10, 4).tubo("vermelho", 0, 0, 10, 15, 3.3).tubo("preto", 0, 0, 15, 18, 1.9).c("vermelho", 0, 0, 19, 1.5, 1.5, 3, (0, 0, 45)).aneis("perigo", 0, 0, (4,), 4.3, 2)
+    m.aneis("preto", 0, 0, (-6, -14), 4.4, 1.6).radial("vermelho", 4, 0, 0, 5.6, -11, .7, 6, 8, 45).radial("aco", 4, 0, 0, 4.8, 6, .6, 3.4, 4, 45).c("c_laranja", 0, 0, -2, 7.1, 3, 6)
+    B = [osso("alvo", (0, 0, 0), None, [cubo(CEL["circulo"], (0, 1.5, 0), (110, 0, 110), faces=("up", "down"))]), osso("queda", (0, 0, 0)), osso("dir", (0, 0, 0), "queda"), osso("corpo", (0, 0, 0), "dir", [conv(c, (0, 0, 0)) for c in m.cubos])]
+    fogo = armas.M().c("chama", 0, 0, -22, 6, 6, 14, (0, 0, 45)).c("chama", 0, 0, -26, 4, 4, 22).c("b_amarelo", 0, 0, -19, 3.4, 3.4, 8)
+    B.append(osso("fogo", (0, 0, 15), "corpo", [conv(c, (0, 0, 0)) for c in fogo.cubos])); B.append(osso("rastro", (0, 0, 20), "corpo", [conv(c, (0, 0, 0)) for c in armas.M().c("b_laranja", 0, 0, -70, 1.6, 1.6, 100).cubos]))
+    return geo(f"geometry.{NS}.missil", B, 512, 512, (60, 60, (0, 22, 0)))
+def anim_missil():
+    t = f"math.clamp(q.life_time/{P('queda')},0,1)"; f = f"(1-math.pow({t},1.35))"
+    return {"loop": True, "bones": {"alvo": {"rotation": [0, "q.life_time*220", 0], "scale": f"(1-{t})*1.1+0.12*math.sin(q.life_time*900)"},
+        "queda": {"position": [f"{f}*170", f"{f}*700", 0], "scale": f"{t}<1?1.5:0"},
+        "dir": {"rotation": [f"{math.degrees(math.atan2(700, 170)):.2f}", 90, 0]}, "corpo": {"rotation": [0, 0, "q.life_time*500"]},          # nariz (-Z) apontado para a trajetória
+        "fogo": {"scale": ["1+math.sin(q.life_time*2600)*0.15"] * 2 + ["1.1+math.sin(q.life_time*3100)*0.3"]}, "rastro": {"scale": [f"1.2-0.5*{t}"] * 2 + [1]}}}
+
+# ---------------------------------------------------------------- travesseiro
+TR = {}
+def tex_travesseiro():
+    A = np.zeros((256, 256, 4)); n = 128; y, x = np.mgrid[0:n, 0:n] / (n - 1) * 2 - 1
+    def tecido(cor, s, bord):
+        v = arte.ruido(128, s, 5); q = np.abs(np.sin((x + y) * 6.3)) ** .35 * np.abs(np.sin((x - y) * 6.3)) ** .35
+        a = np.array(cor, float) * (.8 + .16 * q + (v - .5) * .16 + .1 * (1 - np.hypot(x, y)))[..., None]
+        im = Image.fromarray(np.clip(a, 0, 255).astype("uint8")); d = ImageDraw.Draw(im)
+        if bord:
+            o, c2 = (226, 172, 58), (255, 226, 130); d.rounded_rectangle([7, 7, 120, 120], 14, outline=o, width=3); d.rounded_rectangle([12, 12, 115, 115], 11, outline=c2, width=1)
+            d.ellipse([42, 38, 90, 86], fill=c2, outline=o, width=2); d.ellipse([54, 32, 98, 76], fill=tuple(int(v) for v in cor))       # lua
+            for cx, cy, r in ((84, 54, 9), (28, 30, 6), (100, 100, 7), (30, 98, 6), (98, 26, 5), (64, 104, 4)):
+                d.polygon([(cx + (r if k % 2 == 0 else r * .4) * math.sin(k * math.pi / 5), cy - (r if k % 2 == 0 else r * .4) * math.cos(k * math.pi / 5)) for k in range(10)], fill=c2, outline=o)
+        return np.dstack([np.asarray(im, float), np.full((n, n), 215.)])
+    A[:128, :128] = tecido((122, 150, 236), 1, True); TR["topo"] = (0, 0, 128, 128); A[:128, 128:] = tecido((236, 240, 252), 2, False); TR["branco"] = (128, 0, 128, 128)
+    c64 = lambda a: np.asarray(Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA").resize((64, 64), Image.LANCZOS), float)
+    A[128:192, :64] = c64(tecido((122, 150, 236), 3, False)); TR["azul"] = (0, 128, 64, 64)
+    A[128:192, 64:128] = arte.cel_metal("ouro", 3); TR["ouro"] = (64, 128, 64, 64); A[128:192, 128:192] = arte.cel_brilho((255, 220, 120), 3); TR["luz"] = (128, 128, 64, 64)
+    v = arte.ruido(64, 9, 5); A[128:192, 192:] = np.dstack([225 + 30 * v, 235 + 20 * v, np.full((64, 64), 255.), np.full((64, 64), 110.)]); TR["nuvem"] = (192, 128, 64, 64)
+    A[192:, :64] = arte.cel_brilho((120, 220, 255), 4); TR["vento"] = (0, 192, 64, 64); A[192:, 64:128] = arte.circulo_magico(64, (255, 215, 110), 3); TR["selo"] = (64, 192, 64, 64)
+    return Image.fromarray(np.clip(A, 0, 255).astype("uint8"), "RGBA")
+def geo_travesseiro():
+    """31 x 38 px, topo a 8 px do chão; frente = -Z"""
+    al = [cubo(TR["azul"], (0, 5, 0), (29, 5, 36)), cubo(TR["topo"], (0, 7.2, 0), (25, 1.4, 32), faces=("up",)), cubo(TR["azul"], (0, 7.0, 0), (25, 1.4, 32), faces=("north", "south", "east", "west")), cubo(TR["branco"], (0, 2.6, 0), (25, 1.8, 32)),
+          cubo(TR["ouro"], (0, 5, 0), (30, .9, 37)), cubo(TR["branco"], (0, 8.2, 14), (20, 4.6, 7), (-8, 0, 0)), cubo(TR["ouro"], (0, 8.4, 14), (20.6, 3.4, 1), (-8, 0, 0))]
+    B = [osso("raiz", (0, 4, 0)), osso("almofada", (0, 4, 0), "raiz", al)]
+    for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
+        p = (sx * 14, 5, sz * 17.5)
+        B.append(osso(f"canto{i}", p, "almofada", [cubo(TR["azul"], (sx * 15, 5.4, sz * 18.6), (6, 4, 6), (0, 45, 0)), cubo(TR["ouro"], (sx * 17.6, 5.2, sz * 21), (1.8, 1.8, 1.8), (45, 0, 45)), cubo(TR["ouro"], (sx * 17.6, 1.8, sz * 21), (1.1, 5.4, 1.1)), cubo(TR["luz"], (sx * 17.6, -1.4, sz * 21), (1.5, 1.5, 1.5), (45, 0, 45))]))
+    for i in range(10):
+        a = math.radians(i * 36); p = (11.5 * math.sin(a), -1 - (i % 3), 15 * math.cos(a)); t = (9, 11, 7.5)[i % 3]
+        B.append(osso(f"n{i}", p, "raiz", [cubo(TR["nuvem"], p, (t, t * .62, t), (0, i * 27, 0)), cubo(TR["nuvem"], (p[0], p[1] - 1.6, p[2]), (t * .7, t * .6, t * .7), (0, i * 40, 12))]))
+    B.append(osso("n10", (0, -1, 0), "raiz", [cubo(TR["nuvem"], (0, -1, 0), (17, 6, 22))]))
+    for i, s in enumerate((1, -1)):
+        pai = "almofada"
+        for k in range(5):
+            p = (s * 9, 4.6, 18 + k * 7); B.append(osso(f"fita{i}{k}", p, pai, [cubo(TR["ouro" if k == 4 else "branco"], (p[0], p[1], p[2] + 3.5), (4.4 - k * .4, .5, 7.2))])); pai = f"fita{i}{k}"
+    B.append(osso("selo", (0, -6, 0), "raiz", [cubo(TR["selo"], (0, -6, 0), (46, 0, 46), faces=("up", "down"))]))
+    for i in range(6):
+        a = math.radians(i * 60); p = (24 * math.sin(a), 5, 24 * math.cos(a)); B.append(osso(f"e{i}", p, "raiz", [cubo(TR["luz"], p, (1.8, 1.8, 1.8), (45, 0, 45)), cubo(TR["luz"], p, (.6, 4.4, .6)), cubo(TR["luz"], p, (4.4, .6, .6))]))
+    for i in range(6):
+        p = (((i % 3) - 1) * 17, 3 + (i // 3) * 9, 0); B.append(osso(f"v{i}", p, "raiz", [cubo(TR["vento"], p, (.5, .5, 18))]))
+    return geo(f"geometry.{NS}.travesseiro", B, 256, 256, (5, 4, (0, 1, 0)))
+def anim_travesseiro():
+    B = {"raiz": {"position": [0, "math.sin(q.life_time*95)*1.1", 0], "rotation": [f"v.inc+math.sin(q.life_time*70)*1.6*(1.6-v.at)", f"(1-v.at)*math.sin(q.life_time*48)*14", "v.rol+math.cos(q.life_time*58)*2*(1.6-v.at)"], "scale": "0.55+0.45*v.at"},
+         "almofada": {"scale": ["1+math.sin(q.life_time*110)*0.012", "1+math.sin(q.life_time*110+180)*0.045", "1+math.sin(q.life_time*110)*0.012"]}, "selo": {"rotation": [0, "q.life_time*50", 0], "scale": "v.at*(0.9+math.sin(q.life_time*160)*0.08)"}}
+    for i in range(4): B[f"canto{i}"] = {"rotation": [f"math.sin(q.life_time*{130 + i * 11}+{i * 90})*7-v.vel*{8 if i < 2 else -8}", 0, f"math.cos(q.life_time*{120 + i * 9}+{i * 70})*7"]}
+    for i in range(11): B[f"n{i}"] = {"position": [f"math.sin(q.life_time*{50 + i * 4}+{i * 40})*1.3", f"math.cos(q.life_time*{66 + i * 5}+{i * 36})*0.9", f"v.vel*{1 + i % 3}"], "scale": f"1+math.sin(q.life_time*{88 + i * 7}+{i * 51})*0.1"}
+    for i in range(2):
+        for k in range(5): B[f"fita{i}{k}"] = {"rotation": [f"math.sin(q.life_time*(150+v.vel*260)-{k * 55}+{i * 40})*{6 + k * 3}+(1-v.vel)*{7 if k < 3 else 4}", f"math.cos(q.life_time*90-{k * 50}+{i * 120})*{4 + k * 2}", 0]}
+    for i in range(6):
+        B[f"e{i}"] = {"position": [f"math.sin(q.life_time*60+{i * 60})*6", f"math.sin(q.life_time*{85 + i * 8}+{i * 77})*7", f"math.cos(q.life_time*60+{i * 60})*6"], "rotation": [0, "q.life_time*120", 0], "scale": f"0.6+math.sin(q.life_time*{230 + i * 20}+{i * 60})*0.5"}
+        B[f"v{i}"] = {"position": [f"math.sin({i * 73})*4", f"math.cos({i * 51})*3", f"-26+math.mod(q.life_time*{(95 + i * 13)}+{i * 17},60)"], "scale": ["v.vel"] * 2 + ["v.vel*1.4"]}
+    return {"loop": True, "bones": B}
+
+def tudo():
+    T, E, G = RP + f"/textures/entity/{NS}/", RP + "/entity/", RP + f"/models/entity/{NS}/"
+    img(T + "ceu.png", ceu()); img(T + "chao.png", tex_chao()); img(T + "travesseiro.png", tex_travesseiro())
+    for n, g in (("ceu", geo_ceu), ("chao", geo_chao), ("semente", geo_semente), ("missil", geo_missil), ("travesseiro", geo_travesseiro)): grava(G + n + ".geo.json", g(), True)
+    A = {"chao": anim_chao(), "ceu": {"loop": True, "bones": {"ceu": {"rotation": [0, "math.sin(q.life_time*2)*2", 0], "scale": f"1-0.97*math.pow(math.clamp(v.sa/0.9,0,1),2)"}}}, "semente": anim_semente(), "missil": anim_missil(), "travesseiro": anim_travesseiro()}
+    grava(RP + f"/animations/{NS}_cenario.animation.json", {"format_version": "1.8.0", "animations": {f"animation.{NS}.{k}": v for k, v in A.items()}}, True)
+    mat = {"default": "entity_emissive_alpha"}; tx = lambda n: f"textures/entity/{NS}/{n}"; a = lambda *n: {k: f"animation.{NS}.{k}" for k in n}; rc = lambda *n: [f"controller.render.{NS}.{k}" for k in n]
+    sai = ["v.sa=0;"], [f"v.sa={P('saindo')}?v.sa+q.delta_time:0;"]
+    grava(E + f"{NS}_cenario.entity.json", ent(f"{NS}:cenario", mat, {"ceu": tx("ceu"), "chao": tx("chao")}, {"ceu": f"geometry.{NS}.ceu", "chao": f"geometry.{NS}.chao"}, a("ceu", "chao"), rc("ceu", "chao"), *sai))
+    grava(E + f"{NS}_semente.entity.json", ent(f"{NS}:semente", mat, {"default": tx("chao")}, {"default": f"geometry.{NS}.semente"}, a("semente"), rc("padrao")))
+    grava(E + f"{NS}_missil.entity.json", ent(f"{NS}:missil", mat, {"default": tx("armas")}, {"default": f"geometry.{NS}.missil"}, a("missil"), rc("padrao")))
+    grava(E + f"{NS}_travesseiro.entity.json", ent(f"{NS}:travesseiro", mat, {"default": tx("travesseiro")}, {"default": f"geometry.{NS}.travesseiro"}, a("travesseiro"), rc("padrao"),
+        ["v.at=0;", "v.vel=0;", "v.inc=0;", "v.rol=0;", "v.yo=0;"], ["v.k=math.min(1,q.delta_time*5);", f"v.at=v.at+(({P('ativo')}?1:0)-v.at)*v.k;", "v.vel=v.vel+(math.clamp(q.ground_speed/9,0,1)-v.vel)*v.k;",
+        "v.inc=v.inc+(math.clamp(q.vertical_speed*-3+v.vel*6,-24,24)*v.at-v.inc)*v.k;", "v.dy=math.min_angle(q.body_y_rotation-v.yo);", "v.yo=q.body_y_rotation;", "v.rol=v.rol+(math.clamp(v.dy*3.5,-24,24)*v.at-v.rol)*v.k;"]))
+    out = {}
+    for n in ("ceu", "chao"): out.update(controle(n, "Geometry." + n, "Texture." + n))
+    out.update(controle("padrao")); return out

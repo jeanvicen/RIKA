@@ -1,0 +1,843 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "njarsenal.arma_00": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_00",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_01": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_01",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_02": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_02",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_03": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_03",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_04": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_04",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_05": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_05",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_06": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_06",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_07": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_07",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_08": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_08",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_09": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_09",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_10": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_10",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_11": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_11",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_12": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_12",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_13": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_13",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_14": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_14",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_15": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_15",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_16": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_16",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_17": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_17",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_18": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_18",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_19": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_19",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_20": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_20",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_21": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_21",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_22": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_22",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_23": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_23",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_24": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_24",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_25": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_25",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_26": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_26",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_27": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_27",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_28": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_28",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_29": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_29",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_30": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_30",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_31": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_31",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_32": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_32",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_33": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_33",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_34": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_34",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_35": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_35",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_36": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_36",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_37": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_37",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_38": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_38",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_39": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_39",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_40": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_40",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_41": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_41",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_42": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_42",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_43": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_43",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_44": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_44",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_45": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_45",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_46": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_46",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_47": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_47",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_48": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_48",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.arma_49": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 64,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/arma_49",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.explosao": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 96,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/explosao1",
+          "volume": 1,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njarsenal/explosao2",
+          "volume": 1,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njarsenal/explosao3",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.travesseiro_surge": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/travesseiro_surge",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.travesseiro_some": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/travesseiro_some",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.travesseiro_decola": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/travesseiro_decola",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.travesseiro_vento": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/travesseiro_vento",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.travesseiro_mimo": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/travesseiro_mimo",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.menu_abre": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/menu_abre",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.trava": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/trava",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.invoca": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/invoca",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.dispensa": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/dispensa",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.missil_cai": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/missil_cai",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.alarme": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 96,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/alarme",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.bombardeio": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 96,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/bombardeio",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.dominio_abre": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 96,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/dominio_abre",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.dominio_fecha": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 96,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/dominio_fecha",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.dominio_ambiente": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/dominio_ambiente",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.mil_tiros": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 96,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/mil_tiros",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.carrega": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/carrega",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njarsenal.veste": {
+      "category": "neutral",
+      "min_distance": 6,
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/njarsenal/veste",
+          "volume": 1,
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njarsenal:cenario",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "ceu": "textures/entity/njarsenal/ceu",
+        "chao": "textures/entity/njarsenal/chao"
+      },
+      "geometry": {
+        "ceu": "geometry.njarsenal.ceu",
+        "chao": "geometry.njarsenal.chao"
+      },
+      "animations": {
+        "ceu": "animation.njarsenal.ceu",
+        "chao": "animation.njarsenal.chao"
+      },
+      "scripts": {
+        "initialize": [
+          "v.sa=0;"
+        ],
+        "pre_animation": [
+          "v.sa=q.property('njarsenal:saindo')?v.sa+q.delta_time:0;"
+        ],
+        "animate": [
+          "ceu",
+          "chao"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.ceu",
+        "controller.render.njarsenal.chao"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "njarsenal:roupa_vermelha",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "§e§lCapuz Carmesim§r"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": "njarsenal_roupa_vermelha",
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 8
+      },
+      "minecraft:rarity": "epic"
+    }
+  }
+}

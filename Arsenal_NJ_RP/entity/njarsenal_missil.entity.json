@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njarsenal:missil",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/njarsenal/armas"
+      },
+      "geometry": {
+        "default": "geometry.njarsenal.missil"
+      },
+      "animations": {
+        "missil": "animation.njarsenal.missil"
+      },
+      "scripts": {
+        "animate": [
+          "missil"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.padrao"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "njarsenal:dominio"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 110,
+        "fog_end": 220,
+        "fog_color": "#0A0720",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

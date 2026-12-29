@@ -1,0 +1,75 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njarsenal:frota",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/njarsenal/armas"
+      },
+      "geometry": {
+        "default": "geometry.njarsenal.frota"
+      },
+      "animations": {
+        "mira": "animation.njarsenal.frota",
+        "tiros": "animation.njarsenal.frota_tiros"
+      },
+      "scripts": {
+        "initialize": [
+          "v.mx=0;",
+          "v.my=1;",
+          "v.mz=20;",
+          "v.ts=-100;",
+          "v.ud=0;",
+          "v.s=100;",
+          "v.sa=0;",
+          "v.am=7;",
+          "v.g=0;",
+          "v.e=1;",
+          "v.gi=0;",
+          "v.n=0;",
+          "v.tn=0;",
+          "v.ua=-1;",
+          "v.d=0;",
+          "v.vel=100;",
+          "v.fx=0;",
+          "v.co=1;",
+          "v.si=0;",
+          "v.px=0;",
+          "v.py=16;",
+          "v.pz=320;"
+        ],
+        "pre_animation": [
+          "v.k=math.min(1,q.delta_time*14);",
+          "v.mx=v.mx+(q.property('njarsenal:mx')-v.mx)*v.k;",
+          "v.my=v.my+(q.property('njarsenal:my')-v.my)*v.k;",
+          "v.mz=v.mz+(q.property('njarsenal:mz')-v.mz)*v.k;",
+          "v.ts=(q.property('njarsenal:disparo')!=v.ud)?q.life_time:v.ts;",
+          "v.ud=q.property('njarsenal:disparo');",
+          "v.s=q.life_time-v.ts;",
+          "v.sa=q.property('njarsenal:saindo')?v.sa+q.delta_time:0;",
+          "v.am=v.am+((q.property('njarsenal:alvo')?1.2:7)-v.am)*math.min(1,q.delta_time*5);",
+          "v.e=0.74+q.property('njarsenal:camada')*0.062;",
+          "v.g=q.property('njarsenal:camada')*137.5+q.life_time*(math.mod(q.property('njarsenal:camada'),2)<0.5?1.6:-1.6);",
+          "v.co=math.cos(v.g);",
+          "v.si=math.sin(v.g);",
+          "v.px=(v.mx*v.co+v.mz*v.si)*16/v.e;",
+          "v.pz=(v.mz*v.co-v.mx*v.si)*16/v.e;",
+          "v.py=v.my*16/v.e;",
+          "v.n=q.life_time;"
+        ],
+        "animate": [
+          "mira",
+          {
+            "tiros": "v.s<1.6"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.frota"
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Arsenal Infinito NJ (BP)",
+    "description": "§650 armas flutuantes, chuva de mísseis, travesseiro voador, 10 roupas e a Expansão de Domínio: Arsenal Infinito§r\n§7Criado por 0neajx",
+    "uuid": "83e23a3b-6c30-46dc-92d6-ddee2d4ce8b4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      51
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e6b6ab61-2a50-43a7-a9e2-a7f6edab3bd4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5ed3c6ec-1ff7-42ce-bdd2-1cbaaf0f6d31",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0b5a9f39-77b5-4a62-8f49-44e5b2b2c3b9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.2.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "0neajx"
+    ]
+  }
+}

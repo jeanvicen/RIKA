@@ -1,0 +1,124 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.njarsenal.formacao": {
+      "geometry": "Array.armas[q.property('njarsenal:arma')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "arrays": {
+        "geometries": {
+          "Array.armas": [
+            "Geometry.a00",
+            "Geometry.a01",
+            "Geometry.a02",
+            "Geometry.a03",
+            "Geometry.a04",
+            "Geometry.a05",
+            "Geometry.a06",
+            "Geometry.a07",
+            "Geometry.a08",
+            "Geometry.a09",
+            "Geometry.a10",
+            "Geometry.a11",
+            "Geometry.a12",
+            "Geometry.a13",
+            "Geometry.a14",
+            "Geometry.a15",
+            "Geometry.a16",
+            "Geometry.a17",
+            "Geometry.a18",
+            "Geometry.a19",
+            "Geometry.a20",
+            "Geometry.a21",
+            "Geometry.a22",
+            "Geometry.a23",
+            "Geometry.a24",
+            "Geometry.a25",
+            "Geometry.a26",
+            "Geometry.a27",
+            "Geometry.a28",
+            "Geometry.a29",
+            "Geometry.a30",
+            "Geometry.a31",
+            "Geometry.a32",
+            "Geometry.a33",
+            "Geometry.a34",
+            "Geometry.a35",
+            "Geometry.a36",
+            "Geometry.a37",
+            "Geometry.a38",
+            "Geometry.a39",
+            "Geometry.a40",
+            "Geometry.a41",
+            "Geometry.a42",
+            "Geometry.a43",
+            "Geometry.a44",
+            "Geometry.a45",
+            "Geometry.a46",
+            "Geometry.a47",
+            "Geometry.a48",
+            "Geometry.a49"
+          ]
+        }
+      }
+    },
+    "controller.render.njarsenal.frota": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": 1
+        },
+        {
+          "t*": "v.s<1.6"
+        }
+      ]
+    },
+    "controller.render.njarsenal.ceu": {
+      "geometry": "Geometry.ceu",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.ceu"
+      ]
+    },
+    "controller.render.njarsenal.chao": {
+      "geometry": "Geometry.chao",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.chao"
+      ]
+    },
+    "controller.render.njarsenal.padrao": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "njarsenal:roupa_dourada",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "§e§lArmadura Divina do Sol§r"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": "njarsenal_roupa_dourada",
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 8
+      },
+      "minecraft:rarity": "epic"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "njarsenal:roupa_verde",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/njarsenal/roupa_verde",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.njarsenal.roupa_verde"
+      },
+      "animations": {
+        "pano": "animation.njarsenal.pano"
+      },
+      "scripts": {
+        "parent_setup": "variable.chest_layer_visible = 0.0;",
+        "initialize": [
+          "v.rm=0;",
+          "v.rv=0;",
+          "v.fr=1;",
+          "v.ro=0;"
+        ],
+        "pre_animation": [
+          "v.rk=math.min(1,q.delta_time*7);",
+          "v.rm=v.rm+(math.clamp(q.modified_move_speed,0,1.2)-v.rm)*v.rk;",
+          "v.rv=v.rv+(math.clamp(q.vertical_speed*0.09,-1.6,1)-v.rv)*v.rk;",
+          "v.fr=v.fr+((q.is_riding?0.12:1)-v.fr)*v.rk;"
+        ],
+        "animate": [
+          "pano"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.padrao"
+      ]
+    }
+  }
+}

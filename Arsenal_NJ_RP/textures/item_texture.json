@@ -1,0 +1,42 @@
+{
+  "resource_pack_name": "njarsenal",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "njarsenal_travesseiro": {
+      "textures": "textures/items/njarsenal/travesseiro"
+    },
+    "njarsenal_gatilho": {
+      "textures": "textures/items/njarsenal/gatilho"
+    },
+    "njarsenal_roupa_preta": {
+      "textures": "textures/items/njarsenal/roupa_preta"
+    },
+    "njarsenal_roupa_vermelha": {
+      "textures": "textures/items/njarsenal/roupa_vermelha"
+    },
+    "njarsenal_roupa_azul": {
+      "textures": "textures/items/njarsenal/roupa_azul"
+    },
+    "njarsenal_roupa_branca": {
+      "textures": "textures/items/njarsenal/roupa_branca"
+    },
+    "njarsenal_roupa_roxa": {
+      "textures": "textures/items/njarsenal/roupa_roxa"
+    },
+    "njarsenal_roupa_verde": {
+      "textures": "textures/items/njarsenal/roupa_verde"
+    },
+    "njarsenal_roupa_dourada": {
+      "textures": "textures/items/njarsenal/roupa_dourada"
+    },
+    "njarsenal_roupa_lunar": {
+      "textures": "textures/items/njarsenal/roupa_lunar"
+    },
+    "njarsenal_roupa_fenix": {
+      "textures": "textures/items/njarsenal/roupa_fenix"
+    },
+    "njarsenal_roupa_galactica": {
+      "textures": "textures/items/njarsenal/roupa_galactica"
+    }
+  }
+}

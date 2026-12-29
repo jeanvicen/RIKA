@@ -1,0 +1,125 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njarsenal:formacao",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/njarsenal/armas"
+      },
+      "geometry": {
+        "a00": "geometry.njarsenal.arma_00",
+        "a01": "geometry.njarsenal.arma_01",
+        "a02": "geometry.njarsenal.arma_02",
+        "a03": "geometry.njarsenal.arma_03",
+        "a04": "geometry.njarsenal.arma_04",
+        "a05": "geometry.njarsenal.arma_05",
+        "a06": "geometry.njarsenal.arma_06",
+        "a07": "geometry.njarsenal.arma_07",
+        "a08": "geometry.njarsenal.arma_08",
+        "a09": "geometry.njarsenal.arma_09",
+        "a10": "geometry.njarsenal.arma_10",
+        "a11": "geometry.njarsenal.arma_11",
+        "a12": "geometry.njarsenal.arma_12",
+        "a13": "geometry.njarsenal.arma_13",
+        "a14": "geometry.njarsenal.arma_14",
+        "a15": "geometry.njarsenal.arma_15",
+        "a16": "geometry.njarsenal.arma_16",
+        "a17": "geometry.njarsenal.arma_17",
+        "a18": "geometry.njarsenal.arma_18",
+        "a19": "geometry.njarsenal.arma_19",
+        "a20": "geometry.njarsenal.arma_20",
+        "a21": "geometry.njarsenal.arma_21",
+        "a22": "geometry.njarsenal.arma_22",
+        "a23": "geometry.njarsenal.arma_23",
+        "a24": "geometry.njarsenal.arma_24",
+        "a25": "geometry.njarsenal.arma_25",
+        "a26": "geometry.njarsenal.arma_26",
+        "a27": "geometry.njarsenal.arma_27",
+        "a28": "geometry.njarsenal.arma_28",
+        "a29": "geometry.njarsenal.arma_29",
+        "a30": "geometry.njarsenal.arma_30",
+        "a31": "geometry.njarsenal.arma_31",
+        "a32": "geometry.njarsenal.arma_32",
+        "a33": "geometry.njarsenal.arma_33",
+        "a34": "geometry.njarsenal.arma_34",
+        "a35": "geometry.njarsenal.arma_35",
+        "a36": "geometry.njarsenal.arma_36",
+        "a37": "geometry.njarsenal.arma_37",
+        "a38": "geometry.njarsenal.arma_38",
+        "a39": "geometry.njarsenal.arma_39",
+        "a40": "geometry.njarsenal.arma_40",
+        "a41": "geometry.njarsenal.arma_41",
+        "a42": "geometry.njarsenal.arma_42",
+        "a43": "geometry.njarsenal.arma_43",
+        "a44": "geometry.njarsenal.arma_44",
+        "a45": "geometry.njarsenal.arma_45",
+        "a46": "geometry.njarsenal.arma_46",
+        "a47": "geometry.njarsenal.arma_47",
+        "a48": "geometry.njarsenal.arma_48",
+        "a49": "geometry.njarsenal.arma_49"
+      },
+      "animations": {
+        "formacao": "animation.njarsenal.formacao"
+      },
+      "scripts": {
+        "initialize": [
+          "v.mx=0;",
+          "v.my=1;",
+          "v.mz=20;",
+          "v.ts=-100;",
+          "v.ud=0;",
+          "v.s=100;",
+          "v.sa=0;",
+          "v.am=7;",
+          "v.g=0;",
+          "v.e=1;",
+          "v.gi=0;",
+          "v.n=0;",
+          "v.tn=0;",
+          "v.ua=-1;",
+          "v.d=0;",
+          "v.vel=100;",
+          "v.fx=0;",
+          "v.co=1;",
+          "v.si=0;",
+          "v.px=0;",
+          "v.py=16;",
+          "v.pz=320;"
+        ],
+        "pre_animation": [
+          "v.k=math.min(1,q.delta_time*14);",
+          "v.mx=v.mx+(q.property('njarsenal:mx')-v.mx)*v.k;",
+          "v.my=v.my+(q.property('njarsenal:my')-v.my)*v.k;",
+          "v.mz=v.mz+(q.property('njarsenal:mz')-v.mz)*v.k;",
+          "v.ts=(q.property('njarsenal:disparo')!=v.ud)?q.life_time:v.ts;",
+          "v.ud=q.property('njarsenal:disparo');",
+          "v.s=q.life_time-v.ts;",
+          "v.sa=q.property('njarsenal:saindo')?v.sa+q.delta_time:0;",
+          "v.am=v.am+((q.property('njarsenal:alvo')?1.2:7)-v.am)*math.min(1,q.delta_time*5);",
+          "v.g=q.life_time*7;",
+          "v.co=math.cos(v.g);",
+          "v.si=math.sin(v.g);",
+          "v.px=(v.mx*v.co+v.mz*v.si)*16/v.e;",
+          "v.pz=(v.mz*v.co-v.mx*v.si)*16/v.e;",
+          "v.py=v.my*16/v.e;",
+          "v.tn=(q.property('njarsenal:arma')!=v.ua)?q.life_time:v.tn;",
+          "v.ua=q.property('njarsenal:arma');",
+          "v.n=q.life_time-v.tn;",
+          "v.d=math.min(q.property('njarsenal:ritmo')/8,0.05);",
+          "v.vel=q.property('njarsenal:vel');",
+          "v.fx=q.property('njarsenal:feixe');",
+          "v.gi=v.gi+q.delta_time*(70+1500*math.clamp(1-v.s/0.5,0,1));"
+        ],
+        "animate": [
+          "formacao"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.formacao"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "njarsenal:roupa_preta",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "§e§lManto da Bandana Negra§r"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": "njarsenal_roupa_preta",
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 8
+      },
+      "minecraft:rarity": "epic"
+    }
+  }
+}
