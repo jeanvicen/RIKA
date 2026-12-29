@@ -8,6 +8,7 @@ import { poder } from "./registro.js";
 /** quem está no arco à frente dele */
 export function noArco(p, alcance, abertura = 0.1, v = p.getViewDirection()) { const o = acima(p.location, 1); return inimigos(p, soma(o, v, alcance / 2), alcance).filter((e) => { const d = sub(peito(e), o), h = Math.hypot(d.x, d.y, d.z); return h < 1.6 || (h <= alcance + 0.8 && (d.x * v.x + d.y * v.y + d.z * v.z) / h > abertura); }); }
 export function risco(p, v, dir, escala = 1, ticks = 7) { const e = visual(p.dimension, "corte", v, ticks, { dir, escala }); fx(p.dimension, "petalas", v); return e; }
+/** @type {any[][]} */
 const JEITO = [["corte1", 1, 3.4], ["corte2", 1, 3.4], ["corte5", 1.3, 3.6], ["corte6", 1.5, 3.6], ["corte3", 1.3, 3.8], ["corte4", 1.4, 3.8], ["corte7", 2.4, 4.6]];
 world.afterEvents.playerSwingStart.subscribe(({ player: p, swingSource, heldItemStack }) => tentar(() => {
   if (!ehLamina(heldItemStack?.typeId) || (swingSource !== EntitySwingSource.Attack && swingSource !== EntitySwingSource.Mine)) return;

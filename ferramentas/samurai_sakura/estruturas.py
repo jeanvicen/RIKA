@@ -23,7 +23,7 @@ def laje(t, alta=False): return (t + '_slab', {'minecraft:vertical_half': 'top' 
 FOLHA = ('cherry_leaves', {'persistent_bit': True, 'update_bit': False}); PET = 'njsakura:petalas'; PETC = 'njsakura:petalas_claras'; GRAMA = 'njsakura:grama_florida'
 LUZ = 'pearlescent_froglight'; PAPEL = 'white_concrete'; TAB = 'cherry_planks'; ESC = 'spruce_planks'; TELHA = 'deepslate_tile'; TIJ = 'polished_blackstone_bricks'
 def lamp(pend=False): return ('lantern', {'hanging': pend})
-def petchao(n=3): return ('pink_petals', {'growth': n, 'minecraft:cardinal_direction': 'south'})
+def petchao(n=3): return f'njsakura:petals_chao_{max(1, min(3, n - 1))}'
 def _norm(b):
     if b is None: return ('minecraft:air', ())
     n, e = (b, {}) if isinstance(b, str) else b
@@ -281,6 +281,6 @@ CATALOGO = {   # chave: (nome no painel, grupo, funcao)
  'casa': ('Casa de Cerejeira', 'casas', casa), 'sobrado': ('Sobrado com Varanda', 'casas', sobrado), 'dojo': ('Dojo de Treino', 'casas', dojo), 'ferraria': ('Ferraria', 'casas', ferraria), 'mercado': ('Mercado', 'casas', mercado), 'fazenda': ('Plantação', 'casas', fazenda), 'poco': ('Poço', 'casas', poco),
  'templo': ('Templo das Pétalas', 'grandes', templo), 'pagode': ('Pagode de 7 Andares', 'grandes', pagode), 'castelo': ('Castelo Colossal', 'grandes', castelo), 'arena': ('Arena dos Samurais', 'grandes', arena), 'navio': ('Navio Voador', 'grandes', navio), 'muralha': ('Muralha com Portão', 'grandes', muralha), 'ponte': ('Ponte em Arco', 'grandes', ponte), 'torre': ('Torre de Vigia', 'grandes', torre),
  'torii': ('Portal Torii', 'natureza', torii), 'torii_grande': ('Torii Colossal', 'natureza', lambda: torii(35, 34, g=2)), 'jardim': ('Jardim com Lago', 'natureza', jardim), 'arvore': ('Cerejeira', 'natureza', lambda: arvore(14, 3)), 'arvore_grande': ('Cerejeira Antiga', 'natureza', lambda: arvore(30, 7)), 'arvore_gigante': ('Cerejeira Colossal', 'natureza', lambda: arvore(48, 11, 23, 63))}
-def partes(o, nome):
-    """corta em pedacos de 64 no maximo; -> [(arquivo, dx, dz, bytes)]"""
-    W, H, D = o.t; return [(nome if W <= 64 and D <= 64 else f'{nome}_{a // 64}_{c // 64}', a, c, o.nbt(np.s_[a:a + 64, :, c:c + 64])) for a in range(0, W, 64) for c in range(0, D, 64)]
+def partes(o, nome, K=64):
+    """corta em pedacos de K no maximo; -> [(arquivo, dx, dz, bytes)]"""
+    W, H, D = o.t; return [(nome if W <= K and D <= K else f'{nome}_{a // K}_{c // K}', a, c, o.nbt(np.s_[a:a + K, :, c:c + K])) for a in range(0, W, K) for c in range(0, D, K)]

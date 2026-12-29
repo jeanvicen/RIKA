@@ -1,0 +1,442 @@
+{
+"allay": {
+"death": "mob.allay.death",
+"hurt": "mob.allay.hurt",
+"say": "mob.allay.idle"
+},
+"armadillo": {
+"death": "mob.armadillo.death",
+"hurt": "mob.armadillo.hurt",
+"say": "mob.armadillo.ambient"
+},
+"axolotl": {
+"attack": "mob.axolotl.attack",
+"death": "mob.axolotl.death",
+"hurt": "mob.axolotl.hurt",
+"say": "mob.axolotl.idle"
+},
+"bat": {
+"death": "mob.bat.death",
+"hurt": "mob.bat.hurt",
+"say": "mob.bat.idle"
+},
+"bee": {
+"attack": "mob.bee.sting",
+"death": "mob.bee.death",
+"hurt": "mob.bee.hurt",
+"say": "mob.bee.loop"
+},
+"blaze": {
+"death": "mob.blaze.death",
+"hurt": "mob.blaze.hit",
+"say": "mob.blaze.breathe"
+},
+"bogged": {
+"death": "mob.bogged.death",
+"hurt": "mob.bogged.hurt",
+"say": "mob.bogged.ambient"
+},
+"breeze": {
+"death": "mob.breeze.death",
+"hurt": "mob.breeze.hurt",
+"say": "mob.breeze.idle_ground"
+},
+"camel": {
+"death": "mob.camel.death",
+"hurt": "mob.camel.hurt",
+"say": "mob.camel.ambient"
+},
+"camel_husk": {
+"death": "mob.camel_husk.death",
+"hurt": "mob.camel_husk.hurt",
+"say": "mob.camel_husk.ambient"
+},
+"cat": {
+"death": "mob.cat.hit",
+"hurt": "mob.cat.hit",
+"say": "mob.cat.straymeow"
+},
+"cave_spider": {
+"death": "mob.spider.death",
+"hurt": "mob.spider.say",
+"say": "mob.spider.say"
+},
+"chicken": {
+"death": "mob.chicken.hurt",
+"hurt": "mob.chicken.hurt",
+"say": "mob.chicken.say"
+},
+"cod": {
+"death": "mob.cod.death",
+"hurt": "mob.cod.hurt",
+"say": "mob.cod.flop"
+},
+"copper_golem": {
+"death": "mob.copper_golem.death",
+"hurt": "mob.copper_golem.hurt"
+},
+"cow": {
+"death": "mob.cow.hurt",
+"hurt": "mob.cow.hurt",
+"say": "mob.cow.say"
+},
+"creaking": {
+"attack": "mob.creaking.attack",
+"death": "mob.creaking.death",
+"say": "mob.creaking.ambient"
+},
+"creeper": {
+"death": "mob.creeper.death",
+"hurt": "mob.creeper.say"
+},
+"dolphin": {
+"attack": "mob.dolphin.attack",
+"death": "mob.dolphin.death",
+"hurt": "mob.dolphin.hurt",
+"say": "mob.dolphin.idle"
+},
+"donkey": {
+"death": "mob.horse.donkey.death",
+"hurt": "mob.horse.donkey.hit",
+"say": "mob.horse.donkey.idle"
+},
+"drowned": {
+"death": "mob.drowned.death",
+"hurt": "mob.drowned.hurt",
+"say": "mob.drowned.say"
+},
+"elder_guardian": {
+"death": "mob.elderguardian.death",
+"hurt": "mob.elderguardian.hit",
+"say": "mob.guardian.land_idle"
+},
+"ender_dragon": {
+"death": "mob.enderdragon.death",
+"hurt": "mob.enderdragon.hit",
+"say": "mob.enderdragon.growl"
+},
+"enderman": {
+"death": "mob.endermen.death",
+"hurt": "mob.endermen.hit",
+"say": "mob.endermen.idle"
+},
+"endermite": {
+"death": "mob.endermite.kill",
+"hurt": "mob.endermite.hit",
+"say": "mob.endermite.say"
+},
+"evocation_illager": {
+"death": "mob.evocation_illager.death",
+"hurt": "mob.evocation_illager.hurt",
+"say": "mob.evocation_illager.ambient"
+},
+"fox": {
+"attack": "mob.fox.bite",
+"death": "mob.fox.death",
+"hurt": "mob.fox.hurt",
+"say": "mob.fox.ambient"
+},
+"frog": {
+"death": "mob.frog.death",
+"hurt": "mob.frog.hurt",
+"say": "mob.frog.ambient"
+},
+"ghast": {
+"death": "mob.ghast.death",
+"hurt": "mob.ghast.scream",
+"say": "mob.ghast.moan"
+},
+"glow_squid": {
+"death": "mob.glow_squid.death",
+"hurt": "mob.glow_squid.hurt",
+"say": "mob.glow_squid.ambient"
+},
+"goat": {
+"death": "mob.goat.death",
+"hurt": "mob.goat.hurt",
+"say": "mob.goat.ambient"
+},
+"guardian": {
+"death": "mob.guardian.land_death",
+"hurt": "mob.guardian.land_hit",
+"say": "mob.guardian.land_idle"
+},
+"happy_ghast": {
+"death": "mob.happy_ghast.death",
+"hurt": "mob.happy_ghast.hurt",
+"say": "mob.happy_ghast.ambient"
+},
+"hoglin": {
+"attack": "mob.hoglin.attack",
+"death": "mob.hoglin.death",
+"hurt": "mob.hoglin.hurt",
+"say": "mob.hoglin.ambient"
+},
+"horse": {
+"death": "mob.horse.death",
+"hurt": "mob.horse.hit",
+"say": "mob.horse.idle"
+},
+"husk": {
+"death": "mob.husk.death",
+"hurt": "mob.husk.hurt",
+"say": "mob.husk.ambient"
+},
+"iron_golem": {
+"death": "mob.irongolem.death",
+"hurt": "mob.irongolem.hit"
+},
+"llama": {
+"death": "mob.llama.death",
+"hurt": "mob.llama.hurt",
+"say": "mob.llama.idle"
+},
+"magma_cube": {
+"death": "mob.magmacube.small",
+"hurt": "mob.magmacube.small"
+},
+"mooshroom": {
+"death": "mob.cow.hurt",
+"hurt": "mob.cow.hurt",
+"say": "mob.cow.say"
+},
+"mule": {
+"death": "mob.horse.mule.death",
+"hurt": "mob.horse.mule.hurt",
+"say": "mob.horse.mule.idle"
+},
+"nautilus": {
+"death": "mob.nautilus.death",
+"hurt": "mob.nautilus.hurt",
+"say": "mob.nautilus.ambient"
+},
+"ocelot": {
+"death": "mob.ocelot.death",
+"hurt": "mob.cat.hit",
+"say": "mob.ocelot.idle"
+},
+"panda": {
+"attack": "mob.panda.bite",
+"death": "mob.panda.death",
+"hurt": "mob.panda.hurt",
+"say": "mob.panda.idle"
+},
+"parched": {
+"death": "mob.parched.death",
+"hurt": "mob.parched.hurt",
+"say": "mob.parched.ambient"
+},
+"parrot": {
+"death": "mob.parrot.death",
+"hurt": "mob.parrot.hurt",
+"say": "mob.parrot.idle"
+},
+"phantom": {
+"attack": "mob.phantom.bite",
+"death": "mob.phantom.death",
+"hurt": "mob.phantom.hurt",
+"say": "mob.phantom.idle"
+},
+"pig": {
+"death": "mob.pig.death",
+"hurt": "mob.pig.say",
+"say": "mob.pig.say"
+},
+"piglin": {
+"death": "mob.piglin.death",
+"hurt": "mob.piglin.hurt",
+"say": "mob.piglin.ambient"
+},
+"piglin_brute": {
+"death": "mob.piglin_brute.death",
+"hurt": "mob.piglin_brute.hurt",
+"say": "mob.piglin_brute.ambient"
+},
+"pillager": {
+"death": "mob.pillager.death",
+"hurt": "mob.pillager.hurt",
+"say": "mob.pillager.idle"
+},
+"polar_bear": {
+"death": "mob.polarbear.death",
+"hurt": "mob.polarbear.hurt",
+"say": "mob.polarbear.idle"
+},
+"pufferfish": {
+"death": "mob.puffer_fish.death",
+"hurt": "mob.puffer_fish.hurt"
+},
+"rabbit": {
+"death": "mob.rabbit.death",
+"hurt": "mob.rabbit.hurt",
+"say": "mob.rabbit.idle"
+},
+"ravager": {
+"attack": "mob.ravager.bite",
+"death": "mob.ravager.death",
+"hurt": "mob.ravager.hurt",
+"say": "mob.ravager.ambient"
+},
+"salmon": {
+"death": "mob.salmon.death",
+"hurt": "mob.salmon.hurt"
+},
+"sheep": {
+"death": "mob.sheep.death",
+"hurt": "mob.sheep.hurt",
+"say": "mob.sheep.say"
+},
+"shulker": {
+"death": "mob.shulker.death",
+"hurt": "mob.shulker.hurt",
+"say": "mob.shulker.ambient"
+},
+"silverfish": {
+"death": "mob.silverfish.kill",
+"hurt": "mob.silverfish.hit",
+"say": "mob.silverfish.say"
+},
+"skeleton": {
+"death": "mob.skeleton.death",
+"hurt": "mob.skeleton.hurt",
+"say": "mob.skeleton.say"
+},
+"skeleton_horse": {
+"death": "mob.horse.skeleton.death",
+"hurt": "mob.horse.skeleton.hit",
+"say": "mob.horse.skeleton.idle"
+},
+"slime": {
+"death": "mob.slime.small",
+"hurt": "mob.slime.small"
+},
+"sniffer": {
+"death": "mob.sniffer.death",
+"hurt": "mob.sniffer.hurt",
+"say": "mob.sniffer.idle"
+},
+"snow_golem": {
+"death": "mob.snowgolem.death",
+"hurt": "mob.snowgolem.hurt"
+},
+"spider": {
+"death": "mob.spider.death",
+"hurt": "mob.spider.say",
+"say": "mob.spider.say"
+},
+"squid": {
+"death": "mob.squid.death",
+"hurt": "mob.squid.hurt",
+"say": "mob.squid.ambient"
+},
+"stray": {
+"death": "mob.stray.death",
+"hurt": "mob.stray.hurt",
+"say": "mob.stray.ambient"
+},
+"strider": {
+"death": "mob.strider.death",
+"hurt": "mob.strider.hurt",
+"say": "mob.strider.idle"
+},
+"sulfur_cube": {
+"death": "mob.sulfur_cube.death",
+"hurt": "mob.sulfur_cube.hurt"
+},
+"tadpole": {
+"death": "mob.tadpole.death",
+"hurt": "mob.tadpole.hurt"
+},
+"trader_llama": {
+"death": "mob.llama.death",
+"hurt": "mob.llama.hurt",
+"say": "mob.llama.idle"
+},
+"tropicalfish": {
+"death": "mob.tropical_fish.death",
+"hurt": "mob.tropical_fish.hurt"
+},
+"turtle": {
+"death": "mob.turtle.death",
+"hurt": "mob.turtle.hurt",
+"say": "mob.turtle.ambient"
+},
+"vex": {
+"death": "mob.vex.death",
+"hurt": "mob.vex.hurt",
+"say": "mob.vex.ambient"
+},
+"villager_v2": {
+"death": "mob.villager.death",
+"hurt": "mob.villager.hit",
+"say": "mob.villager.idle"
+},
+"vindicator": {
+"death": "mob.vindicator.death",
+"hurt": "mob.vindicator.hurt",
+"say": "mob.vindicator.idle"
+},
+"wandering_trader": {
+"death": "mob.wanderingtrader.death",
+"hurt": "mob.wanderingtrader.hurt",
+"say": "mob.wanderingtrader.idle"
+},
+"warden": {
+"attack": "mob.warden.attack",
+"death": "mob.warden.death",
+"hurt": "mob.warden.hurt",
+"say": "mob.warden.idle"
+},
+"witch": {
+"death": "mob.witch.death",
+"hurt": "mob.witch.hurt",
+"say": "mob.witch.ambient"
+},
+"wither": {
+"death": "mob.wither.death",
+"hurt": "mob.wither.hurt",
+"say": "mob.wither.ambient"
+},
+"wither_skeleton": {
+"death": "entity.wither_skeleton.death",
+"hurt": "entity.wither_skeleton.hurt",
+"say": "entity.wither_skeleton.ambient"
+},
+"wolf": {
+"attack": "mob.wolf.growl",
+"death": "mob.wolf.death",
+"hurt": "mob.wolf.hurt",
+"say": "mob.wolf.bark"
+},
+"zoglin": {
+"attack": "mob.zoglin.attack",
+"death": "mob.zoglin.death",
+"hurt": "mob.zoglin.hurt",
+"say": "mob.zoglin.idle"
+},
+"zombie": {
+"death": "mob.zombie.death",
+"hurt": "mob.zombie.hurt",
+"say": "mob.zombie.say"
+},
+"zombie_horse": {
+"death": "mob.horse.zombie.death",
+"hurt": "mob.horse.zombie.hit",
+"say": "mob.horse.zombie.idle"
+},
+"zombie_nautilus": {
+"death": "mob.zombie_nautilus.death",
+"hurt": "mob.zombie_nautilus.hurt",
+"say": "mob.zombie_nautilus.ambient"
+},
+"zombie_pigman": {
+"death": "mob.zombiepig.zpigdeath",
+"hurt": "mob.zombiepig.zpighurt",
+"say": "mob.zombiepig.zpig"
+},
+"zombie_villager_v2": {
+"death": "mob.zombie_villager.death",
+"hurt": "mob.zombie_villager.hurt",
+"say": "mob.zombie_villager.say"
+}
+}

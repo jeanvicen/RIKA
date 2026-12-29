@@ -70,3 +70,14 @@ def pacote(ceu, icones):
 if __name__ == '__main__':
     import arte, sys; W = Image.new('RGBA', (1200, 420), (60, 60, 70, 255)); a = arte.atlas(); T = [minerio('stone.png', 1).crop((0, 0, 16, 16)), minerio('deepslate/deepslate.png', 2).crop((0, 32, 16, 48)), cristal().crop((0, 0, 16, 16)), *grama()[:2], cristal_item(), petala_item()]
     [W.paste(t.resize((150, 150), Image.NEAREST), (i * 160 + 5, 5), t.resize((150, 150), Image.NEAREST)) for i, t in enumerate(T)]; W.paste(pacote(arte.ceu(), 'base/icones'), (5, 160)); W.save(sys.argv[1])
+def tapete(seed, n):
+    """petalas soltas vistas de cima, 32x32: cada uma com o recorte na ponta, sombra e brilho"""
+    R = random.Random(seed); im = Image.new('RGBA', (32, 32)); px = im.load(); TONS = [(255, 214, 230), (252, 186, 212), (246, 158, 194), (255, 236, 244), (236, 132, 176)]
+    for _ in range(n):
+        cx, cy, a, t = R.uniform(0, 32), R.uniform(0, 32), R.random() * math.tau, R.choice(TONS); L, W = R.uniform(2.1, 3.1), R.uniform(1.3, 1.9); ca, sa = math.cos(a), math.sin(a)
+        for y in range(-4, 5):
+            for x in range(-4, 5):
+                u, v = x * ca + y * sa, -x * sa + y * ca; d = (u / L) ** 2 + (v / W) ** 2
+                if d > 1 or (u > L * .55 and abs(v) < W * .3): continue
+                f = 1.0 + (.06 if v < 0 else -.07) - (.12 if d > .72 else 0) - (.1 if u < -L * .5 else 0); px[int(cx + x) % 32, int(cy + y) % 32] = tuple(max(0, min(255, int(c * f))) for c in t) + (255,)
+    return im
