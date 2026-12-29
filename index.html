@@ -349,7 +349,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">13 mods • 13 de Minecraft</p>
+    <p class="counters">14 mods • 14 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -423,6 +423,10 @@
         <a class="card" href="#/mod/godcaster">
           <img class="card-photo" src="images/god-caster.jpg" alt="God Caster" loading="lazy">
           <div class="card-info"><h3>God Caster</h3><span class="ver" data-ver="godcaster">v1.0.17</span></div>
+        </a>
+        <a class="card" href="#/mod/kurokami">
+          <img class="card-photo" src="images/kurokami.jpg" alt="Kurokami: Deus do Vazio" loading="lazy">
+          <div class="card-info"><h3>Kurokami: Deus do Vazio</h3><span class="ver" data-ver="kurokami">v1.0.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -729,6 +733,21 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  kurokami: {
+    name: "Kurokami: Deus do Vazio", game: "Minecraft Bedrock", photo: "images/kurokami.jpg",
+    version: "1.0.0",
+    download: "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Kurokami-v1.0.0.mcaddon",
+    file: "Kurokami-v1.0.0.mcaddon",
+    size: 1302256,
+    desc: "A katana que corta as dimensões, com 13 poderes: Corte da Atmosfera, Portal do Abismo, Mil Cortes do Vazio, Núcleo da Antimatéria, Passo Entre Mundos, Manto do Infinito, Chuva de Fendas, Divisor de Realidades, a Expansão de Domínio Trono do Vazio Absoluto, o Apocalipse das Mil Dimensões, a Muralha do Vazio e as formas de casa e de árvore. Segure e solte pra carregar o poder, agache e use pra abrir o menu, ou pegue os selos e deixe cada poder num botão da barra. No modo padrão os poderes desviam do que você construiu, e dá pra desfazer a última destruição no menu. Feito por @0neajx.",
+    highlights: [
+      "Expansão de Domínio sem recarga e sem limite de tempo: o Trono do Vazio Absoluto",
+      "Muralha gigante em volta de você, com portão que abre sozinho quando você chega",
+      "Vire casa ou árvore, e use o Apocalipse das Mil Dimensões pra sumir com tudo",
+      "Não precisa ligar experimentos — Minecraft 1.26.30 ou mais novo"
+    ],
+    dynamic: true
   }
 };
 
@@ -927,7 +946,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "kurokami"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1104,7 +1123,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "kurokami"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
