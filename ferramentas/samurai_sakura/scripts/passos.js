@@ -23,10 +23,10 @@ export const pose = (p, nome) => { est(p).pose = nome; est(p).lacoAte = 0; };
 
 cada(2, () => {
   for (const p of jogadores()) {
-    const s = est(p); if (!desperto(p) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
+    const s = est(p); const lam = ehLamina(mao(p)?.typeId); if ((!desperto(p) && !lam) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
     if (s.pose) { if (system.currentTick >= (s.acaoAte ?? 0)) laco(p, s.pose); continue; }
     if (system.currentTick < (s.acaoAte ?? 0) || p.isSwimming || p.isSleeping || p.isGliding || p.isClimbing || p.getComponent("minecraft:riding")) { if (s.laco) pararLaco(p); continue; }
-    const v = p.getVelocity(), anda = Math.hypot(v.x, v.z), lam = ehLamina(mao(p)?.typeId), quatro = s.furia > 0 && s.furia < 10, chao = p.isOnGround;
+    const v = p.getVelocity(), anda = Math.hypot(v.x, v.z), quatro = s.furia > 0 && s.furia < 10, chao = p.isOnGround;
     if (voando(p) || (p.isFlying && !chao)) { s.noAr = 0; const q = velocidadeDoVoo(p); laco(p, v.y < -0.55 && q > 0.2 ? "mergulho" : q > 0.32 ? "voar_rapido" : "pairar"); if (system.currentTick % 4 === 0 && q > 0.3) fx(p.dimension, "rastro", p.location); continue; }
     if (!chao && !p.isInWater) {
       s.noAr = (s.noAr ?? 0) + 2; if (s.noAr > 9 && v.y < -0.4) { s.caiu = Math.min(s.caiu ?? 0, v.y); laco(p, "queda"); } continue;
@@ -42,7 +42,7 @@ cada(2, () => {
 
 // sacar, brincar com a lâmina e guardar
 world.afterEvents.playerHotbarSelectedSlotChange.subscribe(({ player: p, itemStack, previousSlotSelected }) => tentar(() => {
-  if (!desperto(p) || est(p).pose) return; const s = est(p), lam = ehLamina(itemStack?.typeId), antes = s.laminaNaMao; s.laminaNaMao = lam;
+  const s = est(p), lam = ehLamina(itemStack?.typeId); if ((!desperto(p) && !lam) || s.pose) return; const antes = s.laminaNaMao; s.laminaNaMao = lam;
   if (lam && !antes) { acao(p, "sacar"); som(p.dimension, "item.trident.return", p.location, 1.7, 0.6); fx(p.dimension, "petalas", acima(p.location, 1.1)); }
   else if (antes && !lam && !itemStack) acao(p, "embainhar");
 }, "sacar"));

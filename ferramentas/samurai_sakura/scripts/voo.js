@@ -27,7 +27,7 @@ system.runInterval(() => {
   for (const p of jogadores()) { const s = est(p), w = s.voo; if (!w) continue; tentar(() => {
     if (!deixaVoar(p) || livre(p) || p.isGliding || !(p.getComponent("minecraft:health")?.currentValue > 0) || p.getComponent("minecraft:riding")) { s.voo = undefined; return; }
     if (p.isOnGround && system.currentTick - w.desde > 12) return voar(p, false);
-    const sobe = apertando(p, InputButton.Jump), desce = apertando(p, InputButton.Sneak) || p.isSneaking, c = controle(p), k = Number(cfg(p, "vel_voo", 1)) * (p.isSprinting ? 1.7 : 0.8);
+    const sobe = apertando(p, InputButton.Jump), desce = apertando(p, InputButton.Sneak) || p.isSneaking, c = controle(p), k = Number(cfg(p, "vel_voo", 1)) * (s.velForma ?? 1) * (p.isSprinting ? 1.7 : 0.8);
     w.x += (c.x * k - w.x) * 0.3; w.z += (c.z * k - w.z) * 0.3; const parado = Math.hypot(w.x, w.z) < 0.03;
     p.applyKnockback({ x: parado ? 0 : w.x, z: parado ? 0 : w.z }, PAIRA + (sobe && !desce ? 0.45 : desce && !sobe ? -0.5 : parado ? Math.sin(system.currentTick * 0.1) * 0.02 : 0));
     if (p.isSprinting && !w.corre && system.currentTick > (s.acaoAte ?? 0)) { acao(p, "pirueta"); fx(p.dimension, "onda", p.location); som(p.dimension, "mob.enderdragon.flap", p.location, 1.7, 0.6); } w.corre = p.isSprinting;
