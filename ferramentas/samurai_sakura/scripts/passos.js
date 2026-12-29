@@ -1,6 +1,6 @@
 // O corpo dele: postura, andar, correr, pular, cair, voar, segurar a espada e correr de quatro na fúria.
 import { world, system, InputButton, ButtonState } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, mao, veste, jogadores, gesto, fx, som, acima, frente, soma, norm, sub, aviso, defesa, sorte, cada, linha, paraLonge, empurrar } from "./nucleo.js";
+import { N, est, tentar, desperto, cfg, mao, veste, jogadores, gesto, fx, som, acima, frente, soma, norm, sub, aviso, defesa, sorte, cada, linha, paraLonge, empurrar, achaChao, bloco } from "./nucleo.js";
 import { GESTOS } from "./dados.js";
 import { voando, velocidadeDoVoo, deixaVoar } from "./voo.js";
 
@@ -67,15 +67,23 @@ defesa(30, (p, ev) => {
   ev.cancel = true; s.desviaAte = agora + 9; const quem = de.damagingEntity ?? de.damagingProjectile, onde = quem?.isValid ? { ...quem.location } : soma(p.location, frente(p), 2);
   system.run(() => tentar(() => desviar(p, onde, quem), "desviar")); return true;
 });
+/** dá para escorregar para esse lado? chão firme até 5 blocos, sem abismo nem lava (no ar tanto faz) */
+function firme(p, v, ate = 5) {
+  const d = p.dimension; if (voando(p) || (!p.isOnGround && achaChao(d, p.location, 1, 4) === undefined)) return true; const n = norm({ x: v.x, y: 0, z: v.z });
+  for (let k = 1; k <= ate; k++) { const q = soma(p.location, n, k), y = achaChao(d, q, 2, 4); if (y === undefined) return false; if (/lava|magma|cactus|fire/.test((bloco(d, { x: q.x, y: y - 1, z: q.z })?.typeId ?? "") + (bloco(d, { x: q.x, y, z: q.z })?.typeId ?? ""))) return false; }
+  return true;
+}
 function desviar(p, onde, quem) {
   if (!p.isValid) return; const s = est(p), d = p.dimension, v = norm({ ...sub(p.location, onde), y: 0 }), lado = Math.random() < 0.5 ? 1 : -1, per = { x: -v.z * lado, y: 0, z: v.x * lado };
-  const lam = ehLamina(mao(p)?.typeId), tipo = lam && Math.random() < 0.34 ? 6 : 1 + ((s.ultimoDesvio ?? 0) + 1 + Math.floor(Math.random() * 3)) % 5; s.ultimoDesvio = tipo;
+  const lam = ehLamina(mao(p)?.typeId), vira = (q) => ({ x: -q.x, y: 0, z: -q.z }); let tipo = lam && Math.random() < 0.34 ? 6 : 1 + ((s.ultimoDesvio ?? 0) + 1 + Math.floor(Math.random() * 3)) % 5; s.ultimoDesvio = tipo;
   fx(d, "petalas", acima(p.location, 1)); som(d, "item.trident.riptide_1", p.location, 1.9, 0.35);
   if (tipo === 6) { acao(p, Math.random() < 0.5 ? "aparar1" : "aparar2"); fx(d, "luz", soma(acima(p.location, 1.3), v, -0.8)); fx(d, "brilho", soma(acima(p.location, 1.3), v, -0.8)); som(d, "random.anvil_land", p.location, 1.8, 0.35); if (quem?.isValid && quem.typeId !== "minecraft:player") paraLonge(quem, p.location, 0.9, 0.2); return; }
-  acao(p, "desvio" + tipo); const de = { ...p.location };
+  // de costas para o abismo ele vai para o outro lado; sem lado seguro, escapa sem sair do lugar
+  const rumo = (t) => (t === 1 ? [v] : t === 2 ? [per, vira(per)] : t === 4 ? [soma(per, v, -0.5), soma(vira(per), v, -0.5)] : t === 5 ? [per, vira(per)] : []); let vai = rumo(tipo).find((q) => firme(p, q, tipo === 5 ? 3 : 5));
+  if (tipo !== 3 && !vai) tipo = 3; acao(p, "desvio" + tipo); const de = { ...p.location };
   if (tipo === 1) p.applyKnockback({ x: v.x * 1.5, z: v.z * 1.5 }, 0.42);
-  else if (tipo === 2) p.applyKnockback({ x: per.x * 1.3, z: per.z * 1.3 }, 0.12);
-  else if (tipo === 4) p.applyKnockback({ x: (per.x - v.x * 0.5) * 1.5, z: (per.z - v.z * 0.5) * 1.5 }, 0.05);
-  else if (tipo === 5) { const q = soma(p.location, per, 2.2); if (p.tryTeleport(q, { checkForBlocks: true })) linha(d, acima(de, 1), acima(q, 1), "rastro", 0.3); }
+  else if (tipo === 2) p.applyKnockback({ x: vai.x * 1.3, z: vai.z * 1.3 }, 0.12);
+  else if (tipo === 4) p.applyKnockback({ x: vai.x * 1.5, z: vai.z * 1.5 }, 0.05);
+  else if (tipo === 5) { const q = soma(p.location, vai, 2.2); if (p.tryTeleport(q, { checkForBlocks: true })) linha(d, acima(de, 1), acima(q, 1), "rastro", 0.3); }
   aviso(p, "§d✿ §fDesviou!");
 }

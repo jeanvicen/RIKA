@@ -58,7 +58,7 @@ function ruas(d, c) {
 const z1Lado = (i) => i % 2 === 0;
 
 // ---------- andar com a cabeça: acha caminho, desvia, sobe degrau ----------
-const PASSA = /_door$|fence_gate$|carpet$|ladder$|pressure_plate$|petals$/;
+const PASSA = /_door$|fence_gate$|carpet$|ladder$|pressure_plate$|petals$|petals_chao_\d$/;
 function caminho(d, de, para, teto = 380) {
   const cache = new Map(), livre = (x, y, z) => { const k = x + "," + y + "," + z; let v = cache.get(k); if (v === undefined) { const b = bloco(d, { x, y, z }); v = !b ? 0 : b.isLiquid ? 2 : (vazio(b) && b.typeId !== "minecraft:lava") || PASSA.test(b.typeId) ? 1 : /fence|_wall$/.test(b.typeId) ? 2 : 0; cache.set(k, v); } return v; };
   const pisa = (x, y, z) => livre(x, y, z) === 1 && livre(x, y + 1, z) === 1 && livre(x, y - 1, z) === 0 && !!bloco(d, { x, y: y - 1, z }), a = chao(acima(de, 0.2)), b = chao(para), h = (n) => Math.abs(n.x - b.x) + Math.abs(n.z - b.z) + Math.abs(n.y - b.y) * 0.7;

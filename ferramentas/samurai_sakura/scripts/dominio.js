@@ -94,3 +94,6 @@ la("legiao", "A Legião Desperta", "Doze cavaleiros de pétala nascem do chão p
 la("expulsar", "Mandar Embora", "Quem você olha volta para o mundo dele", "petala", (p) => { const e = naMira(p, 60); if (!e) return aviso(p, "§7Mire em alguém"); linha(p.dimension, peito(p), peito(e), "petala"); fx(p.dimension, "explosao", peito(e)); paraCasa(e); }, 10);
 la("lugar", "Onde Eu Quiser", "Aparece em qualquer canto do jardim que você olhar, até no céu", "petala", (p) => { const h = p.getBlockFromViewDirection({ maxDistance: 150 }), v = h ? cabe(p.dimension, acima(h.block.location, 1)) : soma(p.location, p.getViewDirection(), 40); fx(p.dimension, "estouro", p.location); p.teleport(v); fx(p.dimension, "junta", acima(v, 1)); acao(p, "surgir"); }, 6);
 export { sumir, sub, escolha, vazio, desperto };
+
+// afogado e náutilo nascem sozinhos na água do Jardim: aqui bicho ruim só entra se ele trouxer
+world.afterEvents.entitySpawn.subscribe(({ entity: e }) => tentar(() => { if (e.isValid && e.dimension.id === JARDIM && /^minecraft:(drowned|zombie_nautilus|nautilus)$/.test(e.typeId)) e.remove(); }, "jardim limpo"));
