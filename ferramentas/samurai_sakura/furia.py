@@ -12,7 +12,7 @@ def cauda(g, an, nome, pai, base, giro, segs, comp, larg, n, tiles, amp=1., vel=
     """cauda comprida e viva: cada pedaco atrasado em relacao ao anterior. Descansando ela abre em leque, gira em helice e faz coracao;
     correndo ela voa esticada para tras; no ar abre como paraquedas; no golpe passa por cima do ombro; na guarda se enrola no corpo"""
     x, y, z = base; ant = g.osso(nome, pai, base, giro); ab = giro[1]
-    an[nome] = {"rotation": [f"-{C}*{r3(giro[0] * .62)}+{A_}*(1-{C}*0.5)*16+{P_}*{r3(max(0, 58 - giro[0]))}+{S_}*26-{G}*{r3(giro[0] * .7)}+math.sin(q.life_time*{vel * .7:.0f}+{n * 53})*{5 * amp:.1f}", f"-{C}*{r3(ab * .66)}+{P_}*{r3(ab * .28)}+math.sin(q.life_time*31)*{r3(ab * .12)}+math.sin(q.life_time*{vel * .5:.0f}+{n * 71})*{7 * amp:.1f}", 0]}
+    an[nome] = {"rotation": [f"-{C}*{r3(giro[0] * .62)}+{A_}*(1-{C}*0.5)*16+{P_}*12+{S_}*26-{G}*{r3(giro[0] * .7)}+math.sin(q.life_time*{vel * .7:.0f}+{n * 53})*{5 * amp:.1f}", f"-{C}*{r3(ab * .66)}+{P_}*{r3(ab * .1)}+math.sin(q.life_time*31)*{r3(ab * .12)}+math.sin(q.life_time*{vel * .5:.0f}+{n * 71})*{7 * amp:.1f}", 0]}
     for k in range(segs):
         o = g.osso(f'{nome}_{k}', ant, (x, y, z), ((8 if k == 0 else -7 if k < segs * .55 else 5), 0, 0)); u = (k + .5) / segs; w = larg * (.5 + 1.1 * math.sin(min(1, u * 1.15) * math.pi * .82)) * (1 if k < segs - 1 else .6)
         g.cubo(o, (x - w / 2, y - w / 2, z - .5), (w, w, comp + .9), tiles[min(len(tiles) - 1, int(u * len(tiles)))])
@@ -23,14 +23,17 @@ def cauda(g, an, nome, pai, base, giro, segs, comp, larg, n, tiles, amp=1., vel=
         an[o] = {"rotation": [rx, ry, f"{H}*{lado * 14}"]}; z += comp; ant = o
     return ant
 def leque(n):
-    """angulos das caudas: abrem em leque, de um lado ao outro"""
+    """angulos das caudas (giro, subida): um leque de verdade em volta do quadril, com vao entre uma e outra"""
     if n == 1: return [(0, 34)]
-    A = min(82, 26 + n * 7); return [(-A + 2 * A * i / (n - 1), 52 - abs(-1 + 2 * i / (n - 1)) * 34 + (i % 2) * 7) for i in range(n)]
+    A, sai = min(104, 24 + n * 9), math.radians(60); r = []
+    for i in range(n):
+        o = math.radians(-A + 2 * A * i / (n - 1)); q = sai - (i % 2) * .16; x, y, z = math.sin(q) * math.sin(o), math.sin(q) * math.cos(o), math.cos(q); r.append((math.degrees(math.atan2(x, z)), math.degrees(math.asin(y))))
+    return r
 def manto(pos, n):
     """niveis 1 a 9: so as caudas, as orelhas e petalas soltas. O rosto e a roupa do jogador ficam como sao"""
     g = Geo(f'furia_{n}', pos, 12, 9, 1.8); an = {}; corpo_jogador(g); g.o = [b for b in g.o if b['name'] in ('body', 'head')]; T = ['petalas_escuras', 'petalas', 'petalas', 'petalas_claras'] if n < 7 else ['vermelho', 'petalas_escuras', 'petalas', 'petalas_claras']
     g.osso('roda', 'body', (0, 13, 2)); an['roda'] = {"rotation": [0, 0, f"{H}*360"]}
-    for i, (a, sobe) in enumerate(leque(n)): cauda(g, an, f'rabo{i}', 'roda', (0, 13, 2), (sobe, a, 0), 8, 3.6 + n * .28, 2 + n * .14, i, T, 1.15, 74, 1 if a >= 0 else -1)
+    for i, (a, sobe) in enumerate(leque(n)): cauda(g, an, f'rabo{i}', 'roda', (0, 13, 2), (sobe, a, 0), 8, 3.7 + n * .3, 2.1 + n * .06, i, T if i % 2 else [T[0], T[0], T[1], T[3]], 1.15, 74, 1 if a >= 0 else -1)
     for s in (-1, 1):
         o = g.osso(f'orelha{s + 1}', 'head', (s * 2.7, 31.6, .4)); ES = f"math.clamp(math.sin(q.life_time*{97 + 14 * s}+{s * 50})*5-3.6,0,1)"; an[o] = {"rotation": [f"math.sin(q.life_time*110+{s * 40})*13-{VEL}*24+{ES}*math.sin(q.life_time*1500)*13-q.is_sneaking*34", f"{s}*(math.sin(q.life_time*83+{s * 70})*26+{ES}*24)", f"{-s}*(5+math.sin(q.life_time*140+{s * 30})*14+q.is_sneaking*20)"]}; r = (-6, 0, s * -14); p = (s * 2.7, 31.6, .4)
         g.cubo(o, (s * 2.7 - 1.4, 31.4, -.2), (2.8, 2.2, 1.2), 'petalas', rot=r, piv=p); g.cubo(o, (s * 2.7 - 1, 33.5, -.1), (2, 1.6, 1), 'petalas', rot=r, piv=p); g.cubo(o, (s * 2.7 - .5, 35, 0), (1, 1.2, .8), 'petalas_escuras', rot=r, piv=p); g.cubo(o, (s * 2.7 - .8, 31.8, -.35), (1.6, 2.4, .2), 'pano_rosa', rot=r, piv=p)
@@ -54,7 +57,7 @@ def _furia(g, an):
         o = g.osso(f'orelha{s + 1}', c, (s * 6, cy + 7, cz - 4)); g.cubo(o, (s * 6 - 3, cy + 6, cz - 5), (6, 9, 2.4), t, rot=(-10, 0, s * -14), piv=(s * 6, cy + 7, cz - 4), f={'north': 'pano_rosa'}); g.cubo(o, (s * 7.4 - 1.8, cy + 14, cz - 4.8), (3.6, 7, 2), t2, rot=(-10, 0, s * -14), piv=(s * 6, cy + 7, cz - 4)); an[o] = {"rotation": [f"math.sin(q.life_time*96+{s * 50})*10-{RUGE}*36-{VEL}*18", f"{s}*math.sin(q.life_time*70+{s * 60})*24", f"{-s}*math.sin(q.life_time*120+{s * 30})*9"]}
     g.centro(c, (0, cy + 6, cz - 11.4), (4.6, 4.6, .3), 'flor')
     g.osso('roda', 'corpo', (0, y + 4, 16)); an['roda'] = {"rotation": [0, 0, f"{H}*360"]}
-    for i, (a, sobe) in enumerate(leque(10)): cauda(g, an, f'rabo{i}', 'roda', (0, y + 4, 16), (sobe + 6, a * .92, 0), 11, 9.6, 7.4, i, [t2, t, t, t, cl, cl, 'petalas_brancas'], 1.05, 46, 1 if a >= 0 else -1)
+    for i, (a, sobe) in enumerate(leque(10)): cauda(g, an, f'rabo{i}', 'roda', (0, y + 4, 16), (sobe, a, 0), 11, 10.4, 5.7, i, [t2, t, t, t, cl, cl, 'petalas_brancas'] if i % 2 else [t2, t2, t2, t, t, cl, 'petalas_brancas'], .95, 46, 1 if a >= 0 else -1)
     petalas_soltas(g, an, 'corpo', (0, y + 6, 0), 40, 14, tam=4, vel=40, alt=20)
 def raposa(pos): g, an = deus('furia', pos, _furia, 40, 30, 10); g.nome = 'deus_furia'; return g, an
 ESCALA = 3.6

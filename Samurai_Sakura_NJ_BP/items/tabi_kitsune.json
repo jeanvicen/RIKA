@@ -1,0 +1,1 @@
+{"format_version":"1.21.120","minecraft:item":{"description":{"identifier":"njsakura:tabi_kitsune","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"njsakura_tabi_kitsune","minecraft:display_name":{"value":"§dTabi: Kitsune das Neves"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.feet","protection":4},"minecraft:rarity":"rare"}}}

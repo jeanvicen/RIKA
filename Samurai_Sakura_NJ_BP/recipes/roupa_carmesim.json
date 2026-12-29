@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:roupa_carmesim"},"tags":["crafting_table"],"pattern":["L L","LXL","LLL"],"key":{"L":{"item":"minecraft:red_wool"},"X":{"item":"njsakura:cristal_sakura"}},"unlock":[{"item":"minecraft:red_wool"}],"result":{"item":"njsakura:roupa_carmesim","count":1}}}

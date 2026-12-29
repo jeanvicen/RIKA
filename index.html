@@ -349,7 +349,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">13 mods • 13 de Minecraft</p>
+    <p class="counters">14 mods • 14 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -423,6 +423,10 @@
         <a class="card" href="#/mod/godcaster">
           <img class="card-photo" src="images/god-caster.jpg" alt="God Caster" loading="lazy">
           <div class="card-info"><h3>God Caster</h3><span class="ver" data-ver="godcaster">v1.0.17</span></div>
+        </a>
+        <a class="card" href="#/mod/samuraisakura">
+          <img class="card-photo" src="images/samurai-sakura.jpg" alt="Samurai Sakura: Mil Pétalas" loading="lazy">
+          <div class="card-info"><h3>Samurai Sakura</h3><span class="ver" data-ver="samuraisakura">v1.0.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -729,6 +733,21 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  samuraisakura: {
+    name: "Samurai Sakura: Mil Pétalas", game: "Minecraft Bedrock", photo: "images/samurai-sakura.jpg",
+    version: "1.0.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/samurai-sakura-v1.0.0/Samurai_Sakura_NJ_v1.0.0.mcaddon",
+    file: "Samurai_Sakura_NJ_v1.0.0.mcaddon",
+    size: 2658623,
+    desc: "Vista o chapéu de palha e vire o Samurai Sakura. O cristal preto aparece na mão: agache 2 vezes e abre o painel com todos os poderes. Vire um enxame de folhas que ninguém acerta, abra asas gigantes de sakura, solte tsunami e tornados de pétalas e lute com a Espada Sakura em 7 cortes e dez formas. Metade dos golpes você desvia, as folhas seguram o resto e, na hora da morte, a Maldição da Sakura aparece atrás de você e não deixa. Transforme-se em 88 bichos iguais aos do jogo, em qualquer bloco que se encaixa sozinho, em deuses de muitos braços ou numa espada viva que outro jogador segura. Tem dragão para montar, chapéu voador para deitar e passear, roupas de samurai com capa ao vento, minério de Sakura, castelos que se erguem sozinhos e uma Vila Sakura com moradores que mineram, plantam, constroem e dão tudo de graça.",
+    highlights: [
+      "Fúria do nível 1 ao 10: uma cauda por nível até virar a raposa gigante",
+      "Expansão de Domínio: um jardim inteiro com uma cerejeira colossal",
+      "Vire 88 bichos iguais aos do jogo, qualquer bloco ou uma espada na mão do amigo",
+      "Não precisa de Beta APIs: é só ativar os dois pacotes"
+    ],
+    dynamic: true
   }
 };
 
@@ -927,7 +946,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "samuraisakura"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1104,7 +1123,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "samuraisakura"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;

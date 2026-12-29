@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:tabi_imperador"},"tags":["crafting_table"],"pattern":["L L","X X"],"key":{"L":{"item":"minecraft:yellow_wool"},"X":{"item":"njsakura:cristal_sakura"}},"unlock":[{"item":"minecraft:yellow_wool"}],"result":{"item":"njsakura:tabi_imperador","count":1}}}

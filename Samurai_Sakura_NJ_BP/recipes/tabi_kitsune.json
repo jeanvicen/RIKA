@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:tabi_kitsune"},"tags":["crafting_table"],"pattern":["L L","X X"],"key":{"L":{"item":"minecraft:light_gray_wool"},"X":{"item":"njsakura:cristal_sakura"}},"unlock":[{"item":"minecraft:light_gray_wool"}],"result":{"item":"njsakura:tabi_kitsune","count":1}}}

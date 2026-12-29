@@ -1,0 +1,1 @@
+{"format_version":"1.17.0","minecraft:ore_feature":{"description":{"identifier":"njsakura:minerio_fundo_feature"},"count":6,"replace_rules":[{"places_block":"njsakura:minerio_fundo","may_replace":["minecraft:deepslate","minecraft:tuff"]}]}}

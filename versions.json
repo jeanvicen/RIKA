@@ -119,5 +119,16 @@
    "Domínios, gelo que prende, portais e chuva de espadas do céu",
    "Precisa de Beta APIs ligado no mundo"
   ]
+ },
+ "samuraisakura": {
+  "version": "1.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/samurai-sakura-v1.0.0/Samurai_Sakura_NJ_v1.0.0.mcaddon",
+  "file_name": "Samurai_Sakura_NJ_v1.0.0.mcaddon",
+  "highlights": [
+   "Fúria do nível 1 ao 10: uma cauda por nível até virar a raposa gigante",
+   "Expansão de Domínio: um jardim inteiro com uma cerejeira colossal",
+   "Vire 88 bichos iguais aos do jogo, qualquer bloco ou uma espada na mão do amigo",
+   "Não precisa de Beta APIs: é só ativar os dois pacotes"
+  ]
  }
 }

@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:hakama_imperador"},"tags":["crafting_table"],"pattern":["LXL","L L","L L"],"key":{"L":{"item":"minecraft:yellow_wool"},"X":{"item":"njsakura:cristal_sakura"}},"unlock":[{"item":"minecraft:yellow_wool"}],"result":{"item":"njsakura:hakama_imperador","count":1}}}

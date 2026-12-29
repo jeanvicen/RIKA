@@ -1,0 +1,1 @@
+{"format_version":"1.17.0","minecraft:ore_feature":{"description":{"identifier":"njsakura:minerio_feature"},"count":6,"replace_rules":[{"places_block":"njsakura:minerio","may_replace":["minecraft:stone","minecraft:andesite","minecraft:granite","minecraft:diorite"]}]}}

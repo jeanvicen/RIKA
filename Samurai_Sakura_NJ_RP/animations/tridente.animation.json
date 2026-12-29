@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.njsakura.tridente.voo":{"loop":true,"bones":{"pole":{"position":[0,-24,0],"rotation":["90 - q.target_x_rotation","-q.target_y_rotation",0]}}}}}

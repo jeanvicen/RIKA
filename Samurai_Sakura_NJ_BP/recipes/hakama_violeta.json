@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:hakama_violeta"},"tags":["crafting_table"],"pattern":["LXL","L L","L L"],"key":{"L":{"item":"minecraft:purple_wool"},"X":{"item":"njsakura:cristal_sakura"}},"unlock":[{"item":"minecraft:purple_wool"}],"result":{"item":"njsakura:hakama_violeta","count":1}}}

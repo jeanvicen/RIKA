@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:hakama_aurora"},"tags":["crafting_table"],"pattern":["LXL","L L","L L"],"key":{"L":{"item":"minecraft:blue_wool"},"X":{"item":"njsakura:cristal_sakura"}},"unlock":[{"item":"minecraft:blue_wool"}],"result":{"item":"njsakura:hakama_aurora","count":1}}}
