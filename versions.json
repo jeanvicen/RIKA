@@ -99,13 +99,13 @@
   ]
  },
  "demonblood": {
-  "version": "6.2.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v6.2.0/Demon_Blood_Race_v6_2_0_0_0vum.mcaddon",
-  "file_name": "Demon_Blood_Race_v6_2_0_0_0vum.mcaddon",
+  "version": "8.1.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v8.1.0/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon",
+  "file_name": "Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon",
   "highlights": [
-   "NOVO na v6.2: Castelo Infinito — dimensão própria onde dá pra construir, plantar e morar",
-   "Celestiais: quem bebe o sangue do rei vira herdeiro, patente 12 até 1",
-   "Expansões de Domínio: 3 vazios sem fim + 3 que copiam o lugar e trocam o bioma",
+   "NOVO na v8.1: Raça Sukuna — 30 técnicas do dom Carmesim dos cortes",
+   "Katanas dos Hashiras: 6 formas da respiração, tudo na luta sem menu",
+   "Voo de verdade igual ao do criativo + Missões que pagam doses do sangue",
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
