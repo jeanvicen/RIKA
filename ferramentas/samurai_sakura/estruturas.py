@@ -281,6 +281,19 @@ CATALOGO = {   # chave: (nome no painel, grupo, funcao)
  'casa': ('Casa de Cerejeira', 'casas', casa), 'sobrado': ('Sobrado com Varanda', 'casas', sobrado), 'dojo': ('Dojo de Treino', 'casas', dojo), 'ferraria': ('Ferraria', 'casas', ferraria), 'mercado': ('Mercado', 'casas', mercado), 'fazenda': ('Plantação', 'casas', fazenda), 'poco': ('Poço', 'casas', poco),
  'templo': ('Templo das Pétalas', 'grandes', templo), 'pagode': ('Pagode de 7 Andares', 'grandes', pagode), 'castelo': ('Castelo Colossal', 'grandes', castelo), 'arena': ('Arena dos Samurais', 'grandes', arena), 'navio': ('Navio Voador', 'grandes', navio), 'muralha': ('Muralha com Portão', 'grandes', muralha), 'ponte': ('Ponte em Arco', 'grandes', ponte), 'torre': ('Torre de Vigia', 'grandes', torre),
  'torii': ('Portal Torii', 'natureza', torii), 'torii_grande': ('Torii Colossal', 'natureza', lambda: torii(35, 34, g=2)), 'jardim': ('Jardim com Lago', 'natureza', jardim), 'arvore': ('Cerejeira', 'natureza', lambda: arvore(14, 3)), 'arvore_grande': ('Cerejeira Antiga', 'natureza', lambda: arvore(30, 7)), 'arvore_gigante': ('Cerejeira Colossal', 'natureza', lambda: arvore(48, 11, 23, 63))}
+FLORES = ('tulip', 'lily_of', 'allium', 'bluet', 'daisy', 'dandelion', 'poppy', 'orchid', 'cornflower', 'sapling', 'short_grass', 'fern', 'rose', 'peony', 'lilac')
+def firmar(o):
+    """flor do jogo so para em pe na terra dele: poe grama de verdade embaixo; onde nao da, vira petala. Sem isto caem milhares de itens"""
+    # lanterna pendurada sem teto encostado: desce uma corrente ate ela
+    for k, p in list(enumerate(o.pal)):
+        if p[0] == 'minecraft:lantern' and dict(p[1]).get('hanging'):
+            for x, y, z in np.argwhere(o.v == k):
+                a = y + 1
+                while a < o.v.shape[1] and (o.v[x, a, z] < 0 or o.pal[o.v[x, a, z]][0] == 'minecraft:air'): a += 1
+                if a < o.v.shape[1]: o.v[x, y + 1:a, z] = o.i(('iron_chain', {'pillar_axis': 'y'}))
+    nomes = [p[0] for p in o.pal]; flor = [k for k, n in enumerate(nomes) if n.startswith('minecraft:') and any(f in n for f in FLORES)]; solo = [k for k, n in enumerate(nomes) if n in (GRAMA, 'minecraft:grass_block', 'minecraft:dirt', 'minecraft:moss_block')]
+    if not flor: return
+    m = np.isin(o.v, flor); baixo = np.zeros_like(m); baixo[:, :-1] = m[:, 1:]; ok = np.isin(o.v, solo); g = o.i('grass_block'); troca = m.copy(); troca[:, 1:] &= ~ok[:, :-1]; o.v[baixo & ok] = g; o.v[troca] = o.i(petchao(3))
 def partes(o, nome, K=64):
     """corta em pedacos de K no maximo; -> [(arquivo, dx, dz, bytes)]"""
-    W, H, D = o.t; return [(nome if W <= K and D <= K else f'{nome}_{a // K}_{c // K}', a, c, o.nbt(np.s_[a:a + K, :, c:c + K])) for a in range(0, W, K) for c in range(0, D, K)]
+    firmar(o); W, H, D = o.t; return [(nome if W <= K and D <= K else f'{nome}_{a // K}_{c // K}', a, c, o.nbt(np.s_[a:a + K, :, c:c + K])) for a in range(0, W, K) for c in range(0, D, K)]

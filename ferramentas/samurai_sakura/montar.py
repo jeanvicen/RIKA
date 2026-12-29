@@ -130,6 +130,10 @@ anim('ceu_gira', {"ceu": {"rotation": [0, "q.life_time*0.25", 0]}}); entidade('c
 for n, (be, ce) in json.load(open(AQUI + '/base/tiros.json')).items():
     be['description'].update(identifier=N + n, is_summonable=True); ce['identifier'] = N + n; cs = be['components']
     [cs.pop('minecraft:' + k, None) for k in ('pushable_by_entity', 'pushable_by_block', 'dimension_bound')]; q = cs['minecraft:projectile']; q.pop('isolated_physics', None); q.get('on_hit', {}).get('impact_damage', {}).pop('apply_knockback_to_blocking_targets', None)
+    if n == 'thrown_trident':   # o do jogo e desenhado pelo motor; a copia precisa dizer como
+        ce['textures'].pop('loyalty_rope', None); ce.update(materials={"default": "entity_alphatest"}, geometry={"default": "geometry.njsakura.tridente"}, render_controllers=["controller.render.default"], animations={"voo": "animation.njsakura.tridente.voo"}, scripts={"animate": ["voo"]})
+        gt = json.load(open(os.environ.get('BEDROCK_SAMPLES', '/home/user/mojang/bedrock-samples') + '/resource_pack/models/entity/trident.geo.json')); gt['minecraft:geometry'][0]['description']['identifier'] = 'geometry.njsakura.tridente'; [b.pop('binding', None) for b in gt['minecraft:geometry'][0]['bones']]; grava(RP + '/models/entity/tridente.geo.json', gt)
+        grava(f'{RP}/animations/tridente.animation.json', {"format_version": "1.8.0", "animations": {"animation.njsakura.tridente.voo": {"loop": True, "bones": {"pole": {"position": [0, -24, 0], "rotation": ["90 - q.target_x_rotation", "-q.target_y_rotation", 0]}}}}})
     grava(f'{BP}/entities/{n}.json', {"format_version": "1.26.30", "minecraft:entity": be}); grava(f'{RP}/entity/{n}.entity.json', {"format_version": "1.10.0", "minecraft:client_entity": {"description": ce}})
 entidade('presas', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO})
 grava(f'{RP}/entity/presas.entity.json', {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": N + "presas", "materials": {"default": "fang"}, "textures": {"default": "textures/entity/illager/fangs"}, "geometry": {"default": "geometry.evocation_fang"}, "scripts": {"pre_animation": ["v.animation_progress = math.min(1.0, q.life_time / 1.1);", "v.bite_amount = (1 - math.pow(math.clamp(v.animation_progress * 2.0, 0, 1.0), 3.0)) * 0.35 * 180;", "v.y_offset = (v.animation_progress + math.sin(v.animation_progress * 2.7 * 80.0)) * 0.6 * 12.0;"], "animate": ["bite"], "scale": "v.animation_progress > 0.9 ? (1.0 - v.animation_progress) / 0.1 : 1.0"}, "animations": {"bite": "animation.evocation_fang.bite"}, "render_controllers": ["controller.render.evocation_fang"]}}})
@@ -264,7 +268,7 @@ CAT = {}
 for k, (tela, grupo, f) in estruturas.CATALOGO.items():
     o = f(); w, h, d = o.v.shape; T = []
     for arqv, dx, dz, dados in estruturas.partes(o, k): p = f'{BP}/structures/njsakura/{arqv}.mcstructure'; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(dados); T.append([arqv, dx, dz])
-    CAT[k] = dict(nome=tela, grupo=grupo, tam=[w, h, d], partes=T)
+    CAT[k] = dict(nome=tela, grupo=grupo, tam=[w, h, d], partes=T, **({'pend': True} if any(p[0] == 'minecraft:lantern' and dict(p[1]).get('hanging') and (o.v == q).any() for q, p in enumerate(o.pal)) else {}))
 o, info = estruturas.dominio(); T = []
 for arqv, dx, dz, dados in estruturas.partes(o, 'dominio', 32): open(f'{BP}/structures/njsakura/{arqv}.mcstructure', 'wb').write(dados); T.append([arqv, dx, dz])
 DOM = dict(partes=T, corte=32, **info)

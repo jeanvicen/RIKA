@@ -33,7 +33,7 @@ export function virarBicho(p, f) {
 }
 const fraquezas = (o) => { const l = [o.sol && "sol", o.agua && "água e chuva", o.seco && "ficar fora d'água", o.calor && "calor", o.medo && "gatos"].filter(Boolean); return l.length ? `\n§7Fraqueza: §f${l.join(", ")}` : ""; };
 export function voltarAoNormal(p, petalas = true) {
-  const s = est(p); if (!s.forma) return; s.forma = undefined; s.velForma = 1; if (petalas) giroDePetalas(p); for (const k of ["Chest", "Head", "Legs", "Feet"]) if (k === "Chest" || cfg(p, "peca_" + k, undefined)) devolverPeca(p, k);
+  const s = est(p); if (!s.forma) return; if (s.fora === "sumir") voltarAoCorpo(p, cabe(p.dimension, p.location)); s.forma = undefined; s.velForma = 1; if (petalas) giroDePetalas(p); for (const k of ["Chest", "Head", "Legs", "Feet"]) if (k === "Chest" || cfg(p, "peca_" + k, undefined)) devolverPeca(p, k);
   for (const n of ["invisibility", "night_vision", "jump_boost", "water_breathing", "conduit_power", "fire_resistance", "slow_falling"]) p.removeEffect(n); p.nameTag = p.name; tentar(() => mov(p)?.resetToDefaultValue(), "velocidade"); voar(p, false); soltarCamera(p);
 }
 function manter(p) {
