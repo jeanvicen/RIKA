@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "authors": [
+      "0neajx"
+    ]
+  },
+  "header": {
+    "name": "Kurokami: Deus do Vazio (BP)",
+    "description": "A katana que corta as dimensões: 13 poderes, Expansão de Domínio, Apocalipse e muralha com portão.\n§7Criado por 0neajx",
+    "uuid": "6f0b1c52-3a0e-4f0a-9c55-7d1e6b8a2f41",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b1d7a3c8-52f4-4c1b-8a69-0e4f9d2c7b36",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "e27c94d5-8b16-4d3e-a7f2-51c08be6943a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4a93e0f7-c6d1-47b8-b2e5-9f1c3d7a6085",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.8.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.1.0"
+    }
+  ]
+}
