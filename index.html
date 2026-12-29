@@ -424,6 +424,10 @@
           <img class="card-photo" src="images/god-caster.jpg" alt="God Caster" loading="lazy">
           <div class="card-info"><h3>God Caster</h3><span class="ver" data-ver="godcaster">v1.0.17</span></div>
         </a>
+        <a class="card" href="#/mod/arsenal">
+          <img class="card-photo" src="images/arsenal-infinito.jpg" alt="Arsenal Infinito NJ" loading="lazy">
+          <div class="card-info"><h3>Arsenal Infinito NJ</h3><span class="ver" data-ver="arsenal">v1.0.0</span></div>
+        </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
           <div class="card-info"><h3>Mais mods em breve</h3><span class="ver soon-ver">Em breve</span></div>
@@ -729,6 +733,22 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  arsenal: {
+    name: "Arsenal Infinito NJ", game: "Minecraft Bedrock", photo: "images/arsenal-infinito.jpg",
+    version: "1.0.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/arsenal-infinito-nj-v1.0.0/Arsenal-Infinito-NJ-v1.0.0.mcaddon",
+    file: "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
+    size: 6050178,
+    desc: "50 armas flutuando em volta de você, todas mirando em quem você olhar. Tem chuva de mísseis, roupas lendárias, travesseiro voador e a Expansão de Domínio com 1.000 armas.",
+    credit: "Mod original criado do zero pelo @0neajx.",
+    highlights: [
+      "50 armas flutuantes que miram sozinhas no alvo — agacha 3x e escolhe no menu circular",
+      "Expansão de Domínio: 1.000 armas numa dimensão própria, 10 de dano por tiro",
+      "Chuva de 48 mísseis com 50 de dano por impacto",
+      "Travesseiro Voador (só no Criativo): agacha 2x, deita e voa — e mais 10 roupas lendárias"
+    ],
+    dynamic: true
   }
 };
 
@@ -927,7 +947,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "arsenal"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1104,7 +1124,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "arsenal"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
