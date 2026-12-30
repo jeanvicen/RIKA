@@ -52,20 +52,22 @@ var MODS = {
   kurokami: {
     nome: "Kurokami: Deus do Vazio", largo: true,
     cores: { fundo: "#2e0f66", topo: "#8f35ff", luz: "#d3b0ff" },
-    frase: "Uma katana que corta as dimensões, com 13 poderes.",
+    frase: "A katana voltou com 13 poderes novos.",
     partes: [
-      ["Cortes e fendas", "Corte da Atmosfera, Mil Cortes do Vazio, Chuva de Fendas, Divisor de Realidades e o Núcleo da Antimatéria."],
-      ["Trono do Vazio Absoluto", "A Expansão de Domínio da katana, sem recarga e sem limite de tempo."],
-      ["Muralha do Vazio", "Uma muralha gigante sobe em volta de você, com portão que abre sozinho quando você chega."],
-      ["Disfarces", "Vire uma casa ou uma árvore no meio da luta."],
-      ["Do seu jeito", "Segure e solte pra carregar o poder. Agache e use pra abrir o menu, ou pegue os selos e deixe cada poder num botão da barra."],
+      ["Roxo Vazio", "Lance a esfera azul que puxa, a vermelha que explode, e junte as duas no Roxo que apaga tudo no caminho."],
+      ["Três domínios", "Santuário Carmesim, Domo de Gelo e Horizonte. Sem recarga e sem limite de tempo."],
+      ["Fogo e cosmos", "O arco da Fuga, a Supernova, a Singularidade, o Portão Silencioso e o Eu Sou Atômico, que é um exagero."],
+      ["Terra e aço", "Chuva de Espadas, Broca de Terra, Canhão de Pedra e o Domínio dos Blocos, que até te dá asas pra voar."],
+      ["Caminho Espacial", "Abra um túnel na montanha ou uma ponte de luz. Depois o terreno volta ao normal sozinho."],
+      ["Fácil no toque", "Toque, segure ou use agachado: cada jeito solta uma técnica. Os selos deixam cada poder num botão da barra."],
       ["Sua construção fica de pé", "No modo padrão os poderes desviam do que você construiu, e dá pra desfazer a última destruição no menu."]
     ],
-    credito: "Criado por @0neajx.",
+    aviso: "Versão recém-lançada, ainda em teste no celular. Teste primeiro numa cópia do mundo. Os poderes da versão 1 saíram.",
+    credito: "Criado por @0neajx. Poderes inspirados no God Caster, de TheDemonTuan.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.0.0", tamanho: 1302256,
-    arquivo: "Kurokami-v1.0.0.mcaddon",
-    baixar: "Kurokami-v1.0.0.mcaddon"
+    versao: "2.0.0", tamanho: 2389003,
+    arquivo: "Kurokami-v2.0.0.mcaddon",
+    baixar: "arquivos/Kurokami-v2.0.0.mcaddon"
   },
   mahoraga: {
     nome: "Mahoraga PT-BR",
