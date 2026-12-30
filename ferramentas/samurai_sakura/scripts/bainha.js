@@ -7,11 +7,15 @@ import { acao, ehLamina } from "./passos.js";
 const FORA = 110;   // tiques sem lutar até guardar
 export const qual = (id) => (id ?? "").replace(N, "").replace(/_nua$/, "");
 export const nua = (id) => /^njsakura:.*_nua$|^njsakura:espada_viva$/.test(id ?? "");
-/** a respiração escolhida: sakura, noite, aurora, carmesim ou vento */
-export const estilo = (p) => { const k = String(cfg(p, "respira", "sakura")); return LUTA[k] ? k : "sakura"; };
+/** quem manda na lâmina: ele mesmo, ou a alma que mora nela */
+const mestre = (p) => { const a = est(p).alma && world.getEntity(est(p).alma); return a?.isValid ? a : p; };
+/** "todas" (os cinquenta combos misturados, sem trocar nada) ou uma respiração só */
+export const escolhida = (p) => { const k = String(cfg(mestre(p), "respira2", "todas")); return LUTA[k] ? k : "todas"; };
+/** a respiração do momento */
+export const estilo = (p) => { const k = escolhida(p); return k !== "todas" ? k : LUTA[est(p).resp] ? est(p).resp : "sakura"; };
 export const corDe = (p) => { const k = estilo(p); return k === "sakura" ? "" : "_" + k; };
 const SAI = 5;   // tique em que a lâmina do saque passa cortando
-/** a cor para as partículas: rosa, noite, aurora, carmesim ou vento */
+/** a cor para as partículas: rosa, ou o nome da respiração */
 export const tinta = (cor) => (cor || "_rosa").slice(1);
 /** troca o item sem perder nome, encanto nem anotação */
 function trocar(p, i, id) {
@@ -26,7 +30,7 @@ export function segura(p) { const s = est(p); s.nuaAte = system.currentTick + FO
 export function sacar(p) {
   const it = mao(p), s = est(p); if (!ehLamina(it?.typeId)) return 0; segura(p); if (nua(it.typeId)) return 0;
   const c = tinta(corDe(p)), d = p.dimension; trocar(p, p.selectedSlotIndex, it.typeId + "_nua"); acao(p, "saca_es");
-  s.combo = 0; s.ultimo = -1; s.corteEm = system.currentTick + SAI; s.golpeAte = system.currentTick + SAI + 4; s.comboAte = s.golpeAte + 24;
+  s.jogada = undefined; s.ultimo = "saque"; s.emenda = 14; s.corteEm = system.currentTick + SAI; s.golpeAte = system.currentTick + SAI + 4; s.comboAte = s.golpeAte + 24;
   som(d, "item.trident.return", p.location, 1.9, 0.7); som(d, "mace.smash_air", p.location, 2, 0.25); const f = frente(p), boca = soma(acima(p.location, 0.95), { x: f.z, y: 0, z: -f.x }, 0.35);
   fx(d, "clarao_" + c, boca); fx(d, "fagulha_" + c, boca); fx(d, "sopro_" + c, p.location); return SAI;
 }

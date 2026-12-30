@@ -4,17 +4,17 @@ import numpy as np
 from geo import r3
 # lugar: boca da bainha no corpo e giro do osso; y0: altura da peca onde a lamina comeca
 LUGAR = dict(cintura=((5.3, 14.6, -4.2), (-116, 6, 0)), costas=((-5.2, 27.2, 4.9), (0, 90, 148)))
-#            lugar      y0    comp larg curva segs esp  laca            detalhe
-BAINHA = dict(espada_sakura=('cintura', 15.6, 27, 2, 1.6, 12, .5, 'laca', 'petalas_claras'), espada_viva=('cintura', 15.6, 27, 3, 1.2, 9, .7, 'casca_flor', 'petalas'))
+#            lugar      y0    comp larg laca            detalhe
+BAINHA = dict(espada_sakura=('cintura', 15.6, 28, 1.7, 'laca', 'petalas_claras'), espada_viva=('cintura', 15.6, 28, 2.4, 'casca_flor', 'petalas'))
+def _tubo(g, o, x, y, z, comp, larg, laca, det):
+    """a bainha faz a mesma curva da lamina, oval e lisa, com aneis de metal, o cordao e flores pintadas"""
+    from vestes import SORI, curva_da_lamina as cv; n = 14; P = lambda u: cv(comp * 1.03, SORI, u, y, z, x)[0]; r = larg / 2 + .42; k = dict(ex=.56, ey=1.)
+    for i in range(n): u, v = i / n, (i + 1) / n; g.cano(o, P(u), P(v), r * (1 - .1 * u), r * (1 - .1 * v), laca, 10, v0=(i % 4) / 4, v1=(i % 4 + 1) / 4, **k)
+    for u, v, q, t in ((-.004, .035, .16, 'ouro'), (.045, .053, .1, 'ouro'), (.1, .16, .1, det), (.165, .173, .16, 'ouro'), (.087, .095, .16, 'ouro'), (.5, .508, .12, 'ouro'), (.52, .528, .12, 'ouro'), (.94, 1., .14, 'ouro')): g.cano(o, P(max(0, u)), P(v), r + q, (r + q) * .99, t, 10, **k)
+    a, b = P(.98), P(1.); g.fecha(o, b, [b[i] - a[i] for i in range(3)], r * .72, 'ouro', 10)
+    for i, u in enumerate((.26, .34, .42, .62, .72, .82)): (_, qy, qz), ang = cv(comp * 1.03, SORI, u, y, z, x); [g.centro(o, (x + s * r * .59, qy, qz + (.3 if i % 2 else -.3)), (.02, 1.5 - u * .5, 1.5 - u * .5), 'flor' if i % 2 else 'petala', rot=(i * 40, 0, 0)) for s in (-1, 1)]
 def por_bainha(g, n):
-    lugar, _, comp, larg, curva, segs, esp, laca, det = BAINHA[n]; (x, y, z), rot = LUGAR[lugar]; ant = g.osso('bainha', 'body', (x, y, z), rot); h = comp / segs; e, w = esp + .7, larg + .6
-    for i in range(segs):
-        o = g.osso(f'bainha{i}', ant, (x, y, z), (curva, 0, 0) if i else None); g.cubo(o, (x - e / 2, y - .02, z - w / 2 - .1), (e, h + .06, w), laca); ant = o
-        if i in (0, segs - 1): g.cubo(o, (x - e / 2 - .15, y + (0 if i == 0 else h - 1.2), z - w / 2 - .25), (e + .3, 1.3, w + .3), 'ouro')
-        if i == 2: g.cubo(o, (x - e / 2 - .12, y, z - w / 2 - .2), (e + .24, 1.6, w + .24), det); [g.cubo(o, (x + s * (e / 2 + .1) - .1, y - 3.4, z - .5), (.2, 3.6, 1), det, rot=(s * 9, 0, 0)) for s in (-1, 1)]
-        if i % 3 == 1 and i > 2: [g.centro(o, (x + s * (e / 2 + .05), y + h / 2, z + (.3 if i % 2 else -.3)), (.02, 1.5, 1.5), 'flor', rot=(i * 25, 0, 0)) for s in (-1, 1)]; [g.centro(o, (x + s * (e / 2 + .03), y + h / 2, z), (.02, h, .35), 'ouro', rot=(12 if i % 2 else -12, 0, 0)) for s in (-1, 1)]
-        if i == segs // 2: [g.centro(o, (x + s * (e / 2 + .06), y + h / 2, z), (.02, 2, 2), 'flor') for s in (-1, 1)]
-        y += h
+    lugar, _, comp, larg, laca, det = BAINHA[n]; (x, y, z), rot = LUGAR[lugar]; g.osso('bainha', 'body', (x, y, z), rot); _tubo(g, 'bainha', x, y, z, comp, larg, laca, det); [g.cubo('bainha', (x + s * .8 - .1, y + .4, z - .5), (.2, 3.6, 1), det, rot=(s * 9, 0, 0)) for s in (-1, 1)]
 def R(e):
     a, b, c = (-math.radians(e[0]), -math.radians(e[1]), math.radians(e[2])); X = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]); Y = np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]]); Z = np.array([[math.cos(c), -math.sin(c), 0], [math.sin(c), math.cos(c), 0], [0, 0, 1]]); return Z @ Y @ X
 def euler(M): b = math.asin(max(-1, min(1, -M[2, 0]))); return np.array([-math.degrees(math.atan2(M[2, 1], M[2, 2])), -math.degrees(b), math.degrees(math.atan2(M[1, 0], M[0, 0]))])
@@ -60,6 +60,7 @@ def _copia(g, an, n, pai, sai='item'):
             if 'pivot' in q: q['pivot'] = leva(q['pivot'])
         if 'cubes' in c: c['cubes'] = cs
         novos.append(c)
+        if b['name'] in g.canos: Q, U = g.canos[b['name']]; bons = [i for i, q in enumerate(Q) if sum(p[1] for p in q) / 4 < y0 + 1.1]; g.canos[c['name']] = ([[tuple(leva(p)) for p in Q[i]] for i in bons], [U[i] for i in bons])
         if b['name'] in an: an[c['name']] = an[b['name']]
     for c in novos: g.o.append(c); g.idx[c['name']] = c
 def vestir_bainha(g, an, n):
@@ -69,15 +70,9 @@ def guardada(g, an, n):
     """na bainha: a espada inteira no corpo; em primeira pessoa ela aparece embainhada na mao"""
     por_bainha(g, n); _copia(g, an, n, 'bainha'); fora = {'item'}
     for b in list(g.o):
-        if b['name'].startswith(('fio', 'pv')): g.o.remove(b)
+        if b['name'].startswith(('fio', 'pv')): g.o.remove(b); g.canos.pop(b['name'], None); an.pop(b['name'], None)
         elif b['name'] == 'item' or b.get('parent') in fora: fora.add(b['name']); y0 = BAINHA[n][1]; b['cubes'] = [q for q in b.get('cubes', []) if q['origin'][1] + q['size'][1] * .5 <= y0 + 1.1]
-    _, y0, comp, larg, curva, segs, esp, laca, det = BAINHA[n]; ant = 'item'; h = comp / segs; y = y0; e, w = esp + .7, larg + .6
-    for i in range(segs):
-        o = g.osso(f'm_bainha{i}', ant, (-6, y, 0), (curva, 0, 0) if i else None); g.cubo(o, (-6 - e / 2, y - .02, -w / 2 - .1), (e, h + .06, w), laca); ant = o
-        if i in (0, segs - 1): g.cubo(o, (-6 - e / 2 - .15, y + (0 if i == 0 else h - 1.2), -w / 2 - .25), (e + .3, 1.3, w + .3), 'ouro')
-        if i == 2: g.cubo(o, (-6 - e / 2 - .12, y, -w / 2 - .2), (e + .24, 1.6, w + .24), det)
-        y += h
-    return g, an
+    _, y0, comp, larg, laca, det = BAINHA[n]; g.osso('m_bainha0', 'item', (-6, y0, 0)); _tubo(g, 'm_bainha0', -6, y0, 0, comp, larg, laca, det); return g, an
 if __name__ == '__main__':
     for l, y0, s in (('cintura', 15.6, 15), ('costas', 15.6, 17), ('costas', 31, 12)):
         for k in (0, s): a = braco(l, y0, k); w, q = na_bainha(l, y0, k, a); print(l, k, a.round(), w.round(), q.round(1))

@@ -5,7 +5,7 @@ arquivo inteiro e nada se mexia: asas, caudas, maldicao, deuses, a pose da katan
 import json, os, re
 def arquivo(nome):
     p = nome.split('.')[2:]   # animation.njsakura.X.Y
-    return 'j_' + p[1].split('_')[0] if p[0] == 'j' else ('forma_' + '_'.join(p[1:]) if p[0] == 'forma' else p[0])
+    return 'j_' + '_'.join(p[1].split('_')[:2 if p[1].startswith('k_') else 1]) if p[0] == 'j' else ('forma_' + '_'.join(p[1:]) if p[0] == 'forma' else p[0])
 PASTAS = {'RP': ('animations', 'attachables', 'entity', 'models/entity', 'particles', 'fogs', 'animation_controllers', 'render_controllers'), 'BP': ('items', 'entities', 'blocks', 'recipes')}
 def renomear(BP, RP):
     """dois pacotes com o mesmo caminho: o de cima apaga o de baixo. Com o prefixo ninguem mais divide caminho com este"""

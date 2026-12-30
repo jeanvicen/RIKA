@@ -113,7 +113,7 @@ def atlas():
     A.por('lamina', Image.fromarray(a))
     a = np.array(base('#ff9cc4', 10, 52)); a[..., 3] = 60; a[:, 12:20, :3] = (255, 236, 245); A.por('luz_rosa', Image.fromarray(a))
     a = np.array(base('#fff1f7', 4, 53)); a[..., 3] = 60; A.por('luz_branca', Image.fromarray(a))
-    for n, c, m in (('luz_roxa', '#7a4bff', (226, 210, 255)), ('luz_azul', '#6fd2ff', (238, 252, 255)), ('luz_rubra', '#ff3148', (255, 214, 206)), ('luz_jade', '#5ff0b8', (232, 255, 246))): a = np.array(base(c, 12, 60 + len(n) + ord(n[4]))); a[..., 3] = 60; a[:, 12:20, :3] = m; A.por(n, Image.fromarray(a))
+    for n, c, m in (('luz_roxa', '#7a4bff', (226, 210, 255)), ('luz_azul', '#6fd2ff', (238, 252, 255)), ('luz_rubra', '#ff3148', (255, 214, 206)), ('luz_jade', '#5ff0b8', (232, 255, 246)), ('luz_borboleta', '#c84dff', (252, 226, 255)), ('luz_trovao', '#ffcf2e', (255, 251, 214)), ('luz_mare', '#2a62ff', (190, 226, 255)), ('luz_lua', '#aaa6ee', (255, 255, 255)), ('luz_neve', '#cfeeff', (255, 255, 255))): a = np.array(base(c, 12, 60 + len(n) + ord(n[4]))); a[..., 3] = 60; a[:, 12:20, :3] = m; A.por(n, Image.fromarray(a))
     a = np.array(base('#ff3d86', 14, 54)); a[..., 3] = 70; A.por('olho', Image.fromarray(a))
     im = base('#3a0a22', 10, 55); d = ImageDraw.Draw(im); [d.line([(x, 0), (x + 3, 31)], fill='#5e1236') for x in range(0, 32, 5)]; A.por('boca', im)
     im = base('#f4e9dc', 6, 56); a = np.array(im).astype(int); a[22:, :, :3] -= 28; A.por('dente', Image.fromarray(a.clip(0, 255).astype('uint8')))
@@ -191,7 +191,7 @@ def atlas():
     A.por('rosto_h', rosto('#f0c8a4', '#6b4a8a', '#a35f50', '#2a1a20')); A.por('rosto_m', rosto('#f6d4b8', '#c2406f', '#d0506f', '#5a3a40', None, '#f3a59c')); A.por('rosto_v', rosto('#e4b48e', '#5a6a7a', '#8a5040', '#e8e4ec', '#e8e4ec')); A.por('rosto_c', rosto('#f6d4b8', '#3f7a5c', '#d0506f', '#5a3a40', None, '#f3a59c'))
     A.por('corda', pano('#e8d6c0', 82, .3)); A.por('folha', coberto(['#7fae55', '#9cc76b', '#c3dd8f'], 83, '#547f3a')); A.por('carvao', base('#241c28', 8, 84)); A.por('verde_vivo', base('#8fd08a', 10, 85))
     im = base('#ffffff', 2, 86); A.por('branco', im); A.por('vermelho', base('#c4265f', 10, 87))
-    import arte2; arte2.junta(A)
+    import arte2, insetos; arte2.junta(A); insetos.telas(A)
     return A
 
 # ---------- chapeu ----------

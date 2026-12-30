@@ -225,7 +225,8 @@ def avatar(pos):
     o = g.osso('aureola', 'body', (0, 29, 5)); g.centro(o, (0, 29, 5.6), (24, 24, .02), 'aro'); [g.centro(g.osso(f'au{i}', o, (0, 29, 5.6), (0, 0, i * 45)), (0, 40, 5.6), (3.6, 3.6, .02), 'flor') for i in range(8)]; an[o] = {"rotation": [0, 0, "q.life_time*26"]}; petalas_soltas(g, an, 'body', (0, 16, 0), 13, 12, tam=2, vel=64, alt=9); return g, an
 
 # ---------- efeitos ----------
-CORES = {'': 'luz_rosa', '_noite': 'luz_roxa', '_aurora': 'luz_azul', '_carmesim': 'luz_rubra', '_vento': 'luz_jade'}
+CORES = {'': 'luz_rosa', '_noite': 'luz_roxa', '_aurora': 'luz_azul', '_carmesim': 'luz_rubra', '_vento': 'luz_jade', '_borboleta': 'luz_borboleta', '_trovao': 'luz_trovao', '_mare': 'luz_mare', '_lua': 'luz_lua', '_neve': 'luz_neve'}
+TINTAS = dict(noite=[.42, .3, 1, 1], aurora=[.55, .88, 1, 1], carmesim=[1, .28, .3, 1], vento=[.5, 1, .8, 1], borboleta=[.86, .4, 1, 1], trovao=[1, .86, .3, 1], mare=[.24, .52, 1, 1], lua=[.84, .82, 1, 1], neve=[.92, .98, 1, 1])   # a cor das particulas de cada respiracao
 def enxame_corpo(pos):
     """o corpo dele em petalas: parado e um redemoinho, andando estica como um cardume que ondula atras de quem guia"""
     g = Geo('forma_enxame', pos, 9, 6, 1.2); an = {}; R = random.Random(77); L = 'q.life_time'; V = 'math.min(q.modified_move_speed*1.2,1)'; g.osso('root'); g.osso('corpo', 'root', (0, 15, 0)); an['corpo'] = {"rotation": ["math.clamp(q.vertical_speed*-4,-42,42)", 0, "math.clamp(q.yaw_speed*-0.25,-24,24)"], "position": [0, f"math.sin({L}*70)*1.2", 0]}
@@ -289,10 +290,10 @@ def efeitos(pos):
     g, an = novo('guarda_chuva', 6, 6); g.osso('gira', 'raiz', (0, 0, 0)); an['gira'] = {"rotation": [0, "q.life_time*60", 0]}; g.centro('raiz', (0, 22, 0), (1.2, 44, 1.2), 'casca_clara')
     for i in range(12): o = g.osso(f'gc{i}', 'gira', (0, 44, 0), (0, i * 30, 0)); g.cubo(o, (-7, 43.6, -26), (14, .8, 26), 'petalas_claras' if i % 2 else 'petalas', rot=(20, 0, 0), piv=(0, 44, 0))
     # ---- a Lamina Viva fincada no chao: sobe girando, desce como um raio, treme e floresce em volta
-    from vestes import espada_base, flor_guarda, lamina, galho
-    g, an = novo('lamina_cravada', 8, 9, 1.5); L = 'q.life_time'; g.osso('eixo', 'raiz', (-6, 15, 0)); g.osso('item', 'eixo', (-6, 15, 0), (180, 0, 0)); v = {}; espada_base(g, 8, 'casca_flor', 'petalas'); flor_guarda(g, v, 15.3, 4.4); lamina(g, 'item', 27, 3, 'lamina_sakura', 1.2, 9, .7); galho(g, 9, 27, 3, 8, 2.1)
-    for i in range(9): y = 15.6 + 3 * i; o = g.osso(f'pv{i}', f'fio{i}', (-6, y + 1.5, 1.5)); g.centro(o, (-6, y + 1.5, 2.1), (.02, 3.4, 2.4), 'pena', rot=(-24, 0, 0)); an[o] = {"rotation": [f"math.sin({L}*140-{i * 34})*9", 0, 0]}
+    from vestes import viva
+    g, an = novo('lamina_cravada', 8, 9, 1.5); L = 'q.life_time'; g.osso('eixo', 'raiz', (-6, 15, 0)); g.osso('item', 'eixo', (-6, 15, 0), (180, 0, 0)); va = {}; viva(g, va, L); an.update({k: {"rotation": v["rotation"]} for k, v in va.items() if k.startswith('pv')})
     for s in (-1, 1): g.centro('item', (-6 + s * .62, 15.4, 0), (.1, 1.5, 1.5), 'olho')
+    g.canos = {o: ([[(p[0] + 6, p[1], p[2]) for p in q] for q in Q], U) for o, (Q, U) in g.canos.items()}
     for b in g.o:   # a arma nasce no eixo da mao; aqui ela vai para o centro
         if b['name'] == 'raiz': continue
         b['pivot'][0] = r3(b['pivot'][0] + 6)

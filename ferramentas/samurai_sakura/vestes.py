@@ -157,44 +157,69 @@ def tabi(pos, chave):
     return g, {}
 
 # ---------- armas (lamina sobe em +y a partir da mao) ----------
-def lamina(g, pai, comp, larg, t, curva=1.3, segs=8, esp=.5, y0=15.6, ponta=True, luz='luz_rosa'):
-    y, ant, z = y0, pai, 0
+# ---- a katana de verdade: folha curva feita ponto a ponto, com espinha, vinco, tempera em onda e ponta cortada
+SORI = 25   # graus de curva do cabo ate a ponta
+def curva_da_lamina(comp, sori, u, y0, z0=0., x0=-6.):
+    """ponto e inclinacao da linha do meio: um arco so, como a lamina curva para tras. u de 0 a 1"""
+    a = math.radians(sori); R = comp / a; t = a * u; return (x0, y0 + math.sin(t) * R, z0 + (1 - math.cos(t)) * R), t
+def _poe(g, o, q, uv): Q, U = g.canos.setdefault(o, ([], [])); Q.append(q); U.append(uv)
+def lamina(g, o, comp, larg, t, y0=15.6, esp=.36, sori=SORI, segs=16, luz='luz_rosa'):
+    X, Y = g.pos[t]; LX, LY = g.pos[luz]; E = []
+    for i in range(segs + 1):
+        u = i / segs; (x, y, z), a = curva_da_lamina(comp, sori, u, y0); w = larg * (1 - .16 * u); k = max(0, (u - .9) / .1); f, tr = (math.sin(a), -math.cos(a)), -w / 2; corta = 1 - k ** 1.7   # na ponta o fio sobe ate a espinha
+        P = lambda dx, d: (x + dx, y + f[0] * d, z + f[1] * d); e = esp * (1 - .35 * u) / 2; vinco = tr + w * .36 * (1 - k * .5); E.append((P(-e * .5, tr), P(e * .5, tr), P(-e, vinco * corta + tr * (1 - corta)), P(e, vinco * corta + tr * (1 - corta)), P(0, tr + w * corta), P(0, tr + w * corta + .16 * corta), P(0, tr - .1)))
     for i in range(segs):
-        n = g.osso(f'fio{i}', ant, (-6, y, 0), (curva, 0, 0) if i else None); h = comp / segs; w = larg * (1 if i < segs - 1 or not ponta else .8); g.cubo(n, (-6 - esp / 2, y - .02, -w / 2), (esp, h + .05, w), 'aco', f={'east': t, 'west': t}); g.cubo(n, (-6 - esp / 4, y, -w / 2 - .22), (esp / 2, h, .3), luz)
-        if i == segs - 1 and ponta: g.cubo(n, (-6 - esp / 2, y + h - larg * .42, -larg * .34), (esp, larg * .7, larg * .7), 'aco', rot=(45, 0, 0), f={'east': t, 'west': t})
-        y += h; ant = n
-    return ant
-def tsuba_flor(g, y, r=2.5):
-    for i in range(5): a = i * math.tau / 5; o = g.osso(f'tsuba{i}', 'item', (-6, y, 0), (0, math.degrees(a), 0)); g.cubo(o, (-6 - r * .42, y - .3, -r), (r * .84, .6, r * .95), 'petalas_claras', f={'up': 'petala', 'down': 'petala'})
-    g.centro('item', (-6, y, 0), (1.8, .9, 1.8), 'ouro')
-def flor_guarda(g, an, y, r, gira=0):
-    """guarda em flor de duas voltas: cinco petalas grandes por baixo e cinco claras por cima, encaixadas no meio"""
-    base = g.osso('guarda', 'item', (-6, y, 0))
+        A, B = E[i], E[i + 1]; v0, v1 = Y + 31.5 - (i % 2) * 15.5, Y + 31.5 - (i % 2) * 15.5 - 15.5
+        for m, r, lado in ((0, 2, -1), (1, 3, 1)):
+            for a, b, x0, x1 in ((m, r, X + .5, X + 10), (r, 4, X + 10, X + 31.5)):
+                q, uv = [A[a], A[b], B[b], B[a]], [(x0, v0), (x1, v0), (x1, v1), (x0, v1)]
+                if lado > 0: q.reverse(); uv.reverse()
+                _poe(g, o, q, uv)
+        for a, b in ((0, 6), (6, 1)): _poe(g, o, [A[b], A[a], B[a], B[b]], [(X + 1, v0), (X + 4, v0), (X + 4, v1), (X + 1, v1)])
+        for d in (1, -1): q = [A[4], A[5], B[5], B[4]]; _poe(g, o, q if d > 0 else q[::-1], [(LX + 13, LY + 4), (LX + 19, LY + 4), (LX + 19, LY + 8), (LX + 13, LY + 8)])
+def saia_da_lamina(g, o, y0, larg, t='ouro'):
+    """habaki: a peca de metal que prende a folha na guarda"""
+    g.cubo(o, (-6.34, y0 - .3, -larg / 2 - .12), (.68, 1.5, larg + .24), t); g.cubo(o, (-6.28, y0 + 1.2, -larg / 2 - .06), (.56, .3, larg + .12), 'gola')
+def tsuba(g, an, y, r, t='petalas', aro='ouro', gira=0):
+    """guarda em flor de cerejeira: cinco petalas com a pontinha partida, borda de metal e um relevo claro por cima"""
+    b = g.osso('guarda', 'item', (-6, y, 0)); n = 50
     if gira: an['guarda'] = {"rotation": [0, f"q.life_time*{gira}", 0]}
-    for c, (raio, t, dy, defa) in enumerate(((r, 'petalas', -.12, 0), (r * .74, 'petalas_claras', .22, 36))):
-        for i in range(5): o = g.osso(f'g{c}{i}', base, (-6, y, 0), (0, i * 72 + defa, 0)); g.cubo(o, (-6 - raio * .4, y + dy - .2, -raio), (raio * .8, .4, raio * .9), t, rot=(-8 - c * 8, 0, 0), piv=(-6, y, 0), f={'up': 'petala', 'down': 'petala'})
-    g.centro(base, (-6, y + .2, 0), (1.7, .9, 1.7), 'ouro')
-def galho(g, segs, comp, larg, ate, tam=1.7):
-    """ramo que sobe em zigue-zague pelos dois lados da lamina, com flores que diminuem ate a ponta"""
-    h = comp / segs
-    for i in range(ate):
-        y = 15.6 + h * i; z = (.28 if i % 2 else -.28) * larg / 2
+    def raio(i, k): f = (i / n * 5) % 1; d = abs(f - .5) * 2; return r * k * (.62 + .38 * (1 - d ** 2.6)) * (1 - .13 * max(0, 1 - abs(f - .5) * 9))
+    P = lambda i, k, h: (-6 + math.sin(i / n * math.tau) * raio(i, k), y + h, math.cos(i / n * math.tau) * raio(i, k))
+    def disco(k, h, tile, cima):
+        X, Y = g.pos[tile]; U = lambda i: (X + 16 + math.sin(i / n * math.tau) * 15 * raio(i, 1) / r, Y + 16 + math.cos(i / n * math.tau) * 15 * raio(i, 1) / r)
+        for i in range(n): q, uv = [(-6, y + h, 0), P(i, k, h), P(i + 1, k, h), P(i + 1, k, h)], [(X + 16, Y + 16), U(i), U(i + 1), U(i + 1)]; _poe(g, b, q if cima else [q[0], q[2], q[1], q[1]], uv if cima else [uv[0], uv[2], uv[1], uv[1]])
+    def borda(k0, h0, k1, h1, tile):
+        X, Y = g.pos[tile]
+        for i in range(n): _poe(g, b, [P(i, k0, h0), P(i + 1, k0, h0), P(i + 1, k1, h1), P(i, k1, h1)], [(X + 2 + i % 7 * 4, Y + 28), (X + 5 + i % 7 * 4, Y + 28), (X + 5 + i % 7 * 4, Y + 20), (X + 2 + i % 7 * 4, Y + 20)])
+    borda(1, -.22, 1, .22, aro); borda(1, .22, .86, .3, aro); borda(.86, -.3, 1, -.22, aro); disco(.86, .3, t, True); disco(.86, -.3, t, False)
+    borda(.5, .3, .46, .52, 'petalas_claras'); disco(.46, .52, 'petalas_claras', True); borda(.46, -.52, .5, -.3, 'petalas_claras'); disco(.46, -.52, 'petalas_claras', False)
+def cabo(g, y=15., comp=7.8, t='punho', fim='ouro'):
+    """punho oval com o cordao trancado, um tico curvo, tampa e aro de metal"""
+    n = 6
+    for i in range(n): a, b = i / n, (i + 1) / n; z = lambda k: .22 * math.sin(k * math.pi * .5) ** 2; g.cano('item', (-6, y - comp * a, z(a)), (-6, y - comp * b, z(b)), .82 - .06 * math.sin(a * math.pi), .82 - .06 * math.sin(b * math.pi), t, 10, ex=.66, ey=1.06, v0=(i % 2) * .5, v1=(i % 2) * .5 + .5)
+    g.cano('item', (-6, y + .1, 0), (-6, y - .6, 0), .96, .92, fim, 10, ex=.68, ey=1.08); g.cano('item', (-6, y - comp + .5, .22), (-6, y - comp - .25, .24), .9, .84, fim, 10, ex=.7, ey=1.1); g.fecha('item', (-6, y - comp - .25, .24), (0, -1, 0), .62, fim, 10)
+def florida(g, pai, comp, larg, y0, n, tam=1.5, ate=.6):
+    """um ramo gravado na folha, que floresce perto da guarda e rareia ate sumir"""
+    for i in range(n):
+        u = .05 + (i + .5) / n * ate; (x, y, z), a = curva_da_lamina(comp, SORI, u, y0); z += (.2 if i % 2 else -.12) * larg; d = tam * (1 - i / n * .5); gr = math.degrees(a)
         for s in (-1, 1):
-            x = -6 + s * .31; g.centro(f'fio{i}', (x, y + h / 2, 0), (.08, h * 1.12, .3), 'casca_flor', rot=(14 if i % 2 else -14, 0, 0)); d = tam * (1 - i / ate * .55); g.centro(f'fio{i}', (x + s * .1, y + h * .5, z), (.02, d, d), 'flor', rot=(i * 31, 0, 0))
-            if i % 3 == 0: g.centro(f'fio{i}', (x + s * .06, y + h * .9, -z), (.02, d * .8, d * .8), 'petala', rot=(40 + i * 20, 0, 0))
-def espada_base(g, cabo=6.2, t='punho', fim='ouro'):
-    g.cubo('item', (-6.45, 15 - cabo, -.75), (.9, cabo, 1.5), t); g.cubo('item', (-6.55, 14.6 - cabo, -.85), (1.1, .7, 1.7), fim); g.cubo('item', (-6.5, 14.9, -.8), (1, .8, 1.6), 'ouro')
+            g.centro(pai, (x + s * .2, y, z), (.02, comp * ate / n * 1.05, .16), 'casca_flor', rot=(gr + (16 if i % 2 else -16), 0, 0)); g.centro(pai, (x + s * .24, y + .3, z), (.02, d, d), 'flor', rot=(i * 31, 0, 0))
+            if i % 2 == 0: g.centro(pai, (x + s * .22, y + 1.1, z + .2), (.02, d * .6, d * .6), 'petala', rot=(40 + i * 24, 0, 0))
+def viva(g, an, L, gira=0):
+    """o corpo da Lamina Viva: folha larga, ramo em flor e plumas na espinha que respiram"""
+    cabo(g, 15, 8, 'casca_flor', 'petalas'); tsuba(g, an, 15.3, 3.6, gira=gira); saia_da_lamina(g, 'item', 15.6, 2.4, 'petalas'); g.osso('fio0', 'item', (-6, 15.6, 0)); lamina(g, 'fio0', 28, 2.4, 'lamina_sakura', esp=.5); florida(g, 'fio0', 28, 2.4, 15.6, 9, 1.9, .8)
+    for i in range(10):
+        (x, y, z), a = curva_da_lamina(28, SORI, .04 + i * .088, 15.6); z += 1.2; o = g.osso(f'pv{i}', 'fio0', (x, y, z)); g.centro(o, (x, y, z + .7), (.02, 3.2, 2.2), 'pena', rot=(math.degrees(a) - 24, 0, 0)); an[o] = {"rotation": [f"math.sin({L}*140-{i * 34})*9", 0, 0], "scale": f"1+math.sin({L}*140-{i * 34})*0.16"}
 def espadas(pos):
     out = {}
     # a Katana Sakura: aco rosado com um galho florido subindo pela lamina
-    g = Geo('espada_sakura', pos, 5, 5, 1); an = {}; de_mao(g); espada_base(g, 7.6); flor_guarda(g, an, 15.3, 3.1); lamina(g, 'item', 27, 2, 'lamina_sakura', 1.6, 12); galho(g, 12, 27, 2, 8)
-    for s in (-1, 1): g.centro('item', (-6 + s * .5, 11.4, 0), (.12, 1.7, 1.7), 'ouro', rot=(45, 0, 0)); g.centro('item', (-6 + s * .58, 11.4, 0), (.02, 1.6, 1.6), 'flor')
-    for s in (-1, 1): fita(g, an, f'fita{s + 1}', 'item', (-6 + s * .2, 7.7, .9), .9, 5, 1.8, ['obi', 'obi', 'petalas_claras', 'petalas_claras', 'espalhadas'], 8, 110, s * 40, 8, 18, 10, 7, .1)
+    g = Geo('espada_sakura', pos, 5, 5, 1); an = {}; de_mao(g); cabo(g); tsuba(g, an, 15.3, 2.7); saia_da_lamina(g, 'item', 15.6, 1.7); g.osso('fio0', 'item', (-6, 15.6, 0)); lamina(g, 'fio0', 28, 1.7, 'lamina_sakura'); florida(g, 'fio0', 28, 1.7, 15.6, 6, 1.35, .42)
+    for s in (-1, 1): g.centro('item', (-6 + s * .58, 11.2, .1), (.1, 1.5, 1.5), 'ouro', rot=(45, 0, 0)); g.centro('item', (-6 + s * .66, 11.2, .1), (.02, 1.5, 1.5), 'flor')
+    for s in (-1, 1): fita(g, an, f'fita{s + 1}', 'item', (-6 + s * .2, 7.4, 1.), .9, 5, 1.8, ['obi', 'obi', 'petalas_claras', 'petalas_claras', 'espalhadas'], 8, 110, s * 40, 8, 18, 10, 7, .1)
     out['espada_sakura'] = (g, an)
     # a Lamina Viva: ele mesmo em forma de katana. A lamina respira, os botoes abrem e fecham
-    g = Geo('espada_viva', pos, 6, 6, 1); an = {}; de_mao(g); espada_base(g, 8, 'casca_flor', 'petalas'); flor_guarda(g, an, 15.3, 4, 18); lamina(g, 'item', 27, 3, 'lamina_sakura', 1.2, 9, .7); galho(g, 9, 27, 3, 8, 2.1)
-    for i in range(9):
-        y = 15.6 + 3 * i; o = g.osso(f'pv{i}', f'fio{i}', (-6, y + 1.5, 1.5)); g.centro(o, (-6, y + 1.5, 2.1), (.02, 3.4, 2.4), 'pena', rot=(-24, 0, 0)); an[o] = {"rotation": [f"math.sin(q.life_time*140-{i * 34})*9", 0, 0], "scale": f"1+math.sin(q.life_time*140-{i * 34})*0.16"}
+    g = Geo('espada_viva', pos, 6, 6, 1); an = {}; de_mao(g); viva(g, an, 'q.life_time', 18)
     for s in (-1, 1): g.centro('item', (-6 + s * .62, 15.4, 0), (.1, 1.5, 1.5), 'olho'); fita(g, an, f'fita{s + 1}', 'item', (-6 + s * .3, 7.3, .9), 1.1, 6, 1.9, ['petalas', 'petalas_claras', 'petalas', 'petalas_claras', 'penugem', 'espalhadas'], 10, 120, s * 40, 8, 18, 10, 9, .1)
     out['espada_viva'] = (g, an)
     g = Geo('orbe', pos, 4, 4, 1); an = {}; de_mao(g); c = (-6, 13, 0); g.osso('bola', 'item', c); P = lambda a, b, R=2.6: (c[0] + math.sin(b) * math.sin(a) * R, c[1] + math.cos(a) * R, c[2] + math.cos(b) * math.sin(a) * R); q = []; U = []; x, yy = pos['cristal']

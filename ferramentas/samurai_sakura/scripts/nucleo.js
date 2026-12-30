@@ -82,6 +82,10 @@ export const esfera = (dim, c, r0, r1, { qtd = 60, tempo = 1, giro = 200, cor = 
 export const muralha = (dim, c, r0, { qtd = 70, tempo = 1.6, giro = 120, alto = 4, cor = "" } = {}) => comando(dim, "muralha" + cor, c, { r0, qtd, tempo, giro, alto });
 /** pétalas (ou luzinhas) que brotam do chão e sobem */
 export const subida = (dim, c, r0, { qtd = 30, tempo = 1.6, giro = 90, alto = 3, luz = false, cor = "" } = {}) => comando(dim, luz ? "luzes" : "subida" + cor, c, { r0, qtd, tempo, giro, alto });
+/** pontos de luz em forma de corpo, na postura dele: aura colada ou reflexo que fica para trás */
+export function corpoLuz(p, { qtd = 30, tempo = 0.5, sobe = 0, tam = 0.08, segue = false, cor = [1, 1, 1], em = p.location } = {}) { const v = segue ? p.getVelocity() : { x: 0, y: 0, z: 0 }; comando(p.dimension, "corpo_luz", em, { qtd, tempo, sobe, tam, giro: p.getRotation().y, vx: v.x * 20, vy: v.y * 20, vz: v.z * 20, r: cor[0], g: cor[1], b: cor[2] }); }
+/** vagalumes soltos num raio */
+export const vagalumes = (dim, c, raio, qtd) => comando(dim, "vagalume", c, { raio, qtd });
 export const ef = (e, nome, s, amplifier = 0) => tentar(() => { e.isValid && e.addEffect(nome, Math.max(1, Math.round(s * 20)), { amplifier, showParticles: false }); }, nome);
 
 /** pétalas que aparecem sozinhas só existem com a Aura de Pétalas ligada; poder escolhido por ele não passa por aqui */
@@ -127,7 +131,8 @@ export function visual(dim, tipo, v, ticks = 0, op = {}) {
   } catch (err) { if (!/Unloaded|not in a chunk|LocationInUnloaded/.test(String(err))) registrar("visual " + tipo, err); }
   return e;
 }
-export function remover(e) { if (!e?.isValid) return; vivos.delete(e.id); tentar(() => e.remove(), "remover"); }
+/** esquece o modelo mesmo se ele estiver longe ou em outro mundo: aí a limpeza o acha e some com ele */
+export function remover(e) { if (!e) return; vivos.delete(e.id); if (e.isValid) tentar(() => e.remove(), "remover"); }
 export function sumir(e, ticks = 1) { if (!e?.isValid) return; tentar(() => e.setProperty(N + "some", true), "sumir"); system.runTimeout(() => remover(e), ticks); }
 const novos = new WeakSet();
 /** leva o modelo até o ponto com velocidade, e não com teleporte: assim o jogo desliza entre um tique e outro em vez de dar tranco */
