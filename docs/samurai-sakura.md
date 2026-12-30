@@ -52,7 +52,7 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 
 - Lâmina Viva: quem carrega ganha todos os poderes, mesmo com a espada só na mochila; a alma manda em todos eles, transforma a pessoa e mexe no inventário dela. A lâmina ficou mais forte.
 - Dá para virar baú, baú com armadilha e baú do End, com os itens de verdade dentro.
-- Transformado em bicho ou bloco, os monstros não escolhem mais você como alvo. O pacote de comportamento agora leva a ficha do jogador (`entities/player.json`): se outro mod do mundo também trocar essa ficha, só uma vale, e aí fica o despiste antigo.
+- Transformado em bicho ou bloco, os monstros não escolhem mais você como alvo. O pacote de comportamento agora leva a ficha do jogador (`entities/njsakura_player.json`): se outro mod do mundo também trocar essa ficha, só uma vale, e aí fica o despiste antigo.
 
 ## O que mudou na 1.3.1
 
