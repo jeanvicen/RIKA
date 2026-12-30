@@ -43,8 +43,8 @@ export const minhasVilas = (p) => listaVilas().filter((v) => v.dono === p.id);
 const PLANTA = [["poco", 0, 0, 0, ["lider", "crianca", "crianca"]], ["casa", -20, -14, 3, ["agricultor", "lenhador"]], ["sobrado", 22, -14, 1, ["alfaiate", "curandeiro"]], ["casa", -20, 8, 3, ["minerador", "pescador"]], ["mercado", 18, 14, 1, ["cozinheiro"]], ["casa", -20, 30, 3, ["minerador", "crianca"]], ["ferraria", 20, 38, 1, ["ferreiro"]], ["fazenda", -46, 26, 3, ["agricultor"]], ["dojo", -46, -6, 3, ["espadachim", "espadachim"]], ["templo", 0, -44, 0, []], ["torre", -14, 50, 2, ["arqueiro"]], ["torii", 0, 48, 0, ["samurai", "samurai"]], ["arvore_grande", 46, -44, 0, []], ["casa", 48, 4, 1, ["construtor"]]];
 const TERRENOS = [[48, 26], [-46, 48], [48, 48], [-20, 68], [22, 68], [-68, 6], [70, 6], [-68, 28], [70, 28], [-44, 70], [46, 70]]; // onde o construtor aumenta a vila
 const PEDREIRA = [66, -12], BOSQUE = [[-44, -34], [-36, -40], [-44, -48], [-34, -52]];
-export function nascer(d, v, oficio, dono, vila, lar) {
-  const e = d.spawnEntity(/** @type {any} */ (ID), v), k = K[oficio] ?? 0, ela = Math.random() < 0.5; e.setProperty(N + "oficio", k); e.setDynamicProperty(N + "oficio", k); e.setProperty(N + "mulher", ela); const nome = escolha(ela ? ELAS : ELES);
+export function nascer(d, v, oficio, dono, vila, lar, ela = Math.random() < 0.5) {
+  const e = d.spawnEntity(/** @type {any} */ (ID), v), k = K[oficio] ?? 0; e.setProperty(N + "oficio", k); e.setDynamicProperty(N + "oficio", k); e.setProperty(N + "mulher", ela); const nome = escolha(ela ? ELAS : ELES);
   e.setDynamicProperty(N + "dono", dono); e.setDynamicProperty(N + "vila", vila); e.setDynamicProperty(N + "nome", nome); if (lar) e.setDynamicProperty(N + "lar", JSON.stringify(chao(lar))); batizar(e); vestirGente(e); const p = world.getAllPlayers().find((q) => q.id === dono); if (p) tentar(() => e.getComponent("minecraft:tameable")?.tame(p), "povo"); rotina(e); fx(d, "junta", acima(v, 1)); depois(6, () => fx(d, "estouro", acima(v, 1))); return e;
 }
 /** um canto livre perto dali, no mesmo andar: chão firme embaixo e dois blocos de ar */

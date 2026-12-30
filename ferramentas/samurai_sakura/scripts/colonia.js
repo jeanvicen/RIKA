@@ -5,7 +5,7 @@ import { N, est, tentar, cada, depois, repetir, fx, som, soma, dist, acima, chao
 import { acao } from "./passos.js";
 import { terreno } from "./construir.js";
 import { poder } from "./registro.js";
-import { ID, nascer, vaga, ir, parar, fazer, dizer, gestoDe, segurar, olhar, procurar, papear, ocupado, produzir, ganha, vestirGente, FRASES } from "./vila.js";
+import { ID, nascer, vaga, ir, parar, fazer, dizer, gestoDe, segurar, olhar, procurar, papear, ocupado, produzir, ganha, FRASES } from "./vila.js";
 const CHAVE = N + "colonias", TETO = 12;
 /** @type {any[] | undefined} */
 let memoria; let sujo = false;
@@ -132,7 +132,7 @@ export function acampar(p) {
   const d = p.dimension; if (d.id.startsWith(N)) return aviso(p, "§dO acampamento precisa do mundo de fora"); const b = chao(p.location), y = terreno(d, b.x, b.z, b.y, 4, 12) ?? b.y; if (colonias().some((c) => c.d === d.id && Math.hypot(c.x - b.x, c.z - b.z) < 60)) return aviso(p, "§dJá tem um acampamento aqui perto");
   const c = { i: colonias().reduce((m, x) => Math.max(m, x.i + 1), 0), dono: p.id, d: d.id, x: b.x + 0.5, y, z: b.z + 0.5, nivel: 0, tem: { maca: 6 }, casas: [], usado: [[b.x - 3, b.z - 3, 7, 7]] }; colonias().push(c); sujo = true; acao(p, "selo"); subida(d, c, 5, { qtd: 70, tempo: 2, alto: 5 }); visual(d, "selo", acima(c, 0.06), 60, { escala: 5 }); som(d, "beacon.activate", c, 1, 1.4);
   tentar(() => { bloco(d, { x: b.x, y, z: b.z })?.setType("minecraft:campfire"); bloco(d, { x: b.x + 2, y, z: b.z })?.setType("minecraft:crafting_table"); bloco(d, { x: b.x - 2, y, z: b.z + 1 })?.setType("minecraft:chest"); }, "fogueira");
-  for (let i = 0; i < 6; i++) depois(20 + i * 8, () => { const a = (i / 6) * 6.283, v = cabe(d, { x: c.x + Math.cos(a) * 3.4, y, z: c.z + Math.sin(a) * 3.4 }), e = nascer(d, v, "sobrevivente", c.dono, -1, v); e.setProperty(N + "mulher", i % 2 === 0); e.setDynamicProperty(N + "pele", undefined); vestirGente(e); alistar(e, c); olhar(e, c); if (i === 0) dizer(e, "A gente começa do zero, mas começa."); });
+  for (let i = 0; i < 6; i++) depois(20 + i * 8, () => { const a = (i / 6) * 6.283, v = cabe(d, { x: c.x + Math.cos(a) * 3.4, y, z: c.z + Math.sin(a) * 3.4 }), e = nascer(d, v, "sobrevivente", c.dono, -1, v, i % 2 === 0); alistar(e, c); olhar(e, c); if (i === 0) dizer(e, "A gente começa do zero, mas começa."); });
   aviso(p, "§dSeis sobreviventes chegaram§7: agora eles se viram sozinhos");
 }
 export function relatorio(p) { const l = colonias().filter((c) => c.dono === p.id); if (!l.length) return aviso(p, "§7Você ainda não tem acampamento"); const c = l.sort((a, b) => Math.hypot(a.x - p.location.x, a.z - p.location.z) - Math.hypot(b.x - p.location.x, b.z - p.location.z))[0]; aviso(p, `§d${gente(c).length} pessoas, ${c.casas.length} casas §7| lenha ${tem(c, "madeira")}, pedra ${tem(c, "pedra")}, ferro ${tem(c, "ferro")}, pão ${tem(c, "pao")}, carne ${tem(c, "assado")}`); }
