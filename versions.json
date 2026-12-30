@@ -119,5 +119,16 @@
    "Domínios, gelo que prende, portais e chuva de espadas do céu",
    "Precisa de Beta APIs ligado no mundo"
   ]
+ },
+ "sukuna": {
+  "version": "7.0.0",
+  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/sukuna-20-dedos-v7.0.0/Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
+  "file_name": "Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
+  "highlights": [
+   "Máscara do Sukuna + roda de 10 técnicas: Dismantle, Cleave, Santuário Malevolente, Black Flash",
+   "Os 20 dedos: cada um +2 corações, +10% de dano e libera poderes",
+   "Forma Verdadeira Heian: 4 braços, 4 olhos e a lança Hiten",
+   "Precisa de Beta APIs ligado no mundo"
+  ]
  }
 }

@@ -349,7 +349,7 @@
     <h1>NJ MODS</h1>
     <p class="handle">@0neajx</p>
     <p class="tagline">Mods de Minecraft Bedrock testados no celular, direto do criador. Toca no mod e baixa.</p>
-    <p class="counters">13 mods • 13 de Minecraft</p>
+    <p class="counters">14 mods • 14 de Minecraft</p>
     <button type="button" class="btn-install" id="installBtn" hidden>⬇ Instalar o app NJ Mods</button>
   </div>
 </header>
@@ -423,6 +423,10 @@
         <a class="card" href="#/mod/godcaster">
           <img class="card-photo" src="images/god-caster.jpg" alt="God Caster" loading="lazy">
           <div class="card-info"><h3>God Caster</h3><span class="ver" data-ver="godcaster">v1.0.17</span></div>
+        </a>
+        <a class="card" href="#/mod/sukuna">
+          <img class="card-photo" src="images/sukuna.jpg" alt="Sukuna" loading="lazy">
+          <div class="card-info"><h3>Sukuna</h3><span class="ver" data-ver="sukuna">v7.0.0</span></div>
         </a>
         <div class="card soon-card" aria-label="Mais mods em breve">
           <div class="soon-photo"><span>?</span></div>
@@ -729,6 +733,36 @@ var MODS = {
       "Precisa de Beta APIs ligado no mundo"
     ],
     dynamic: true
+  },
+  godcaster: {
+    name: "God Caster", game: "Minecraft Bedrock", photo: "images/god-caster.jpg",
+    version: "1.0.17",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/god-caster-v1.0.17/godcaster-addon-pvp-players_2_h4oi.mcaddon",
+    file: "godcaster-addon-pvp-players_2_h4oi.mcaddon",
+    size: 50504582,
+    desc: "13 artes numa barra de habilidades (8 abas) — Hollow Purple, Ice Domain, Crimson Shrine, Fuga, I am Atomic, Supernova, Silent Gate, Sword Rain, Singularity, Earth Drill, Stone Cannon, Block Dominion, Spatial Path; cada arte com seu próprio item de foco e várias formas de usar (toque, segurar, agachar, agachar+segurar); domínios, gelo que prende, portais e chuva de espadas do céu. Estilo JJK. Em inglês (sem PT-BR). Precisa de Beta APIs ligado no mundo.",
+    highlights: [
+      "13 artes na barra de técnicas: Hollow Purple, Crimson Shrine, Ice Domain e mais",
+      "Cada arte tem vários jeitos de usar — toque, segurar, agachar e agachar-segurando",
+      "Domínios, gelo que prende, portais e chuva de espadas do céu",
+      "Precisa de Beta APIs ligado no mundo"
+    ],
+    dynamic: true
+  },
+  sukuna: {
+    name: "Sukuna", game: "Minecraft Bedrock", photo: "images/sukuna.jpg",
+    version: "7.0.0",
+    download: "https://github.com/jeanvicen/RIKA/releases/download/sukuna-20-dedos-v7.0.0/Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
+    file: "Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
+    size: 16398942,
+    desc: "Ryomen Sukuna, o Rei das Maldições, em Bedrock. Vista a Máscara do Sukuna e as técnicas vão pra tua mão numa roda de habilidades (2 agachadas abrem a roda): Dismantle, Cleave, o Santuário Malevolente, Teia de Aranha, Chama Divina, o Corte Mundial, Black Flash, Chute Ascendente, Kamutoke e a Técnica Amaldiçoada Reversa. Os 20 DEDOS: cada um dá +2 corações, +10% de dano nas técnicas e libera poderes. FORMA VERDADEIRA (Heian): 4 braços, 4 olhos, boca na barriga e a lança Hiten. Voo incluso. Do TheDemonTuan (mesmo autor do Mahoraga). Em inglês (sem PT-BR). Precisa de Beta APIs ligado no mundo.",
+    highlights: [
+      "Máscara do Sukuna + roda de 10 técnicas: Dismantle, Cleave, Santuário Malevolente, Black Flash",
+      "Os 20 dedos: cada um +2 corações, +10% de dano e libera poderes",
+      "Forma Verdadeira Heian: 4 braços, 4 olhos e a lança Hiten",
+      "Precisa de Beta APIs ligado no mundo"
+    ],
+    dynamic: true
   }
 };
 
@@ -927,7 +961,7 @@ fetch("https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json", {ca
   .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(function(json){
     var changed = false;
-    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+    ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "sukuna"].forEach(function(k){
       var d = json && json[k];
       if(!d) return;
       if(d.version) { MODS[k].version = String(d.version); changed = true; }
@@ -1104,7 +1138,7 @@ function checkModUpdates(json){
   try { seen = JSON.parse(localStorage.getItem("njmods_seen") || "{}"); } catch(e){ seen = {}; }
   var fresh = {};
   var updated = [];
-  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster"].forEach(function(k){
+  ["chastiefol", "mahoraga", "gauntlet", "legendaryfight", "voidscythe", "heavenspell", "aottitans", "villagernews", "pactocelestial", "demonblood", "godcaster", "sukuna"].forEach(function(k){
     var v = json[k] && json[k].version ? String(json[k].version) : null;
     if(!v) return;
     fresh[k] = v;
