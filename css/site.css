@@ -126,12 +126,39 @@ h3{font-weight:700;font-size:1.1875rem;line-height:1.25}
 /* ---------- download ---------- */
 .baixando{position:fixed;inset:0;z-index:50;background:var(--fundo);overflow-y:auto;overscroll-behavior:contain;animation:abre .25s}
 @keyframes abre{from{opacity:0;transform:scale(1.03)}}
-.miolo{min-height:100%;width:min(520px,100% - 40px);margin:auto;padding:22px 0 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.miolo{min-height:100%;width:min(520px,100% - 40px);margin:auto;padding:22px 0 30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
 .miolo canvas{width:min(78vw,40vh,340px);aspect-ratio:1/1.12}
 .miolo h2{font-size:clamp(1.5rem,6.6vw,2.25rem);margin:12px 0 8px}
 .pct{font:400 clamp(3rem,17vw,5rem)/1 Bungee;font-variant-numeric:tabular-nums}
 .miolo p{color:var(--suave);max-width:38ch}
 .miolo .acoes{justify-content:center;margin-top:22px}
+.etapas{list-style:none;display:flex;gap:6px;width:100%;margin-bottom:20px}
+.etapas li{flex:1;font-size:.9375rem;padding-top:9px;border-top:7px solid var(--placa);color:var(--suave);transition:border-color .3s}
+.etapas li.feita{border-color:var(--topo)}
+.etapas li[aria-current]{border-color:var(--luz);color:#fff;font-weight:700}
+.robo{width:min(46vw,24vh,200px);overflow:visible;animation:flutua 2.4s ease-in-out infinite alternate}
+.r-topo{fill:var(--topo)}.r-claro{fill:color-mix(in srgb,var(--topo) 70%,#fff)}.r-lado{fill:color-mix(in srgb,var(--topo) 58%,#000)}
+.r-tela{fill:var(--escuro)}.r-luz,.r-olhos,.r-boca,.r-raio{fill:var(--luz)}
+.r-olhos{animation:pisca 3.4s steps(1) infinite;transform-origin:8px 7px}
+@keyframes pisca{0%,93%{transform:none}94%,98%{transform:scaleY(.15)}}
+.r-raio{opacity:0}
+.robo.lendo .r-raio{opacity:.85;animation:raio 1.1s ease-in-out infinite alternate}
+@keyframes raio{to{transform:translateY(13px)}}
+.robo.lendo .r-olhos{animation:olha 1.2s steps(1) infinite}
+@keyframes olha{0%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
+.robo.lendo .r-luz{animation:acende .5s steps(1) infinite}
+@keyframes acende{50%{opacity:.25}}
+.robo.feliz{animation:pulo .45s ease-out 2}
+.robo.feliz .r-boca{transform:translateY(-.5px) scaleY(2);transform-origin:8px 9px}
+@keyframes pulo{50%{transform:translateY(-16%)}}
+.prova{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(300px,100%);margin-top:20px}
+.prova button{aspect-ratio:1;border:5px solid var(--escuro);background:var(--escuro);transition:transform .12s}
+.prova img{display:block;width:100%;height:100%;object-fit:cover}
+.prova .certo{border-color:var(--luz);transform:scale(.88)}
+.prova .errado{animation:treme .3s}
+@keyframes treme{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.miolo .dica{margin-top:20px;padding:13px 16px;background:var(--escuro);color:#fff;min-height:5.6em;width:100%}
+.dica b{display:block;color:var(--luz)}
 .passos{list-style:none;counter-reset:p;text-align:left;display:grid;gap:13px;margin-top:20px;width:100%}
 .passos li{counter-increment:p;display:grid;grid-template-columns:38px 1fr;gap:13px;align-items:start}
 .passos li::before{content:counter(p);background:var(--topo);color:#fff;font:400 1.125rem/38px Bungee;text-align:center;box-shadow:3px 3px 0 var(--escuro)}

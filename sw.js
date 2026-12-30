@@ -1,7 +1,7 @@
 /* NJ Mods, service worker: o app abre até sem internet depois da primeira visita.
    Páginas, js, css e versions.json: sempre a rede primeiro, então mod novo aparece na hora.
    Imagens e fontes: cache primeiro. Trocou uma imagem mantendo o nome? Aumenta o número do CACHE. */
-const CACHE = "njmods-v59";
+const CACHE = "njmods-v60";
 const SHELL = ["./", "index.html", "settings.html", "privacy.html", "terms.html", "manifest.json", "css/site.css",
   "js/mods.js", "js/voxel.js", "js/download.js", "js/app.js", "fontes/bungee.woff2", "fontes/rubik.woff2", "images/icon-192.png"];
 
@@ -33,6 +33,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith(".mcaddon")) return; /* mod baixado não ocupa espaço no cache do app */
 
   /* páginas, código e versões: rede primeiro, cache só se estiver offline */
   if (e.request.mode === "navigate" || /\.(js|css|json|html)$/.test(url.pathname)) {

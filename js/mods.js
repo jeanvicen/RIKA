@@ -2,6 +2,8 @@
    1. põe a arte larga em images/mods/<id>.webp e a quadrada em images/mods/<id>-q.webp
    2. adiciona um bloco aqui embaixo (a ordem daqui é a ordem do site)
    3. adiciona o mesmo <id> no versions.json
+   4. põe o .mcaddon na pasta arquivos/ (até 100 MB) e usa baixar: "arquivos/nome.mcaddon"
+      Link de release do GitHub não mostra progresso no site: use a pasta.
    O <id> só pode ter letras minúsculas. Contador, bloco 3D, mural e página saem daqui sozinhos.
 
    cores: fundo (cor da página), topo (chão da ilha e lateral dos blocos), luz (botão e destaques)
@@ -24,7 +26,7 @@ var MODS = {
     idioma: "Português", minecraft: "1.26.51 ou mais novo",
     versao: "1.0.0", tamanho: 6050178,
     arquivo: "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
-    baixar: "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Arsenal-Infinito-NJ-v1.0.0.mcaddon"
+    baixar: "Arsenal-Infinito-NJ-v1.0.0.mcaddon"
   },
   kurokami: {
     nome: "Kurokami: Deus do Vazio", largo: true,
@@ -42,7 +44,7 @@ var MODS = {
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
     versao: "1.0.0", tamanho: 1302256,
     arquivo: "Kurokami-v1.0.0.mcaddon",
-    baixar: "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Kurokami-v1.0.0.mcaddon"
+    baixar: "Kurokami-v1.0.0.mcaddon"
   },
   mahoraga: {
     nome: "Mahoraga PT-BR",
@@ -57,7 +59,7 @@ var MODS = {
     idioma: "Português",
     versao: "1.3.13 PT-BR", tamanho: 2939916,
     arquivo: "Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.13-pt-br/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon"
+    baixar: "arquivos/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon"
   },
   hacknd: {
     nome: "Hacknd",
@@ -72,7 +74,7 @@ var MODS = {
     credito: "Criado do zero por @0neajx.",
     versao: "3.4.0", tamanho: 3189730,
     arquivo: "Hacknd-v3.4.0.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/hacknd-v3.4.0/Hacknd-v3.4.0.mcaddon"
+    baixar: "arquivos/Hacknd-v3.4.0.mcaddon"
   },
   sukuna: {
     nome: "Sukuna", largo: true,
@@ -88,7 +90,7 @@ var MODS = {
     idioma: "Inglês", beta: true,
     versao: "7.0.0", tamanho: 16398942,
     arquivo: "Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/sukuna-20-dedos-v7.0.0/Sukuna-20-Dedos-v7_0_mgx4.mcaddon"
+    baixar: "arquivos/Sukuna-20-Dedos-v7_0_mgx4.mcaddon"
   },
   demonblood: {
     nome: "Demon Blood Race", largo: true,
@@ -107,7 +109,7 @@ var MODS = {
     beta: true,
     versao: "8.1.0", tamanho: 62808538,
     arquivo: "Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v8.1.0/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon"
+    baixar: "arquivos/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon"
   },
   chastiefol: {
     nome: "Chastiefol NJ",
@@ -120,7 +122,7 @@ var MODS = {
     credito: "Baseado no Chastiefol da Embermora Studio. Versão NJ de @0neajx, com autorização do criador.",
     versao: "1.8.0", tamanho: 914993,
     arquivo: "Chastiefol-NJ-v1.8.0.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon"
+    baixar: "arquivos/Chastiefol-NJ-v1.8.0.mcaddon"
   },
   gauntlet: {
     nome: "Manopla do Infinito",
@@ -135,7 +137,7 @@ var MODS = {
     idioma: "Português",
     versao: "3 PT-BR", tamanho: 10356323,
     arquivo: "InfinityGauntlet-3-PT-BR.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon"
+    baixar: "arquivos/InfinityGauntlet-3-PT-BR.mcaddon"
   },
   godcaster: {
     nome: "God Caster", largo: true,
@@ -149,7 +151,7 @@ var MODS = {
     idioma: "Inglês", beta: true,
     versao: "1.0.17", tamanho: 50504582,
     arquivo: "godcaster-addon-pvp-players_2_h4oi.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/god-caster-v1.0.17/godcaster-addon-pvp-players_2_h4oi.mcaddon"
+    baixar: "arquivos/godcaster-addon-pvp-players_2_h4oi.mcaddon"
   },
   pactocelestial: {
     nome: "Pacto Celestial", largo: true,
@@ -164,7 +166,7 @@ var MODS = {
     beta: true,
     versao: "6.0.0", tamanho: 4310531,
     arquivo: "Pacto_Celestial_v6_0_0_5q97.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v6.0.0/Pacto_Celestial_v6_0_0_5q97.mcaddon"
+    baixar: "arquivos/Pacto_Celestial_v6_0_0_5q97.mcaddon"
   },
   heavenspell: {
     nome: "HEAVEN Spell",
@@ -181,7 +183,7 @@ var MODS = {
     beta: true,
     versao: "12.2", tamanho: 5630826,
     arquivo: "Heaven-Spell-v12_2_9ytr.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v12.2/Heaven-Spell-v12_2_9ytr.mcaddon"
+    baixar: "arquivos/Heaven-Spell-v12_2_9ytr.mcaddon"
   },
   voidscythe: {
     nome: "Void Scythe",
@@ -196,7 +198,7 @@ var MODS = {
     credito: "Criado por ytaun.",
     versao: "0.0.1", tamanho: 67100,
     arquivo: "Void-Scythe-v0.0.1.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/void-scythe-v0.0.1/Void-Scythe-v0.0.1.mcaddon"
+    baixar: "arquivos/Void-Scythe-v0.0.1.mcaddon"
   },
   villagernews: {
     nome: "Villager News dublado", largo: true,
@@ -210,7 +212,7 @@ var MODS = {
     idioma: "Português", beta: true,
     versao: "1.0.9", tamanho: 73987049,
     arquivo: "Villager_News_dublado_em_portugu_s_4_nj08.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/villager-news-v1.0.9/Villager_News_dublado_em_portugu_s_4_nj08.mcaddon"
+    baixar: "arquivos/Villager_News_dublado_em_portugu_s_4_nj08.mcaddon"
   },
   aottitans: {
     nome: "Titãs: Attack on Titan", largo: true,
@@ -225,7 +227,7 @@ var MODS = {
     beta: true,
     versao: "1.0.5", tamanho: 81084220,
     arquivo: "Aot-Codys-Titans-v1.0.5.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/aot-codys-titans-v1.0.5/Aot-Codys-Titans-v1.0.5.mcaddon"
+    baixar: "arquivos/Aot-Codys-Titans-v1.0.5.mcaddon"
   },
   legendaryfight: {
     nome: "Legendary Fight",
@@ -239,7 +241,7 @@ var MODS = {
     credito: "Baseado no EpicFightAwaken. Edição de @0neajx.",
     versao: "1.0.0", tamanho: 998893,
     arquivo: "LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
-    baixar: "https://github.com/jeanvicen/RIKA/releases/download/legendary-fight-v1.0.0/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon"
+    baixar: "arquivos/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon"
   },
   demonvamp: {
     nome: "Demon Vamp",

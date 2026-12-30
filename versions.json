@@ -1,6 +1,6 @@
 {
  "chastiefol": {
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon",
+  "download_url": "arquivos/Chastiefol-NJ-v1.8.0.mcaddon",
   "file_name": "Chastiefol-NJ-v1.8.0.mcaddon",
   "highlights": [
    "Urso voltou ao código 100% original do mod",
@@ -12,7 +12,7 @@
  },
  "mahoraga": {
   "version": "1.3.13 PT-BR",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.13-pt-br/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
+  "download_url": "arquivos/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
   "file_name": "Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
   "highlights": [
    "Boss em escala 2x: o Mahoraga autônomo agora é o dobro do tamanho",
@@ -23,7 +23,7 @@
  },
  "gauntlet": {
   "version": "3 PT-BR",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon",
+  "download_url": "arquivos/InfinityGauntlet-3-PT-BR.mcaddon",
   "file_name": "InfinityGauntlet-3-PT-BR.mcaddon",
   "highlights": [
    "Tudo em português brasileiro",
@@ -34,7 +34,7 @@
  },
  "legendaryfight": {
   "version": "1.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/legendary-fight-v1.0.0/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
+  "download_url": "arquivos/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
   "file_name": "LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
   "highlights": [
    "4 espadas lendárias: Will of King, Rage of Flame, Darknight Pursuiters e Blood Blade",
@@ -45,7 +45,7 @@
  },
  "voidscythe": {
   "version": "0.0.1",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/void-scythe-v0.0.1/Void-Scythe-v0.0.1.mcaddon",
+  "download_url": "arquivos/Void-Scythe-v0.0.1.mcaddon",
   "file_name": "Void-Scythe-v0.0.1.mcaddon",
   "highlights": [
    "5 poderes: Void Reap, Abyssal Rift, Soul Harvest, Void Collapse e Void Sever",
@@ -56,7 +56,7 @@
  },
  "heavenspell": {
   "version": "12.2",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v12.2/Heaven-Spell-v12_2_9ytr.mcaddon",
+  "download_url": "arquivos/Heaven-Spell-v12_2_9ytr.mcaddon",
   "file_name": "Heaven-Spell-v12_2_9ytr.mcaddon",
   "highlights": [
    "NOVO na v12.2: Sino Celestial — o mundo flutua e o Grito Sônico",
@@ -67,7 +67,7 @@
  },
  "aottitans": {
   "version": "1.0.5",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/aot-codys-titans-v1.0.5/Aot-Codys-Titans-v1.0.5.mcaddon",
+  "download_url": "arquivos/Aot-Codys-Titans-v1.0.5.mcaddon",
   "file_name": "Aot-Codys-Titans-v1.0.5.mcaddon",
   "highlights": [
    "Vira um dos 9 Titãs, cada um com os poderes dele",
@@ -78,7 +78,7 @@
  },
  "villagernews": {
   "version": "1.0.9",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/villager-news-v1.0.9/Villager_News_dublado_em_portugu_s_4_nj08.mcaddon",
+  "download_url": "arquivos/Villager_News_dublado_em_portugu_s_4_nj08.mcaddon",
   "file_name": "Villager_News_dublado_em_portugu_s_4_nj08.mcaddon",
   "highlights": [
    "Os aldeões de Oreville falam de verdade — tudo dublado em português",
@@ -89,7 +89,7 @@
  },
  "pactocelestial": {
   "version": "6.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v6.0.0/Pacto_Celestial_v6_0_0_5q97.mcaddon",
+  "download_url": "arquivos/Pacto_Celestial_v6_0_0_5q97.mcaddon",
   "file_name": "Pacto_Celestial_v6_0_0_5q97.mcaddon",
   "highlights": [
    "NOVO na v6.0: 96 sons próprios — gritos de transformação e sons de cada poder",
@@ -100,7 +100,7 @@
  },
  "demonblood": {
   "version": "8.1.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v8.1.0/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon",
+  "download_url": "arquivos/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon",
   "file_name": "Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon",
   "highlights": [
    "NOVO na v8.1: Raça Sukuna — 30 técnicas do dom Carmesim dos cortes",
@@ -111,7 +111,7 @@
  },
  "godcaster": {
   "version": "1.0.17",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/god-caster-v1.0.17/godcaster-addon-pvp-players_2_h4oi.mcaddon",
+  "download_url": "arquivos/godcaster-addon-pvp-players_2_h4oi.mcaddon",
   "file_name": "godcaster-addon-pvp-players_2_h4oi.mcaddon",
   "highlights": [
    "13 artes na barra de técnicas: Hollow Purple, Crimson Shrine, Ice Domain e mais",
@@ -122,7 +122,7 @@
  },
  "sukuna": {
   "version": "7.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/sukuna-20-dedos-v7.0.0/Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
+  "download_url": "arquivos/Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
   "file_name": "Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
   "highlights": [
    "Máscara do Sukuna + roda de 10 técnicas: Dismantle, Cleave, Santuário Malevolente, Black Flash",
@@ -133,7 +133,7 @@
  },
  "kurokami": {
   "version": "1.0.0",
-  "download_url": "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Kurokami-v1.0.0.mcaddon",
+  "download_url": "Kurokami-v1.0.0.mcaddon",
   "file_name": "Kurokami-v1.0.0.mcaddon",
   "highlights": [
    "Expansão de Domínio sem recarga e sem limite de tempo: o Trono do Vazio Absoluto",
@@ -144,7 +144,7 @@
  },
  "arsenal": {
   "version": "1.0.0",
-  "download_url": "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Arsenal-Infinito-NJ-v1.0.0.mcaddon",
+  "download_url": "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
   "file_name": "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
   "highlights": [
    "50 armas flutuantes que miram sozinhas no alvo — agacha 3x e escolhe no menu circular",

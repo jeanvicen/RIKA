@@ -156,6 +156,11 @@ o botão de download (link + nome do arquivo) e as novidades. Se o fetch falhar
 (sem internet, repo fora), o card continua mostrando os dados escritos no HTML
 (v1.7.0) como fallback silencioso — nunca fica em branco.
 
+**Download dentro do app (v60 do cache):** o `.mcaddon` fica na pasta `arquivos/` e o
+`download_url` é o caminho dentro do site (`"arquivos/Nome-v1.0.0.mcaddon"`). Assim o app
+mostra o progresso e ninguém cai numa página do GitHub. Limite de 100 MB por arquivo. Não use
+link de release no `download_url`.
+
 **Para lançar uma versão nova, basta atualizar o `versions.json` na raiz do repo
 RIKA** (arquivo local: `~/workspace/versions.json`, para dar push junto com a
 versão) — versão + `download_url` + `file_name` + `highlights` (até 4 itens):
