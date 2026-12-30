@@ -82,16 +82,22 @@ export function fechar(p) { if (!noJardim(p)) return; soltarCamera(p); const eu 
 
 // ---------- o jardim vive ----------
 FORCA.push((p) => (noJardim(p) && p.getDynamicProperty(N + "jardim_de") === p.id ? 2 : 1));
-const ceus = new Map();
+const ceus = new Map(), enfeites = new Map();
+const ENFEITE = /** @type {[string, number[], number][]} */ ([["coroa_celeste", [96, 8, 72], 16], ...[[88, 12, 156], [104, 12, 132], [84, 12, 108], [110, 12, 96]].map((v) => ["borboletas", v, 1.6])]);
+const carregado = (v) => { try { return !!dim().getBlock(v); } catch (e) { return false; } };
 /** tamanho do céu: até onde o aparelho mais fraco que está lá enxerga (o horizonte some atrás dele) */
 const alcance = (l) => { if (cfg(l[0], "ceu_perto", false)) return 1.65; const n = Math.min(...l.map((p) => tentar(() => p.clientSystemInfo.maxRenderDistance, "alcance") || 12)), r = Math.max(105, Math.min(250, n * 16 * 0.85)) ; return Math.round((r / 64) * 20) / 20; };
 cada(5, () => {
   const l = jogadores().filter(noJardim), donos = new Set(l.map((p) => String(p.getDynamicProperty(N + "jardim_de") ?? "")));
-  for (const [id, l_] of ceus) if (!donos.has(id) || l_.some((e) => !e?.isValid)) { l_.forEach(remover); ceus.delete(id); }
-  for (const id of donos) if (id && !ceus.has(id)) { const nasce = (n, x, y, z, escala) => visual(dim(), n, ponto(id, [x, y, z]), 0, escala ? { escala } : {}); ceus.set(id, [visual(dim(), "ceu", acima((l.find((p) => p.id === id) ?? l.find((p) => p.getDynamicProperty(N + "jardim_de") === id) ?? l[0]).location, 2), 0, { escala: alcance(l) }), nasce("coroa_celeste", 96, 8, 72, 16), ...[[88, 12, 156], [104, 12, 132], [84, 12, 108], [110, 12, 96]].map(([x, y, z]) => nasce("borboletas", x, y, z, 1.6))]); }
-  if (l.length) { const meus = new Set([...ceus.values()].map(([c]) => c?.id)); for (const e of dim().getEntities({ type: N + "ceu" })) if (!meus.has(e.id)) remover(e); }
+  for (const [id, l_] of enfeites) if (!donos.has(id)) { l_.forEach(remover); enfeites.delete(id); }
+  for (const [id, c] of ceus) if (!donos.has(id)) { remover(c); ceus.delete(id); }
+  for (const id of donos) { if (!id) continue;
+    // o céu é só dele: enfeite longe demais para existir não pode fazer o céu nascer de novo
+    if (!ceus.get(id)?.isValid) { remover(ceus.get(id)); ceus.set(id, visual(dim(), "ceu", acima((l.find((p) => p.id === id) ?? l.find((p) => p.getDynamicProperty(N + "jardim_de") === id) ?? l[0]).location, 2), 0, { escala: alcance(l) })); }
+    const g = enfeites.get(id) ?? []; enfeites.set(id, g); ENFEITE.forEach(([n, q, escala], k) => { const v = ponto(id, q); if (g[k]?.isValid || !carregado(v)) return; remover(g[k]); g[k] = visual(dim(), n, v, 0, { escala }); }); }
+  if (l.length) { const meus = new Set([...ceus.values()].map((c) => c?.id)); for (const e of dim().getEntities({ type: N + "ceu" })) if (!meus.has(e.id)) remover(e); }
   // o céu anda junto com ele: assim o jardim pode ser enorme e o horizonte nunca chega perto
-  for (const [id, [ceu]] of ceus) { const p = l.find((q) => q.id === id) ?? l.find((q) => q.getDynamicProperty(N + "jardim_de") === id); if (!p || !ceu?.isValid) continue; if (dist(ceu.location, p.location) > 6) ceu.teleport(acima(p.location, 2)); const k = alcance(l); if (Math.abs(Number(ceu.getProperty("njsakura:escala")) - k) > 0.05) ceu.setProperty("njsakura:escala", k); }
+  for (const [id, ceu] of ceus) { const p = l.find((q) => q.id === id) ?? l.find((q) => q.getDynamicProperty(N + "jardim_de") === id); if (!p || !ceu?.isValid) continue; if (dist(ceu.location, p.location) > 6) ceu.teleport(acima(p.location, 2)); const k = alcance(l); if (Math.abs(Number(ceu.getProperty("njsakura:escala")) - k) > 0.05) ceu.setProperty("njsakura:escala", k); }
   for (const p of l) { const id = String(p.getDynamicProperty(N + "jardim_de") ?? ""), dono = l.find((q) => q.id === id); if (!id || (!dono && id !== p.id)) { paraCasa(p); continue; } if (!pronto(id)) { if (plantando !== id) paraCasa(p); continue; } if (!inteiro(id) && !plantando) plantar(id);
     const c = centro(id), v = p.location, h = Math.hypot(v.x - c.x, v.z - c.z), lim = inteiro(id) ? RAIO : 92; if (h > lim || v.y < Y0 + 1 || v.y > Y0 + 200) { const q = ponto(id, DOMINIO.chegada); fx(p.dimension, "estouro", v); p.teleport(v.y < Y0 + 1 || h > lim + 10 ? acima(q, 0.5) : soma(v, norm({ x: c.x - v.x, y: 0, z: c.z - v.z }), 4)); }
     for (let i = 0; i < 3; i++) fx(p.dimension, i ? "chuva" : "chuva_farta", { x: v.x + sorte(-16, 16), y: v.y + sorte(7, 12), z: v.z + sorte(-16, 16) }); }
