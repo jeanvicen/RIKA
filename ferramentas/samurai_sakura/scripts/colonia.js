@@ -1,7 +1,7 @@
 // Acampamento de Sobreviventes: gente que chega sem nada e se vira como jogador. Corta árvore, faz ferramenta, cava,
 // levanta casa bloco por bloco, planta, colhe, caça, cozinha, troca, luta, foge e dorme. O que sobra vai para o armazém do dono.
 import { world, system, BlockPermutation } from "@minecraft/server";
-import { N, est, tentar, cada, depois, repetir, fx, som, soma, dist, acima, chao, bloco, vazio, curar, vida, aviso, sorte, escolha, peito, visual, cabe, DIMENSOES, jogadores, liquido, norm, sub, subida, empurrar } from "./nucleo.js";
+import { N, est, tentar, cada, depois, repetir, fx, som, soma, dist, acima, chao, bloco, vazio, curar, vida, aviso, sorte, escolha, peito, visual, cabe, DIMENSOES, jogadores, liquido, norm, sub, subida, empurrar, enxerga } from "./nucleo.js";
 import { acao } from "./passos.js";
 import { terreno } from "./construir.js";
 import { poder } from "./registro.js";
@@ -100,9 +100,13 @@ function lutar(e, c, mau) {
   if (foge) { if (Math.random() < 0.3) dizer(e, escolha(["Corre!", "Me ajuda aqui!", "Recua!"])); const f = norm({ ...sub(e.location, mau.location), y: 0 }); return ir(e, h > 9 ? c : soma(e.location, f, 8), () => {}, 2, true); }
   if (h > 2.9) return ir(e, mau.location, () => {}, 2.4, true); olhar(e, mau.location); gestoDe(e, escolha(["corte1", "corte2", "corte3"])); som(e.dimension, "item.trident.throw", e.location, 1.7, 0.4); depois(4, () => { if (mau.isValid && e.isValid) { mau.applyDamage(4 + c.nivel * 3, { cause: /** @type {any} */ ("entityAttack"), damagingEntity: e }); if (mau.isValid) empurrar(mau, norm({ ...sub(mau.location, e.location), y: 0 }), 0.5, 0.2); } });
 }
+/** @type {Map<string, any>} */
+const lugarDe = new Map();
 function pensar(e, c) {
   const d = e.dimension, t = system.currentTick, rei = dono(c), hora = world.getTimeOfDay(), noite = hora > 13000 && hora < 23000, l = gente(c), v = vida(e); if (Number(e.getDynamicProperty(N + "atras") ?? 0) > t) return;
-  const mau = d.getEntities({ location: e.location, maxDistance: 11, families: ["monster"] }).filter((x) => !x.hasTag("njsakura_amigo") && !x.typeId.startsWith(N)).sort((a, b) => dist(a.location, e.location) - dist(b.location, e.location))[0]; if (mau) return lutar(e, c, mau);
+  // travou num canto (buraco, caverna, água funda)? volta para a fogueira em pétalas
+  const w = lugarDe.get(e.id); if (!w || dist(w.v, e.location) > 1.2 || noite || e.getDynamicProperty(N + "ordem")) lugarDe.set(e.id, { v: { ...e.location }, t }); else if (t - w.t > 700) { lugarDe.delete(e.id); parar(e.id); e.setProperty(N + "acao", 0); fx(d, "estouro", peito(e)); e.teleport(cabe(d, soma(c, { x: sorte(-3, 3), y: 0, z: sorte(-3, 3) }))); fx(d, "junta", peito(e)); return; }
+  const mau = d.getEntities({ location: e.location, maxDistance: 11, families: ["monster"] }).filter((x) => !x.hasTag("njsakura_amigo") && !x.typeId.startsWith(N) && enxerga(e, x)).sort((a, b) => dist(a.location, e.location) - dist(b.location, e.location))[0]; if (mau) return lutar(e, c, mau);
   const ordem = e.getDynamicProperty(N + "ordem"); if (ordem === "segue" || ordem === "guarda") return; if (ocupado(e)) return; if (ordem === "fica") return; if (dist(e.location, c) > 70) return ir(e, c, () => {}, 4);
   // fome de verdade: trabalha, gasta, senta e come
   const fome = Number(e.getDynamicProperty(N + "fome") ?? 20) - (noite ? 0.1 : 0.35); e.setDynamicProperty(N + "fome", Math.max(0, fome)); if (fome < 9 || (v && v.currentValue < v.effectiveMax * 0.6)) { const k = ["assado", "pao", "cenoura", "maca"].find((x) => tem(c, x) > 0); if (k) { mais(c, k, -1); segurar(e, { assado: "cooked_beef", pao: "bread", cenoura: "carrot", maca: "apple" }[k]); return fazer(e, 4, 46, () => { e.setDynamicProperty(N + "fome", 20); curar(e, 12); som(d, "random.burp", e.location, 1, 0.5); segurar(e, String(e.getDynamicProperty(N + "ferra") ?? "air")); }); } if (fome <= 0 && Math.random() < 0.1) dizer(e, "Que fome..."); }

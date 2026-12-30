@@ -157,6 +157,8 @@ export function ehAlvo(p, e) {
   const t = e.getComponent("minecraft:tameable"); if (t?.isTamed) return false;
   return true;
 }
+/** há linha de visão entre os dois? bicho em caverna, embaixo do chão, não conta */
+export function enxerga(e, x) { const o = acima(e.location, 1.5), a = sub(acima(x.location, 1), o), h = tam(a); if (h < 1.6) return true; try { return !e.dimension.getBlockFromRay(o, { x: a.x / h, y: a.y / h, z: a.z / h }, { maxDistance: Math.max(0.5, h - 0.6), includePassableBlocks: false, includeLiquidBlocks: false }); } catch (q) { return false; } }
 export const ehMonstro = (e) => e.matches({ families: ["monster"] });
 /** o que a defesa automática ataca sozinha: monstro, ou quem bateu nele há pouco */
 export const ameaca = (p, e) => ehAlvo(p, e) && (ehMonstro(e) || (est(p).raiva?.[e.id] ?? 0) > system.currentTick);
