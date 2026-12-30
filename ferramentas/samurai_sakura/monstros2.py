@@ -64,6 +64,7 @@ def serpente(pos):
     """a Serpente Imperial: cabeca de dragao, pescoco em pe, vinte e seis pedacos que ondulam no chao e cauda de petalas"""
     g = Geo('serpente', pos, 44, 22, 5); an = {}; g.osso('raiz'); g.osso('corpo', 'raiz', (0, 10, 0)); an['corpo'] = {"position": [0, f"{onda(60, 0, .8)}-v.cbate*0.5", 0], "rotation": ["v.cbate*0.5", 0, "v.cvira*-0.12"]}
     V = "(0.45+math.min(q.modified_move_speed*1.6,1)*0.55)"; T = f"({L}*70+q.modified_distance_moved*16)"
+    g.cano('corpo', (0, 10, -7), (0, 10, 7), 9.0, 9.4, 'escama_serpente', 12, ey=.94, barriga='ventre_perola'); g.fecha('corpo', (0, 10, 7), (0, 0, 1), 9.2, 'escama_serpente', 12); g.fecha('corpo', (0, 10, -7), (0, 0, -1), 8.8, 'escama_serpente', 12)     # junta que tapa a dobra do pescoco
     # tronco: do meio para tras rasteja; o pescoco sobe para a frente
     ant = 'corpo'; z = 0.
     for k in range(7, NS):

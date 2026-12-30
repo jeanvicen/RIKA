@@ -18,6 +18,7 @@ OFICIOS = [
  ('samurai', 'Samurai da Guarda', 'pano', 'pano_petala', 'kabuto', 'naginata'),
  ('arqueiro', 'Arqueiro da Vila', 'pano_branco', 'pano', 'rabo', 'arco'),
  ('crianca', 'Criança da Vila', 'pano_rosa', 'pano_branco', 'coque', None),
+ ('sobrevivente', 'Sobrevivente', 'couro', 'pano', 'faixa', 'machado'),
 ]
 def pessoa(pos, i, mulher):
     n, _, tec, cal, cab, fer = OFICIOS[i]; g = Geo(f'povo_{n}_{"m" if mulher else "h"}', pos, 3.5, 3.6, 1.2); an = {}; g.osso('raiz')

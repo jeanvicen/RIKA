@@ -151,7 +151,7 @@ const INTOCAVEL = new Set(["minecraft:item", "minecraft:xp_orb", "minecraft:armo
 export const aliado = (e) => e.typeId.startsWith(N);
 export function ehAlvo(p, e) {
   if (!e?.isValid || e.id === p.id || aliado(e) || INTOCAVEL.has(e.typeId) || !e.getComponent("minecraft:health")) return false;
-  if (e.id === est(p).dono) return false;
+  if (e.id === est(p).dono) return false; if (e.typeId !== "minecraft:player" && e.hasTag("njsakura_amigo")) return false;
   if (e.typeId === "minecraft:player" && est(e).fora) return false;   // sem corpo não há o que acertar
   if (e.typeId === "minecraft:player") return cfg(p, "ferir_jogadores", true) && !["Creative", "Spectator"].includes(String(e.getGameMode())) && !e.hasTag("njsakura_amigo");
   const t = e.getComponent("minecraft:tameable"); if (t?.isTamed) return false;
@@ -168,6 +168,7 @@ export function naMira(p, alcance = 48) {
   if (h) return h.entity;
   const o = p.getHeadLocation(), d = p.getViewDirection(); let m, q = 0.86;   // um cone de mira generoso, para o dedo no celular
   for (const e of inimigos(p, p.location, alcance)) { const v = norm(sub(peito(e), o)), k = v.x * d.x + v.y * d.y + v.z * d.z; if (k > q) { q = k; m = e; } }
+  if (!m && cfg(p, "instinto", false) === true) { const f = est(p).foco; if (f?.isValid && ehAlvo(p, f) && f.dimension.id === p.dimension.id && dist(f.location, p.location) < alcance) return f; }
   return m;
 }
 export function pontoMira(p, alcance = 48) {

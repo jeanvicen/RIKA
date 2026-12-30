@@ -6,6 +6,9 @@ import "./espada.js";
 import "./bainha.js";
 import "./laminas.js";
 import "./natureza.js";
+import "./aliados.js";
+import "./florada.js";
+import "./colonia.js";
 import "./maldicao.js";
 import { repetirUltimo } from "./registro.js";
 import { habilidade } from "./formas.js";
@@ -15,6 +18,7 @@ import { poderDoDeus } from "./deuses.js";
 import { darOrbe } from "./chapeu.js";
 import { arrumar } from "./volta.js";
 import { sopro } from "./servos.js";
+import { poderDaSerpente } from "./serpente.js";
 import { plantar } from "./dominio.js";
 import { painel, menuSemCorpo, espada } from "./menu.js";
 import { ehLamina } from "./passos.js";
@@ -24,7 +28,7 @@ const comOrbe = (p) => mao(p)?.typeId === N + "orbe" || veste(p, "Offhand")?.typ
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar(() => {
   if (itemStack?.typeId !== N + "orbe") return; const s = est(p); if ((s.usou ?? 0) > system.currentTick) return; s.usou = system.currentTick + 5;
   if (!desperto(p)) return aviso(p, "§dVista o chapéu de palha para despertar a Sakura"); if (s.fora === "espada" && !p.isSneaking) return void armada(p); if (s.fora) return menuSemCorpo(p); if (p.isSneaking && !s.voo) return painel(p);
-  if (s.forma) return void habilidade(p); if (s.gigante) return void poderDoDeus(p); if (sopro(p)) return; repetirUltimo(p);
+  if (s.forma) return void habilidade(p); if (s.gigante) return void poderDoDeus(p); if (poderDaSerpente(p) || sopro(p)) return; repetirUltimo(p);
 }, "usar o cristal"));
 // agachar 2 vezes, no botão do celular ou no teclado: com o cristal abre o painel; em outro corpo funciona com qualquer coisa na mão
 system.runInterval(() => { for (const p of jogadores()) tentar(() => {
