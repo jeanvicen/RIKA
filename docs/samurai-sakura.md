@@ -1,4 +1,4 @@
-# Samurai Sakura: Mil Pétalas (v1.3.1)
+# Samurai Sakura: Mil Pétalas (v1.4.0)
 
 Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa de Beta APIs.
 
@@ -40,12 +40,19 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 - **Katana:** fica na bainha. Bater saca cortando, bater em sequência emenda os golpes e, parado, ela volta sozinha para a bainha.
 - **Respirações:** não precisa trocar, os combos misturam as dez. Para lutar com uma só, agache 2 vezes com a katana na mão e escolha. Usar solta a próxima técnica; agachado, sai a suprema.
 - **Aura de Pétalas:** as pétalas em volta do corpo só aparecem com ela ligada no painel.
-- **Lâmina Viva:** você finca no chão em forma de katana. Quem encostar pega você e continua dono do próprio corpo. Você comanda só os golpes, as respirações e a ajuda, e eles saem para onde essa pessoa está olhando.
+- **Lâmina Viva:** você finca no chão em forma de katana e quem encostar pega você. Quem carrega, na mão ou na mochila, ganha todos os seus poderes e defesas, anda e decide quando bater. Você solta os poderes pelo corpo dessa pessoa: o cristal repete o último, e agachar 2 vezes abre o painel inteiro, as transformações e a mochila dela. No fim do pacto ela volta a ser como era.
+- **Baú:** abre e guarda itens de verdade. O que está dentro vai junto quando você anda ou é carregado, e cai no chão quando você volta ao normal.
 - **Voar:** com as asas, pule 2 vezes. Pular sobe, agachar desce, parar paira.
 - **Hashira:** correr contra a parede sobe, pular 2 vezes dá um mortal, agachar correndo dá rasteira e rasteja.
 - **Voltar ao normal:** agache 2 vezes em qualquer corpo diferente.
 - **Habilidade do bicho ou sopro do dragão:** use o cristal.
 - **Desvio:** metade dos golpes nem encosta. Dá para desligar em Ajustes.
+
+## O que mudou na 1.4.0
+
+- Lâmina Viva: quem carrega ganha todos os poderes, mesmo com a espada só na mochila; a alma manda em todos eles, transforma a pessoa e mexe no inventário dela. A lâmina ficou mais forte.
+- Dá para virar baú, baú com armadilha e baú do End, com os itens de verdade dentro.
+- Transformado em bicho ou bloco, os monstros não escolhem mais você como alvo. O pacote de comportamento agora leva a ficha do jogador (`entities/player.json`): se outro mod do mundo também trocar essa ficha, só uma vale, e aí fica o despiste antigo.
 
 ## O que mudou na 1.3.1
 

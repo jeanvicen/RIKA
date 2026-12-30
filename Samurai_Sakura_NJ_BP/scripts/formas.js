@@ -1,7 +1,7 @@
 // Virar qualquer bicho do jogo, igualzinho: corpo, tamanho, velocidade, força, som e fraqueza.
 // As pétalas só aparecem no instante da troca. Depois: sem nome, sem ponto no mapa, sem efeito, sem armadura.
 import { world, system, ItemStack } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, inimigos, naMira, pontoMira, cabe, ferir, area, repetir, empurrar, paraLonge, puxar, curar, vida, veste, vestir, item, guardarPeca, devolverPeca, inv, mao, aviso, ef, defesa, GOLPE, bloco, perto, tremer, golpeDoMod, ehAlvo, registrar, dar, voltarAoCorpo, corpoLeve , visual } from "./nucleo.js";
+import { N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, inimigos, naMira, pontoMira, cabe, ferir, area, repetir, empurrar, paraLonge, puxar, curar, vida, veste, vestir, item, guardarPeca, devolverPeca, inv, mao, aviso, ef, defesa, GOLPE, bloco, perto, tremer, golpeDoMod, ehAlvo, ehMonstro, registrar, dar, voltarAoCorpo, corpoLeve , visual } from "./nucleo.js";
 import { BICHOS, HABS } from "./bichos.js";
 import { SONS } from "./dados.js";
 import { podeVoarSe, voar } from "./voo.js";
@@ -13,7 +13,7 @@ const op = (p) => BICHOS[est(p).forma]?.[5] ?? {};
 podeVoarSe((p) => !!op(p).v);
 /** a bola de cristal vem para a mão; no corpo do bicho ela não aparece */
 export function empunharOrbe(p) {
-  const c = inv(p); if (mao(p)?.typeId === N + "orbe") return true; let vago = mao(p) ? -1 : p.selectedSlotIndex;
+  const c = inv(p); if (est(p).alma) { for (let i = 0; i < 9; i++) if (!c.getItem(i)) { p.selectedSlotIndex = i; break; } return true; } if (mao(p)?.typeId === N + "orbe") return true; let vago = mao(p) ? -1 : p.selectedSlotIndex;
   for (let i = 0; i < 9; i++) { if (c.getItem(i)?.typeId === N + "orbe") { p.selectedSlotIndex = i; return true; } if (vago < 0 && !c.getItem(i)) vago = i; }
   if (vago < 0) return false;
   for (let i = 9; i < c.size; i++) if (c.getItem(i)?.typeId === N + "orbe") { c.swapItems(i, vago, c); p.selectedSlotIndex = vago; return true; }
@@ -72,7 +72,14 @@ cada(2, () => { for (const p of jogadores()) { const s = est(p); if (!s.forma) c
 const provocou = (p, e) => { (est(p).provocados ??= {})[e.id] = system.currentTick + 400; };
 /** o monstro esquece dele: por um instante vê outra coisa mais longe, e ela some */
 function esquecer(p, e) { const s = est(p), t = system.currentTick, k = (s.esqueceu ??= {}); if ((k[e.id] ?? 0) > t) return; k[e.id] = t + 30; const d = e.dimension, v = norm({ ...sub(e.location, p.location), y: 0 }), isca = visual(d, "petala_lamina", soma(e.location, v, 5), 6, { escala: 0.05 }); if (!isca) return; golpeDoMod.on = true; try { e.applyDamage(0.01, { cause: /** @type {any} */ ("entityAttack"), damagingEntity: isca }); } catch (x) { /* sumiu */ } finally { golpeDoMod.on = false; } }
-defesa(8, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity; if (!s.forma || !o?.isValid || o.typeId === "minecraft:player" || (s.provocados?.[o.id] ?? 0) > system.currentTick) return; ev.cancel = true; system.run(() => { if (p.isValid && o.isValid && s.forma) esquecer(p, o); }); return true; });
+const provocado = (p, e) => (est(p).provocados?.[e.id] ?? 0) > system.currentTick;
+/** quem já vinha atrás dele perde o rastro; quem apanhou dele continua */
+const despistar = (p) => { for (const e of perto(p.dimension, p.location, 48)) if (ehMonstro(e) && !provocado(p, e)) esquecer(p, e); };
+// em outro corpo o jogo para de contar ele como jogador: nenhum monstro o escolhe como alvo
+cada(4, () => { for (const p of jogadores()) { const s = est(p), quer = !!(s.forma || s.fora);
+  if (s.disfarce !== quer) { s.disfarce = quer; try { p.triggerEvent(N + (quer ? "disfarce" : "gente")); } catch (e) { /* outro mod trocou a ficha do jogador: fica só o despiste */ } if (quer) for (const t of [2, 34]) depois(t, () => p.isValid && s.disfarce && despistar(p)); } } }, "disfarce");
+world.afterEvents.playerSpawn.subscribe(({ player: p }) => { est(p).disfarce = undefined; });
+defesa(8, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity; if (!s.forma || !o?.isValid || o.typeId === "minecraft:player" || provocado(p, o)) return; ev.cancel = true; system.run(() => { if (p.isValid && o.isValid && s.forma) esquecer(p, o); }); return true; });
 world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource: q }) => { const p = q.damagingEntity; if (p?.typeId === "minecraft:player" && e?.isValid && est(p).forma) provocou(p, e); });
 
 // ---------- dano: a vida dele vira a vida do bicho ----------

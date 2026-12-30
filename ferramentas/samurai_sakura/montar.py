@@ -2,7 +2,7 @@
 import json, os, re, shutil, sys, zipfile
 from geo import Geo, espinha
 import luta as golpes, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos
-VERSAO = [1, 3, 1]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
+VERSAO = [1, 4, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
 BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
 UUID = dict(rp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10001', rpm='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10002', bp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10003', bpd='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10004', bps='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10005')
@@ -73,7 +73,7 @@ for p, slot, prot, tela in (('elmo', 'head', 5, 'Kabuto'), ('peito', 'chest', 11
     g, a = vestes.armadura(pos, p); anim('cristal_' + p, a); item('cristal_' + p, f'§d{tela} de Cristal Sakura', 'cristal_' + p, {**vestir(slot, prot), "minecraft:durability": {"max_durability": 1400}, "minecraft:enchantable": {"slot": f"armor_{dict(head='head', chest='torso', legs='legs', feet='feet')[slot]}", "value": 18}, "minecraft:repairable": {"repair_items": [{"items": [N + 'cristal_sakura'], "repair_amount": 400}]}}); attach('cristal_' + p, [(geo(g), AT)], ['cristal_' + p], FORMA if slot != 'chest' else None, CAMADAS[slot])
 # espadas e bola de cristal
 anim('some_mao', {"pose": {"scale": 0}}); anim('some_bainha', {"bainha": {"scale": 0}}); anim('pose.espada3', {"pose": {"rotation": [72, 0, 0]}}); anim('pose.espada1', {"pose": {"rotation": [67.44, 32.89, -118.15], "scale": .62}}); anim('pose.orbe3', {"pose": {"rotation": [20, -90, 0], "position": [0, -3.6, -2], "scale": .95}}); anim('pose.orbe1', {"pose": {"rotation": [33.61, 9.15, -116.55], "position": [2, -4.5, -1], "scale": .62}})
-ESPADAS = dict(espada_sakura=('Katana Sakura', 18), espada_viva=('Lâmina Viva', 30))
+ESPADAS = dict(espada_sakura=('Katana Sakura', 18), espada_viva=('Lâmina Viva', 45))
 # cada lamina sao dois itens: o normal, que fica na bainha, e o "_nua", na mao. O script troca um pelo outro ao sacar e guardar
 ANIM['animation.njsakura.saca3'] = {"loop": "hold_on_last_frame", "animation_length": .2, "bones": {"pose": {"scale": {"0.0": [.001] * 3, "0.11": [.001] * 3, "0.12": [1, 1, 1]}}, "g_item": {"scale": {"0.0": [1, 1, 1], "0.11": [1, 1, 1], "0.12": [.001] * 3}}}}
 ANIM['animation.njsakura.saca1'] = {"loop": "hold_on_last_frame", "animation_length": .62, "bones": {"pose": {"position": {"0.0": [9, -15, 5], "0.12": [6, -7, 3], "0.24": [-7, 2, -4], "0.36": [-4, 1, -2], "0.62": [0, 0, 0]}, "rotation": {"0.0": [-70, 0, 60], "0.12": [-50, 0, 40], "0.24": [38, 0, -46], "0.36": [22, 0, -24], "0.62": [0, 0, 0]}}}}
@@ -140,6 +140,14 @@ visual('espada_guardia', monstros2.guardia(pos), ('mira',))
 TBL, BLOCOS = blocos_vivos.tudo(); anim('bloco_vivo', blocos_vivos.VIVO); VISUAIS.append('bloco_vivo'); [grava(f'{RP}/models/entity/bloco_{k}.geo.json', v) for k, v in blocos_vivos.GEO.items()]
 entidade('bloco_vivo', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, {**PV, **{k: I(0, len(TBL) - 1) for k in blocos_vivos.GEO}})
 cliente('bloco_vivo', {k: f'geometry.njsakura.bloco_{k}' for k in blocos_vivos.GEO}, ['bloco_vivo'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=[f'controller.render.njsakura.bloco_{k}' for k in blocos_vivos.GEO], mat='entity_alphatest', tex={f't{i}': t for i, t in enumerate(TBL)})
+anim('bau_vivo', blocos_vivos.VIVO_BAU); VISUAIS.append('bau_vivo'); grava(f'{RP}/models/entity/bau_vivo.geo.json', blocos_vivos.GEO_BAU)
+entidade('bau_vivo', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, {**PV, 'modelo': I(0, len(blocos_vivos.BAUS) - 1)})
+cliente('bau_vivo', 'geometry.njsakura.bau_vivo', ['bau_vivo'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=['controller.render.njsakura.bau_vivo'], mat='entity_alphatest', tex={f't{i}': f'textures/entity/chest/{t}' for i, t in enumerate(blocos_vivos.BAUS.values())})
+# a ficha do jogador e a do proprio jogo, com uma troca: em outro corpo ele deixa de contar como "jogador" para os monstros
+JOGADOR = blocos_vivos._ler('../behavior_pack/entities/player.json'); _e = JOGADOR['minecraft:entity']; _fam = _e['components'].get('minecraft:type_family') or {"family": ["player"]}
+_e.setdefault('component_groups', {}).update({N + 'gente': {"minecraft:type_family": _fam}, N + 'disfarce': {"minecraft:type_family": {"family": ["njsakura_disfarce"]}}})
+_e.setdefault('events', {}).update({N + 'gente': {"remove": {"component_groups": [N + 'disfarce']}, "add": {"component_groups": [N + 'gente']}}, N + 'disfarce': {"remove": {"component_groups": [N + 'gente']}, "add": {"component_groups": [N + 'disfarce']}}})
+grava(f'{BP}/entities/player.json', JOGADOR)
 # a maldicao: parada + golpes por cima
 g, a = monstros2.maldicao_viva(pos); anim('maldicao', a); G = geo(g); GM = criaturas.golpes_maldicao(); [ANIM.__setitem__('animation.njsakura.maldicao.' + k, v) for k, v in GM.items()]; VISUAIS.append('maldicao')
 entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
@@ -212,6 +220,7 @@ grava(RP + '/entity/aldeao.entity.json', d)
 grava(RP + '/render_controllers/njsakura.render_controllers.json', {"format_version": "1.10.0", "render_controllers": {
     "controller.render.njsakura.simples": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}, "controller.render.njsakura.sobre": {"geometry": "Geometry.sobre", "materials": [{"*": "Material.default"}], "textures": ["Texture.sobre"]}, "controller.render.njsakura.ceu": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"], "ignore_lighting": True},
     "controller.render.njsakura.povo": {"arrays": {"geometries": {"Array.g": [f'Geometry.g{i}' for i in range(NG)]}, "textures": {"Array.t": [f'Texture.g{i}' for i in range(NG)]}}, "geometry": "Array.g[q.property('njsakura:pele')]", "materials": [{"*": "Material.default"}], "textures": ["Array.t[q.property('njsakura:pele')]"]},
+    'controller.render.njsakura.bau_vivo': {"arrays": {"textures": {"Array.t": [f'Texture.t{i}' for i in range(len(blocos_vivos.BAUS))]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.t[q.property('njsakura:modelo')]"]},
     **{f'controller.render.njsakura.bloco_{k}': {"arrays": {"textures": {"Array.t": [f'Texture.t{i}' for i in range(len(TBL))]}}, "geometry": f'Geometry.{k}', "materials": [{"*": "Material.default"}], "textures": [f"Array.t[q.property('njsakura:{k}')]"]} for k in blocos_vivos.GEO},
     "controller.render.njsakura.povo_arma": {"geometry": "Geometry.arma", "materials": [{"*": "Material.default"}], "textures": ["Texture.arma"]}}})
 # ---------- animacoes do jogador ----------

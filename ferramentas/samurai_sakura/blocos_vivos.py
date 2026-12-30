@@ -33,5 +33,11 @@ GEO = dict(lado=_face('lado', ('north', 'south', 'east', 'west')), topo=_face('t
 # anda aos pulinhos, amassa um pouco ao cair e balanca: um bloco com vida
 _p = "math.min(1,q.modified_move_speed*3)"
 VIVO = {"raiz": {"position": [0, f"math.abs(math.sin(q.life_time*560))*3.2*{_p}", 0], "scale": [f"1+math.abs(math.cos(q.life_time*560))*0.05*{_p}", f"1-math.abs(math.cos(q.life_time*560))*0.09*{_p}", f"1+math.abs(math.cos(q.life_time*560))*0.05*{_p}"]}, "cubo": {"rotation": [f"math.sin(q.life_time*560)*5*{_p}", 0, f"math.sin(q.life_time*280)*4*{_p}"]}}
+# o bau anda com o modelo e as texturas do bau do jogo: caixa, tampa e fecho
+BAUS = {'chest': 'normal', 'trapped_chest': 'trapped', 'ender_chest': 'ender'}
+GEO_BAU = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": "geometry.njsakura.bau_vivo", "texture_width": 64, "texture_height": 64, "visible_bounds_width": 3, "visible_bounds_height": 3, "visible_bounds_offset": [0, .5, 0]}, "bones": [
+    {"name": "raiz", "pivot": [0, 0, 0]}, {"name": "cubo", "parent": "raiz", "pivot": [0, 7, 0], "cubes": [{"origin": [-7, 0, -7], "size": [14, 10, 14], "uv": [0, 19]}]},
+    {"name": "tampa", "parent": "cubo", "pivot": [0, 9, 7], "cubes": [{"origin": [-7, 9, -7], "size": [14, 5, 14], "uv": [0, 0]}, {"origin": [-1, 7, -8], "size": [2, 4, 1], "uv": [0, 0]}]}]}]}
+VIVO_BAU = {**VIVO, "tampa": {"rotation": [f"-math.abs(math.sin(q.life_time*560))*16*{_p}", 0, 0]}}
 if __name__ == '__main__':
     t, m = tudo(); print(len(t), len(m)); print(' '.join(m))

@@ -2,7 +2,7 @@
 import { world, system } from "@minecraft/server";
 import { rio, esfera, muralha, subida, N, est, setCfg, tentar, mao, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, inimigos, naMira, pontoMira, area, repetir, depois, empurrar, paraLonge, puxar, tremer, cabe, ef, aviso, sorte, curar, defesa, achaChao, roda, vazio, bloco, perto } from "./nucleo.js";
 import { acao, ehLamina, firme } from "./passos.js";
-import { sacar, segura, escolhida, tinta, limpo } from "./bainha.js";
+import { mestre, sacar, segura, escolhida, tinta, limpo } from "./bainha.js";
 import { RESPIRA } from "./dados.js";
 import { risco, acertar, avancar } from "./espada.js";
 import { atirar } from "./projeteis.js";
@@ -65,7 +65,7 @@ suprema(L, "vs", "Tufão", "Um tornado cheio de lâminas de vento anda para onde
 
 FORMAS.sakura = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"]; SUPREMA.sakura = "f10";
 /** escolhe uma respiração só, ou "todas": aí os combos e as técnicas das dez vêm misturados, sem trocar nada */
-export function respirar(p, k) { setCfg(p, "respira2", k); const s = est(p), d = p.dimension, l = k === "todas" ? Object.keys(ESTILO) : [k]; s.jogada = undefined; s.saco = undefined; s.comboAte = 0; if (k !== "todas") s.resp = k; if (ehLamina(mao(p)?.typeId)) acao(p, "respira"); som(d, "beacon.power", p.location, 1.8, 0.7); for (let i = 0; i < 10; i++) depois(i, () => { if (p.isValid) fx(d, "fagulha_" + tinta(corDaResp(l[i % l.length])), acima(roda(p.location, 1.1, i * 1.26), 0.2 + i * 0.2)); }); fx(d, "clarao_" + tinta(corDaResp(l[0])), acima(p.location, 1.2)); aviso(p, "§d✿ " + (k === "todas" ? "Todas as respirações" : ESTILO[k])); }
+export function respirar(p, k) { setCfg(mestre(p), "respira2", k); const s = est(p), d = p.dimension, l = k === "todas" ? Object.keys(ESTILO) : [k]; s.jogada = undefined; s.saco = undefined; s.comboAte = 0; if (k !== "todas") s.resp = k; if (ehLamina(mao(p)?.typeId)) acao(p, "respira"); som(d, "beacon.power", p.location, 1.8, 0.7); for (let i = 0; i < 10; i++) depois(i, () => { if (p.isValid) fx(d, "fagulha_" + tinta(corDaResp(l[i % l.length])), acima(roda(p.location, 1.1, i * 1.26), 0.2 + i * 0.2)); }); fx(d, "clarao_" + tinta(corDaResp(l[0])), acima(p.location, 1.2)); aviso(p, "§d✿ " + (k === "todas" ? "Todas as respirações" : ESTILO[k])); }
 export const corDaResp = (k) => (k === "sakura" ? "" : "_" + k);
 /** todas as técnicas de uma respiração, a suprema por último */
 export const tecnicasDe = (lam) => [...FORMAS[lam], SUPREMA[lam]];
@@ -73,11 +73,11 @@ export const tecnicasDe = (lam) => [...FORMAS[lam], SUPREMA[lam]];
 const mistura = () => { const l = [], n = Math.max(...Object.values(FORMAS).map((x) => x.length)); for (let i = 0; i < n; i++) for (const k of Object.keys(ESTILO)) if (FORMAS[k][i]) l.push(FORMAS[k][i]); return l; };
 /** saca (se preciso) e solta a próxima técnica que já descansou; agachado, a suprema. alma: quem manda na Lâmina Viva */
 export function usarLamina(p, sup = p.isSneaking, alma = undefined) {
-  const s = est(p), t = system.currentTick, k = escolhida(p); if (!ehLamina(mao(p)?.typeId) || !limpo(s) || (s.usou ?? 0) > t) return; s.usou = t + 9;
+  const s = est(p), t = system.currentTick, k = escolhida(p); if ((!alma && !ehLamina(mao(p)?.typeId)) || !limpo(s) || (s.usou ?? 0) > t) return; s.usou = t + 9;
   const l = sup ? (k === "todas" ? Object.keys(ESTILO).map((x) => SUPREMA[x]) : [SUPREMA[k]]) : k === "todas" ? mistura() : FORMAS[k], fila = k + (sup ? "!" : ""), i = (s.fila_ ??= {})[fila] ?? 0;
   let x = 0; while (x < l.length && (s.cd[l[(i + x) % l.length]] ?? 0) > t) x++; const id = l[(i + (x < l.length ? x : 0)) % l.length], y = PODERES.get(id);
   if (x === l.length) { lancar(p, id, false); if (alma) aviso(alma, `§7${y.nome} volta em §f${((s.cd[id] - t) / 20).toFixed(1)}s`); return; } s.fila_[fila] = (i + x + 1) % l.length;
-  const vai = () => { if (!p.isValid || !ehLamina(mao(p)?.typeId) || !limpo(s) || !lancar(p, id, false)) return; const m = `§d${ESTILO[y.op.lamina ?? "sakura"]} §7• §f${y.nome.replace("ª Forma", "ª")}`; aviso(p, m); if (alma?.isValid) aviso(alma, m); }, espera = sacar(p); if (espera) depois(espera + 3, vai); else vai();
+  const vai = () => { if (!p.isValid || (!alma && !ehLamina(mao(p)?.typeId)) || !limpo(s) || !lancar(p, id, false)) return; const m = `§d${ESTILO[y.op.lamina ?? "sakura"]} §7• §f${y.nome.replace("ª Forma", "ª")}`; aviso(p, m); if (alma?.isValid) aviso(alma, m); }, espera = sacar(p); if (espera) depois(espera + 3, vai); else vai();
 }
-world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar(() => { if (ehLamina(itemStack?.typeId)) { if (est(p).alma) return aviso(p, "§dA alma da lâmina cuida das técnicas"); usarLamina(p); } }, "técnica da lâmina"));
+world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar(() => { if (ehLamina(itemStack?.typeId)) { if (est(p).alma) return aviso(p, "§dQuem solta os poderes é a alma da lâmina. §7Você bate"); usarLamina(p); } }, "técnica da lâmina"));
 export { avancar, visual, naMira, N, tinta };

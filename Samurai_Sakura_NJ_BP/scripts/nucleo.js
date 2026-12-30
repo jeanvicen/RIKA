@@ -36,7 +36,16 @@ export const jogadores = () => world.getAllPlayers().filter((p) => p.isValid);
 // ---------- preferências guardadas no jogador ----------
 export const cfg = (p, k, padrao) => p.getDynamicProperty(N + k) ?? padrao;
 export const setCfg = (p, k, v) => p.setDynamicProperty(N + k, v);
-export const desperto = (p) => p.typeId === "minecraft:player" && cfg(p, "desperto", false) === true;
+/** despertou com o próprio chapéu */
+export const proprio = (p) => p.typeId === "minecraft:player" && cfg(p, "desperto", false) === true;
+/** tem os poderes: despertou, ou carrega a Lâmina Viva de alguém */
+export const desperto = (p) => proprio(p) || (p.typeId === "minecraft:player" && !!est(p).alma);
+/** só carrega a Lâmina Viva: os poderes são emprestados */
+export const emprestado = (p) => !!est(p).alma && !proprio(p);
+// a alma da espada mexe nos menus e nos poderes de quem a carrega: a tela aparece para ela, o efeito acontece nele
+let olhos;
+export const comoAlma = (p, q, f) => { const a = olhos; olhos = { p, q: q.id }; try { return f(); } finally { olhos = a; } };
+export const quemVe = (q) => (olhos?.q === q.id && olhos.p.isValid ? olhos.p : q);
 
 // ---------- contas ----------
 export const soma = (a, b, k = 1) => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
@@ -67,7 +76,7 @@ export function achaChao(dim, v, sobe = 6, desce = 14) {
 // ---------- som, texto e brilho ----------
 export const fx = (dim, nome, v) => { try { dim.spawnParticle(N + nome, v); } catch (e) { /* longe demais */ } };
 export const som = (dim, id, v, pitch = 1, volume = 1) => { try { dim.playSound(id, v, { pitch, volume }); } catch (e) { /* longe demais */ } };
-export const aviso = (p, t) => { if (!p.isValid) return; est(p).avisoAte = system.currentTick + 40; p.onScreenDisplay.setActionBar(t); };
+export const aviso = (p, t) => { if (!p.isValid) return; est(p).avisoAte = system.currentTick + 40; p.onScreenDisplay.setActionBar(t); const a = est(p).alma && world.getEntity(est(p).alma); if (a?.isValid) /** @type {any} */ (a).onScreenDisplay.setActionBar(t); };
 export const tremer = (p, forca = 0.2, s = 0.3) => tentar(() => p.runCommand(`camerashake add @a[r=28] ${forca} ${s} positional`), "tremor");
 export const gesto = (p, nome, op) => { if (p.isValid && !est(p).forma && !est(p).fora) tentar(() => p.playAnimation("animation.njsakura.j." + nome, { blendOutTime: 0.18, ...op }), "gesto " + nome); };
 export function linha(dim, a, b, nome = "rastro", passo = 0.7) { const d = sub(b, a), n = Math.min(40, Math.ceil(tam(d) / passo)); for (let i = 0; i <= n; i++) fx(dim, nome, soma(a, d, i / (n || 1))); }
@@ -156,7 +165,7 @@ const INTOCAVEL = new Set(["minecraft:item", "minecraft:xp_orb", "minecraft:armo
 export const aliado = (e) => e.typeId.startsWith(N);
 export function ehAlvo(p, e) {
   if (!e?.isValid || e.id === p.id || aliado(e) || INTOCAVEL.has(e.typeId) || !e.getComponent("minecraft:health")) return false;
-  if (e.id === est(p).dono) return false; if (e.typeId !== "minecraft:player" && e.hasTag("njsakura_amigo")) return false;
+  if (e.id === est(p).dono || est(e).alma === p.id) return false; if (e.typeId !== "minecraft:player" && e.hasTag("njsakura_amigo")) return false;
   if (e.typeId === "minecraft:player" && est(e).fora) return false;   // sem corpo não há o que acertar
   if (e.typeId === "minecraft:player") return cfg(p, "ferir_jogadores", true) && !["Creative", "Spectator"].includes(String(e.getGameMode())) && !e.hasTag("njsakura_amigo");
   const t = e.getComponent("minecraft:tameable"); if (t?.isTamed) return false;
