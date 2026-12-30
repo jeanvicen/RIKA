@@ -1,6 +1,6 @@
 // A Maldição da Sakura: não deixa ele morrer. O bichão de folhas rosa surge atrás, morde, bate, joga e abraça.
 import { system, world } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, inimigos, ameacas, ferir, area, paraLonge, puxar, curar, vida, ef, defesa, tremer, giroDe, aviso, bloco, vazio, repetir, levar, naMira, cabe, linha } from "./nucleo.js";
+import { pet, N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, inimigos, ameacas, ferir, area, paraLonge, puxar, curar, vida, ef, defesa, tremer, giroDe, aviso, bloco, vazio, repetir, levar, naMira, cabe, linha } from "./nucleo.js";
 import { poder } from "./registro.js";
 const anima = (e, n) => tentar(() => e.playAnimation("animation.njsakura.maldicao." + n, { blendOutTime: 0.2, controller: "maldicao_" + (n === "abraco" ? "b" : "a") }), "maldição");
 export const presente = (p) => (est(p).mald?.e?.isValid ? est(p).mald : undefined);
@@ -19,7 +19,7 @@ export function bater(p, alvo, qual) {
 }
 cada(1, () => { for (const p of jogadores()) { const s = est(p), m = s.mald; if (!m) continue; const t = system.currentTick; if (!m.e.isValid || m.e.dimension.id !== p.dimension.id || s.fora) { remover(m.e); s.mald = undefined; continue; }
   const casa = soma(p.location, frente(p), (m.abraco ?? 0) > t ? -1.5 : -2.7), l = t % 5 === 0 ? ameacas(p, p.location, 14) : m.l ?? []; m.l = l; if ((m.olha ?? 0) < t) { m.v = soma(m.v, sub(casa, m.v), 0.22); let q = p.getRotation().y - m.g; q = ((q + 540) % 360) - 180; m.g += q * 0.2; }
-  if (dist(m.v, p.location) > 16) m.v = casa; levar(m.e, m.v, m.g); if (t % 8 === 0) fx(p.dimension, "petalas", acima(m.v, 3)); if (t % 20 === 0) fx(p.dimension, "furia", acima(m.v, 2));
+  if (dist(m.v, p.location) > 16) m.v = casa; levar(m.e, m.v, m.g); if (t % 8 === 0) pet(p, "petalas", acima(m.v, 3)); if (t % 20 === 0) fx(p.dimension, "furia", acima(m.v, 2));
   if (t >= m.bate && (m.abraco ?? 0) < t && l.length) { m.bate = t + 20; bater(p, l[0]); m.ate = Math.max(m.ate, t + 160); } const h = vida(p); if (t > m.ate && (!h || h.currentValue > h.effectiveMax * 0.6)) recolher(p); else if (t > m.ate) curar(p, 0.2); } }, "maldição");
 defesa(90, (p, ev) => {
   const s = est(p), h = vida(p)?.currentValue ?? 20; if (s.fora || cfg(p, "maldicao", true) === false) return; const c = String(ev.damageSource.cause);

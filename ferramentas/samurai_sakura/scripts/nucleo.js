@@ -74,6 +74,10 @@ export function linha(dim, a, b, nome = "rastro", passo = 0.7) { const d = sub(b
 export function anel(dim, c, r, nome = "petala", n = 14) { for (let i = 0; i < n; i++) fx(dim, nome, roda(c, r, (i / n) * 6.283)); }
 export const ef = (e, nome, s, amplifier = 0) => tentar(() => { e.isValid && e.addEffect(nome, Math.max(1, Math.round(s * 20)), { amplifier, showParticles: false }); }, nome);
 
+/** pétalas que aparecem sozinhas só existem com a Aura de Pétalas ligada; poder escolhido por ele não passa por aqui */
+export const aura = (p) => p.typeId === "minecraft:player" && cfg(p, "aura", false) === true;
+export const pet = (p, nome, v) => { if (aura(p)) fx(p.dimension, nome, v); };
+
 // ---------- itens ----------
 export const inv = (p) => p.getComponent("minecraft:inventory").container;
 export const mao = (p) => inv(p).getItem(p.selectedSlotIndex);
@@ -115,14 +119,21 @@ export function visual(dim, tipo, v, ticks = 0, op = {}) {
 }
 export function remover(e) { if (!e?.isValid) return; vivos.delete(e.id); tentar(() => e.remove(), "remover"); }
 export function sumir(e, ticks = 1) { if (!e?.isValid) return; tentar(() => e.setProperty(N + "some", true), "sumir"); system.runTimeout(() => remover(e), ticks); }
+const novos = new WeakSet();
+/** leva o modelo até o ponto com velocidade, e não com teleporte: assim o jogo desliza entre um tique e outro em vez de dar tranco */
+function mover(e, v, giro) {
+  const l = e.location, d = { x: v.x - l.x, y: v.y - l.y, z: v.z - l.z };
+  if (!novos.has(e) || Math.hypot(d.x, d.y, d.z) > 7) { novos.add(e); e.clearVelocity(); e.teleport(v, giro === undefined ? undefined : { rotation: { x: 0, y: giro } }); return; }
+  e.clearVelocity(); e.applyImpulse(d); if (giro !== undefined) e.setRotation({ x: 0, y: giro });
+}
 export function apontar(e, v, dir, comprimento) {
   if (!e?.isValid) return;
   const h = Math.hypot(dir.x, dir.z);
   e.setProperty(N + "inclina", Math.max(-90, Math.min(90, (Math.atan2(dir.y, h) * 180) / Math.PI)));
   if (comprimento !== undefined) e.setProperty(N + "tam", Math.max(0, Math.min(64, comprimento)));
-  e.teleport(v, { rotation: { x: 0, y: giroDe(dir) } });
+  mover(e, v, h > 0.01 ? giroDe(dir) : undefined);
 }
-export const levar = (e, v, giro) => { if (e?.isValid) tentar(() => e.teleport(v, giro === undefined ? undefined : { rotation: { x: 0, y: giro } }), "levar"); };
+export const levar = (e, v, giro) => { if (e?.isValid) tentar(() => mover(e, v, giro), "levar"); };
 cada(100, () => { for (const d of DIMENSOES) try { for (const e of world.getDimension(d).getEntities({ families: ["njsakura_visual"] })) if (!vivos.has(e.id) && TIPOS.has(e.typeId)) e.remove(); } catch (e) { /* dimensão ainda não existe */ } }, "limpeza");
 
 // ---------- quem é alvo ----------
@@ -166,7 +177,7 @@ export function ferir(p, alvo, dano, op = {}) {
   const total = dano * forca(p), t = system.currentTick, g = golpes.get(alvo.id), acum = total + (g && t - g.t < JANELA ? g.s : 0);
   golpes.set(alvo.id, { t, s: acum }); golpeDoMod.on = true;
   let r = false; try { r = alvo.applyDamage(acum, { cause: op.causa ?? "entityAttack", damagingEntity: p }); } catch (e) { registrar("ferir", e); } finally { golpeDoMod.on = false; }
-  if (alvo.isValid && !op.quieto) fx(alvo.dimension, "petalas", peito(alvo));
+  if (alvo.isValid && !op.quieto) fx(alvo.dimension, aura(p) ? "petalas" : "clarao_rosa", peito(alvo));
   return r;
 }
 cada(60, () => { const t = system.currentTick - JANELA; for (const [k, v] of golpes) if (v.t < t) golpes.delete(k); }, "golpes");
@@ -201,15 +212,26 @@ world.beforeEvents.entityHurt.subscribe((ev) => {
   const p = ev.damageSource.damagingEntity;
   if (golpeDoMod.on || p?.typeId !== "minecraft:player" || ev.damageSource.cause !== "entityAttack" || !desperto(p)) return;
   for (const f of GOLPE) tentar(() => f(p, ev), "golpe");
+  if (ev.cancel) return; const k = ev.hurtEntity.id, t = system.currentTick, g = golpes.get(k); golpes.set(k, { t, s: ev.damage + (g && t - g.t < JANELA ? g.s : 0) });   // o corte do mod soma com o golpe da mão
 });
 
-// ---------- quem está sem corpo (enxame, bloco, espada) ----------
-/** troca para espectador e lembra o modo de antes, mesmo se o jogo fechar no meio */
+// ---------- quem está em outro corpo (enxame, sumido, bloco, espada) ----------
+/** troca para espectador e lembra o modo de antes, mesmo se o jogo fechar no meio. só para bloco e espada: ali o corpo de verdade é o bloco ou o item */
 export function sairDoCorpo(p, qual) { const s = est(p); if (!s.fora) setCfg(p, "modo_antes", String(p.getGameMode())); s.fora = qual; setCfg(p, "fora", qual); p.setGameMode(GameMode.Spectator); }
-export function voltarAoCorpo(p, v) {
-  const s = est(p), m = String(cfg(p, "modo_antes", "Survival")); s.fora = undefined; setCfg(p, "fora", undefined); setCfg(p, "modo_antes", undefined);
-  p.setGameMode(/** @type {any} */ (m === "Spectator" ? "Survival" : m)); if (v) p.teleport(v); ef(p, "slow_falling", 3);
+const LEVES = new Set(["enxame", "sumir"]);
+/** enxame e sumiço: ele continua no mesmo modo de jogo, só o corpo muda. nada acerta, nem nome aparece */
+export function corpoLeve(p, qual) {
+  const s = est(p); s.fora = qual; setCfg(p, "fora", qual); for (const k of ["Head", "Legs", "Feet"]) if (veste(p, k)) guardarPeca(p, k);
+  guardarPeca(p, "Chest"); vestir(p, "Chest", item(qual === "enxame" ? "forma_enxame" : "forma_sumido")); p.nameTag = ""; ef(p, "invisibility", 12);
 }
+export const leve = (p) => LEVES.has(est(p).fora);
+export function voltarAoCorpo(p, v) {
+  const s = est(p), era = s.fora ?? cfg(p, "fora", undefined), m = cfg(p, "modo_antes", undefined); s.fora = undefined; setCfg(p, "fora", undefined); setCfg(p, "modo_antes", undefined);
+  if (LEVES.has(era)) { for (const k of ["Chest", "Head", "Legs", "Feet"]) if (k === "Chest" || cfg(p, "peca_" + k, undefined)) devolverPeca(p, k); p.removeEffect("invisibility"); p.nameTag = p.name; }
+  if (m !== undefined || String(p.getGameMode()) === "Spectator") p.setGameMode(/** @type {any} */ (!m || m === "Spectator" ? "Survival" : m)); if (v) p.teleport(v); ef(p, "slow_falling", 3);
+}
+cada(40, () => { for (const p of jogadores()) if (leve(p)) { ef(p, "invisibility", 12); if (p.nameTag !== "") p.nameTag = ""; } }, "corpo leve");
+defesa(1, (p, ev) => { if (!leve(p) || ev.damageSource.cause === "void" || ev.damageSource.cause === "selfDestruct") return; ev.cancel = true; return true; });
 /** lugar onde ele cabe em pé, perto do ponto */
 export function cabe(dim, v) {
   const c = chao(v);

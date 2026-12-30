@@ -1,1 +1,0 @@
-{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:nodachi_noite"},"tags":["crafting_table"],"pattern":["  X"," X ","GC "],"key":{"X":{"item":"njsakura:cristal_sakura"},"G":{"item":"minecraft:stick"},"C":{"item":"minecraft:coal"}},"unlock":[{"item":"njsakura:cristal_sakura"}],"result":{"item":"njsakura:nodachi_noite","count":1}}}

@@ -37,7 +37,7 @@ def manto(pos, n):
     for s in (-1, 1):
         o = g.osso(f'orelha{s + 1}', 'head', (s * 2.7, 31.6, .4)); ES = f"math.clamp(math.sin(q.life_time*{97 + 14 * s}+{s * 50})*5-3.6,0,1)"; an[o] = {"rotation": [f"math.sin(q.life_time*110+{s * 40})*13-{VEL}*24+{ES}*math.sin(q.life_time*1500)*13-q.is_sneaking*34", f"{s}*(math.sin(q.life_time*83+{s * 70})*26+{ES}*24)", f"{-s}*(5+math.sin(q.life_time*140+{s * 30})*14+q.is_sneaking*20)"]}; r = (-6, 0, s * -14); p = (s * 2.7, 31.6, .4)
         g.cubo(o, (s * 2.7 - 1.4, 31.4, -.2), (2.8, 2.2, 1.2), 'petalas', rot=r, piv=p); g.cubo(o, (s * 2.7 - 1, 33.5, -.1), (2, 1.6, 1), 'petalas', rot=r, piv=p); g.cubo(o, (s * 2.7 - .5, 35, 0), (1, 1.2, .8), 'petalas_escuras', rot=r, piv=p); g.cubo(o, (s * 2.7 - .8, 31.8, -.35), (1.6, 2.4, .2), 'pano_rosa', rot=r, piv=p)
-    petalas_soltas(g, an, 'body', (0, 14, 0), 8 + n * .5, 4 + n, tam=1.8, vel=70 + n * 8, alt=8); return g, an
+    return g, an
 RUGE = "math.clamp(math.sin(q.life_time*42)*3-1.1,0,1)"   # de tempos em tempos ela para, ergue a cabeca e grita
 def _furia(g, an):
     y = 27; t, t2, cl = 'petalas', 'petalas_escuras', 'petalas_claras'; g.osso('corpo', 'f_raiz', (0, y, 0)); an['corpo'] = {"position": [0, f"math.abs({passo(3, 0, 20)})+math.sin(q.life_time*70)*.5", 0], "rotation": [f"{passo(5, 60, 20)}-{RUGE}*5", 0, 0]}

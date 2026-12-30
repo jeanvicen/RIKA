@@ -1,1 +1,0 @@
-{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:tsurugi_aurora"},"tags":["crafting_table"],"pattern":[" X "," X ","OGO"],"key":{"X":{"item":"njsakura:cristal_sakura"},"G":{"item":"minecraft:stick"},"O":{"item":"minecraft:gold_ingot"}},"unlock":[{"item":"njsakura:cristal_sakura"}],"result":{"item":"njsakura:tsurugi_aurora","count":1}}}

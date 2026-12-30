@@ -276,6 +276,19 @@ def dominio():
         for c in range(N):
             y = h[a, c]
             if y + 1 < H and o.v[a, y, c] == gi and o.v[a, y + 1, c] < 0 and sorte[a, c] < .56: r = R.random(); o.v[a, y + 1, c] = o.i(fl[0 if r < .3 else 1 if r < .5 else 2 if r < .66 else 3 + int((man[a, c] + 2) / 4 * 5.99)])
+    # ilhas no ceu: cada uma com a sua cerejeira, flores penduradas e uma lanterna
+    Q = random.Random(77)
+    for k, (a, y, c, r) in enumerate(((40, 60, 150, 11), (153, 68, 148, 12), (22, 54, 106, 9), (171, 62, 104, 10), (62, 84, 172, 8), (131, 88, 173, 8), (21, 76, 62, 9), (171, 80, 60, 10))):
+        for dx in range(-r - 1, r + 2):
+            for dz in range(-r - 1, r + 2):
+                q = math.hypot(dx, dz) + Q.uniform(-.7, .7) + math.sin(math.atan2(dz, dx) * 3 + k) * 1.1
+                if q > r: continue
+                fundo = int((1 - q / r) ** .8 * r * 1.25 + Q.uniform(0, 2)) + 1
+                for h_ in range(fundo): o.p(a + dx, y - h_, c + dz, GRAMA if h_ == 0 else 'dirt' if h_ < 3 else 'cherry_wood' if (dx * 3 + dz * 5 + h_) % 7 == 0 else 'stone' if h_ < fundo - 2 else 'calcite')
+                if q > r - 1.6 and Q.random() < .5: [o.p(a + dx, y - 1 - j, c + dz, FOLHA) for j in range(Q.randint(2, 7))]
+                elif Q.random() < .6: o.p(a + dx, y + 1, c + dz, Q.choice(fl))
+        t = arvore(Q.choice([11, 12, 13]), 900 + k); w = t.t[0]; o.cola(t, a - w // 2, y, c - w // 2)
+        o.p(a, y - int(r * 1.25) - 3, c, lamp(True))
     return o, dict(tam=N, alt=H, assento=assento, chegada=(96.5, 9, 168.5), arvore=(96, 9, 72))
 CATALOGO = {   # chave: (nome no painel, grupo, funcao)
  'casa': ('Casa de Cerejeira', 'casas', casa), 'sobrado': ('Sobrado com Varanda', 'casas', sobrado), 'dojo': ('Dojo de Treino', 'casas', dojo), 'ferraria': ('Ferraria', 'casas', ferraria), 'mercado': ('Mercado', 'casas', mercado), 'fazenda': ('Plantação', 'casas', fazenda), 'poco': ('Poço', 'casas', poco),

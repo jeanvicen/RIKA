@@ -1,6 +1,6 @@
 // Expansão de Domínio: o Jardim Eterno. Chão todo florido, céu claro, centenas de cerejeiras e a Árvore-Mãe lá na frente.
 import { world, system, StructureRotation } from "@minecraft/server";
-import { N, JARDIM, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, repetir, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, sumir, inimigos, ferir, area, curar, ef, aviso, tremer, FORCA, perto, vida, puxar, empurrar, sorte, escolha, cabe, registrar, naMira, linha, vazio, levar } from "./nucleo.js";
+import { N, JARDIM, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, repetir, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, sumir, inimigos, ferir, area, curar, ef, aviso, tremer, FORCA, perto, vida, puxar, empurrar, sorte, escolha, cabe, registrar, naMira, linha, vazio, levar, achaChao } from "./nucleo.js";
 import { DOMINIO } from "./dados.js";
 import { acao, pose } from "./passos.js";
 import { atirar } from "./projeteis.js";
@@ -8,7 +8,8 @@ import { poder } from "./registro.js";
 import { mudar } from "./viagem.js";
 import { comArea } from "./construir.js";
 import { voar } from "./voo.js";
-const Y0 = 40, PASSO = 1024, FEITO = N + "jardim_v1_";
+import { cena, rodear, soltarCamera } from "./camera.js";
+const Y0 = 40, PASSO = 1024, FEITO = N + "jardim_v2_";
 export const noJardim = (e) => e?.isValid && e.dimension.id === JARDIM;
 const dim = () => world.getDimension(JARDIM);
 /** cada dono tem o próprio jardim */
@@ -42,23 +43,33 @@ export function expandir(p) {
   acao(p, "selo"); s.intocavel = system.currentTick + 200; ef(p, "slowness", 3, 9); visual(d, "selo", acima(c, 0.06), 80, { escala: 12 }); const flor = visual(d, "flor_gigante", c, 80, { escala: 1.4 }); som(d, "beacon.activate", c, 0.6, 3); som(d, "music.overworld.cherry_grove", c, 1, 1); tremer(p, 0.4, 2.4);
   p.onScreenDisplay.setTitle("§dExpansão de Domínio", { subtitle: "§fJardim Eterno da Sakura", fadeInDuration: 8, stayDuration: 50, fadeOutDuration: 14 });
   repetir(p, 24, 2, (i) => { fx(d, "redemoinho_grande", c); for (let k = 0; k < 3; k++) { const a = Math.random() * 6.28; fx(d, "chuva_farta", { x: c.x + Math.cos(a) * i, y: c.y + 6, z: c.z + Math.sin(a) * i }); } if (flor?.isValid && i % 4 === 0) flor.setProperty("njsakura:escala", 1.4 + i * 0.35); });
-  const entrar = () => { s.expandindo = false; if (!p.isValid) return; const eu = p.id, dd = dim(), leva = perto(p.dimension, p.location, Number(cfg(p, "raio_dominio", 40))).filter((e) => e.id !== p.id && !e.matches({ families: ["njsakura_visual"] }) && !["minecraft:item", "minecraft:xp_orb", "minecraft:arrow", "minecraft:painting", "minecraft:leash_knot"].includes(e.typeId) && e.typeId !== N + "aldeao" && e.typeId !== N + "chapeu_voador" && (vida(e) || e.typeId === "minecraft:player") && !(e.typeId === "minecraft:player" && ["Creative", "Spectator"].includes(String(e.getGameMode())) && est(e).fora)).slice(0, 48);
+  // um botão colossal nasce do chão, fecha em volta dele e só abre do outro lado
+  let botao; const filma = cfg(p, "cinema", true); depois(8, () => { if (s.expandindo && p.isValid) { botao = visual(d, "botao", c, 0, { escala: 2.4 }); som(d, "item.trident.riptide_3", c, 0.5, 2); } }); depois(34, () => { if (p.isValid) { fx(d, "explosao", acima(c, 5)); fx(d, "onda", c); som(d, "random.explode", c, 0.5, 0.8); tremer(p, 0.6, 0.5); } });
+  if (filma) { const a0 = ((p.getRotation().y + 90) * Math.PI) / 180; repetir(p, 44, 1, (i) => rodear(p, acima(c, 3.4), a0 + 0.6 + i * 0.045, 11 + i * 0.14, 4 + i * 0.07), () => { if (!noJardim(p)) soltarCamera(p); }); }
+  const entrar = () => { s.expandindo = false; depois(9, () => remover(botao)); if (!p.isValid) return; const eu = p.id, dd = dim(), leva = perto(p.dimension, p.location, Number(cfg(p, "raio_dominio", 40))).filter((e) => e.id !== p.id && !e.matches({ families: ["njsakura_visual"] }) && !["minecraft:item", "minecraft:xp_orb", "minecraft:arrow", "minecraft:painting", "minecraft:leash_knot"].includes(e.typeId) && e.typeId !== N + "aldeao" && e.typeId !== N + "chapeu_voador" && (vida(e) || e.typeId === "minecraft:player") && !(e.typeId === "minecraft:player" && ["Creative", "Spectator"].includes(String(e.getGameMode())) && est(e).fora)).slice(0, 48);
     const cheg = ponto(eu, DOMINIO.chegada); guardarVolta(p, eu); for (const e of [p, ...leva]) if (e.typeId === "minecraft:player") clarao(e, 1);
-    depois(9, () => comArea(dd, soma(cheg, { x: -36, y: 0, z: -92 }), soma(cheg, { x: 36, y: 0, z: 14 }), () => { if (!p.isValid) return; voar(p, false); mudar(p, acima(cheg, 0.2), dd, 180); nevoa(p, true); setCfg(p, "no_jardim", true); depois(14, () => leva.forEach((e, i) => { if (!e.isValid) return; guardarVolta(e, eu); const v = { x: cheg.x + ((i % 9) - 4) * 2.2, y: cheg.y + 1, z: cheg.z - 14 - Math.floor(i / 9) * 3 }; mudar(e, v, dd, 0, (n) => { if (n.typeId === "minecraft:player") nevoa(n, true); fx(dd, "junta", acima(n.location, 1)); }); })); depois(20, () => { if (!noJardim(p)) return; tremer(p, 0.2, 0.6); som(dd, "random.explode", p.location, 0.6, 0.6); fx(dd, "onda", p.location); aviso(p, "§d✿ Aqui tudo obedece a você ✿"); }); }, 400));
+    depois(9, () => comArea(dd, soma(cheg, { x: -36, y: 0, z: -92 }), soma(cheg, { x: 36, y: 0, z: 14 }), () => { if (!p.isValid) return; voar(p, false); mudar(p, acima(cheg, 0.2), dd, 180); nevoa(p, true); setCfg(p, "no_jardim", true); depois(4, () => chegada(p, eu, cheg, filma)); depois(14, () => leva.forEach((e, i) => { if (!e.isValid) return; guardarVolta(e, eu); const v = { x: cheg.x + ((i % 9) - 4) * 2.2, y: cheg.y + 1, z: cheg.z - 14 - Math.floor(i / 9) * 3 }; mudar(e, v, dd, 0, (n) => { if (n.typeId === "minecraft:player") nevoa(n, true); fx(dd, "junta", acima(n.location, 1)); }); })); depois(20, () => { if (!noJardim(p)) return; tremer(p, 0.2, 0.6); som(dd, "random.explode", p.location, 0.6, 0.6); fx(dd, "onda", p.location); aviso(p, "§d✿ Aqui tudo obedece a você ✿"); }); }, 400));
   };
   let foi = false; const ir = () => { if (!foi) { foi = true; entrar(); } }; const t0 = system.currentTick;
   if (!pronto(p.id)) p.sendMessage("§dO Jardim está nascendo pela primeira vez. §7Isso leva cerca de um minuto e só acontece uma vez.");
-  plantar(p.id, () => depois(Math.max(1, 46 - (system.currentTick - t0)), ir)); const conta = system.runInterval(() => { if (foi || !p.isValid) return system.clearRun(conta); aviso(p, `§dO Jardim está florescendo §f${Math.floor((Number(world.getDynamicProperty(FEITO + p.id) ?? 0) / DOMINIO.partes.length) * 100)}%`); }, 20); depois(4800, () => { if (!foi) { foi = true; s.expandindo = false; if (p.isValid) aviso(p, "§cO jardim não conseguiu nascer; tente de novo"); } });
+  plantar(p.id, () => depois(Math.max(1, 46 - (system.currentTick - t0)), ir)); const conta = system.runInterval(() => { if (foi || !p.isValid) return system.clearRun(conta); aviso(p, `§dO Jardim está florescendo §f${Math.floor((Number(world.getDynamicProperty(FEITO + p.id) ?? 0) / DOMINIO.partes.length) * 100)}%`); }, 20); depois(4800, () => { if (!foi) { foi = true; s.expandindo = false; remover(botao); if (p.isValid) aviso(p, "§cO jardim não conseguiu nascer; tente de novo"); } });
 }
-export function fechar(p) { if (!noJardim(p)) return; const eu = p.id, l = dim().getEntities().filter((e) => e.id !== p.id && e.getDynamicProperty(N + "jardim_de") === eu); som(p.dimension, "break.cherry_leaves", p.location, 0.5, 2); setCfg(p, "no_jardim", undefined); for (const e of l) { if (e.typeId === "minecraft:player") clarao(e); paraCasa(e); } clarao(p); acao(p, "conjurar"); depois(8, () => { if (!p.isValid) return; paraCasa(p); depois(10, () => { if (p.isValid) { fx(p.dimension, "explosao", acima(p.location, 1)); fx(p.dimension, "chuva_farta", acima(p.location, 6)); acao(p, "surgir"); } }); }); }
+/** o botão desabrocha, a câmera sobe até a Árvore-Mãe e o caminho floresce na frente dele */
+function chegada(p, eu, cheg, filma) {
+  if (!noJardim(p)) return; const dd = p.dimension; visual(dd, "botao", cheg, 110, { escala: 2.4, modo: 1 }); som(dd, "beacon.activate", cheg, 0.8, 2); depois(14, () => { if (!p.isValid || !noJardim(p)) return; for (const y of [2, 6, 10]) fx(dd, "explosao", acima(cheg, y)); fx(dd, "redemoinho_grande", cheg); som(dd, "break.cherry_leaves", cheg, 0.5, 3); });
+  repetir(p, 13, 5, (i) => { if (!noJardim(p)) return false; for (const l of [-1, 1]) { const v = { x: cheg.x + l * (6 + (i % 2) * 3), y: cheg.y + 6, z: cheg.z - 10 - i * 6 }, y = achaChao(dd, v); if (y === undefined) continue; const q = { ...v, y }; visual(dd, "flor_gigante", q, 150 - i * 4, { escala: 0.8 + (i % 3) * 0.3 }); fx(dd, "estouro", acima(q, 1)); } });
+  if (!filma) return; const m = ponto(eu, [96.5, 66, 72]), ainda = (f) => () => { if (p.isValid && noJardim(p)) f(); };
+  cena(p, soma(cheg, { x: 7, y: 15, z: 15 }), acima(cheg, 5)); depois(26, ainda(() => cena(p, soma(cheg, { x: -5, y: 32, z: -26 }), m, 2.8))); depois(86, ainda(() => cena(p, soma(cheg, { x: 0, y: 3.2, z: 5 }), soma(cheg, { x: 0, y: 6, z: -40 }), 1.6))); depois(120, () => p.isValid && soltarCamera(p));
+}
+export function fechar(p) { if (!noJardim(p)) return; soltarCamera(p); const eu = p.id, l = dim().getEntities().filter((e) => e.id !== p.id && e.getDynamicProperty(N + "jardim_de") === eu); som(p.dimension, "break.cherry_leaves", p.location, 0.5, 2); setCfg(p, "no_jardim", undefined); for (const e of l) { if (e.typeId === "minecraft:player") clarao(e); paraCasa(e); } clarao(p); acao(p, "conjurar"); depois(8, () => { if (!p.isValid) return; paraCasa(p); depois(10, () => { if (p.isValid) { fx(p.dimension, "explosao", acima(p.location, 1)); fx(p.dimension, "chuva_farta", acima(p.location, 6)); acao(p, "surgir"); } }); }); }
 
 // ---------- o jardim vive ----------
 FORCA.push((p) => (noJardim(p) && p.getDynamicProperty(N + "jardim_de") === p.id ? 2 : 1));
 const ceus = new Map();
 cada(5, () => {
   const l = jogadores().filter(noJardim), donos = new Set(l.map((p) => String(p.getDynamicProperty(N + "jardim_de") ?? "")));
-  for (const [id, e] of ceus) if (!donos.has(id) || !e?.isValid) { remover(e); ceus.delete(id); }
-  for (const id of donos) if (id && !ceus.has(id)) { const v = ponto(id, [96, 8, 100]), e = visual(dim(), "ceu", v, 0); if (e) ceus.set(id, e); }
+  for (const [id, l_] of ceus) if (!donos.has(id) || l_.some((e) => !e?.isValid)) { l_.forEach(remover); ceus.delete(id); }
+  for (const id of donos) if (id && !ceus.has(id)) { const nasce = (n, x, y, z, escala) => visual(dim(), n, ponto(id, [x, y, z]), 0, escala ? { escala } : {}); ceus.set(id, [nasce("ceu", 96, 8, 100), nasce("coroa_celeste", 96, 8, 72, 16), ...[[88, 12, 156], [104, 12, 132], [84, 12, 108], [110, 12, 96]].map(([x, y, z]) => nasce("borboletas", x, y, z, 1.6))]); }
   for (const p of l) { const id = String(p.getDynamicProperty(N + "jardim_de") ?? ""), dono = l.find((q) => q.id === id); if (!id || (!dono && id !== p.id)) { paraCasa(p); continue; }
     const c = centro(id), v = p.location, h = Math.hypot(v.x - c.x, v.z - (c.z - 4)); if (h > 90 || v.y < Y0 + 1 || v.y > Y0 + 150) { const q = ponto(id, DOMINIO.chegada); fx(p.dimension, "estouro", v); p.teleport(v.y < Y0 + 1 || h > 100 ? acima(q, 0.5) : soma(v, norm({ x: c.x - v.x, y: 0, z: c.z - v.z }), 4)); }
     for (let i = 0; i < 3; i++) fx(p.dimension, i ? "chuva" : "chuva_farta", { x: v.x + sorte(-16, 16), y: v.y + sorte(7, 12), z: v.z + sorte(-16, 16) }); }

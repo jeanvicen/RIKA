@@ -113,6 +113,7 @@ def atlas():
     A.por('lamina', Image.fromarray(a))
     a = np.array(base('#ff9cc4', 10, 52)); a[..., 3] = 60; a[:, 12:20, :3] = (255, 236, 245); A.por('luz_rosa', Image.fromarray(a))
     a = np.array(base('#fff1f7', 4, 53)); a[..., 3] = 60; A.por('luz_branca', Image.fromarray(a))
+    for n, c, m in (('luz_roxa', '#7a4bff', (226, 210, 255)), ('luz_azul', '#6fd2ff', (238, 252, 255)), ('luz_rubra', '#ff3148', (255, 214, 206)), ('luz_jade', '#5ff0b8', (232, 255, 246))): a = np.array(base(c, 12, 60 + len(n) + ord(n[4]))); a[..., 3] = 60; a[:, 12:20, :3] = m; A.por(n, Image.fromarray(a))
     a = np.array(base('#ff3d86', 14, 54)); a[..., 3] = 70; A.por('olho', Image.fromarray(a))
     im = base('#3a0a22', 10, 55); d = ImageDraw.Draw(im); [d.line([(x, 0), (x + 3, 31)], fill='#5e1236') for x in range(0, 32, 5)]; A.por('boca', im)
     im = base('#f4e9dc', 6, 56); a = np.array(im).astype(int); a[22:, :, :3] -= 28; A.por('dente', Image.fromarray(a.clip(0, 255).astype('uint8')))

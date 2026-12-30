@@ -58,12 +58,12 @@ def chapeu_enfeites(pos, costas=False):
 ESTILOS = {
  'noite': dict(nome='Noite de Sakura', capa='longa', t={}, capa_t=['pano', 'pano', 'pano_petala', 'pano_petala', 'barra'], ombro='laca'),
  'primavera': dict(nome='Primavera Branca', capa='cachecol', t={'pano': 'pano_branco', 'barra': 'barra_branco', 'pano_petala': 'pano_branco_petala', 'obi': 'obi_ouro', 'gola': 'pano_rosa'}, capa_t=['pano_branco', 'pano_branco', 'pano_branco_petala', 'barra_branco'], ombro='laca_branca'),
- 'carmesim': dict(nome='Lua Carmesim', capa='gola', t={'pano': 'pano_vinho', 'barra': 'barra_vinho', 'pano_petala': 'pano_vinho_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_vinho', 'pano_vinho', 'pano_vinho_petala', 'pano_vinho_petala', 'barra_vinho'], ombro='laca_rosa'),
- 'jade': dict(nome='Guardião de Jade', capa='cachecol', t={'pano': 'pano_verde', 'barra': 'barra_verde', 'pano_petala': 'pano_verde_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['pano_verde', 'pano_verde_petala', 'pano_verde_petala', 'barra_verde'], ombro='laca_verde', lenco='pano_branco'),
- 'violeta': dict(nome='Tempestade Violeta', capa='longa', t={'pano': 'pano_roxo', 'barra': 'barra_roxo', 'pano_petala': 'pano_roxo_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_roxo', 'pano_roxo', 'pano_roxo_petala', 'pano_roxo_petala', 'barra_roxo'], ombro='laca_roxa', extra='bandeiras'),
+ 'carmesim': dict(nome='Lua Carmesim', capa='casaca', t={'pano': 'pano_vinho', 'barra': 'barra_vinho', 'pano_petala': 'pano_vinho_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_vinho', 'pano_vinho', 'pano_vinho_petala', 'pano_vinho_petala', 'barra_vinho'], ombro='laca_rosa'),
+ 'jade': dict(nome='Guardião de Jade', capa='haori', t={'pano': 'pano_verde', 'barra': 'barra_verde', 'pano_petala': 'pano_verde_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['pano_verde', 'pano_verde_petala', 'pano_verde_petala', 'barra_verde'], ombro='laca_verde', mon='obi_ouro'),
+ 'violeta': dict(nome='Tempestade Violeta', capa='haori', t={'pano': 'pano_roxo', 'barra': 'barra_roxo', 'pano_petala': 'pano_roxo_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_roxo', 'pano_roxo', 'pano_roxo_petala', 'pano_roxo_petala', 'barra_roxo'], ombro='laca_roxa', faixas='pano_rosa'),
  'imperador': dict(nome='Imperador das Flores', capa='longa', t={'pano': 'pano_neve', 'barra': 'barra_ouro', 'pano_petala': 'pano_ouro_petala', 'obi': 'obi_vermelho', 'gola': 'pano_ouro', 'laca': 'laca_ouro'}, capa_t=['pano_neve', 'pano_neve', 'pano_ouro_petala', 'pano_ouro_petala', 'barra_ouro'], ombro='laca_ouro', extra='aureola'),
- 'kitsune': dict(nome='Kitsune das Neves', capa='gola', t={'pano': 'pano_neve', 'barra': 'barra_neve', 'pano_petala': 'pano_neve_petala', 'obi': 'obi_vermelho', 'gola': 'pano_vinho', 'laca': 'laca_vermelha'}, capa_t=['pano_neve', 'pano_neve_petala', 'pano_neve_petala', 'pano_vinho_petala', 'barra_vinho'], ombro='laca_vermelha', extra='rabos'),
- 'aurora': dict(nome='Hashira da Aurora', capa='dupla', t={'pano': 'pano_azul', 'barra': 'barra_azul', 'pano_petala': 'pano_azul_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['xadrez', 'xadrez', 'pano_azul_petala', 'barra_azul'], ombro='laca'),
+ 'kitsune': dict(nome='Kitsune das Neves', capa='haori', t={'pano': 'pano_neve', 'barra': 'barra_neve', 'pano_petala': 'pano_neve_petala', 'obi': 'obi_vermelho', 'gola': 'pano_vinho', 'laca': 'laca_vermelha'}, capa_t=['pano_neve', 'pano_neve_petala', 'pano_neve_petala', 'pano_vinho_petala', 'barra_vinho'], ombro='laca_vermelha', extra='rabos'),
+ 'aurora': dict(nome='Hashira da Aurora', capa='haori', t={'pano': 'pano_azul', 'barra': 'barra_azul', 'pano_petala': 'pano_azul_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['xadrez', 'xadrez', 'pano_azul_petala', 'barra_azul'], ombro=None, meio='xadrez'),
 }
 def asas(g, an, pai='body'):
     """asas de petalas; a animacao de quem nao tem asas encolhe o osso"""
@@ -75,73 +75,78 @@ def asas(g, an, pai='body'):
         for i in range(6): x = s * (12.5 + i * 1.7); h = 19 - i * .3; g.cubo(b, (x - 2.1, 25 - i * .25 - h, 2.95 + (i % 2) * .16), (4.6, h, 0), 'pena', rot=(0, 0, s * (24 + i * 5)), piv=(x, 25 - i * .25, 3))
         for i in range(5): h = 18 - i * 1.6; g.cubo(c, (s * 22 - 2.2, 23 - h, 3.2 + (i % 2) * .16), (4.4, h, 0), 'pena', rot=(0, 0, s * (54 + i * 13)), piv=(s * 22, 23, 3.4))
         for i in range(9): x = s * (2.5 + i * 2); g.centro(a if i < 5 else b, (x, 22.2 + min(i, 5) * .55, 2.5), (3.6, 3.2, 1.2), 'petalas_claras' if i % 2 else 'petalas', rot=(0, 0, i * 25))
+def capa(g, an, nome, t, topo, barra, comp, segs, cols, y=24.2, z=3.4, corre=11, fase=0, meio=0):
+    """um pano inteiro: as colunas ficam sobrepostas e ondulam quase juntas, entao nunca vira tirinha solta"""
+    w, w2 = topo / cols * 1.14, barra / cols * 1.2
+    for i in range(cols):
+        k = i - (cols - 1) / 2; fita(g, an, f'{nome}{i}_', 'body', (meio + k * topo / cols, y, z + (i % 2) * .16), w, segs, comp / segs, t, 3.2, 74, fase + i * 16, 5, corre, 13, .5, .35, w2, k * (barra - topo) / cols / comp * 57)
 def roupa(pos, chave):
     E = ESTILOS[chave]; g = Geo(f'roupa_{chave}', pos, 7, 6, 1.4, E['t']); an = {}; corpo_jogador(g); g.o = [b for b in g.o if b['name'] in ('body', 'rightArm', 'leftArm')]
-    # quimono por baixo, gola cruzada e obi
+    c, t = E['capa'], E['capa_t']; lado = lambda s, n='pano': E['meio'] if E.get('meio') and s < 0 and n == 'pano' else n
+    # quimono por baixo, gola cruzada em duas camadas e obi com cordao e pingente
     g.cubo('body', (-4, 12, -2), (8, 12, 4), 'pano', inf=.28, f={'up': None})
-    for s in (-1, 1): g.cubo('body', (s * 1.55 - .75, 14.6, -2.62), (1.5, 9.6, .4), 'gola' if s < 0 else 'pano_branco', rot=(0, 0, s * -17), piv=(0, 14.6, -2.6))
-    g.cubo('body', (-4.2, 12.4, -2.35), (8.4, 3.4, 4.7), 'obi', inf=.32); g.cubo('body', (-4.2, 13.7, -2.4), (8.4, .8, 4.8), 'ouro', inf=.42); g.centro('body', (0, 14.1, -3.1), (1.7, 1.7, .6), 'flor'); g.centro('body', (0, 14.1, -2.95), (2.1, 2.1, .4), 'ouro')
-    g.cubo('body', (-1.8, 12.4, 2.6), (3.6, 3.6, 1.2), 'obi'); [g.cubo('body', (s * 2.6 - 1.7, 13.4, 2.8), (3.4, 2, .8), 'obi', rot=(0, 0, s * 24)) for s in (-1, 1)]
-    for s in (-1, 1): fita(g, an, f'laco{s + 1}', 'body', (s * 1.2, 12.8, 3.3), 1.4, 4, 2.6, ['obi'], 5, 88, s * 50, 6, 18, 14, 3, .2, None, s * 5)
-    # haori aberto: costas, laterais e abas que balancam
-    g.cubo('body', (-4.5, 13, 2.35), (9, 11.2, .5), 'pano', inf=.2)
+    for s in (-1, 1): g.cubo('body', (s * 1.55 - .75, 14.6, -2.62), (1.5, 9.6, .4), 'gola' if s < 0 else 'pano_branco', rot=(0, 0, s * -17), piv=(0, 14.6, -2.6)); g.cubo('body', (s * 1.9 - .2, 14.8, -2.72), (.4, 9.4, .4), 'ouro', rot=(0, 0, s * -17), piv=(0, 14.6, -2.6))
+    g.cubo('body', (-4.2, 12.4, -2.35), (8.4, 3.4, 4.7), 'obi', inf=.32); g.cubo('body', (-4.2, 13.7, -2.4), (8.4, .7, 4.8), 'ouro', inf=.42); g.centro('body', (0, 14.05, -3.05), (2.5, 2.5, .3), 'ouro', rot=(0, 0, 45)); g.centro('body', (0, 14.05, -3.28), (2.3, 2.3, .1), 'flor')
+    for i in (0, 1): fita(g, an, f'pingente{i}_', 'body', (-1.9 - i * .7, 13.6, -3.1), .55, 3, 1.5 + i * .4, ['obi', 'obi', 'petalas_claras'], 5, 96, i * 50, 0, -6, -8, 4, .2)
+    # haori: costas, frente aberta com friso dourado, ombros e abas presas na cintura
+    g.cubo('body', (-4.5, 13, 2.3), (4.5, 11.2, .5), lado(-1), inf=.2); g.cubo('body', (0, 13, 2.3), (4.5, 11.2, .5), lado(1), inf=.2)
     for s in (-1, 1):
-        g.cubo('body', (s * 3.75 - .95, 13, -2.85), (1.9, 11.1, .5), 'pano', inf=.16); g.cubo('body', (s * 2.72 - .28, 13, -3.02), (.55, 11, .5), 'ouro', inf=.03); g.cubo('body', (s * 4.55 - .25, 13, -2.5), (.5, 11, 5), 'pano', inf=.16)
-        g.cubo('body', (s * 3 - 1.7, 23.9, -2.6), (3.4, .7, 5.2), 'pano', inf=.1)
-        fita(g, an, f'aba{s + 1}', 'body', (s * 3.5, 13, -2.85), 2.9, 3, 3.4, ['pano', 'pano_petala', 'barra'], 3, 85, s * 40, -4, -8, -8, 1.5, .4, 3.4, s * 3)
-        g.osso(f'ladoo{s + 1}', 'body', (s * 4.7, 13, 0)); g.cubo(f'ladoo{s + 1}', (s * 4.7 - .2, 9.6, -2.6), (.4, 3.6, 5.2), 'pano'); g.osso(f'lado{s + 1}', f'ladoo{s + 1}', (s * 4.7, 9.6, 0)); g.cubo(f'lado{s + 1}', (s * 4.7 - .2, 3.4, -2.8), (.4, 6.3, 5.6), 'barra'); an[f'ladoo{s + 1}'] = {"rotation": [0, 0, onda(1.5, 80, s * 60, s * 5)]}; an[f'lado{s + 1}'] = {"rotation": [onda(2, 90, s * 30, 0, 8), 0, onda(2.5, 80, s * 60 - 50, s * 3)]}
-    for i, x in enumerate((-3, 0, 3)): fita(g, an, f'cauda{i}_', 'body', (x, 13, 2.8 + (i % 2) * .08), 3.3, 4, 3.1, ['pano', 'pano_petala', 'pano_petala', 'barra'], 4, 92, i * 40, 5, 16, 16, 1.5, .35, 3.9, (i - 1) * 3)
-    # mangas largas penduradas
+        P = lado(s); g.cubo('body', (s * 3.75 - .95, 13, -2.8), (1.9, 11.1, .5), P, inf=.16); g.cubo('body', (s * 2.72 - .24, 13, -2.95), (.48, 11, .5), 'ouro', inf=.03); g.cubo('body', (s * 4.5 - .25, 13, -2.5), (.5, 11, 5), P, inf=.14); g.cubo('body', (s * 3 - 1.7, 23.9, -2.6), (3.4, .6, 5.2), P, inf=.1)
+        fita(g, an, f'aba{s + 1}', 'body', (s * 3.45, 13.1, -2.75), 2.7, 3, 3.3, [P, 'pano_petala', 'barra'], 2.4, 85, s * 40, -5, -7, -6, .8, .35, 3.1, s * 3)
+        g.osso(f'ladoo{s + 1}', 'body', (s * 4.6, 13, 0)); g.cubo(f'ladoo{s + 1}', (s * 4.6 - .2, 9.6, -2.6), (.4, 3.6, 5.2), P); g.osso(f'lado{s + 1}', f'ladoo{s + 1}', (s * 4.6, 9.6, 0)); g.cubo(f'lado{s + 1}', (s * 4.6 - .2, 3.6, -2.8), (.4, 6.1, 5.6), 'barra'); an[f'ladoo{s + 1}'] = {"rotation": [0, 0, onda(1.2, 80, s * 60, s * 5)]}; an[f'lado{s + 1}'] = {"rotation": [onda(1.6, 90, s * 30, 0, 6), 0, onda(1.8, 80, s * 60 - 50, s * 3)]}
+    capa(g, an, 'cauda', ['pano', 'pano_petala', 'pano_petala', 'barra'], 8.8, 10.4, 11.6 if c == 'haori' else 9.6, 4, 3, 13.1, 2.7, 13)
+    # laco nas costas so aparece quando nao ha capa por cima
+    if c in ('haori', 'cachecol'):
+        g.cubo('body', (-1.3, 12.7, 2.9), (2.6, 2.8, 1), 'obi'); [g.cubo('body', (s * 2.5 - 1.6, 13.1, 3), (3.2, 2, .7), 'obi', rot=(0, 0, s * 20)) for s in (-1, 1)]
+        for s in (-1, 1): fita(g, an, f'laco{s + 1}', 'body', (s * 1.1, 12.8, 3.5), 1.3, 4, 2.3, ['obi'], 4, 88, s * 40, 5, 13, 12, 2, .2, None, s * 6)
+        # brasao de cinco petalas nas costas
+        g.centro('body', (0, 19.6, 3.12), (6.6, 6.6, .02), 'aro'); g.centro('body', (0, 19.6, 3.2), (4, 4, .02), 'flor')
+    # mangas largas: abrem no pulso, com o bolso pendurado atras
     for s, b in ((-1, 'rightArm'), (1, 'leftArm')):
-        x = s * 6; g.cubo(b, (x - 2, 12.6, -2), (4, 11.4, 4), 'pano', inf=.42); g.cubo(b, (x - 2.3, 13.6, -2.4), (4.6, 5, 5), 'pano_petala', inf=.45); g.cubo(b, (x - 2.4, 12.9, -2.4), (4.8, .8, 5.6), 'ouro', inf=.5)
-        o = g.osso(f'manga{s + 1}', b, (x, 14, 2.8)); g.cubo(o, (x - 1.9, 7.8, 1.5), (3.8, 6.8, 1.9), 'barra', inf=.2); an[o] = {"rotation": [onda(5, 84, s * 70, 4, 14, 20), 0, onda(3, 70, s * 30)]}
-        g.cubo(b, (x - 1.4, 12.2, -1.4), (2.8, 1.6, 2.8), 'laca', inf=.75)
-        # ombreiras de laca, uma lamina sobre a outra
-        if E['capa'] != 'longa':
-            for i in range(3): g.cubo(b, (s * 7.2 + (0 if s > 0 else -2.4) + s * i * .35, 21.6 - i * 2.1, -2.9 - i * .15), (2.4, 2.6, 5.8 + i * .3), E['ombro'], rot=(0, 0, s * (24 - i * 5)), piv=(s * 7, 23.5, 0))
-            g.centro(b, (s * 8.5, 24.2, 0), (2.4, 1, 5.4), 'ouro', rot=(0, 0, s * 26))
-    # corda de santuario no ombro e bainha na cintura
+        x = s * 6; P = lado(s); g.cubo(b, (x - 2, 13.4, -2), (4, 10.6, 4), P, inf=.42); g.cubo(b, (x - 2.2, 14, -2.3), (4.4, 4.6, 4.8), 'pano_petala' if P == 'pano' else P, inf=.4); g.cubo(b, (x - 2.25, 13.5, -2.35), (4.5, .6, 5), 'ouro', inf=.44)
+        o = g.osso(f'manga{s + 1}', b, (x, 15, 2.6)); g.cubo(o, (x - 2.1, 10, 1.7), (4.2, 5.4, 1.5), 'barra', inf=.12); an[o] = {"rotation": [onda(4, 84, s * 70, 3, 10, 14), 0, onda(2, 70, s * 30)]}
+        g.cubo(b, (x - 2, 12.9, -2), (4, 1.6, 4), 'laca', inf=.26)
+        if E['ombro'] and c != 'longa':     # ombreiras de laca, uma lamina sobre a outra
+            for i in range(3): g.cubo(b, (s * 7.2 + (0 if s > 0 else -2) + s * i * .3, 21.7 - i * 1.9, -2.8 - i * .12), (2, 2.4, 5.6 + i * .24), E['ombro'], rot=(0, 0, s * (22 - i * 6)), piv=(s * 7, 23.5, 0))
+            g.centro(b, (s * 8.1, 24.1, 0), (2, .6, 5.6), 'ouro', rot=(0, 0, s * 24)); g.centro(b, (s * 9.05, 21.6, 0), (.1, 2.6, 2.6), 'flor', rot=(0, 0, s * 20))
+    # bainha na cintura
     g.osso('bainha', 'body', (4.4, 13, -1), (58, 8, 0)); g.cubo('bainha', (4.7, -2.5, -1.7), (1.2, 19, 1.7), 'laca'); g.cubo('bainha', (4.55, 13, -1.85), (1.5, 1.2, 2), 'ouro'); g.cubo('bainha', (4.55, -3.2, -1.85), (1.5, 1.4, 2), 'ouro'); g.cubo('bainha', (4.6, 8.6, -1.8), (1.4, 2.2, 1.9), 'obi'); an['bainha'] = {"rotation": [onda(1.5, 70, 0, 0, 5), 0, 0]}
-    c = E['capa']; t = E['capa_t']
-    if c == 'longa':     # capa grande de tres panos que ondula, com gola alta e ombro de petalas
-        for i, x in enumerate((-4.7, 0, 4.7)): fita(g, an, f'capa{i}_', 'body', (x, 24.2, 3.5 + (i % 2) * .12), 4.7, 5, 4.7, t, 5.5, 78, i * 55, 6, 26, 26, 1.6, .4, 7, (i - 1) * 4)
-        g.cubo('body', (-7, 23.4, -2.8), (14, 1.5, 6.6), 'pano', inf=.15); g.cubo('body', (-7.1, 23, 3.1), (14.2, 1.5, .8), 'ouro'); gola(g, 'pano', 'pano_rosa')
+    broche = lambda y, z: (g.centro('body', (0, y, z), (2.6, 2.6, .4), 'ouro', rot=(0, 0, 45)), g.centro('body', (0, y, z - .28), (2.4, 2.4, .1), 'flor'))
+    if c == 'longa':       # capa grande de um pano so, gola alta e ombros de petala
+        capa(g, an, 'capa', t, 11, 18, 22.5, 6, 4); g.cubo('body', (-6.2, 23.5, -2.7), (12.4, 1.2, 6.4), 'pano', inf=.15); g.cubo('body', (-6.3, 23.1, 3), (12.6, 1.2, .8), 'ouro'); gola(g, 'pano', 'pano_rosa'); broche(23.4, -3.3)
         for s in (-1, 1):
-            for i in range(4): g.centro('body', (s * (5.2 + i * .75), 24.8 - i * .35, -2 + i * 1.3), (4, 1, 4), 'petalas_claras' if i % 2 else 'petalas', rot=(i * 14 - 20, i * 30, s * 20))
-        g.centro('body', (0, 23.8, -3.3), (2.6, 2.6, .5), 'ouro'); g.centro('body', (0, 23.8, -3.65), (2.2, 2.2, .2), 'flor')
-    elif c == 'cachecol':  # cachecol comprido de duas pontas mais meia-capa no ombro
-        L = E.get('lenco', 'pano_rosa'); g.cubo('body', (-4.6, 23, -3), (9.2, 2.6, 6.2), L, inf=.35); g.cubo('body', (-3.4, 21.4, -3.6), (4, 2.6, 1), L, rot=(0, 0, 14))
-        for i, x in enumerate((-2.6, 1.6)): fita(g, an, f'ponta{i}_', 'body', (x, 24.2, 3.7 + i * .3), 3, 8, 3.7, [L, L, L, L, 'petalas_claras', 'petalas_claras', 'petalas', 'penugem'], 7, 105, i * 80, 16, 40, 22, 5, .3, 3.6, 4 - i * 8)
-        for i in range(3): fita(g, an, f'meia{i}_', 'body', (4 + i * 2, 24.4, 3 - i * 1.6), 4.4, 4, 4, t, 5, 82, i * 50, 8, 20, 20, 2, .35, 5.6, 6 + i * 6)
-    elif c == 'gola':     # casaco de gola alta aberto como petala, capa em duas metades
-        for s in (-1, 1): fita(g, an, f'capa{s + 1}_', 'body', (s * 4, 24.2, 3.5 + (s + 1) * .06), 7.6, 5, 4.6, t, 5, 80, s * 45, 6, 24, 24, 2, .4, 10, s * 5)
-        g.cubo('body', (-6, 23.2, -2.7), (12, 1.6, 6.4), 'pano', inf=.2)
-        for a, w in ((-58, 5), (-24, 5.4), (8, 5.6), (40, 5.4), (72, 5)): o = g.osso(f'pet{a}', 'body', (0, 23.8, .4), (0, a - 8, 0)); g.cubo(o, (-w / 2, 23.8, 4.4), (w, 6.4, .4), 'barra', rot=(24, 0, 0), piv=(0, 23.8, 4.6), vira=True); g.cubo(o, (-w / 2 + .3, 24, 4.2), (w - .6, 5.8, .2), 'pano_rosa', rot=(24, 0, 0), piv=(0, 23.8, 4.6))
-        g.centro('body', (0, 23.6, -3.4), (3, 1.2, .5), 'ouro'); [g.centro('body', (s * 1.6, 23.6, -3.7), (2, 2, .2), 'flor') for s in (-1, 1)]
-    else:                 # haori de dois padroes: metade xadrez, metade petala, com capa curta por cima
-        for i, x in enumerate((-4.5, 0, 4.5)): fita(g, an, f'capa{i}_', 'body', (x, 24.2, 3.4 + (i % 2) * .12), 4.6, 4, 4.4, t if i < 2 else ['pano_azul', 'pano_azul_petala', 'pano_azul_petala', 'barra_azul'], 5, 84, i * 60, 6, 24, 24, 1.6, .4, 6.4, (i - 1) * 4)
-        for i, x in enumerate((-4.6, 0, 4.6)): fita(g, an, f'curta{i}_', 'body', (x, 24.7, 4 + (i % 2) * .12), 4.7, 2, 4.2, ['pano_branco', 'barra_branco'], 4, 90, i * 60, 8, 22, 22, 1.6, .35, 5.6, (i - 1) * 5)
-        g.cubo('body', (-6.8, 23.4, -2.7), (13.6, 1.5, 6.6), 'pano_branco', inf=.18); gola(g, 'pano_azul', 'pano_branco'); g.centro('body', (0, 23.4, -3.3), (2.4, 2.4, .5), 'ouro'); g.centro('body', (0, 23.4, -3.6), (1.8, 1.8, .2), 'flor')
+            g.cubo('body', (s * 3.1 - 2.6, 23.2, -3.12), (5.2, .5, .5), 'ouro', rot=(0, 0, s * 7))
+            for i in range(4): g.centro('body', (s * (5 + i * .55), 24.7 - i * .3, -1.8 + i * 1.2), (3.4, .7, 3.4), 'petalas_claras' if i % 2 else 'petalas', rot=(i * 12 - 18, i * 30, s * 18))
+    elif c == 'casaca':    # casaca de gola em petala, capa partida em duas que cruza atras
+        for s in (-1, 1): capa(g, an, f'capa{s + 1}', t, 6, 10, 21, 6, 2, 24.2, 3.4 + (s + 1) * .12, 12, s * 20, s * 3.1)
+        g.cubo('body', (-6, 23.4, -2.7), (12, 1.3, 6.4), 'pano', inf=.18)
+        for a, w in ((-58, 5), (-24, 5.4), (8, 5.6), (40, 5.4), (72, 5)): o = g.osso(f'pet{a}', 'body', (0, 23.8, .4), (0, a - 8, 0)); g.cubo(o, (-w / 2, 23.8, 4.4), (w, 5, .4), 'pano', rot=(24, 0, 0), piv=(0, 23.8, 4.6)); g.cubo(o, (-w / 2 + .3, 24, 4.2), (w - .6, 4.5, .2), 'pano_rosa', rot=(24, 0, 0), piv=(0, 23.8, 4.6)); g.cubo(o, (-w / 2, 28.6, 4.35), (w, .5, .5), 'ouro', rot=(24, 0, 0), piv=(0, 23.8, 4.6))
+        broche(23.3, -3.2)
+    elif c == 'cachecol':  # cachecol enrolado, com duas pontas compridas ao vento
+        L = E.get('lenco', 'pano_rosa'); g.cubo('body', (-4.5, 23.1, -3), (9, 2.2, 6), L, inf=.32); g.cubo('body', (-4.7, 22.3, -3.2), (9.4, 1.2, 6.4), L, inf=.1); g.cubo('body', (-3, 20.4, -3.5), (3, 3, .8), L, rot=(0, 0, 14))
+        for i, x in enumerate((-2.2, 1.4)): fita(g, an, f'ponta{i}_', 'body', (x, 23.9, 3.5 + i * .3), 2.8, 8, 2.7, [L, L, L, L, L, 'petalas_claras', 'petalas_claras', 'petalas'], 4.5, 98, i * 70, 8, 13, 12, 2.4, .3, 3.3, 3 - i * 6)
+    if E.get('faixas'):    # duas faixas finas cruzando o peito e soltas nas costas
+        L = E['faixas']; g.cubo('body', (-.6, 13.6, -3), (1.2, 12.4, .3), L, rot=(0, 0, 38), piv=(0, 19.4, -3)); g.cubo('body', (-.6, 13.6, 2.95), (1.2, 12.4, .3), L, rot=(0, 0, -38), piv=(0, 19.4, 3))
+        for i, x in enumerate((3, 4.2)): fita(g, an, f'faixa{i}_', 'body', (x, 23.6, 3.2 + i * .25), 1.2, 6, 2.6 + i * .3, [L, L, L, L, 'petalas_claras', 'petalas'], 5, 100, i * 60, 7, 14, 12, 3, .2, 1.7, 5)
+        broche(19.6, -3.2)
     x = E.get('extra')
-    if x == 'bandeiras':     # duas flamulas de general nas costas
-        for s in (-1, 1): p = g.osso(f'mastro{s + 1}', 'body', (s * 3.4, 18, 3.4), (-12, 0, s * 14)); g.cubo(p, (s * 3.4 - .3, 15, 3.4), (.6, 25, .6), 'laca'); g.centro(p, (s * 3.4, 40.4, 3.7), (1.3, 1.3, 1.3), 'ouro'); fita(g, an, f'flamula{s + 1}', p, (s * 3.4 + s * 2.2, 39.6, 3.7), 3.8, 4, 3.8, ['pano_roxo', 'pano_roxo_petala', 'barra_roxo', 'penugem'], 5, 100, s * 40, 6, 26, 12, 3, .25)
-    elif x == 'aureola':     # roda dourada de flores girando atras da cabeca
-        o = g.osso('aureola', 'body', (0, 28, 5)); g.centro(o, (0, 28, 5.6), (19, 19, .02), 'aro'); an[o] = {"rotation": [0, 0, "q.life_time*24"]}
-        for i in range(8): r = g.osso(f'raio{i}', o, (0, 28, 5.6), (0, 0, i * 45)); g.cubo(r, (-.5, 34, 5.4), (1, 4.4, .4), 'ouro'); g.centro(r, (0, 39.2, 5.6), (2.8, 2.8, .02), 'flor')
-    elif x == 'rabos':       # tres caudas de raposa
+    if x == 'aureola':     # roda dourada de flores girando atras da cabeca
+        o = g.osso('aureola', 'body', (0, 28, 5)); g.centro(o, (0, 28, 5.6), (17, 17, .02), 'aro'); an[o] = {"rotation": [0, 0, "q.life_time*24"]}
+        for i in range(8): r = g.osso(f'raio{i}', o, (0, 28, 5.6), (0, 0, i * 45)); g.cubo(r, (-.4, 34, 5.4), (.8, 3.2, .4), 'ouro'); g.centro(r, (0, 38, 5.6), (2.6, 2.6, .02), 'flor')
+    elif x == 'rabos':     # tres caudas de raposa: descem do quadril e a ponta sobe
         for i in range(3):
-            ant, z = 'body', 2.6
-            for k in range(6): n = g.osso(f'rabo{i}_{k}', ant, (0, 12.6, z), ((22, (i - 1) * 34, 0) if k == 0 else (7 if k < 3 else -9, 0, 0))); w = (1.8, 2.8, 3.6, 3.8, 3.2, 2)[k]; g.cubo(n, (-w / 2, 12.6 - w / 2, z - .2), (w, w, 3.2), 'pelo_branco' if k < 4 else 'petalas_claras' if k == 4 else 'petalas'); an[n] = {"rotation": [onda(4, 85, -k * 40 + i * 50, 0, -4), onda(6, 70, -k * 40 + i * 70), 0]}; z += 3; ant = n
+            ant, z = 'body', 2.8
+            for k in range(8): n = g.osso(f'rabo{i}_{k}', ant, (0, 12.4, z), ((-46 + abs(i - 1) * 6, (i - 1) * 30, 0) if k == 0 else (15 if k > 1 else 5, (i - 1) * -3, 0))); w = (1.6, 2.4, 3.1, 3.6, 3.8, 3.5, 2.7, 1.5)[k]; g.cubo(n, (-w / 2, 12.4 - w / 2, z - .3), (w, w, 2.7), 'pelo_branco' if k < 5 else 'petalas_claras' if k < 7 else 'petalas'); an[n] = {"rotation": [onda(3, 85, -k * 34 + i * 50, 0, 3), onda(4.5, 70, -k * 34 + i * 70), 0]}; z += 2.3; ant = n
     asas(g, an); return g, an
 def gola(g, fora, dentro):
     for a, w in ((-70, 3.6), (-35, 4), (0, 4.4), (35, 4), (70, 3.6)): o = g.osso(f'gola{a}', 'body', (0, 24.2, 0), (0, a, 0)); g.cubo(o, (-w / 2, 24.2, 4.5), (w, 3.4, .4), fora, rot=(12, 0, 0), piv=(0, 24.2, 4.6)); g.cubo(o, (-w / 2, 24.3, 4.3), (w, 3.1, .2), dentro, rot=(12, 0, 0), piv=(0, 24.2, 4.6))
 def so_asas(pos): g = Geo('so_asas', pos, 8, 6, 1.5); an = {}; g.osso('body', None, (0, 24, 0)); asas(g, an); return g, an
 def hakama(pos, chave):
-    g = Geo(f'hakama_{chave}', pos, 4, 4, .8, ESTILOS[chave]['t']); an = {}; g.osso('body', None, (0, 24, 0)); g.cubo('body', (-4, 11.4, -2), (8, 1.6, 4), 'pano', inf=.35)
+    g = Geo(f'hakama_{chave}', pos, 4, 4, .8, ESTILOS[chave]['t']); an = {}; g.osso('body', None, (0, 24, 0)); g.cubo('body', (-4, 11.4, -2), (8, 1.6, 4), 'pano', inf=.32)
     for s, b in ((-1, 'rightLeg'), (1, 'leftLeg')):
-        x = s * 1.95; g.osso(b, None, (s * 1.9, 12, 0)); g.cubo(b, (x - 2, 5, -2), (4, 7, 4), 'pano', inf=.36); g.cubo(b, (x - 2.2, 2.6, -2.3), (4.4, 5.6, 4.6), 'pano_petala', inf=.5); g.cubo(b, (x - 2.35, 2.2, -2.5), (4.7, 2.4, 5), 'barra', inf=.62)
-        for i in range(3): g.cubo(b, (x - 1.5 + i * 1.1, 4, -2.95), (.7, 7.6, .3), 'pano', inf=.05)
-        o = g.osso(f'solta{s + 1}', b, (x, 7, 2.6)); g.cubo(o, (x - 2.1, 2.2, 2.6), (4.2, 5, .4), 'barra'); an[o] = {"rotation": [onda(4, 90, s * 50, 5, 18, 20), 0, 0]}
+        x = s * 1.95; g.osso(b, None, (s * 1.9, 12, 0)); g.cubo(b, (x - 2, 6.4, -2), (4, 5.6, 4), 'pano', inf=.32); g.cubo(b, (x - 2.1, 3.8, -2.2), (4.2, 4, 4.4), 'pano_petala', inf=.42); g.cubo(b, (x - 2.2, 2.3, -2.4), (4.4, 2, 4.8), 'barra', inf=.55); g.cubo(b, (x - 2.2, 4.1, -2.4), (4.4, .35, 4.8), 'ouro', inf=.5)
+        for i in range(4): g.cubo(b, (x - 1.75 + i * .98, 4.4, -2.78), (.5, 7.2, .3), 'pano', inf=.05)
+        o = g.osso(f'solta{s + 1}', b, (x, 7, 2.5)); g.cubo(o, (x - 2.1, 2.4, 2.5), (4.2, 4.8, .35), 'barra'); an[o] = {"rotation": [onda(2.5, 90, s * 50, 4, 10, 12), 0, 0]}
     return g, an
 def tabi(pos, chave):
     g = Geo(f'tabi_{chave}', pos, 4, 3, .5, ESTILOS[chave]['t'])
@@ -162,24 +167,40 @@ def lamina(g, pai, comp, larg, t, curva=1.3, segs=8, esp=.5, y0=15.6, ponta=True
 def tsuba_flor(g, y, r=2.5):
     for i in range(5): a = i * math.tau / 5; o = g.osso(f'tsuba{i}', 'item', (-6, y, 0), (0, math.degrees(a), 0)); g.cubo(o, (-6 - r * .42, y - .3, -r), (r * .84, .6, r * .95), 'petalas_claras', f={'up': 'petala', 'down': 'petala'})
     g.centro('item', (-6, y, 0), (1.8, .9, 1.8), 'ouro')
+def flor_guarda(g, an, y, r, gira=0):
+    """guarda em flor de duas voltas: cinco petalas grandes por baixo e cinco claras por cima, encaixadas no meio"""
+    base = g.osso('guarda', 'item', (-6, y, 0))
+    if gira: an['guarda'] = {"rotation": [0, f"q.life_time*{gira}", 0]}
+    for c, (raio, t, dy, defa) in enumerate(((r, 'petalas', -.12, 0), (r * .74, 'petalas_claras', .22, 36))):
+        for i in range(5): o = g.osso(f'g{c}{i}', base, (-6, y, 0), (0, i * 72 + defa, 0)); g.cubo(o, (-6 - raio * .4, y + dy - .2, -raio), (raio * .8, .4, raio * .9), t, rot=(-8 - c * 8, 0, 0), piv=(-6, y, 0), f={'up': 'petala', 'down': 'petala'})
+    g.centro(base, (-6, y + .2, 0), (1.7, .9, 1.7), 'ouro')
+def galho(g, segs, comp, larg, ate, tam=1.7):
+    """ramo que sobe em zigue-zague pelos dois lados da lamina, com flores que diminuem ate a ponta"""
+    h = comp / segs
+    for i in range(ate):
+        y = 15.6 + h * i; z = (.28 if i % 2 else -.28) * larg / 2
+        for s in (-1, 1):
+            x = -6 + s * .31; g.centro(f'fio{i}', (x, y + h / 2, 0), (.08, h * 1.12, .3), 'casca_flor', rot=(14 if i % 2 else -14, 0, 0)); d = tam * (1 - i / ate * .55); g.centro(f'fio{i}', (x + s * .1, y + h * .5, z), (.02, d, d), 'flor', rot=(i * 31, 0, 0))
+            if i % 3 == 0: g.centro(f'fio{i}', (x + s * .06, y + h * .9, -z), (.02, d * .8, d * .8), 'petala', rot=(40 + i * 20, 0, 0))
 def espada_base(g, cabo=6.2, t='punho', fim='ouro'):
     g.cubo('item', (-6.45, 15 - cabo, -.75), (.9, cabo, 1.5), t); g.cubo('item', (-6.55, 14.6 - cabo, -.85), (1.1, .7, 1.7), fim); g.cubo('item', (-6.5, 14.9, -.8), (1, .8, 1.6), 'ouro')
 def espadas(pos):
     out = {}
-    g = Geo('espada_sakura', pos, 5, 5, 1); an = {}; de_mao(g); espada_base(g, 7); tsuba_flor(g, 15.3); u = lamina(g, 'item', 25, 2, 'lamina_sakura', 1.7, 10)
-    for s in (-1, 1): fita(g, an, f'fita{s + 1}', 'item', (-6 + s * .2, 8.3, .9), .9, 4, 1.9, ['obi', 'petalas_claras', 'petalas_claras', 'espalhadas'], 9, 110, s * 40, 10, 24, 10, 8, .1)
-    petalas_soltas(g, an, 'item', (-6, 27, 0), 2.6, 7, tam=1.6, vel=100, alt=9); out['espada_sakura'] = (g, an)
-    g = Geo('nodachi_noite', pos, 6, 6, 1); an = {}; de_mao(g); espada_base(g, 10, 'punho_preto'); g.centro('item', (-6, 15.4, 0), (3.6, .6, 3.6), 'ouro'); g.centro('item', (-6, 15.4, 0), (3, .8, 3), 'laca', rot=(0, 45, 0)); lamina(g, 'item', 36, 2.5, 'lamina_noite', 1.5, 12); fita(g, an, 'cordao', 'item', (-6, 5, .8), 1, 5, 2, ['obi', 'obi', 'petalas'], 8, 95, 0, 8, 22, 10, 6, .2); petalas_soltas(g, an, 'item', (-6, 32, 0), 3, 5, 'petala', 1.7, 80, 10); out['nodachi_noite'] = (g, an)
-    g = Geo('tsurugi_aurora', pos, 5, 5, 1); an = {}; de_mao(g); espada_base(g, 6, 'pano_branco'); [g.cubo('item', (-6 - .4, 15, s * 1.9 - 1.4), (.8, 1.3, 2.8), 'ouro', rot=(s * -24, 0, 0)) for s in (-1, 1)]; g.centro('item', (-6, 15.7, 0), (1.3, 1.9, 1.9), 'verde_vivo'); g.centro('item', (-6, 26, 0), (.7, 21, 2.7), 'aco', f={'east': 'lamina_aurora', 'west': 'lamina_aurora'}); g.centro('item', (-6, 37, 0), (.7, 1.9, 1.9), 'aco', rot=(45, 0, 0), f={'east': 'lamina_aurora', 'west': 'lamina_aurora'}); [g.centro('item', (-6, 26, s * 1.45), (.3, 20, .3), 'luz_branca') for s in (-1, 1)]; petalas_soltas(g, an, 'item', (-6, 26, 0), 3, 5, 'flor', 1.7, 70, 8); out['tsurugi_aurora'] = (g, an)
-    g = Geo('odachi_carmesim', pos, 6, 6, 1); an = {}; de_mao(g); espada_base(g, 9, 'punho', 'laca_rosa'); tsuba_flor(g, 15.3, 3.4); lamina(g, 'item', 27, 5, 'lamina_carmesim', .9, 7, 1); [g.centro('item', (-6, 19 + i * 5, 2.9), (.8, 3.4, 2.2), 'aco', rot=(35, 0, 0), f={'east': 'lamina_carmesim', 'west': 'lamina_carmesim'}) for i in range(4)]; fita(g, an, 'pano', 'item', (-6, 7, .9), 1.7, 5, 2.2, ['petalas', 'petalas_claras', 'petalas', 'espalhadas'], 8, 90, 0, 10, 24, 10, 6, .15); out['odachi_carmesim'] = (g, an)
-    g = Geo('naginata_petala', pos, 7, 7, 1); an = {}; de_mao(g); g.cubo('item', (-6.5, -8, -.5), (1, 38, 1), 'laca'); g.cubo('item', (-6.7, -9, -.7), (1.4, 2, 1.4), 'ouro'); [g.cubo('item', (-6.65, y, -.65), (1.3, 1.2, 1.3), 'ouro') for y in (10, 16, 29)]; g.centro('item', (-6, 30.5, 0), (3, .7, 3), 'ouro', rot=(0, 45, 0)); g.centro('item', (-6, 31, 0), (3.6, 1.6, 3.6), 'petalas_claras'); lamina(g, 'item', 15, 2.8, 'lamina_sakura', 3.4, 6, .6, 31); [fita(g, an, f'tira{s + 1}', 'item', (-6 + s * .5, 30, .8), .9, 5, 2, ['obi', 'petalas_claras', 'espalhadas'], 9, 100, s * 50, 12, 26, 10, 8, .1) for s in (-1, 1)]; out['naginata_petala'] = (g, an)
-    g = Geo('espada_viva', pos, 6, 6, 1); an = {}; de_mao(g); espada_base(g, 7.5, 'casca_flor', 'petalas'); tsuba_flor(g, 15.3, 3.4); y = 16
-    for i in range(12): n = g.osso(f'pv{i}', 'item', (-6, 16 + i * 2.3, 0), (1.2 * i, 0, 0)); w = 3.6 - abs(i - 4) * .22; g.centro(n, (-6, 17 + i * 2.3, 0), (.7, 3.4, w), 'petalas_claras' if i % 2 else 'petalas', rot=(0, 0, 0), f={'north': 'luz_rosa', 'south': 'luz_rosa'}); g.centro(n, (-6, 17 + i * 2.3, 0), (0, 4.2, w + 1.6), 'penugem', rot=(0, 5 if i % 2 else -5, 0)); an[n] = {"rotation": [0, 0, f"math.sin(q.life_time*120-{i * 30})*1.5"]}
-    g.centro('item', (-6, 30, 0), (.4, 27, .7), 'luz_branca'); g.centro('item', (-6, 15.6, -.95), (1.4, 1.4, .3), 'olho'); petalas_soltas(g, an, 'item', (-6, 28, 0), 4, 12, tam=1.8, vel=120, alt=11); out['espada_viva'] = (g, an)
+    # a Katana Sakura: aco rosado com um galho florido subindo pela lamina
+    g = Geo('espada_sakura', pos, 5, 5, 1); an = {}; de_mao(g); espada_base(g, 7.6); flor_guarda(g, an, 15.3, 3.1); lamina(g, 'item', 27, 2, 'lamina_sakura', 1.6, 12); galho(g, 12, 27, 2, 8)
+    for s in (-1, 1): g.centro('item', (-6 + s * .5, 11.4, 0), (.12, 1.7, 1.7), 'ouro', rot=(45, 0, 0)); g.centro('item', (-6 + s * .58, 11.4, 0), (.02, 1.6, 1.6), 'flor')
+    for s in (-1, 1): fita(g, an, f'fita{s + 1}', 'item', (-6 + s * .2, 7.7, .9), .9, 5, 1.8, ['obi', 'obi', 'petalas_claras', 'petalas_claras', 'espalhadas'], 8, 110, s * 40, 8, 18, 10, 7, .1)
+    out['espada_sakura'] = (g, an)
+    # a Lamina Viva: ele mesmo em forma de katana. A lamina respira, os botoes abrem e fecham
+    g = Geo('espada_viva', pos, 6, 6, 1); an = {}; de_mao(g); espada_base(g, 8, 'casca_flor', 'petalas'); flor_guarda(g, an, 15.3, 4, 18); lamina(g, 'item', 27, 3, 'lamina_sakura', 1.2, 9, .7); galho(g, 9, 27, 3, 8, 2.1)
+    for i in range(9):
+        y = 15.6 + 3 * i; o = g.osso(f'pv{i}', f'fio{i}', (-6, y + 1.5, 1.5)); g.centro(o, (-6, y + 1.5, 2.1), (.02, 3.4, 2.4), 'pena', rot=(-24, 0, 0)); an[o] = {"rotation": [f"math.sin(q.life_time*140-{i * 34})*9", 0, 0], "scale": f"1+math.sin(q.life_time*140-{i * 34})*0.16"}
+    for s in (-1, 1): g.centro('item', (-6 + s * .62, 15.4, 0), (.1, 1.5, 1.5), 'olho'); fita(g, an, f'fita{s + 1}', 'item', (-6 + s * .3, 7.3, .9), 1.1, 6, 1.9, ['petalas', 'petalas_claras', 'petalas', 'petalas_claras', 'penugem', 'espalhadas'], 10, 120, s * 40, 8, 18, 10, 9, .1)
+    out['espada_viva'] = (g, an)
     g = Geo('orbe', pos, 4, 4, 1); an = {}; de_mao(g); c = (-6, 13, 0); g.osso('bola', 'item', c); P = lambda a, b, R=2.6: (c[0] + math.sin(b) * math.sin(a) * R, c[1] + math.cos(a) * R, c[2] + math.cos(b) * math.sin(a) * R); q = []; U = []; x, yy = pos['cristal']
     for i in range(8):
         for k in range(12): a0, a1, b0, b1 = i * math.pi / 8, (i + 1) * math.pi / 8, k * math.tau / 12, (k + 1) * math.tau / 12; q.append([P(a1, b0), P(a1, b1), P(a0, b1), P(a0, b0)]); fu = lambda b: x + .5 + b / math.tau * 31; fv = lambda a: yy + .5 + a / math.pi * 31; U.append([(fu(b0), fv(a1)), (fu(b1), fv(a1)), (fu(b1), fv(a0)), (fu(b0), fv(a0))])
-    g.malha('bola', q, uvs=U); g.osso('luzes', 'item', c); g.centro('luzes', c, (5.9, .3, .3), 'luz_rosa', rot=(0, 0, 20)); an['luzes'] = {"rotation": ["q.life_time*70", "q.life_time*50", 0]}; an['bola'] = {"rotation": [0, "q.life_time*40", 0], "position": [0, "math.sin(q.life_time*110)*0.35", 0]}; petalas_soltas(g, an, 'item', c, 4.1, 5, tam=1.5, vel=80, alt=1.4); g.centro('item', (-6, 13, 0), (0, 0, 0), 'cristal'); out['orbe'] = (g, an)
+    g.malha('bola', q, uvs=U); g.osso('luzes', 'item', c); g.centro('luzes', c, (5.9, .3, .3), 'luz_rosa', rot=(0, 0, 20)); an['luzes'] = {"rotation": ["q.life_time*70", "q.life_time*50", 0]}; an['bola'] = {"rotation": [0, "q.life_time*40", 0], "position": [0, "math.sin(q.life_time*110)*0.35", 0]}; g.centro('item', (-6, 13, 0), (0, 0, 0), 'cristal'); out['orbe'] = (g, an)
     return out
 
 # ---------- asas gigantes ----------
@@ -203,8 +224,6 @@ def asas_gigantes(pos):
                 z0 = dict(chao=(-34, -30, -36), paira=(-20, -8, -4), plana=(-8, 2, 5), mergulho=(-16, -10, -8))[est][k]; y0 = dict(chao=(-34, -18, -10), paira=(-14, -4, 0), plana=(-20, -6, -6), mergulho=(-60, -12, -6))[est][k]; amp = (30, 17, 21)[k] * f + (2.4, 2, 2)[k]
                 E[est][b] = {"rotation": [0, f"{s * y0}+{s}*math.sin({L}*{vel}+{60 - k * 40})*{r3(3 + f * 9)}", f"{s * z0}+{s}*math.sin({L}*{vel}-{k * 52})*{r3(amp)}"]}
             mx += s * comp; pai = b
-    petalas_soltas(g, E['chao'], 'body', (0, 14, 6), 22, 10, tam=2.2, vel=58, alt=10)
-    for est in ('paira', 'plana', 'mergulho'): E[est].update({k: v for k, v in E['chao'].items() if k.startswith('solta')})
     return g, E
 ABRIR_ASAS = {**{f'g{k}_{l}': {"scale": {"0.0": [.05] * 3, "0.25": [.3] * 3, f"{.5 + k * .06:.2f}": [1.14] * 3, "0.80": [1] * 3}} for k in range(1) for l in 'ed'}}
 # ---------- armadura de cristal de sakura ----------

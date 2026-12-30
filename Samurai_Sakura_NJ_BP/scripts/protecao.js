@@ -1,28 +1,30 @@
 // As pétalas e a natureza cuidando dele o tempo todo, com ou sem fúria.
-import { system } from "@minecraft/server";
-import { est, desperto, cfg, jogadores, cada, visual, remover, levar, defesa, tentar, ameacas, fx, som, soma, sub, norm, acima, peito, frente, ferir, area, repetir, curar, ef, anel, paraLonge, inimigos, giroDe, aviso, setCfg, linha, perto, ehAlvo, depois } from "./nucleo.js";
+import { system, MolangVariableMap } from "@minecraft/server";
+import { aura, est, desperto, cfg, jogadores, cada, visual, remover, levar, defesa, tentar, ameacas, fx, som, soma, sub, norm, acima, peito, frente, ferir, area, repetir, curar, ef, anel, paraLonge, inimigos, giroDe, aviso, setCfg, linha, perto, ehAlvo, depois } from "./nucleo.js";
 import { atirar, emVolta } from "./projeteis.js";
 import { acao } from "./passos.js";
 import { poder } from "./registro.js";
 
 const solto = (s) => !s.forma && !s.fora && !s.gigante;
-/** o anel de pétalas que nunca sai de perto */
-cada(1, () => {
+/** cada sopro da aura leva a velocidade dele: as pétalas nascem orbitando e seguem sozinhas, sem modelo preso ao corpo */
+function soprar(p, qtd, raio, alto, giro) {
+  const m = new MolangVariableMap(), v = p.getVelocity(); m.setFloat("variable.qtd", qtd); m.setFloat("variable.raio", raio); m.setFloat("variable.alto", alto); m.setFloat("variable.giro", giro);
+  m.setFloat("variable.vx", v.x * 20); m.setFloat("variable.vy", p.isOnGround ? 0 : v.y * 20); m.setFloat("variable.vz", v.z * 20); try { p.dimension.spawnParticle("njsakura:aura", p.location, m); } catch (e) { /* longe demais */ }
+}
+cada(2, () => {
   for (const p of jogadores()) {
-    const s = est(p), quer = desperto(p) && solto(s) && cfg(p, "guarda", true) && !p.isSleeping;
-    if (!quer) { if (s.anel) { remover(s.anel); s.anel = undefined; } continue; }
-    if (!s.anel?.isValid || s.anel.dimension.id !== p.dimension.id) { remover(s.anel); s.anel = visual(p.dimension, "guarda_petalas", p.location); s.modoAnel = 0; if (!s.anel) continue; }
-    levar(s.anel, p.location, 0);
-    if (system.currentTick % 10 === 0) { const m = (s.tempestade ?? 0) > system.currentTick ? 2 : ameacas(p, p.location, 11).length ? 1 : 0; if (m !== s.modoAnel) { s.modoAnel = m; s.anel.setProperty("njsakura:modo", m); if (m === 1) som(p.dimension, "place.cherry_leaves", p.location, 1.5, 0.6); } }
+    const s = est(p), t = system.currentTick, forte = (s.tempestade ?? 0) > t; if (!desperto(p) || !solto(s) || p.isSleeping || (!forte && !aura(p))) { s.modoAura = 0; continue; }
+    if (t % 10 === 0) { const m = forte ? 2 : ameacas(p, p.location, 11).length ? 1 : 0; if (m === 1 && s.modoAura === 0) som(p.dimension, "place.cherry_leaves", p.location, 1.5, 0.6); s.modoAura = m; }
+    if (forte) { soprar(p, 5, 3.6, 3, 330); soprar(p, 3, 1.7, 2.4, -250); } else if (s.modoAura) { soprar(p, 4, 1.25, 1.9, 280); soprar(p, 2, 1.9, 1.6, -190); } else { soprar(p, 2, 1.7, 2, 105); if (t % 6 === 0) soprar(p, 2, 2.5, 2.4, -70); }
   }
-}, "anel de pétalas");
-// as folhas saem sozinhas para cima de quem ameaça e voltam
-cada(16, () => { for (const p of jogadores()) { const s = est(p); if (!desperto(p) || !solto(s) || !cfg(p, "contra", true) || s.pose === "encostar") continue; const l = ameacas(p, p.location, 15); if (!l.length) continue; const n = s.modoAnel === 2 ? 4 : 2; for (let i = 0; i < n; i++) atirar(p, { de: emVolta(p.location, i + system.currentTick * 0.13, n, 1.4, 1.5 + (i % 2) * 0.6), dir: { x: Math.random() - 0.5, y: 0.7, z: Math.random() - 0.5 }, alvo: l[i % l.length], dano: 5, vel: 0.85, curva: 0.42, escala: 0.7, vida: 44 }); som(p.dimension, "break.cherry_leaves", p.location, 1.6, 0.5); } }, "folhas caçadoras");
+}, "aura de pétalas");
+// com a aura ligada, as folhas saem sozinhas para cima de quem ameaça e voltam
+cada(16, () => { for (const p of jogadores()) { const s = est(p); if (!desperto(p) || !solto(s) || !aura(p) || !cfg(p, "contra", true) || s.pose === "encostar") continue; const l = ameacas(p, p.location, 15); if (!l.length) continue; const n = s.modoAura === 2 ? 4 : 2; for (let i = 0; i < n; i++) atirar(p, { de: emVolta(p.location, i + system.currentTick * 0.13, n, 1.4, 1.5 + (i % 2) * 0.6), dir: { x: Math.random() - 0.5, y: 0.7, z: Math.random() - 0.5 }, alvo: l[i % l.length], dano: 5, vel: 0.85, curva: 0.42, escala: 0.7, vida: 44 }); som(p.dimension, "break.cherry_leaves", p.location, 1.6, 0.5); } }, "folhas caçadoras");
 
 const DE_FORA = new Set(["entityAttack", "projectile", "entityExplosion", "blockExplosion", "sonicBoom", "ramAttack", "maceSmash", "thorns", "magic", "lightning", "fireworks", "stalactite", "stalagmite", "anvil", "fallingBlock", "contact"]);
 defesa(20, (p, ev) => { if ((est(p).intocavel ?? 0) > system.currentTick) { ev.cancel = true; const o = ev.damageSource.damagingEntity; if (o?.isValid) { const v = { ...o.location }; system.run(() => escudo(p, v)); } return true; } });
 defesa(40, (p, ev) => {
-  const s = est(p), nivel = String(cfg(p, "nivel_guarda", "normal")); if (!solto(s) || !cfg(p, "guarda", true) || !DE_FORA.has(String(ev.damageSource.cause))) return;
+  const s = est(p), nivel = String(cfg(p, "nivel_guarda", "normal")); if (!solto(s) || !aura(p) || !cfg(p, "guarda", true) || !DE_FORA.has(String(ev.damageSource.cause))) return;
   const o = ev.damageSource.damagingEntity ?? ev.damageSource.damagingProjectile, v = o?.isValid ? { ...o.location } : soma(p.location, frente(p), 2), explode = /xplosion/.test(String(ev.damageSource.cause));
   if (nivel === "total" || Math.random() < 0.6) { ev.cancel = true; system.run(() => tentar(() => (explode ? cupula(p, 16) : escudo(p, v, o)), "escudo")); return true; }
   ev.damage *= 0.5;
@@ -41,6 +43,8 @@ export function cupula(p, ticks) {
   repetir(p, Math.ceil(ticks / 2), 2, (i) => { levar(e, p.location, 0); if (i % 5 === 0) for (const x of inimigos(p, p.location, 3.6)) { paraLonge(x, p.location, 1.4, 0.35); ferir(p, x, 4); } }); return e;
 }
 const C = "Proteção";
+export function ligarAura(p, quer = !aura(p)) { setCfg(p, "aura", quer); if (quer) { acao(p, "conjurar"); fx(p.dimension, "redemoinho", p.location); som(p.dimension, "place.cherry_leaves", p.location, 0.9, 1.2); aviso(p, "§d✿ Aura de Pétalas ligada §7• elas protegem você"); } else { fx(p.dimension, "estouro", acima(p.location, 1)); som(p.dimension, "break.cherry_leaves", p.location, 1.2, 0.8); aviso(p, "§dAura de Pétalas desligada"); } }
+poder(C, "aura", "Aura de Pétalas", "Liga ou desliga as pétalas em volta de você: elas seguram golpes e atacam", "m_guarda", (p) => ligarAura(p), 8);
 poder(C, "cupula", "Cúpula de Flores", "Uma flor gigante fecha em volta de você: 10 segundos sem levar nada", "m_cupula_petalas", (p) => { acao(p, "selo"); cupula(p, 200); }, 260);
 poder(C, "tempestade", "Tempestade de Pétalas", "Todas as folhas giram em volta e cortam quem chegar perto", "m_guarda", (p) => { const s = est(p); s.tempestade = system.currentTick + 240; acao(p, "conjurar"); som(p.dimension, "music.overworld.cherry_grove", p.location, 1.4, 0.3); repetir(p, 40, 6, (i) => { fx(p.dimension, i % 4 ? "redemoinho" : "redemoinho_grande", p.location); area(p, p.location, 6, 5); for (const x of perto(p.dimension, p.location, 5)) if (/arrow|snowball|fireball|skull|trident|spit/.test(x.typeId)) tentar(() => x.remove(), "flecha"); }); }, 200);
 poder(C, "longe", "Folhas ao Longe", "As folhas sobem lá no alto e descem em cima de cada bicho em volta", "petala", (p) => {

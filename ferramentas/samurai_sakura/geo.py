@@ -23,7 +23,7 @@ class Geo:
         """f: ladrilho so de uma face ({'north': 'x', 'south': None}); None apaga a face"""
         w, h, d = tam; f = f or {}; uv = {}
         for face, (a, b) in {"north": (w, h), "south": (w, h), "east": (d, h), "west": (d, h), "up": (w, d), "down": (w, d)}.items():
-            if (a == 0 or b == 0): continue
+            if a == 0 or b == 0 or min(a, b) <= .05 < max(a, b): continue   # a quina de uma folha fina so desenharia riscos soltos
             q = f.get(face, t)
             if q: uv[face] = s._uv(q, a, b, vira)
         c = {"origin": [r3(v) for v in org], "size": [r3(v) for v in tam], "uv": uv}
@@ -55,5 +55,27 @@ def cruz(a, b): return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[
 def corpo_jogador(g):
     """os ossos do jogador, para a peca seguir as animacoes dele"""
     g.osso("body", None, (0, 24, 0)); g.osso("head", None, (0, 24, 0)); g.osso("rightArm", None, (-5, 22, 0)); g.osso("leftArm", None, (5, 22, 0)); g.osso("rightLeg", None, (-1.9, 12, 0)); g.osso("leftLeg", None, (1.9, 12, 0))
+ESPINHA = dict(waist=('root', (0, 12, 0)), body=('waist', (0, 24, 0)), head=('body', (0, 24, 0)), rightArm=('body', (-5, 22, 0)), leftArm=('body', (5, 22, 0)), rightLeg=('root', (-1.9, 12, 0)), leftLeg=('root', (1.9, 12, 0)))
+def espinha(g):
+    """prende a peca na mesma coluna de ossos do jogador: sem isso a manga e o chapeu ficam para tras quando o corpo gira"""
+    novos = []
+    def garante(n):
+        if n in g.idx: return
+        pai, piv = ESPINHA.get(n, (None, (0, 0, 0)))
+        if pai: garante(pai)
+        b = {"name": n, "pivot": list(piv)}
+        if pai: b["parent"] = pai
+        g.idx[n] = b; novos.append(b)
+    g.idx = {b['name']: b for b in g.o}
+    for b in list(g.o):
+        if b['name'] in ESPINHA and 'parent' not in b: garante(ESPINHA[b['name']][0]); b['parent'] = ESPINHA[b['name']][0]
+    # o pai sempre vem antes do filho
+    todos, fora, feitos = novos + g.o, [], set()
+    while todos:
+        resto = []
+        for b in todos: (fora.append(b), feitos.add(b['name'])) if b.get('parent') is None or b['parent'] in feitos else resto.append(b)
+        if len(resto) == len(todos): raise ValueError(f"{g.nome}: osso sem pai {[b['name'] for b in resto][:4]}")
+        todos = resto
+    g.o = fora; return g
 def de_mao(g):
     g.osso("root"); g.osso("waist", "root", (0, 12, 0)); g.osso("body", "waist", (0, 24, 0)); g.osso("rightArm", "body", (-5, 22, 0)); g.osso("rightItem", "rightArm", (-6, 15, 1)); g.osso("pose", "rightItem", (-6, 13, 0)); return g.osso("item", "pose", (-6, 13, 0))

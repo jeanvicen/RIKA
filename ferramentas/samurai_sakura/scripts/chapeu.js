@@ -1,6 +1,6 @@
 // O chapéu: dá os poderes, fica na cabeça, nas costas ou some; cresce e vira cama voadora; e luta como guardião.
 import { world, system, InputButton } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, acima, veste, vestir, item, dar, aviso, inv, mao, visual, remover, frente, ef, bloco, vazio } from "./nucleo.js";
+import { pet, N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, acima, veste, vestir, item, dar, aviso, inv, mao, visual, remover, frente, ef, bloco, vazio } from "./nucleo.js";
 import { acao, pose } from "./passos.js";
 import { chamar, guardar, ligado } from "./guardia.js";
 import { poder } from "./registro.js";
@@ -39,7 +39,7 @@ cada(1, () => { for (const p of jogadores()) { const s = est(p), c = s.cama; if 
   if (p.getComponent("minecraft:riding")?.entityRidingOn?.id !== c.e.id) { levantar(p); continue; } const l = c.e.location, m = controle(p), quer = Math.hypot(m.x, m.z) > 0.1 || apertando(p, InputButton.Jump);
   // se a montaria do jogo não andar sozinha, o chapéu é levado pelo script
   const andou = Math.hypot(l.x - c.em.x, l.y - c.em.y, l.z - c.em.z); if (quer && andou < 0.03) c.parado++; else if (andou > 0.03 && !c.leva) c.parado = 0; if (c.parado > 12) c.leva = true; if (c.leva) { c.vx = (c.vx ?? 0) * 0.86 + m.x * 0.075; c.vz = (c.vz ?? 0) * 0.86 + m.z * 0.075; c.vy = (c.vy ?? 0) * 0.8 + (apertando(p, InputButton.Jump) ? 0.07 : p.getRotation().x > 55 && quer ? -0.06 : 0); const v = c.e.getVelocity(); tentar(() => c.e.applyImpulse({ x: c.vx - v.x, y: c.vy - v.y, z: c.vz - v.z }), "levar chapéu"); }
-  c.em = { ...l }; if (t % 10 === 0) fx(p.dimension, "petala", acima(l, 0.2)); if (t % 60 === 0) { fx(p.dimension, "petalas", acima(l, 1)); ef(p, "regeneration", 5); }
+  c.em = { ...l }; if (t % 10 === 0) pet(p, "petala", acima(l, 0.2)); if (t % 60 === 0) { pet(p, "petalas", acima(l, 1)); ef(p, "regeneration", 5); }
   if (t > c.troca && cfg(p, "cama_auto", true)) { c.troca = t + 500 + Math.random() * 400; if (Math.random() < 0.4) acao(p, "espreguica"); else { c.i = (c.i + 1 + Math.floor(Math.random() * 3)) % POSES.length; pose(p, POSES[c.i][1]); } } } }, "cama voadora");
 cada(100, () => { const usados = new Set(jogadores().map((p) => est(p).cama?.e?.id)); for (const p of jogadores()) for (const e of p.dimension.getEntities({ type: N + "chapeu_voador", location: p.location, maxDistance: 64 })) if (!usados.has(e.id)) e.remove(); }, "chapéus soltos");
 const C = "Aparência";

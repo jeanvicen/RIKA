@@ -3,6 +3,8 @@ import { world, system, InputButton } from "@minecraft/server";
 import { N, JARDIM, est, tentar, registrar, jogadores, cada, depois, cfg, setCfg, desperto, mao, veste, vestir, devolverPeca, voltarAoCorpo, cabe, aviso, inv, item } from "./nucleo.js";
 import "./protecao.js";
 import "./espada.js";
+import "./bainha.js";
+import "./laminas.js";
 import "./natureza.js";
 import "./maldicao.js";
 import { repetirUltimo } from "./registro.js";
@@ -14,7 +16,8 @@ import { poderDoDeus, voltarDoDeus } from "./deuses.js";
 import { darOrbe, levantar, naCama } from "./chapeu.js";
 import { sopro } from "./servos.js";
 import { plantar, paraCasa } from "./dominio.js";
-import { painel, menuSemCorpo } from "./menu.js";
+import { painel, menuSemCorpo, espada } from "./menu.js";
+import { ehLamina } from "./passos.js";
 import { apertando } from "./voo.js";
 import { soltarCamera } from "./camera.js";
 system.beforeEvents.startup.subscribe((ev) => { try { ev.dimensionRegistry.registerCustomDimension(JARDIM); } catch (e) { registrar("registrar o jardim", e); } });
@@ -27,14 +30,14 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar(() => {
 // agachar 2 vezes, no botão do celular ou no teclado, com ou sem corpo
 system.runInterval(() => { for (const p of jogadores()) tentar(() => {
   const s = est(p), a = p.isSneaking || (!!s.fora && apertando(p, InputButton.Sneak)), antes = s.agachado; s.agachado = a; if (!a || antes || !desperto(p)) return; const t = system.currentTick, dois = t - s.agacho <= 14; s.agacho = t;
-  if (!dois || (s.abriu ?? 0) > t) return; if (!s.fora && !s.forma && !s.gigante && !comOrbe(p)) return; s.agacho = -99; s.abriu = t + 16; if (s.fora) menuSemCorpo(p); else painel(p);
+  if (!dois || (s.abriu ?? 0) > t) return; const kat = !s.fora && !s.forma && !s.gigante && !comOrbe(p) && ehLamina(mao(p)?.typeId); if (!s.fora && !s.forma && !s.gigante && !comOrbe(p) && !kat) return; s.agacho = -99; s.abriu = t + 16; if (s.fora) menuSemCorpo(p); else if (kat) espada(p); else painel(p);
 }, "agachar"); }, 1);
 // segurando ou batendo no ar sem corpo: a espada viva corta, o bloco para no lugar
 world.afterEvents.playerSwingStart.subscribe(({ player: p }) => tentar(() => { const f = est(p).fora; if (f === "espada") ajudar(p, 3); else if (f === "bloco") prender(p); }, "gesto sem corpo"));
 
 /** arruma quem entrou, renasceu ou caiu no meio de uma transformação */
 function arrumar(p, morreu) {
-  const s = est(p); tentar(() => { if (naCama(p)) levantar(p); if (s.bloco) sairDoBloco(p); if (s.viva) sairDaEspada(p); if (s.fora === "enxame") desfazerEnxame(p); if (s.fora === "sumir") reaparecer(p); if (s.gigante) voltarDoDeus(p); if (s.forma) voltarAoNormal(p, false); limparCorpo(p); s.furia = 0; s.voo = undefined; s.pose = undefined; }, "arrumar");
+  const s = est(p); tentar(() => { if (naCama(p)) levantar(p); if (s.bloco) sairDoBloco(p); if (s.viva) sairDaEspada(p); if (s.fora === "enxame") desfazerEnxame(p); if (s.fora === "sumir") reaparecer(p); if (s.gigante) voltarDoDeus(p); if (s.forma) voltarAoNormal(p, false); limparCorpo(p); s.furia = 0; s.guardando = undefined; s.voo = undefined; s.pose = undefined; }, "arrumar");
   if (cfg(p, "fora", undefined)) voltarAoCorpo(p, cabe(p.dimension, p.location));
   for (const k of ["Head", "Chest", "Legs", "Feet"]) if (cfg(p, "peca_" + k, undefined) || /^njsakura:(forma_|deus_|furia_|avatar$|asas$)/.test(veste(p, k)?.typeId ?? "")) devolverPeca(p, k);
   if (p.nameTag === "") p.nameTag = p.name; tentar(() => p.getComponent("minecraft:movement")?.resetToDefaultValue(), "velocidade"); s.cam = true; soltarCamera(p);

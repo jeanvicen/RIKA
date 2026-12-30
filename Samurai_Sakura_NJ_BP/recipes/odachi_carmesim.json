@@ -1,1 +1,0 @@
-{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:odachi_carmesim"},"tags":["crafting_table"],"pattern":["XR","XR","G "],"key":{"X":{"item":"njsakura:cristal_sakura"},"G":{"item":"minecraft:stick"},"R":{"item":"minecraft:redstone"}},"unlock":[{"item":"njsakura:cristal_sakura"}],"result":{"item":"njsakura:odachi_carmesim","count":1}}}

@@ -8,16 +8,6 @@ def petala_curva(g, o, c, w, h, t, giro=0):
     x, y, z = c; g.cubo(o, (x - w * .28, y, z - .4), (w * .56, h * .34, .8), 'petalas_escuras'); g.cubo(o, (x - w / 2, y + h * .3, z - .4), (w, h * .46, .8), t); g.cubo(o, (x - w * .46, y + h * .72, z - .35), (w * .4, h * .28, .7), 'petalas_brancas' if t == 'petalas_claras' else 'petalas_claras'); g.cubo(o, (x + w * .06, y + h * .72, z - .35), (w * .4, h * .28, .7), 'petalas_brancas' if t == 'petalas_claras' else 'petalas_claras')
 def tudo(pos):
     F = {'pos': pos}; R = random.Random(21); L = 'q.life_time'
-    # ---- petalas da guarda: tres aneis cruzados + duas fitas em espiral + flores que respiram
-    g, an = novo(F, 'guarda_petalas', 9, 7, 1.2); g.osso('tudo', 'raiz', (0, 16, 0)); an['tudo'] = {"scale": [f"1+({P}==1?-0.12:({P}==2?0.9:0))+math.sin({L}*70)*0.05"] * 3}
-    for a, (incl, n, r, v) in enumerate(((16, 12, 21, 62), (-34, 10, 25, -78), (62, 9, 29, 54))):
-        e = g.osso(f'eixo{a}', 'tudo', (0, 16, 0), (incl, a * 60, 0)); an[e] = {"rotation": [f"math.sin({L}*24+{a * 90})*12", f"{L}*{v / 4:.0f}", 0]}; o = g.osso(f'anel{a}', e, (0, 16, 0)); an[o] = {"rotation": [0, f"{L}*{v}+{P}*{L}*{v * 2}", 0]}
-        for i in range(n):
-            b = g.osso(f'a{a}_{i}', o, (0, 16, 0), (0, i * 360 / n, 0)); q = g.osso(f'a{a}_{i}p', b, (0, 16, -r)); s = R.uniform(2.4, 4); t = 'flor' if i % 4 == 0 else 'petala' if i % 3 else 'espalhadas'
-            g.centro(q, (0, 16, -r), (s, s, 0), t, rot=(0, 20, 0)); an[q] = {"rotation": [f"{L}*{R.randint(60, 190)}", f"{L}*{R.randint(40, 130)}", R.randint(0, 90)], "position": [0, f"math.sin({L}*90+{i * 61})*2.6", f"math.sin({L}*64+{i * 83})*2.2"]}
-    for d in (0, 1):
-        o = g.osso(f'espiral{d}', 'tudo', (0, 0, 0), (0, d * 180, 0)); an[o] = {"rotation": [0, f"{L}*150", 0]}
-        for i in range(12): b = g.osso(f'e{d}_{i}', o, (0, 0, 0), (0, i * -26, 0)); q = g.osso(f'e{d}_{i}p', b, (0, i * 2.9, -15 + abs(i - 5.5) * .7)); s = 2.8 * math.sin((i + 1) / 13 * math.pi) + .6; g.centro(q, (0, i * 2.9, -15 + abs(i - 5.5) * .7), (s, s, 0), 'petala' if i % 2 else 'penugem'); an[q] = {"rotation": [f"{L}*{80 + i * 9}", f"{L}*{120 - i * 7}", 0], "position": [0, f"math.sin({L}*110+{i * 34})*1.6", 0]}
     # ---- flor-escudo: abre entre ele e quem bate, petala por petala, e trinca de luz
     g, an = novo(F, 'flor_escudo', 8, 8, 1); g.osso('flor', 'raiz', (0, 0, 0)); an['flor'] = {"rotation": [0, 0, f"{L}*34"], "scale": f"math.min(1,{L}*5)*(1+math.max(0,0.3-{L})*0.8)"}
     for c, (n, r, w, h, t, z, ab) in enumerate(((5, 5, 15, 19, 'petalas_claras', 2, 14), (5, 4, 12, 14, 'petalas', -.5, 30), (6, 2.6, 7, 9, 'petalas_brancas', -2.6, 48))):

@@ -1,6 +1,6 @@
 // Quem voa e luta por ele: a Espada Guardiã e o próprio chapéu.
 import { system } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, sumir, apontar, ameacas, inimigos, ferir, paraLonge, defesa, aviso, ehAlvo, naMira, giroDe, area, repetir } from "./nucleo.js";
+import { pet, N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, sumir, apontar, ameacas, inimigos, ferir, paraLonge, defesa, aviso, ehAlvo, naMira, giroDe, area, repetir } from "./nucleo.js";
 import { acao } from "./passos.js";
 import { atirar } from "./projeteis.js";
 import { poder } from "./registro.js";
@@ -20,10 +20,10 @@ cada(1, () => { for (const p of jogadores()) { const s = est(p), t = system.curr
   if (g.alvo && (!g.alvo.isValid || dist(g.alvo.location, p.location) > T.alcance + 8 || g.passadas <= 0)) { g.alvo = undefined; g.prox = t + 8; }
   if (!g.alvo && t >= g.prox && t % 4 === 0) { const l = ameacas(p, p.location, T.alcance); const a = g.ordem?.isValid ? g.ordem : l[q === "espada" ? 0 : l.length - 1]; g.ordem = undefined; if (a) { g.alvo = a; g.passadas = 4; g.lado = undefined; som(p.dimension, T.som, g.v, 1.4, 0.6); } }
   if (g.alvo) {   // atravessa o bicho, passa do outro lado e volta
-    modo(g, 1); const o = peito(g.alvo); g.lado ??= soma(o, norm(sub(o, g.v)), 2.6); const v = sub(g.lado, g.v), d = Math.hypot(v.x, v.y, v.z), passo = Math.min(d, 1.25), dir = norm(v); g.v = soma(g.v, dir, passo); apontar(g.e, g.v, dir); fx(p.dimension, "rastro", g.v); if (t % 3 === 0) fx(p.dimension, "petala", g.v);
+    modo(g, 1); const o = peito(g.alvo); g.lado ??= soma(o, norm(sub(o, g.v)), 2.6); const v = sub(g.lado, g.v), d = Math.hypot(v.x, v.y, v.z), passo = Math.min(d, 1.25), dir = norm(v); g.v = soma(g.v, dir, passo); apontar(g.e, g.v, dir); fx(p.dimension, "rastro", g.v); if (t % 3 === 0) pet(p, "petala", g.v);
     if (dist(g.v, o) < 1.7 && g.acertou !== g.passadas) { g.acertou = g.passadas; ferir(p, g.alvo, T.dano); if (g.alvo.isValid) { risco(p, o, dir, 1.1); if (q === "chapeu") for (const x of inimigos(p, o, 2.6)) if (x.id !== g.alvo?.id) ferir(p, x, T.dano * 0.6); } som(p.dimension, T.som, g.v, 1.7, 0.5); }
     if (d < 0.6) { g.passadas--; g.lado = undefined; } continue; }
-  modo(g, 0); const k = dist(g.v, casa); g.v = k > 24 ? casa : soma(g.v, sub(casa, g.v), 0.22); const f = q === "espada" ? { x: 0, y: k > 2 ? 0 : 0, z: 1 } : { x: 0, y: 0, z: 1 }; apontar(g.e, g.v, k > 2 ? norm(sub(casa, g.v)) : f); if (t % 14 === 0) fx(p.dimension, "petala", g.v); if (t % 50 === 0) fx(p.dimension, "brilho", g.v); } } }, "guardiões");
+  modo(g, 0); const k = dist(g.v, casa); g.v = k > 24 ? casa : soma(g.v, sub(casa, g.v), 0.22); const f = q === "espada" ? { x: 0, y: k > 2 ? 0 : 0, z: 1 } : { x: 0, y: 0, z: 1 }; apontar(g.e, g.v, k > 2 ? norm(sub(casa, g.v)) : f); if (t % 14 === 0) pet(p, "petala", g.v); if (t % 50 === 0) fx(p.dimension, "brilho", g.v); } } }, "guardiões");
 /** entra na frente do golpe */
 defesa(25, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity ?? ev.damageSource.damagingProjectile; if (!o?.isValid || s.forma || s.fora || s.gigante) return; const l = ["espada", "chapeu"].filter((q) => s.guard?.[q]); if (!l.length || Math.random() > (l.length === 2 ? 0.8 : 0.6)) return; ev.cancel = true; const q = l[Math.floor(Math.random() * l.length)], v = { ...o.location }, e = ev.damageSource.damagingEntity;
   system.run(() => { const g = s.guard?.[q]; if (!g || !p.isValid) return; const w = norm({ ...sub(v, p.location), y: 0 }); g.dir = w; g.frente = soma(acima(p.location, 1.2), w, 1.2); g.escudo = system.currentTick + 12; fx(p.dimension, "luz", g.frente); fx(p.dimension, "brilho", g.frente); som(p.dimension, q === "espada" ? "random.anvil_land" : "place.cherry_wood", g.frente, 1.8, 0.4); if (e?.isValid && ehAlvo(p, e)) { paraLonge(e, p.location, 1.1, 0.3); g.ordem = e; g.prox = 0; } }); return true; });

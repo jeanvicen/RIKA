@@ -1,1 +1,0 @@
-{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:naginata_petala"},"tags":["crafting_table"],"pattern":["  X"," G ","G  "],"key":{"X":{"item":"njsakura:cristal_sakura"},"G":{"item":"minecraft:stick"}},"unlock":[{"item":"njsakura:cristal_sakura"}],"result":{"item":"njsakura:naginata_petala","count":1}}}

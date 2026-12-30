@@ -225,6 +225,14 @@ def avatar(pos):
     asas(g, an); o = g.osso('aureola', 'body', (0, 29, 5)); g.centro(o, (0, 29, 5.6), (24, 24, .02), 'aro'); [g.centro(g.osso(f'au{i}', o, (0, 29, 5.6), (0, 0, i * 45)), (0, 40, 5.6), (3.6, 3.6, .02), 'flor') for i in range(8)]; an[o] = {"rotation": [0, 0, "q.life_time*26"]}; petalas_soltas(g, an, 'body', (0, 16, 0), 13, 12, tam=2, vel=64, alt=9); return g, an
 
 # ---------- efeitos ----------
+CORES = {'': 'luz_rosa', '_noite': 'luz_roxa', '_aurora': 'luz_azul', '_carmesim': 'luz_rubra', '_vento': 'luz_jade'}
+def enxame_corpo(pos):
+    """o corpo dele em petalas: parado e um redemoinho, andando estica como um cardume que ondula atras de quem guia"""
+    g = Geo('forma_enxame', pos, 9, 6, 1.2); an = {}; R = random.Random(77); L = 'q.life_time'; V = 'math.min(q.modified_move_speed*1.2,1)'; g.osso('root'); g.osso('corpo', 'root', (0, 15, 0)); an['corpo'] = {"rotation": ["math.clamp(q.vertical_speed*-4,-42,42)", 0, "math.clamp(q.yaw_speed*-0.25,-24,24)"], "position": [0, f"math.sin({L}*70)*1.2", 0]}
+    for i in range(104):
+        r = 3 + 11 * R.random() ** .7; h = R.uniform(-13, 13); f = R.random() * 360; w = R.uniform(90, 210) * (1 if i % 5 else -1); atras = 62 * (i / 104) ** 1.25; t = ('petala', 'petala', 'penugem', 'petala', 'petala', 'flor', 'penugem')[i % 7]; e = R.uniform(2.2, 4.6) * (1.25 if t in ('flor', 'penugem') else 1); o = g.osso(f'e{i}', 'corpo', (0, 15, 0)); g.centro(o, (0, 15, 0), (e, e, .02), t)
+        an[o] = {"position": [f"math.sin({L}*{r3(w)}+{r3(f)})*{r3(r)}*(1-{V}*0.5)+{V}*math.sin({L}*230-{r3(atras * 5)})*{r3(atras * .13)}", f"{r3(h)}*(1-{V}*0.62)+math.sin({L}*{r3(R.uniform(60, 130))}+{r3(f)})*2.4+{V}*math.cos({L}*190-{r3(atras * 5)})*{r3(atras * .09)}", f"math.cos({L}*{r3(w)}+{r3(f)})*{r3(r)}*(1+{V}*0.5)+{V}*{r3(atras - 12)}"], "rotation": [f"{L}*{r3(R.uniform(80, 260))}", f"{L}*{r3(R.uniform(60, 220))}", r3(f)]}
+    return g, an
 def nuvem(g, an, pai, c, r, n, t, tam, vel, alt, seed, pre='n', chato=1.):
     R = random.Random(seed)
     for i in range(n):
@@ -232,7 +240,6 @@ def nuvem(g, an, pai, c, r, n, t, tam, vel, alt, seed, pre='n', chato=1.):
 def efeitos(pos):
     F = {}
     def novo(n, l=6, a=6, o=1): g = Geo(n, pos, l, a, o); g.osso('raiz'); an = {}; F[n] = (g, an); return g, an
-    g, an = novo('enxame', 8, 8); g.osso('mov', 'raiz', (0, 16, 0)); nuvem(g, an, 'mov', (0, 16, 0), 20, 46, ('petala', 'petala', 'penugem', 'flor'), 5.4, 190, 26, 3); nuvem(g, an, 'mov', (0, 16, 0), 9, 16, ('penugem', 'petalas_claras'), 7, 260, 14, 5, 'c')
     g, an = novo('orbita', 8, 6); nuvem(g, an, 'raiz', (0, 16, 0), 30, 40, ('petala', 'petala', 'espalhadas'), 5, 110, 26, 9); [an[k].pop('position', None) for k in list(an) if False]
     g, an = novo('casulo', 6, 7, 1.4)
     for a in range(3):
@@ -250,13 +257,19 @@ def efeitos(pos):
     g, an = novo('tentaculo', 8, 10, 3); ant, y = 'raiz', 0
     for i in range(12): o = g.osso(f't{i}', ant, (0, y, 0)); w = 11 * (1 - i * .072); g.cubo(o, (-w / 2, y - 1, -w / 2), (w, 9.6, w), 'petalas' if i % 2 else 'petalas_claras', rot=(0, i * 22, 0)); g.cubo(o, (-w * .72, y + 2, -w * .72), (w * 1.44, 6, w * 1.44), 'penugem', rot=(0, i * 40, 0)); (g.cubo(o, (-1, y + 1, -w / 2 - 3), (2, 2, 4), 'dente', rot=(-30, 0, 0)) if i % 2 and i > 2 else None); an[o] = {"rotation": [f"math.sin(q.life_time*150-{i * 32})*{r3(4 + i * 1.1)}", 0, f"math.cos(q.life_time*120-{i * 32})*{r3(3 + i * .9)}"]}; y += 8.4; ant = o
     g.centro(ant, (0, y + 2, 0), (10, 10, .02), 'flor'); g.centro(ant, (0, y + 2, 0), (.02, 10, 10), 'flor')
-    g, an = novo('corte', 10, 6)   # meia-lua de luz
-    q, U = [], []; x, yy = pos['luz_rosa']; x2, y2 = pos['luz_branca']; g.osso('lua', 'raiz', (0, 12, 0))
-    for k in range(14):
-        a0, a1 = [math.radians(-84 + j * 12) for j in (k, k + 1)]; esp = lambda a: 11 * math.cos(a) ** .8
-        P = lambda a, d: (math.sin(a) * (34 - d), 12, -math.cos(a) * (34 - d) + 20)
-        for d0, d1, (tx, ty) in ((0, .3, (x2, y2)), (.3, 1, (x, yy))): q.append([P(a0, esp(a0) * d0), P(a1, esp(a1) * d0), P(a1, esp(a1) * d1), P(a0, esp(a0) * d1)]); U.append([(tx + 14, ty + 4), (tx + 18, ty + 4), (tx + 18, ty + 8), (tx + 14, ty + 8)] if d0 == 0 else [(tx + 13, ty + 2), (tx + 13, ty + 9), (tx + 3, ty + 9), (tx + 3, ty + 2)])
-    g.malha('lua', q, uvs=U); [g.centro('raiz', (math.sin(math.radians(-70 + i * 20)) * 31, 12.2, -math.cos(math.radians(-70 + i * 20)) * 31 + 22), (7, .02, 7), 'penugem' if i % 2 else 'petala', rot=(0, i * 40, 0)) for i in range(8)]
+    for cor, luz in CORES.items():   # rastro da lamina: nasce varrendo de uma ponta a outra. 'corte' voa; 'risco' evapora pela borda
+        for nome, some in (('corte', False), ('risco', True)):
+            g, an = novo(nome + cor, 10, 8); g.osso('lua', 'raiz', (0, 12, 0)); an['lua'] = {"rotation": [0, 0, "(q.property('njsakura:tam')>1?(q.property('njsakura:tam')-32)*6:0)"]}; x, yy = pos[luz]; x2, y2 = pos['luz_branca']; n = 18; L = 'q.life_time'
+            for arco, (R0, gros, atraso, seg) in enumerate(((34, 9.5, 0, 1), (39, 1.5, .03, 2), (22, 2, .05, 2))):
+                for k in range(n):
+                    if arco and (k % 6) == 5: continue
+                    a0, a1, am = [math.radians(-96 + (k + u) * 192 / n) for u in (0, 1.04, .5)]; esp = lambda a: gros * max(0, math.cos(a * .93)) ** .75; P = lambda a, d: (math.sin(a) * (R0 - d), 12 + arco * .05, -math.cos(a) * (R0 - d) + 20)
+                    b = g.osso(f'z{arco}_{k}', 'lua', P(am, 0)); t = k / n * .12 + atraso; e = f"math.clamp(({L}-{t:.3f})*22,0.001,1)"; e += f"*math.clamp(1-({L}-{t + .13:.3f})*5.5,0.001,1)" if some else ''; an[b] = {"scale": e}; q, U = [], []
+                    for d0, d1, (tx, ty) in ((0, .24, (x2, y2)), (.24, 1, (x, yy))) if not arco else ((0, 1, (x2, y2) if arco == 2 else (x, yy)),): q.append([P(a0, esp(a0) * d0), P(a1, esp(a1) * d0), P(a1, esp(a1) * d1), P(a0, esp(a0) * d1)]); U.append([(tx + 13, ty + 4), (tx + 19, ty + 4), (tx + 19, ty + 8), (tx + 13, ty + 8)] if d0 == 0 else [(tx + 11, ty + 2), (tx + 11, ty + 9), (tx + 3, ty + 9), (tx + 3, ty + 2)])
+                    g.malha(b, q, uvs=U)
+            for k in range(8):
+                u = (k + .5) / 8; t = u * .12 + .02; a0 = math.radians(-84 + u * 168); d = 33 - (k % 3) * 4; p = (math.sin(a0) * d, 12, -math.cos(a0) * d + 20); b = g.osso(f'pt{k}', 'lua', p); g.centro(b, p, (4.4, 4.4, .02), 'petala', rot=(60, k * 40, 0)); f = f"math.max(0,{L}-{t:.3f})"
+                an[b] = {"position": [f"{r3(math.sin(a0) * 46)}*{f}", f"{(k % 3 - 1) * 16}*{f}", f"{r3(-math.cos(a0) * 46)}*{f}"], "rotation": [f"{f}*{500 + k * 40}", f"{f}*300", 0], "scale": f"math.clamp({f}*20,0.001,1)" + (f"*math.clamp(1-({L}-{t + .22:.3f})*4,0.001,1)" if some else '')}
     g, an = novo('selo', 14, 3); g.osso('s1', 'raiz'); g.osso('s2', 'raiz'); g.centro('s1', (0, .6, 0), (32, .02, 32), 'aro'); [g.centro(g.osso(f'sf{i}', 's1', (0, 0, 0), (0, i * 45, 0)), (0, .7, -11), (6, .02, 6), 'flor') for i in range(8)]; g.centro('s2', (0, .8, 0), (20, .02, 20), 'aro'); [g.centro(g.osso(f'sp{i}', 's2', (0, 0, 0), (0, i * 72, 0)), (0, .9, -5), (6.5, .02, 9), 'petala') for i in range(5)]; an['s1'] = {"rotation": [0, "q.life_time*60", 0]}; an['s2'] = {"rotation": [0, "q.life_time*-90", 0]}
     g, an = novo('flor_gigante', 14, 8)
     for a in range(3):
@@ -275,6 +288,39 @@ def efeitos(pos):
     g.centro('gira', (0, 0, 0), (30, 30, 30), 'petalas_claras'); nuvem(g, an, 'raiz', (0, 0, 0), 44, 22, ('penugem', 'petala'), 12, 200, 40, 7, 'z')
     g, an = novo('guarda_chuva', 6, 6); g.osso('gira', 'raiz', (0, 0, 0)); an['gira'] = {"rotation": [0, "q.life_time*60", 0]}; g.centro('raiz', (0, 22, 0), (1.2, 44, 1.2), 'casca_clara')
     for i in range(12): o = g.osso(f'gc{i}', 'gira', (0, 44, 0), (0, i * 30, 0)); g.cubo(o, (-7, 43.6, -26), (14, .8, 26), 'petalas_claras' if i % 2 else 'petalas', rot=(20, 0, 0), piv=(0, 44, 0))
+    # ---- a Lamina Viva fincada no chao: sobe girando, desce como um raio, treme e floresce em volta
+    from vestes import espada_base, flor_guarda, lamina, galho
+    g, an = novo('lamina_cravada', 8, 9, 1.5); L = 'q.life_time'; g.osso('eixo', 'raiz', (-6, 15, 0)); g.osso('item', 'eixo', (-6, 15, 0), (180, 0, 0)); v = {}; espada_base(g, 8, 'casca_flor', 'petalas'); flor_guarda(g, v, 15.3, 4.4); lamina(g, 'item', 27, 3, 'lamina_sakura', 1.2, 9, .7); galho(g, 9, 27, 3, 8, 2.1)
+    for i in range(9): y = 15.6 + 3 * i; o = g.osso(f'pv{i}', f'fio{i}', (-6, y + 1.5, 1.5)); g.centro(o, (-6, y + 1.5, 2.1), (.02, 3.4, 2.4), 'pena', rot=(-24, 0, 0)); an[o] = {"rotation": [f"math.sin({L}*140-{i * 34})*9", 0, 0]}
+    for s in (-1, 1): g.centro('item', (-6 + s * .62, 15.4, 0), (.1, 1.5, 1.5), 'olho')
+    for b in g.o:   # a arma nasce no eixo da mao; aqui ela vai para o centro
+        if b['name'] == 'raiz': continue
+        b['pivot'][0] = r3(b['pivot'][0] + 6)
+        for c in b.get('cubes', []): c['origin'][0] = r3(c['origin'][0] + 6); (c['pivot'].__setitem__(0, r3(c['pivot'][0] + 6)) if 'pivot' in c else None)
+    cai = f"math.clamp((0.95-{L})*7,0,1)"; treme = f"math.sin({L}*2400)*math.clamp(1.6-{L},0,0.6)*({L}>0.95?1:0)"
+    an['eixo'] = {"position": [0, f"6+{cai}*(26+math.min(1,{L}*3)*20)+math.sin({L}*70)*({L}>1.6?0.6:0)", 0], "rotation": [f"{treme}*9", f"{cai}*{L}*-1500+({L}>1.6?({L}-1.6)*14:0)", f"{treme}*7"], "scale": f"math.min(1,{L}*4+0.05)"}
+    for c, (n, r, t, w) in enumerate(((10, 15, 'petalas_claras', 7), (8, 9, 'petalas', 6))):
+        for i in range(n): o = g.osso(f'fl{c}{i}', 'raiz', (0, 0, 0), (0, i * 360 / n + c * 20, 0)); q = g.osso(f'fq{c}{i}', o, (0, .4, -r * .45)); g.cubo(q, (-w / 2, .3 + c * .4, -r), (w, .5, r * .6), t, f={'up': 'petala'}); an[q] = {"rotation": [f"-{12 + c * 22}+math.sin({L}*80+{i * 50})*4", 0, 0], "scale": f"math.clamp(({L}-1-{i * .02:.2f})*5,0.001,1)"}
+    o = g.osso('halo', 'raiz', (0, 0, 0)); g.centro(o, (0, .25, 0), (44, .02, 44), 'aro'); an[o] = {"rotation": [0, f"{L}*50", 0], "scale": f"math.clamp(({L}-0.95)*4,0.001,1)*(1+math.sin({L}*120)*0.05)"}
+    for i in range(7): o = g.osso(f'gz{i}', 'raiz', (0, 0, 0)); h = 10 + i * 4.4; g.centro(g.osso(f'gp{i}', o, (0, h, -13 - i % 3 * 2)), (0, h, -13 - i % 3 * 2), (3.4, 3.4, .02), 'petala'); an[o] = {"rotation": [0, f"{L}*{70 + i * 9}+{i * 51}", 0], "position": [0, f"math.sin({L}*90+{i * 60})*2", 0], "scale": f"math.clamp(({L}-1.1)*3,0.001,1)"}; an[f'gp{i}'] = {"rotation": [f"{L}*{120 + i * 14}", 0, f"{L}*90"]}
+    # ---- botao colossal: fecha em volta dele e abre do outro lado (modo 0 fecha, modo 1 ja nasce fechado e desabrocha)
+    g, an = novo('botao', 30, 26, 8); g.osso('gira', 'raiz', (0, 0, 0)); an['gira'] = {"rotation": [0, f"{L}*26", 0]}
+    for a, (n, R0, alt, t) in enumerate(((9, 30, 72, 'petalas'), (9, 26, 66, 'petalas_claras'), (6, 21, 58, 'petalas_brancas'))):
+        for i in range(n):
+            o = g.osso(f'b{a}_{i}', 'gira', (0, 0, 0), (0, i * 360 / n + a * 20, 0)); ant = g.osso(f'b{a}_{i}a', o, (0, 0, -R0 * .3)); w = 6.283 * R0 / n * 1.3; y = 0; z = -R0 * .3; d = a * .12 + i * .02
+            f = f"(q.property('njsakura:modo')<0.5?math.clamp(1.05-({L}-{d:.2f})*1.05,0,1):math.clamp(({L}-{.55 + (2 - a) * .22 + i * .02:.2f})*0.85,0,1))"; f = f"(1-math.cos({f}*180))*0.5"
+            for k in range(4):
+                h = alt / 4; b = ant if k == 0 else g.osso(f'b{a}_{i}{"abcd"[k]}', ant, (0, y, z)); ww = w * (.72, 1.05, .9, .46)[k]; g.cubo(b, (-ww / 2, y - .4, z - .6), (ww, h + .8, 1.2), t if k < 3 else ('petalas_claras' if a else 'petalas')); (g.centro(b, (0, y + h * .5, z - .8), (ww * .7, h * .8, .02), 'penugem') if k == 1 else None)
+                an[b] = {"rotation": [f"{(38, -26, -26, -24)[k]}+{f}*{(56, 22, 30, 34)[k]}+math.sin({L}*60+{i * 40 + k * 30})*1.2", 0, 0]}; ant = b; y += h
+    # ---- borboletas de petala, um bando que passeia
+    g, an = novo('borboletas', 12, 8, 2); R = random.Random(8)
+    for i in range(9):
+        o = g.osso(f'v{i}', 'raiz', (0, 0, 0)); r = R.uniform(18, 60); h = R.uniform(8, 60); vel = R.uniform(24, 46) * R.choice((-1, 1)); c = g.osso(f'c{i}', o, (0, h, -r), (0, -90 if vel > 0 else 90, 0)); an[o] = {"rotation": [0, f"{L}*{vel:.1f}+{i * 40}", 0], "position": [0, f"math.sin({L}*{R.uniform(60, 110):.0f}+{i * 47})*7", 0]}; g.centro(c, (0, h, -r), (.7, .7, 3.6), 'casca_flor'); an[c] = {"rotation": [f"-12+math.sin({L}*130+{i * 60})*14", 0, f"math.sin({L}*90+{i * 30})*16"]}
+        for s in (-1, 1): q = g.osso(f'a{i}{"e" if s > 0 else "d"}', c, (0, h, -r)); g.cubo(q, (0 if s > 0 else -4.6, h, -r - 3), (4.6, .02, 5.4), 'petala' if i % 2 else 'flor', vira=s < 0); an[q] = {"rotation": [0, 0, f"{s}*(12+math.sin({L}*{R.uniform(900, 1300):.0f}+{i * 70})*58)"]}
+    # ---- a coroa celeste: tres aneis de petalas enormes girando em volta da Arvore-Mae, e o rio que sobe por ela
+    g, an = novo('coroa_celeste', 150, 150, 40); R = random.Random(12)
+    for a, (r, n, h, inc, vel, tam) in enumerate(((58, 44, 44, 8, 3.4, 2.6), (66, 38, 62, -11, -2.6, 2.2), (54, 30, 88, 15, 4.6, 1.9))):
+        o = g.osso(f'an{a}', 'raiz', (0, h, 0), (inc, a * 50, 0)); m = g.osso(f'am{a}', o, (0, h, 0)); an[m] = {"rotation": [0, f"{L}*{vel}", 0]}
+        for i in range(n): u = R.uniform(-1, 1); q = g.osso(f'z{a}_{i}', m, (0, h, 0), (0, i * 360 / n + R.uniform(-3, 3), 0)); rr = r + u * 4; s = tam * R.uniform(.6, 1.35); p = g.osso(f'z{a}_{i}p', q, (0, h + R.uniform(-2, 2), -rr)); g.centro(p, (0, h, -rr), (s, s, .02), ('petala', 'petala', 'flor')[i % 3], rot=(R.uniform(20, 90), R.uniform(0, 90), 0)); an[p] = {"rotation": [f"{L}*{R.uniform(14, 40):.0f}", 0, f"{L}*{R.uniform(10, 30):.0f}"]}
+    for i in range(46): q = g.osso(f'rio{i}', 'raiz', (0, 0, 0)); f = f"math.mod({L}*0.028+{i / 46:.3f},1)"; an[q] = {"rotation": [0, f"{f}*900+{i % 2 * 180}", 0], "position": [0, f"{f}*92", 0], "scale": f"math.clamp(math.sin({f}*180)*2.4,0.001,1)"}; s = R.uniform(1, 2); g.centro(q, (0, 2, -(34 + R.uniform(-4, 4))), (s, s, .02), 'petala', rot=(R.uniform(0, 80), R.uniform(0, 80), 0))
     return F
-def espada_solta(pos):
-    from vestes import espadas; return espadas(pos)['espada_viva']

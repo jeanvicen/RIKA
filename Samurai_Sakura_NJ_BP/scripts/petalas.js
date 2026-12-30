@@ -1,7 +1,8 @@
 // Corpo de pétalas: virar enxame e voar, sumir, aparecer em outro lugar, asas, avatar e o véu de névoa.
 import { system } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, visual, remover, sumir, levar, inimigos, ferir, repetir, pontoMira, cabe, sairDoCorpo, voltarAoCorpo, veste, vestir, item, guardarPeca, devolverPeca, aviso, ef, curar, linha, empurrar, tremer, FORCA, area, perto, giroDe, dist } from "./nucleo.js";
-import { acao } from "./passos.js";
+import { N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, visual, remover, sumir, levar, inimigos, ferir, repetir, pontoMira, cabe, corpoLeve, pet, voltarAoCorpo, veste, vestir, item, guardarPeca, devolverPeca, aviso, ef, curar, linha, empurrar, tremer, FORCA, area, perto, giroDe, dist } from "./nucleo.js";
+import { acao, pararLaco } from "./passos.js";
+import { empunharOrbe } from "./formas.js";
 import { podeVoarSe, voar } from "./voo.js";
 import { poder } from "./registro.js";
 import { atirar, emVolta } from "./projeteis.js";
@@ -9,25 +10,25 @@ import { soltarCamera } from "./camera.js";
 
 const C = "Corpo de Pétalas";
 export function virarEnxame(p) {
-  const s = est(p), d = p.dimension, o = { ...p.location }; if (s.fora) return; acao(p, "surgir"); som(d, "break.cherry_leaves", o, 0.7, 1.5); for (const y of [0.3, 1, 1.7]) fx(d, "estouro", acima(o, y));
-  sairDoCorpo(p, "enxame"); s.nuvem = [visual(d, "enxame", o, 0, { escala: 1.3 }), visual(d, "orbita", o, 0, { escala: 1.1 })]; aviso(p, "§dVocê é pétala. §7Voe à vontade; agache 2 vezes para voltar");
+  const s = est(p), d = p.dimension, o = { ...p.location }; if (s.fora) return; if (s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria primeiro"); s.avatar = false; pararLaco(p); empunharOrbe(p); som(d, "break.cherry_leaves", o, 0.7, 1.5); for (const y of [0.3, 1, 1.7]) fx(d, "estouro", acima(o, y));
+  fx(d, "redemoinho", o); corpoLeve(p, "enxame"); s.voo = undefined; voar(p, true); aviso(p, "§dVocê é pétala. §7Ande para voar, pule para subir; agache 2 vezes para voltar");
 }
 export function desfazerEnxame(p, v) {
-  const s = est(p), d = p.dimension; for (const e of s.nuvem ?? []) sumir(e, 2); s.nuvem = undefined; const c = v ?? cabe(d, p.location); voltarAoCorpo(p, c);
-  fx(d, "junta", acima(c, 1)); som(d, "place.cherry_leaves", c, 0.8, 1.2); depois(4, () => { if (!p.isValid) return; acao(p, "surgir"); fx(p.dimension, "estouro", acima(p.location, 1)); });
+  const s = est(p), d = p.dimension; s.voo = undefined; const c = v ?? cabe(d, p.location); fx(d, "junta", acima(c, 1)); som(d, "place.cherry_leaves", c, 0.8, 1.2); voltarAoCorpo(p, dist(c, p.location) > 1.2 ? c : undefined);
+  depois(2, () => { if (!p.isValid) return; acao(p, "surgir"); fx(p.dimension, "estouro", acima(p.location, 1)); });
 }
-cada(1, () => { for (const p of jogadores()) { const s = est(p); if (s.fora !== "enxame" || !s.nuvem) continue;
-  const c = acima(p.location, 0.4), t = system.currentTick; if (s.nuvem.some((e) => !e?.isValid || e.dimension.id !== p.dimension.id)) { s.nuvem.forEach(remover); s.nuvem = [visual(p.dimension, "enxame", c, 0, { escala: 1.3 }), visual(p.dimension, "orbita", c, 0, { escala: 1.1 })]; }
-  for (const e of s.nuvem) levar(e, acima(c, -0.6), t * 9); if (t % 2 === 0) fx(p.dimension, "petalas", c); if (t % 6 === 0) fx(p.dimension, "rastro", c);
-  if (t % 9 === 0) for (const e of inimigos(p, c, 2.8)) { ferir(p, e, 7); fx(p.dimension, "estouro", peito(e)); som(p.dimension, "break.cherry_leaves", c, 1.5, 0.7); } } }, "enxame");
+// o cardume se move no corpo dele (quadro a quadro); aqui só o rastro e quem ele atravessa
+cada(2, () => { for (const p of jogadores()) { const s = est(p); if (s.fora !== "enxame") continue; const c = acima(p.location, 0.9), t = system.currentTick, v = p.getVelocity(), q = Math.hypot(v.x, v.y, v.z); if (veste(p, "Chest")?.typeId !== N + "forma_enxame") vestir(p, "Chest", item("forma_enxame"));
+  if (!s.voo) voar(p, true); if (q > 0.12 || t % 6 === 0) fx(p.dimension, "esteira", soma(c, v, -1.5)); if (q > 0.5 && t % 8 === 0) som(p.dimension, "break.cherry_leaves", c, 1.7, 0.25);
+  if (t % 8 === 0) for (const e of inimigos(p, c, 2.8)) { ferir(p, e, 9); fx(p.dimension, "estouro", peito(e)); som(p.dimension, "break.cherry_leaves", c, 1.5, 0.7); } } }, "enxame");
 poder(C, "enxame", "Virar Enxame", "Seu corpo vira folhas: voa por aí e nada acerta você", "petala", (p) => (est(p).fora === "enxame" ? desfazerEnxame(p) : virarEnxame(p)), 10, { solto: true });
 export function aparecerEm(p, v) { const d = p.dimension, de = { ...p.location }; for (const y of [0.4, 1.2]) fx(d, "estouro", acima(de, y)); som(d, "break.cherry_leaves", de, 1, 1); linha(d, acima(de, 1), acima(v, 1), "rastro", 1.2); est(p).intocavel = system.currentTick + 10; p.teleport(v); fx(d, "junta", acima(v, 1)); depois(2, () => { if (p.isValid) { acao(p, "surgir"); fx(p.dimension, "estouro", acima(p.location, 1)); som(p.dimension, "place.cherry_leaves", p.location, 1.2, 1); } }); }
 poder(C, "passo", "Passo das Pétalas", "Some e aparece onde você olha", "petala", (p) => aparecerEm(p, cabe(p.dimension, pontoMira(p, 60))), 8);
 poder(C, "sumir", "Desaparecer", "Some de vez: ninguém vê, nem bicho nem jogador", "petala", (p) => {
-  const s = est(p); if (s.fora === "sumir") return reaparecer(p); if (s.fora) return; for (const y of [0.4, 1, 1.6]) fx(p.dimension, "estouro", acima(p.location, y)); som(p.dimension, "break.cherry_leaves", p.location, 0.9, 1); sairDoCorpo(p, "sumir"); aviso(p, "§dVocê desapareceu. §7Agache 2 vezes para voltar");
+  const s = est(p); if (s.fora === "sumir") return reaparecer(p); if (s.fora) return; if (s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria primeiro"); s.avatar = false; pararLaco(p); empunharOrbe(p); for (const y of [0.4, 1, 1.6]) fx(p.dimension, "estouro", acima(p.location, y)); som(p.dimension, "break.cherry_leaves", p.location, 0.9, 1); corpoLeve(p, "sumir"); aviso(p, "§dVocê desapareceu. §7Agache 2 vezes para voltar");
 }, 10, { solto: true });
-export function reaparecer(p) { const c = cabe(p.dimension, p.location); voltarAoCorpo(p, c); fx(p.dimension, "junta", acima(c, 1)); depois(3, () => p.isValid && acao(p, "surgir")); som(p.dimension, "place.cherry_leaves", c, 1, 1); }
-poder(C, "sombras", "Flor em Sete", "Sete vultos de pétala correm para todo lado e explodem", "m_avatar", (p) => { const c = { ...p.location }, d = p.dimension; ef(p, "invisibility", 1); for (let i = 0; i < 7; i++) { const v = emVolta(c, i, 7, 1, 0.8); atirar(p, { de: v, dir: sub(v, acima(c, 0.8)), modelo: "orbita", vel: 0.7, vida: 26, dano: 14, trilha: "petalas", fim: (q) => { fx(d, "explosao", q); area(p, q, 3.4, 12, { joga: 1 }); som(d, "random.explode", q, 1.6, 0.4); } }); } aparecerEm(p, cabe(d, soma(c, frente(p), -7))); }, 60);
+export function reaparecer(p) { const c = cabe(p.dimension, p.location); voltarAoCorpo(p, dist(c, p.location) > 1.2 ? c : undefined); fx(p.dimension, "junta", acima(c, 1)); depois(3, () => p.isValid && acao(p, "surgir")); som(p.dimension, "place.cherry_leaves", c, 1, 1); }
+poder(C, "sombras", "Flor em Sete", "Sete vultos de pétala correm para todo lado e explodem", "m_avatar", (p) => { const c = { ...p.location }, d = p.dimension; ef(p, "invisibility", 1); for (let i = 0; i < 7; i++) { const v = emVolta(c, i, 7, 1, 0.8); atirar(p, { de: v, dir: sub(v, acima(c, 0.8)), modelo: "petala_lamina", escala: 2.2, vel: 0.7, vida: 26, dano: 14, trilha: "petalas", fim: (q) => { fx(d, "explosao", q); area(p, q, 3.4, 12, { joga: 1 }); som(d, "random.explode", q, 1.6, 0.4); } }); } aparecerEm(p, cabe(d, soma(c, frente(p), -7))); }, 60);
 
 // ---------- asas ----------
 export const comAsas = (p) => /_asas$|:asas$/.test(veste(p, "Chest")?.typeId ?? "");
@@ -49,7 +50,7 @@ export function avatar(p, quer = !est(p).avatar) {
   repetir(p, 15, 2, () => { levar(e, p.location, 0); fx(d, "junta", acima(p.location, 1)); });
   depois(32, () => { if (!p.isValid || s.forma || s.gigante) return; guardarPeca(p, "Chest"); vestir(p, "Chest", item("avatar")); s.avatar = true; curar(p, 20); fx(d, "explosao", acima(p.location, 1.2)); fx(d, "onda", p.location); visual(d, "flor_gigante", p.location, 40, { escala: 2.4 }); som(d, "random.explode", p.location, 1.4, 0.7); tremer(p, 0.4, 0.4); area(p, p.location, 6, 14, { joga: 1.6 }); aviso(p, "§d✿ Avatar da Cerejeira ✿ §7mais força, cura e voo"); });
 }
-cada(20, () => { for (const p of jogadores()) if (est(p).avatar) { if (veste(p, "Chest")?.typeId !== N + "avatar") { est(p).avatar = false; continue; } curar(p, 1); ef(p, "speed", 2, 1); ef(p, "jump_boost", 2, 1); fx(p.dimension, "petalas", acima(p.location, 1)); } }, "avatar");
+cada(20, () => { for (const p of jogadores()) if (est(p).avatar) { if (veste(p, "Chest")?.typeId !== N + "avatar") { est(p).avatar = false; continue; } curar(p, 1); ef(p, "speed", 2, 1); ef(p, "jump_boost", 2, 1); pet(p, "petalas", acima(p.location, 1)); } }, "avatar");
 poder(C, "avatar", "Transformação Sakura", "Você vira a própria cerejeira: mais força, cura e voo", "m_avatar", (p) => avatar(p), 50);
 
 // ---------- véu de névoa ----------
@@ -65,5 +66,5 @@ cada(10, () => { for (const p of jogadores()) { const s = est(p); if (!s.veu) co
 poder(C, "veu", "Véu de Névoa", "Tudo vira névoa com sakura caindo; os inimigos se perdem nela", "m_avatar", (p) => veu(p), 12);
 
 /** desfaz qualquer corpo diferente (usado ao morrer, sair e entrar) */
-export function limparCorpo(p) { const s = est(p); if (s.nuvem) { s.nuvem.forEach(remover); s.nuvem = undefined; } if (s.veu) veu(p, false); s.avatar = false; soltarCamera(p); }
+export function limparCorpo(p) { const s = est(p); if (s.veu) veu(p, false); s.avatar = false; soltarCamera(p); }
 export { desperto, cfg, setCfg, norm, perto, giroDe, dist };
