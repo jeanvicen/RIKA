@@ -59,30 +59,6 @@
     }
    ]
   },
-  "kurokami.portal": {
-   "category": "player",
-   "min_distance": 6.7,
-   "max_distance": 40.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/portal",
-     "volume": 0.9,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.nucleo": {
-   "category": "player",
-   "min_distance": 8.0,
-   "max_distance": 48.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/nucleo",
-     "volume": 0.9,
-     "load_on_low_memory": true
-    }
-   ]
-  },
   "kurokami.explosao": {
    "category": "player",
    "min_distance": 16.0,
@@ -90,54 +66,6 @@
    "sounds": [
     {
      "name": "sounds/kurokami/explosao",
-     "volume": 1,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.passo": {
-   "category": "player",
-   "min_distance": 6.7,
-   "max_distance": 40.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/passo",
-     "volume": 0.9,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.escudo": {
-   "category": "player",
-   "min_distance": 6.7,
-   "max_distance": 40.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/escudo",
-     "volume": 0.9,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.bloqueio": {
-   "category": "player",
-   "min_distance": 6.7,
-   "max_distance": 40.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/bloqueio",
-     "volume": 0.9,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.lamina": {
-   "category": "player",
-   "min_distance": 10.7,
-   "max_distance": 64.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/lamina",
      "volume": 1,
      "load_on_low_memory": true
     }
@@ -155,6 +83,234 @@
     }
    ]
   },
+  "kurokami.azul": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/azul",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.vermelho": {
+   "category": "player",
+   "min_distance": 10.7,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/vermelho",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.roxo": {
+   "category": "player",
+   "min_distance": 21.3,
+   "max_distance": 128.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/roxo",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.gelo": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/gelo",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.quebra": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/quebra",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.arco": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/arco",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.fogo": {
+   "category": "player",
+   "min_distance": 13.3,
+   "max_distance": 80.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/fogo",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.atomico": {
+   "category": "player",
+   "min_distance": 21.3,
+   "max_distance": 128.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/atomico",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.cataclismo": {
+   "category": "player",
+   "min_distance": 33.3,
+   "max_distance": 200.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/cataclismo",
+     "volume": 1,
+     "stream": true
+    }
+   ]
+  },
+  "kurokami.estrela": {
+   "category": "player",
+   "min_distance": 13.3,
+   "max_distance": 80.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/estrela",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.portao": {
+   "category": "player",
+   "min_distance": 21.3,
+   "max_distance": 128.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/portao",
+     "volume": 1,
+     "stream": true
+    }
+   ]
+  },
+  "kurokami.luz": {
+   "category": "player",
+   "min_distance": 10.7,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/luz",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.lamina": {
+   "category": "player",
+   "min_distance": 10.7,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/lamina",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.espada": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/espada",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.gravidade": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/gravidade",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.rocha": {
+   "category": "player",
+   "min_distance": 10.7,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/rocha",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.broca": {
+   "category": "player",
+   "min_distance": 10.7,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/broca",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.asas": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/asas",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "kurokami.caminho": {
+   "category": "player",
+   "min_distance": 6.7,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/kurokami/caminho",
+     "volume": 0.9,
+     "load_on_low_memory": true
+    }
+   ]
+  },
   "kurokami.dominio_abre": {
    "category": "player",
    "min_distance": 16.0,
@@ -163,7 +319,7 @@
     {
      "name": "sounds/kurokami/dominio_abre",
      "volume": 1,
-     "stream": true
+     "load_on_low_memory": true
     }
    ]
   },
@@ -187,78 +343,6 @@
     {
      "name": "sounds/kurokami/dominio_fim",
      "volume": 1,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.apoc_sobe": {
-   "category": "player",
-   "min_distance": 26.7,
-   "max_distance": 160.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/apoc_sobe",
-     "volume": 1,
-     "stream": true
-    }
-   ]
-  },
-  "kurokami.apoc_corte": {
-   "category": "player",
-   "min_distance": 26.7,
-   "max_distance": 160.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/apoc_corte",
-     "volume": 1,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.apoc_fim": {
-   "category": "player",
-   "min_distance": 33.3,
-   "max_distance": 200.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/apoc_fim",
-     "volume": 1,
-     "stream": true
-    }
-   ]
-  },
-  "kurokami.muralha": {
-   "category": "player",
-   "min_distance": 13.3,
-   "max_distance": 80.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/muralha",
-     "volume": 1,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.portao": {
-   "category": "player",
-   "min_distance": 6.7,
-   "max_distance": 40.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/portao",
-     "volume": 0.9,
-     "load_on_low_memory": true
-    }
-   ]
-  },
-  "kurokami.disfarce": {
-   "category": "player",
-   "min_distance": 6.7,
-   "max_distance": 40.0,
-   "sounds": [
-    {
-     "name": "sounds/kurokami/disfarce",
-     "volume": 0.9,
      "load_on_low_memory": true
     }
    ]

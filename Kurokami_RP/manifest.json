@@ -7,10 +7,10 @@
   },
   "header": {
     "name": "Kurokami: Deus do Vazio (RP)",
-    "description": "A katana que corta as dimensões: 13 poderes, Expansão de Domínio, Apocalipse e muralha com portão.\n§7Criado por 0neajx",
+    "description": "A katana Kurokami com 13 poderes: Roxo Vazio, Santuário Carmesim, Domínio de Gelo, Fuga, Supernova e mais.\n§7Criado por 0neajx. Poderes inspirados no God Caster, de TheDemonTuan",
     "uuid": "4a93e0f7-c6d1-47b8-b2e5-9f1c3d7a6085",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -25,7 +25,7 @@
       "type": "resources",
       "uuid": "d85b2e61-097f-4e9c-91d4-3ac6f07b1e52",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -35,7 +35,7 @@
     {
       "uuid": "6f0b1c52-3a0e-4f0a-9c55-7d1e6b8a2f41",
       "version": [
-        1,
+        2,
         0,
         0
       ]
