@@ -17,7 +17,7 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 | Parte | O que faz |
 | --- | --- |
 | Katana Sakura | Uma katana curva, com dez respirações e 50 combos que se misturam sozinhos |
-| Supremos | Nove golpes gigantes com câmera de cinema |
+| Supremos | Oito golpes gigantes com câmera de cinema |
 | Insetos | Borboletas roxas que caçam com você, vespas, vaga-lumes e três insetos gigantes |
 | Modo Instinto | Brilho branco colado no corpo: desvia de 100% dos golpes |
 | Corpo de Pétalas | Enxame, sumir, passo das pétalas, asas gigantes, véu de névoa, Transformação Sakura |
