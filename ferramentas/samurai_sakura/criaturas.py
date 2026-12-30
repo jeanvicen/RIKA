@@ -183,7 +183,7 @@ def _kannon(g, an):
 def _ashura(g, an):
     g.osso('corpo', 'f_raiz', (0, 0, 0)); guerreiro(g, an, 'corpo', ((0, 10), (3, 34), (6, 62)), 3, ['katana'] * 6, nu=True, elmo=None, t={'laca': 'laca_rosa', 'pano': 'pano_vinho', 'pano_petala': 'pano_vinho_petala', 'barra': 'barra_vinho'}, capa=False)
     for i in range(7): a = -60 + i * 20; g.cubo('cabeca', (-1.6, 48, -1), (3.2, 9 - abs(i - 3), 3), 'petalas' if i % 2 else 'petalas_escuras', rot=(-6, 0, a), piv=(0, 46, 0))
-    [galhada(g, 'cabeca', (s * 3, 49, -3), s, .7) for s in (-1, 1)]; o = g.osso('roda', 'corpo', (0, 36, 9)); an[o] = {"rotation": [0, 0, "q.life_time*34"]}; [g.cubo(g.osso(f'raio{i}', o, (0, 36, 9), (0, 0, i * 45)), (-3, 50, 8.6), (6, 12, .6), 'chama', f={'north': 'petala', 'south': 'petala'}) for i in range(8)]; g.centro(o, (0, 36, 9.4), (34, 34, .02), 'aro')
+    [galhada(g, 'cabeca', (s * 3, 49, -3), s, .7) for s in (-1, 1)]; o = g.osso('roda', 'corpo', (0, 36, 9)); an[o] = {"rotation": [0, 0, "q.life_time*34"]}; [g.cubo(g.osso(f'raio{i}', o, (0, 36, 9), (0, 0, i * 45)), (-3, 50, 8.6), (6, 12, .6), 'chama', f={'north': 'petala', 'south': 'petala', 'east': None, 'west': None, 'up': None, 'down': None}) for i in range(8)]; g.centro(o, (0, 36, 9.4), (34, 34, .02), 'aro')
     for i in range(3): fita(g, an, f'faixa{i}', 'tronco', ((i - 1) * 5, 38, 5), 4, 7, 5, ['pano_vinho', 'pano_vinho_petala', 'petalas', 'petalas_claras', 'petalas', 'penugem', 'penugem'], 9, 66, i * 60, 18, 26, 16, 5, .4, 5, (i - 1) * 16)
 def _samurai(g, an):
     g.osso('corpo', 'f_raiz', (0, 0, 0)); guerreiro(g, an, 'corpo', ((0, 6), (5, 34)), 1, ['katana', None, 'katana', 'katana'], mascara='mascara_oni')
@@ -213,6 +213,19 @@ def _ryujin(g, an):
     petalas_soltas(g, an, 'corpo', (0, 34, 0), 34, 14, tam=4, vel=36, alt=20)
 DEUSES = {'kannon': ('Kannon das Mil Mãos', _kannon, 3.1), 'ashura': ('Ashura das Flores', _ashura, 3.4), 'ryujin': ('Ryūjin, o Rei Dragão', _ryujin, 2.5), 'raposa': ('Raposa Kyūbi Branca', _raposa, 3.2), 'samurai': ('Shōgun Colossal', _samurai, 3.6)}
 
+TROCAS = {   # os mesmos efeitos nas cores de cada deus
+ 'ouro': {'petalas': 'folha_ouro', 'petalas_claras': 'marmore', 'petalas_escuras': 'ouro', 'petalas_brancas': 'marmore', 'petala': 'petala_ouro', 'flor': 'flor_ouro', 'aro': 'aro_ouro', 'luz_rosa': 'luz_ouro', 'penugem': 'petala_ouro', 'espalhadas': 'petala_ouro'},
+ 'fogo': {'petalas': 'rabo_c1', 'petalas_claras': 'rabo_c2', 'petalas_escuras': 'brasa', 'petalas_brancas': 'rabo_c2', 'petala': 'petala_fogo', 'flor': 'flor_fogo', 'aro': 'aro_fogo', 'luz_rosa': 'luz_fogo', 'penugem': 'petala_fogo', 'espalhadas': 'petala_fogo'},
+ 'mar': {'petalas': 'crina_mar', 'petalas_claras': 'crina_mar', 'petalas_escuras': 'escama_mar', 'petalas_brancas': 'rabo_l2', 'petala': 'petala_mar', 'flor': 'flor_mar', 'aro': 'aro_jade', 'luz_rosa': 'luz_jade', 'penugem': 'petala_mar', 'espalhadas': 'petala_mar'},
+ 'azul': {'petalas': 'rabo_l2', 'petalas_claras': 'rabo_l0', 'petalas_escuras': 'rabo_l3', 'petalas_brancas': 'rabo_l0', 'petala': 'petala_azul', 'flor': 'flor_azul', 'aro': 'aro_azul', 'luz_rosa': 'olho_azul', 'penugem': 'petala_azul', 'espalhadas': 'petala_azul'},
+ 'raio': {'petalas': 'pano_roxo', 'petalas_claras': 'luz_roxa', 'petala': 'flor_roxa', 'flor': 'flor_roxa', 'aro': 'aro_roxo', 'luz_rosa': 'luz_roxa'}}
+COLORIDOS = {'ouro': ('selo', 'mao_gigante'), 'fogo': ('selo', 'meteoro', 'tornado'), 'mar': ('selo', 'onda'), 'azul': ('selo', 'meteoro'), 'raio': ('selo',)}
+def coloridos(pos):
+    F = {}
+    for cor, l in COLORIDOS.items():
+        E = efeitos(pos, TROCAS[cor])
+        for n in l: g, an = E[n]; g.nome = f'{n}_{cor}'; F[g.nome] = (g, an)
+    return F
 def avatar(pos):
     """a transformacao Sakura: o corpo vira cerejeira e petala, nos ossos do jogador para usar os golpes dele"""
     g = Geo('avatar', pos, 9, 7, 1.6); an = {}; corpo_jogador(g); g.cubo('head', (-4, 24, -4), (8, 8, 8), 'porcelana', inf=.35, f={'north': 'mascara'}); g.cubo('head', (-4.4, 29.6, -4.4), (8.8, 3, 8.8), 'pelo', inf=.2); [galhada(g, 'head', (s * 2.8, 31.5, -1), s, .85, 'casca_clara') for s in (-1, 1)]; tufo(g, 'head', (0, 33, .5), 4, 6, 3); g.centro('head', (0, 31.6, -4.8), (3.4, 3.4, .2), 'flor')
@@ -238,9 +251,9 @@ def nuvem(g, an, pai, c, r, n, t, tam, vel, alt, seed, pre='n', chato=1.):
     R = random.Random(seed)
     for i in range(n):
         q = r * R.uniform(.3, 1); h = (R.random() - .5) * alt; o = g.osso(f'{pre}{i}', pai, (c[0], c[1] + h, c[2]), (R.uniform(-22, 22) * chato, R.random() * 360, 0)); s = tam * R.uniform(.7, 1.3); p = g.osso(f'{pre}{i}p', o, (c[0], c[1] + h, c[2] - q)); g.centro(p, (c[0], c[1] + h, c[2] - q), (s, s, 0), t[i % len(t)], rot=(R.uniform(0, 90), R.uniform(0, 90), 0)); v = vel * R.uniform(.7, 1.4); an[o] = {"rotation": [0, f"q.life_time*{r3(v)}", 0], "position": [0, f"math.sin(q.life_time*{r3(60 + R.random() * 60)}+{i * 50})*{r3(alt * .16)}", 0]}; an[p] = {"rotation": [f"q.life_time*{r3(R.uniform(90, 220))}", 0, f"q.life_time*{r3(R.uniform(60, 180))}"]}
-def efeitos(pos):
+def efeitos(pos, troca=None):
     F = {}
-    def novo(n, l=6, a=6, o=1): g = Geo(n, pos, l, a, o); g.osso('raiz'); an = {}; F[n] = (g, an); return g, an
+    def novo(n, l=6, a=6, o=1): g = Geo(n, pos, l, a, o, troca); g.osso('raiz'); an = {}; F[n] = (g, an); return g, an
     g, an = novo('orbita', 8, 6); nuvem(g, an, 'raiz', (0, 16, 0), 30, 40, ('petala', 'petala', 'espalhadas'), 5, 110, 26, 9); [an[k].pop('position', None) for k in list(an) if False]
     g, an = novo('casulo', 6, 7, 1.4)
     for a in range(3):

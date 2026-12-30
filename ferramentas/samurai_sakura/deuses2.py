@@ -6,7 +6,9 @@ from geo import *
 DUR = 0.9
 PRE = cauda2.PRE[:1] + ["v.nj_cd=q.cooldown_time_remaining('slot.weapon.mainhand');", "v.nj_n=(v.nj_cd>0&&v.nj_ca<=0)?math.mod(v.nj_n+1,3):v.nj_n;", "v.nj_ca=v.nj_cd;",
        f"v.nj_k=v.nj_cd>0?math.clamp(1-v.nj_cd/{DUR},0,1):math.clamp(v.nj_at,0,1);", "v.nj_s=v.nj_k<0.32?math.sin(v.nj_k*281)*-0.4:(v.nj_k<0.5?(v.nj_k-0.32)*7.78-0.4:math.cos((v.nj_k-0.5)*180));", "v.nj_s=v.nj_k<=0?0:v.nj_s;"] + cauda2.PRE[2:]
-INI = ["v.nj_n=0;", "v.nj_ca=0;"]
+INI = ["v.nj_n=0;", "v.nj_ca=0;", "v.nj_t0=q.life_time;"]
+PRE.append("v.nj_b=math.clamp((q.life_time-v.nj_t0)*1.4,0,1);")
+def cresce(esc): return f"{esc}*(0.7+0.3*(1-math.pow(1-v.nj_b,3))+math.sin(v.nj_b*180)*0.08)"
 S, K, V0, V1, V2 = 'v.nj_s', 'v.nj_k', '(v.nj_n==0?1:0)', '(v.nj_n==1?1:0)', '(v.nj_n==2?1:0)'
 L = 'q.life_time'
 def onda(v, f, a): return f"math.sin({L}*{v}+{f})*{a}"
@@ -48,7 +50,7 @@ def ashura():
         for i in range(8): mais(an, f'raio{i}', (0, 0, onda(210, i * 45, 7)))
         for i in range(10):   # chamas que sobem das costas e dos ombros
             x = -13 + i * 2.9; o = g.osso(f'fogo{i}', 'tronco', (x, 38 - abs(i - 4.5), 4.6)); h = 17 - abs(i - 4.5) * 1.6; g.cubo(o, (x - 3, 37 - abs(i - 4.5), 4.6 + (i % 2) * .5), (6, h, 0), 'fogo_a', rot=(0, 0, 180), piv=(x, 37 - abs(i - 4.5) + h / 2, 4.6)); an[o] = {"rotation": [f"-18+{onda(330, i * 57, 9)}", 0, onda(260, i * 83, 12)], "scale": [1, f"1+{onda(410, i * 61, .3)}", 1]}
-    return f, {'porcelana': 'pele_rubra', 'petalas': 'fogo_b', 'petalas_claras': 'luz_fogo', 'petalas_escuras': 'brasa', 'petala': 'petala_fogo', 'flor': 'flor_fogo', 'olho': 'luz_ouro', 'luz_rosa': 'luz_fogo', 'pelo': 'fogo_b', 'pelo_escuro': 'brasa', 'mascara': 'mascara_furia', 'aro': 'aro_fogo', 'laca': 'laca_ouro', 'laca_rosa': 'laca_vermelha', 'pano': 'pano', 'pano_petala': 'brasa', 'pano_vinho_petala': 'brasa', 'pano_vinho': 'pano', 'casca': 'carvao', 'penugem': 'fogo_a', 'lamina_sakura': 'lamina_carmesim', 'pano_rosa': 'pano_vinho', 'casca_clara': 'brasa', 'chama': 'fogo_b'}
+    return f, {'porcelana': 'pele_rubra', 'petalas': 'fogo_b', 'petalas_claras': 'luz_fogo', 'petalas_escuras': 'brasa', 'petala': 'petala_fogo', 'flor': 'flor_fogo', 'olho': 'luz_ouro', 'luz_rosa': 'luz_fogo', 'pelo': 'fogo_b', 'pelo_escuro': 'brasa', 'mascara': 'mascara_furia', 'aro': 'aro_fogo', 'laca': 'laca_ouro', 'laca_rosa': 'laca_vermelha', 'pano': 'pano', 'pano_petala': 'brasa', 'pano_vinho_petala': 'brasa', 'pano_vinho': 'pano', 'casca': 'carvao', 'penugem': 'fogo_a', 'lamina_sakura': 'lamina_fogo', 'lamina_carmesim': 'lamina_fogo', 'lamina_noite': 'lamina_fogo', 'pano_rosa': 'pano_vinho', 'casca_clara': 'brasa', 'chama': 'fogo_b'}
 def ryujin():
     def f(g, an):
         C._ryujin(g, an)
@@ -60,17 +62,17 @@ def ryujin():
     return f, {'escama': 'escama_jade', 'ventre': 'ventre_ouro', 'petalas': 'crina_mar', 'petalas_claras': 'crina_mar', 'petalas_escuras': 'escama_mar', 'pelo': 'crina_mar', 'casca_clara': 'ouro', 'petala': 'petala_mar', 'flor': 'flor_mar', 'olho': 'luz_ouro', 'luz_rosa': 'luz_jade', 'aro': 'aro_jade', 'pano_rosa': 'crina_mar'}
 def raposa():
     def f(g, an):
-        C._raposa(g, an); fora = {o['name'] for o in g.o if re.match(r'rabo\d', o['name'])}; g.o = [o for o in g.o if o['name'] not in fora]; [g.idx.pop(n) for n in fora]; [an.pop(n, None) for n in fora]
-        g.osso('roda', 'corpo', (0, 27, 16)); an['roda'] = {"rotation": [0, 0, "v.nj_h*360"]}
-        for i, (a, sobe) in enumerate(cauda2.leque(9)): cauda2.cauda(g, an, f'rabo{i}', 'roda', (0, 27, 16), (sobe, a, 0), 9, 10, 9, i, 'l', 72, 1 if a >= 0 else -1)
+        import raposa as R
+        R.corpo(g, an, 'l', 9, 9, 11, 9.4, 'olho_azul', 'fogo_azul2', 'olho_azul', 72); g.centro('cabeca', (0, 51.6, -28.6), (4.4, 4.4, .2), 'flor_azul', rot=(-34, 0, 0))
+        o = g.osso('luas', 'corpo', (0, 34, 0)); an[o] = {"rotation": [0, f"{L}*30", 0]}
+        for i in range(9): a = math.radians(i * 40); X, Z = math.sin(a) * 27, math.cos(a) * 27; q = g.osso(f'fogo{i}', o, (X, 34, Z)); [g.cubo(q, (X - 3, 31, Z), (6, 9, 0), 'fogo_azul2', rot=(0, r, 180), piv=(X, 35, Z)) for r in (0, 90)]; g.centro(q, (X, 33, Z), (2.6, 2.6, 2.6), 'olho_azul', rot=(45, 45, 0)); an[q] = {"position": [0, onda(70, i * 80, 5), 0], "scale": [1, f"1+{onda(380, i * 61, .2)}", 1]}
         mais(an, 'corpo', (f"{onda(66, 0, 2)}-{S}*12", 0, onda(33, 0, 2)), (0, onda(66, 0, .9), f"-{S}*9")); mais(an, 'pescoco', (f"{onda(66, 40, 5)}+{S}*30", onda(35, 0, 8), 0)); mais(an, 'cabeca', (f"-{S}*16", 0, onda(35, 70, 5))); mais(an, 'boca', (f"math.clamp(math.sin({L}*27)*4-3,0,1)*34+math.max(0,{S})*20", 0, 0))
-        for i in range(9): x = (i % 3 - 1) * 5.4; z = -16 + (i // 3) * 4.6; o = g.osso(f'fogo{i}', 'corpo', (x, 32, z)); g.cubo(o, (x - 3, 31, z), (6, 10, 0), 'fogo_azul2', rot=(0, 0, 180), piv=(x, 36, z)); an[o] = {"rotation": [f"30+{onda(300, i * 70, 12)}", 0, onda(240, i * 50, 10)], "scale": [1, f"1+{onda(380, i * 61, .25)}", 1]}
     return f, {'pelo_branco': 'pelo_lunar', 'pelo': 'pelo_lunar2', 'petalas': 'fogo_azul', 'petalas_claras': 'pelo_lunar2', 'petala': 'petala_azul', 'flor': 'flor_azul', 'olho': 'olho_azul', 'vermelho': 'olho_azul', 'pano_rosa': 'pano_azul', 'aro': 'aro_azul'}
 def samurai():
     def f(g, an):
         C._samurai(g, an); guerreiro_vivo(an, 2)
         for i in range(8): a = i * 45; o = g.osso(f'raio{i}', 'corpo', (0, 30, 0), (0, a, 0)); q = g.osso(f'raiop{i}', o, (0, 30 + (i % 3) * 9, -19)); g.centro(q, (0, 30 + (i % 3) * 9, -19), (1, 9, 0), 'luz_roxa', rot=(0, 0, 24)); g.centro(q, (1.4, 23 + (i % 3) * 9, -19), (1, 7, 0), 'luz_roxa', rot=(0, 0, -30)); an[o] = {"rotation": [0, f"{L}*{46 + i * 7}", 0]}; an[q] = {"scale": f"math.sin({L}*900+{i * 97})>0.55?1:0.01"}
-    return f, {'laca': 'laca_trovao', 'petalas': 'folhagem_rubra', 'petalas_claras': 'folhagem_rubra', 'petala': 'folha_rubra', 'flor': 'flor_roxa', 'luz_rosa': 'luz_roxa', 'mascara_oni': 'mascara_trovao', 'porcelana': 'pele_noite', 'pano_rosa': 'pano_roxo', 'pano_petala': 'pano_roxo', 'barra': 'pano_roxo', 'pelo': 'pelo_branco', 'penugem': 'folha_rubra', 'casca_clara': 'osso', 'lamina_sakura': 'lamina_noite', 'obi': 'obi_preto'}
+    return f, {'laca': 'laca_trovao', 'petalas': 'folhagem_rubra', 'petalas_claras': 'folhagem_rubra', 'petala': 'folha_rubra', 'flor': 'flor_roxa', 'luz_rosa': 'luz_roxa', 'mascara_oni': 'mascara_trovao', 'porcelana': 'pele_noite', 'pano_rosa': 'pano_roxo', 'pano_petala': 'pano_roxo', 'barra': 'pano_roxo', 'pelo': 'pelo_branco', 'penugem': 'folha_rubra', 'casca_clara': 'osso', 'lamina_sakura': 'lamina_raio', 'lamina_noite': 'lamina_raio', 'lamina_carmesim': 'lamina_raio', 'obi': 'obi_preto'}
 FAZ = dict(kannon=kannon, ashura=ashura, ryujin=ryujin, raposa=raposa, samurai=samurai)
 NOMES = dict(kannon='Kannon das Mil Mãos', ashura='Ashura da Chama Eterna', ryujin='Ryūjin, Rei dos Mares', raposa='Kyūbi da Lua Azul', samurai='Shōgun do Trovão')
 def deus(k, pos):

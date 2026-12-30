@@ -69,10 +69,13 @@ def enroladas(pos):
         d = 1 if i % 2 else -1; o = g.osso(f'volta{i}', 'raiz', (0, 6 + i * 7, 0)); an[o] = {"rotation": [f"math.sin(q.life_time*160+{i * 80})*4", f"{d}*math.min(q.life_time*900,150)+{d}*q.life_time*22+{i * 90}", f"math.sin(q.life_time*130+{i * 70})*4"], "scale": "math.min(1,0.4+q.life_time*4)"}
         for k in range(15): a = d * k * 24; w = 4.6 * (.45 + math.sin(min(1, (k + 1) / 13) * math.pi * .86)); q = g.osso(f'v{i}_{k}', o, (0, 6 + i * 7, 0), (0, a, 0)); g.cubo(q, (-2.6, 4 + i * 7 + k * .34, -11.5 - w / 2 + (i % 2)), (5.4, w, w * .8), T[min(3, k // 4)])
     return g, an
-def golpe(pos):
+def golpe(pos, cor='b', nome='cauda_golpe'):
     """uma cauda que se estica ate o alvo (cresce no eixo z com njsakura:tam)"""
-    g = Geo('cauda_golpe', pos, 40, 40, 0); an = {}; g.osso('raiz'); g.osso('mira', 'raiz', (0, 0, 0)); an['mira'] = {"rotation": ["-q.property('njsakura:inclina')", 0, 0], "scale": [1, 1, "q.property('njsakura:tam')*math.min(1,q.life_time*7)"]}; ant = 'mira'; T = ['petalas_escuras', 'petalas', 'petalas', 'petalas_claras']
-    for k in range(8): w = (2.6, 4, 5, 5.4, 5.2, 4.6, 3.4, 1.8)[k]; o = g.osso(f'c{k}', 'mira', (0, 0, 0)); g.cubo(o, (-w / 2, -w / 2, -2 * k - 2.1), (w, w, 2.2), T[k // 2]); an[o] = {"position": [f"math.sin(q.life_time*420-{k * 50})*{2.4 * math.sin(k / 7 * math.pi):.2f}", f"math.cos(q.life_time*360-{k * 45})*{1.8 * math.sin(k / 7 * math.pi):.2f}", 0]}
+    from cauda2 import perfil
+    g = Geo(nome, pos, 40, 40, 0); an = {}; g.osso('raiz'); g.osso('mira', 'raiz', (0, 0, 0)); an['mira'] = {"rotation": ["-q.property('njsakura:inclina')", 0, 0], "scale": [1, 1, "q.property('njsakura:tam')*math.min(1,q.life_time*7)"]}; N = 12
+    for k in range(N):
+        u, v = k / N, (k + 1) / N; z0, z1 = -16 * u, -16 * v; o = g.osso(f'c{k}', 'mira', (0, 0, 0)); q = (u * 4) % 1; g.cano(o, (0, 0, z0), (0, 0, z1 - .12), 2.5 * perfil(u), 2.5 * perfil(v), f'rabo_{cor}{min(3, int(u * 4))}', 10, v0=q, v1=min(1, q + 4 / N))
+        an[o] = {"position": [f"math.sin(q.life_time*420-{k * 34})*{2.6 * math.sin(u * math.pi):.2f}", f"math.cos(q.life_time*360-{k * 30})*{2 * math.sin(u * math.pi):.2f}", 0]}
     return g, an
 def nascer(n, segs, desde=0):
     """as caudas brotam uma por uma, passam do tamanho e assentam"""

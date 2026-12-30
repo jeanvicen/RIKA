@@ -251,11 +251,11 @@ def muralha():
 def dominio():
     """o jardim eterno: 192x192, chao todo florido, bosque em volta e a arvore-mae ao norte"""
     N = 192; H = 142; o = Obra(N, H, N); R = random.Random(21); x, z = np.mgrid[0:N, 0:N].astype(float); cx, cz = 96, 72; d = np.hypot(x - cx, z - cz); b = np.hypot(x - 96, z - 96)
-    h = 7 + 1.6 * np.sin(x / 17) * np.cos(z / 21) + 1.1 * np.sin(x / 9 + 2) * np.sin(z / 11) ; h += np.clip((b - 74) / 22, 0, 1.4) ** 1.5 * 15; k = np.clip((d - 26) / 14, 0, 1); h = h * k + 9 * (1 - k); cam = np.abs(x - 96 - np.sin(z / 14) * 5 * np.clip((z - 100) / 30, 0, 1)); q = np.clip((cam - 4) / 8, 0, 1); q = np.where((z > 80) & (z < 176), q, 1); h = h * q + (8 + np.clip((100 - z) / 20, 0, 1)) * (1 - q); h = np.round(h).astype(int)
-    ys = np.arange(H)[None, :, None]; alt = h[:, None, :]; fora = b > 98; o.v[np.broadcast_to((ys < alt) & (ys > 0), o.v.shape)] = o.i('dirt'); o.v[:, 0, :] = o.i('bedrock'); m = np.broadcast_to(ys == alt, o.v.shape); o.v[m] = o.i(GRAMA)
-    tr = (cam < 2.4) & (z > 92) & (z < 180); sorte = np.random.default_rng(3).random((N, N))
+    h = 7 + 1.6 * np.sin(x / 17) * np.cos(z / 21) + 1.1 * np.sin(x / 9 + 2) * np.sin(z / 11) ; k = np.clip((d - 26) / 14, 0, 1); h = h * k + 9 * (1 - k); cam = np.abs(x - 96 - np.sin(z / 14) * 5 * np.clip((z - 100) / 30, 0, 1) * np.clip((186 - z) / 14, 0, 1)); q = np.clip((cam - 4) / 8, 0, 1); q = np.where(z > 80, q, 1); h = h * q + (8 + np.clip((100 - z) / 20, 0, 1)) * (1 - q); w = np.clip((np.maximum(np.abs(x - 95.5), np.abs(z - 95.5)) - 72) / 22, 0, 1); w = w * w * (3 - 2 * w); h = h * (1 - w) + campo()[0][160:352, 160:352] * w; h = np.round(h).astype(int)
+    ys = np.arange(H)[None, :, None]; alt = h[:, None, :]; o.v[np.broadcast_to((ys < alt) & (ys > 0), o.v.shape)] = o.i('dirt'); o.v[:, 0, :] = o.i('bedrock'); m = np.broadcast_to(ys == alt, o.v.shape); o.v[m] = o.i(GRAMA)
+    tr = (cam < 2.4) & (z > 92); sorte = np.random.default_rng(3).random((N, N))
     for a, c in np.argwhere(tr): o.v[a, h[a, c], c] = o.i('polished_andesite' if sorte[a, c] < .55 else 'stone_bricks' if sorte[a, c] < .8 else PETC)
-    o.v[:, 1:, :][np.broadcast_to(fora[:, None, :], (N, H - 1, N))] = -1; o.v[:, 0, :][fora] = -1; g = colossal(); o.cola(g, 32, 9, 8); y0 = 10      # centro em (95.5, 71.5)
+    g = colossal(); o.cola(g, 32, 9, 8); y0 = 10      # centro em (95.5, 71.5)
     # o cantinho dele: um colchao de petalas encostado no tronco, virado para o jardim
     zf = 72 + 10
     while o.v[96, y0 + 1, zf] >= 0 and zf < 100: zf += 1
@@ -266,7 +266,7 @@ def dominio():
     pos = []
     for i in range(400):
         a, c = R.uniform(8, 184), R.uniform(8, 184); q = math.hypot(a - 96, c - 96); s = math.hypot(a - cx, c - cz)
-        if q > 88 or s < 40 or (abs(a - 96 - math.sin(c / 14) * 5 * min(1, max(0, (c - 100) / 30))) < 11 and c > 80) or any(math.hypot(a - A, c - C) < 15 for A, C in pos): continue
+        if s < 40 or (abs(a - 96 - math.sin(c / 14) * 5 * min(1, max(0, (c - 100) / 30))) < 11 and c > 80) or any(math.hypot(a - A, c - C) < 15 for A, C in pos): continue
         pos.append((a, c)); t = arvore(R.choice([12, 14, 16, 19, 23]) + (6 if q > 72 else 0), 100 + i); W = t.t[0]; X, Z = int(a - W / 2), int(c - W / 2)
         if X >= 0 and Z >= 0: o.cola(t, X, int(h[int(a), int(c)]), Z)
     for zz, L, A, gr in ((172, 17, 15, 1), (148, 17, 15, 1), (124, 21, 18, 1)): t = torii(L, A, g=gr); X = int(96 + math.sin(zz / 14) * 5 * min(1, max(0, (zz - 100) / 30)) - t.t[0] / 2 + .5); o.cola(t, X, 8, zz)
@@ -290,6 +290,100 @@ def dominio():
         t = arvore(Q.choice([11, 12, 13]), 900 + k); w = t.t[0]; o.cola(t, a - w // 2, y, c - w // 2)
         o.p(a, y - int(r * 1.25) - 3, c, lamp(True))
     return o, dict(tam=N, alt=H, assento=assento, chegada=(96.5, 9, 168.5), arvore=(96, 9, 72))
+# ---------- o resto do jardim: 512x512 em volta do centro, com simetria de quarto de volta (so um quarto vai no pacote) ----------
+G = 512
+MARCOS = [('castelo', 128, 128, 0), ('pagode', 384, 128, 0), ('arena', 384, 384, 2), ('templo', 128, 384, 2)]   # nas quatro pracas redondas: nome, x, z, voltas
+def _roda(a): return a.T[::-1] if a.ndim == 2 else a.transpose(2, 1, 0)[::-1]
+_CAMPO = []
+def campo():
+    """alturas e zonas do terreno grande, iguais nas quatro voltas"""
+    if _CAMPO: return _CAMPO[0]
+    x, z = np.mgrid[0:G, 0:G].astype(float); c = (G - 1) / 2; X, Z = x - c, z - c; r = np.hypot(X, Z); a = np.arctan2(Z, X)
+    def quatro(f): p = [f]; [p.append(_roda(p[-1])) for _ in range(3)]; return sum(p) / 2
+    onda = quatro(np.sin(x / 23 + 1) * np.cos(z / 19) + .6 * np.sin((x + z) / 31) + .4 * np.sin(x / 11 + 2) * np.sin(z / 13)); crista = quatro(np.abs(np.sin(x / 17 + np.sin(z / 29) * 1.7)) + .7 * np.abs(np.cos(z / 13 + x / 37)) + .4 * np.sin(x / 7) * np.sin(z / 6)); crista = (crista - crista.min()) / (crista.max() - crista.min())
+    h = 9.6 + onda * 1.7; rio = np.abs(r - 128 - 5 * np.sin(a * 8)); eixo = np.minimum(np.abs(X), np.abs(Z)); d = np.minimum.reduce([np.hypot(np.abs(X) - 128, np.abs(Z) - 128)]); lugar = np.clip((d - 38) / 14, 0, 1)
+    k = np.clip((eixo - 5) / 9, 0, 1); h = h * k + 8 * (1 - k); h = h * lugar + 9 * (1 - lugar)
+    m = np.clip((r - 208) / 40, 0, 1) ** 1.35 * (24 + 44 * crista) * np.clip((d - 40) / 22, 0, 1); h = h + m
+    b = np.clip((rio - 7) / 9, 0, 1); h = np.maximum(h * b + 7 * (1 - b), 7); leito = rio < 7; h = np.where(leito, 2.4 + rio * .5, h); _CAMPO.append((h, r, rio, eixo, d, leito, crista)); return _CAMPO[0]
+def girar(o):
+    """a obra virada um quarto de volta (x+ vira z+), com toras e escadas acompanhando"""
+    w, h, d = o.t; n = Obra(d, h, w); tr = []
+    for nome, est in o.pal:
+        e = dict(est)
+        if e.get('pillar_axis') in ('x', 'z'): e['pillar_axis'] = 'z' if e['pillar_axis'] == 'x' else 'x'
+        if 'weirdo_direction' in e: e['weirdo_direction'] = {0: 2, 2: 1, 1: 3, 3: 0}[e['weirdo_direction']]
+        tr.append(n.i((nome, e)))
+    n.v = np.array(tr + [-1], np.int32)[_roda(o.v)]; return n
+def ponte_grande():
+    """ponte em arco para a avenida, no sentido z"""
+    L = 33; o = Obra(13, 16, L)
+    for z in range(L):
+        y = round(math.sin((z + .5) / L * math.pi) * 6); [o.p(x, y, z, 'red_concrete' if x in (0, 12) else TAB) for x in range(13)]; [o.p(x, y - 1, z, ESC) for x in range(1, 12) if y > 0]; [o.p(x, y + 1, z, 'cherry_fence') for x in (0, 12)]
+        if z % 8 == 0: [(o.c(x, y + 1, z, x, y + 3, z, 'red_concrete'), o.p(x, y + 4, z, LUZ), o.p(x, y + 5, z, laje(TELHA))) for x in (0, 12)]
+    return o
+def vastidao():
+    """-> [(arquivo, i, j, bytes)] do quarto de cima a esquerda, em pedacos de 32 com a altura justa"""
+    h_, r, rio, eixo, d, leito, crista = campo(); h = np.round(h_).astype(int); H = 118; o = Obra(G, H, G); R = random.Random(31); rn = np.random.default_rng(8); ys = np.arange(H)[None, :, None]; alt = h[:, None, :]; Q = 288
+    vale_ = r < 254; o.v[np.broadcast_to((ys < alt) & (ys > 0) & vale_[:, None, :], o.v.shape)] = o.i('dirt'); o.v[np.broadcast_to((ys < alt) & (ys > alt - 9) & (vale_ & (h > 20))[:, None, :], o.v.shape)] = o.i('calcite'); s1 = rn.random((G, G)); alto = h > 34; topo = np.full((G, G), o.i(GRAMA)); topo[alto & (s1 < .55)] = o.i('calcite'); topo[alto & (s1 < .25)] = o.i(PETC); topo[h > 52] = o.i('calcite'); topo[(h > 52) & (s1 < .35)] = o.i('snow'); topo[leito] = o.i('smooth_sandstone'); topo[(rio >= 7) & (rio < 8.6)] = o.i('mossy_cobblestone')
+    av = (eixo < 3) & (r < 232) & ~leito; topo[av] = o.i('polished_andesite'); topo[av & (s1 < .4)] = o.i('stone_bricks'); topo[av & (s1 < .16)] = o.i(PETC); praca = (d < 37) & (d > 34.6); topo[praca] = o.i('polished_andesite')
+    X, Z = np.nonzero(vale_); o.v[X, h[X, Z], Z] = topo[X, Z]; o.v[X, 0, Z] = o.i('bedrock'); la = leito & vale_
+    for y in range(3, 7): q = la & (h < y); o.v[:, y, :][q] = o.i('water')
+    # encosta: pedra onde o morro cai de repente
+    ing = np.maximum.reduce([np.abs(np.roll(h, 1, 0) - h), np.abs(np.roll(h, 1, 1) - h)]); X, Z = np.nonzero(vale_ & (ing > 4)); o.v[X, h[X, Z], Z] = o.i('calcite')
+    def cola4(b, x, y, z):
+        for _ in range(4):
+            w, _h, t = b.t
+            if x < Q and z < Q and x + w > 0 and z + t > 0 and x >= 0 and z >= 0: o.cola(b, x, y, z)
+            x, z = G - z - t, x; b = girar(b)
+    c = G // 2; cola4(ponte_grande(), c - 6, 8, 112); cola4(torii(35, 34, g=2), c - 21, 8, 60); cola4(torii(21, 18, g=1), c - 14, 8, 96); cola4(torii(21, 18, g=1), c - 14, 8, 32)
+    for zz in range(28, 158, 12):
+        if 108 < zz < 148: continue
+        L = Obra(1, 5, 1); lampiao(L, 0, 0, 0, 3); [cola4(L, c - 1 + s, 9 if h[c - 1 + s, zz] >= 8 else 8, zz) for s in (-6, 7)]
+    # cerejeiras: fileiras na avenida, bosque solto no resto, anas agarradas na serra
+    pos = []
+    def planta(a, b, alt_, seed, folga):
+        if any(math.hypot(a - A, b - B) < folga for A, B in pos): return
+        t = arvore(alt_, seed); W = t.t[0]; x, z = int(a - W / 2), int(b - W / 2)
+        if x < 0 or z < 0 or x + W > 256 or z + W > 256 or (x + W > 160 and z + W > 160): return
+        if h[int(a), int(b)] + t.t[1] >= H: return
+        pos.append((a, b)); o.cola(t, x, h[int(a), int(b)], z)
+    for k, zz in enumerate(range(36, 156, 15)):
+        if 106 < zz < 150: continue
+        planta(c - 17, zz, 15, 700 + k % 3, 9); planta(zz, c - 17, 15, 703 + k % 3, 9)
+    for k, (a, b) in enumerate(((60, 176), (176, 60), (178, 128), (128, 184))): planta(a, b, 32, 40 + k, 20)
+    for k in range(1500):
+        a, b = R.uniform(8, 248), R.uniform(8, 248); u, w = int(a), int(b)
+        if r[u, w] > 243 or rio[u, w] < 11 or eixo[u, w] < 13 or d[u, w] < 48: continue
+        serra = h[u, w] > 24; planta(a, b, R.choice([10, 11, 12]) if serra else R.choice([13, 15, 17, 20, 24]), 400 + k % 60, 11 if serra else 15)
+    # flores: faixas de cor nos campos, soltas no resto
+    gi = o.i(GRAMA); FA = [petchao(4), 'allium', petchao(4), 'white_tulip', 'pink_tulip', petchao(3), 'cornflower', 'lily_of_the_valley']; SO = [petchao(4), petchao(3), petchao(2), 'pink_tulip', 'white_tulip', 'azure_bluet', 'oxeye_daisy']
+    for a in range(256):
+        for b in range(256):
+            y = h[a, b]
+            if not vale_[a, b] or o.v[a, y, b] != gi or o.v[a, y + 1, b] >= 0: continue
+            campina = 138 < r[a, b] < 206 and d[a, b] > 38; f = FA[int((a * .8 - b * .5 + 5 * math.sin((a + b) / 17)) / 6) % 8] if campina else R.choice(SO)
+            if s1[a, b] < (.82 if campina else .5): o.v[a, y + 1, b] = o.i(f)
+    for a, b in np.argwhere(la[:256, :256] & (s1[:256, :256] < .05)): o.p(a, 7, b, 'waterlily')
+    # ilhas do ceu, maiores que as do centro
+    I = random.Random(5); fl = [petchao(4), petchao(3), 'pink_tulip', 'white_tulip', 'allium']
+    for k, (a, y, b, t) in enumerate(((214, 74, 112, 15), (110, 82, 214, 17), (150, 62, 150, 12), (70, 78, 120, 13), (190, 88, 44, 11))):
+        for dx in range(-t - 1, t + 2):
+            for dz in range(-t - 1, t + 2):
+                q = math.hypot(dx, dz) + I.uniform(-.7, .7) + math.sin(math.atan2(dz, dx) * 3 + k) * 1.4
+                if q > t: continue
+                fundo = int((1 - q / t) ** .8 * t * 1.3 + I.uniform(0, 2)) + 1
+                for n in range(fundo): o.p(a + dx, y - n, b + dz, GRAMA if n == 0 else 'dirt' if n < 3 else 'stone' if n < fundo - 2 else 'calcite')
+                if q > t - 1.6 and I.random() < .5: [o.p(a + dx, y - 1 - j, b + dz, FOLHA) for j in range(I.randint(3, 11))]
+                elif I.random() < .6: o.p(a + dx, y + 1, b + dz, I.choice(fl))
+        t_ = arvore(13 if t < 15 else 16, 950 + k); w = t_.t[0]; o.cola(t_, a - w // 2, y, b - w // 2); o.p(a, y - int(t * 1.3) - 3, b, lamp(True))
+    o.v = o.v[:256, :, :256]; o.t = (256, H, 256); firmar(o); r_ = r[:256, :256]; T = []
+    for i in range(8):
+        for j in range(8):
+            if i >= 5 and j >= 5: continue
+            v = o.v[i * 32:i * 32 + 32, :, j * 32:j * 32 + 32]; n = np.nonzero((v >= 0).any((0, 2)))[0]
+            if not len(n): continue
+            T.append((f'vastidao_{i}_{j}', i, j, o.nbt(np.s_[i * 32:i * 32 + 32, 0:int(n[-1]) + 1, j * 32:j * 32 + 32])))
+    return T
 CATALOGO = {   # chave: (nome no painel, grupo, funcao)
  'casa': ('Casa de Cerejeira', 'casas', casa), 'sobrado': ('Sobrado com Varanda', 'casas', sobrado), 'dojo': ('Dojo de Treino', 'casas', dojo), 'ferraria': ('Ferraria', 'casas', ferraria), 'mercado': ('Mercado', 'casas', mercado), 'fazenda': ('Plantação', 'casas', fazenda), 'poco': ('Poço', 'casas', poco),
  'templo': ('Templo das Pétalas', 'grandes', templo), 'pagode': ('Pagode de 7 Andares', 'grandes', pagode), 'castelo': ('Castelo Colossal', 'grandes', castelo), 'arena': ('Arena dos Samurais', 'grandes', arena), 'navio': ('Navio Voador', 'grandes', navio), 'muralha': ('Muralha com Portão', 'grandes', muralha), 'ponte': ('Ponte em Arco', 'grandes', ponte), 'torre': ('Torre de Vigia', 'grandes', torre),

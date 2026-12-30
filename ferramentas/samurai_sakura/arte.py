@@ -163,7 +163,7 @@ def atlas():
         im = Image.fromarray(a); d = ImageDraw.Draw(im); r = random.Random(seed)
         for i in range(flores): petala(d, r.uniform(7, 18), r.uniform(2, 30), 2.6, r.random() * 6, ('#ffb7d2', '#c24a7e'))
         A.por(nome, im)
-    lam('lamina_sakura', '#e9e3ef', '#ffc4da', '#b9a7bd', 101, 6); lam('lamina_noite', '#231d2d', '#ff6da5', '#0e0b14', 102, 4); lam('lamina_aurora', '#f7f3ff', '#bfe4ff', '#fff6dc', 103); lam('lamina_carmesim', '#8e1f43', '#ff9fbf', '#3d0a1d', 104, 6)
+    lam('lamina_sakura', '#e9e3ef', '#ffc4da', '#b9a7bd', 101, 6); lam('lamina_noite', '#231d2d', '#ff6da5', '#0e0b14', 102, 4); lam('lamina_aurora', '#f7f3ff', '#bfe4ff', '#fff6dc', 103); lam('lamina_carmesim', '#8e1f43', '#ff9fbf', '#3d0a1d', 104, 6); lam('lamina_fogo', '#3a1216', '#ffa53a', '#16070a', 105); lam('lamina_raio', '#1d1a34', '#b9a2ff', '#0d0b1a', 106)
     A.por('aco', base('#d9d3e2', 5, 105)); im = base('#f6b5cd', 3, 106); d = ImageDraw.Draw(im)
     for y in range(0, T, 8): d.polygon([(16, y), (30, y + 4), (16, y + 8), (2, y + 4)], fill='#1c1922'); d.polygon([(16, y + 2), (23, y + 4), (16, y + 6), (9, y + 4)], fill='#3a3244')
     A.por('punho_preto', im)

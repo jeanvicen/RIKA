@@ -104,8 +104,8 @@ g, a = criaturas.enxame_corpo(pos); anim('forma_enxame', a); G = geo(g); forma('
 anim('sumido', {"root": {"scale": 0}}); forma('forma_sumido', 'Sumido'); attach('forma_sumido', [(G, AT)], ['sumido'], None, TODAS)
 CAMDEUS = {}
 for k, (_, _, esc) in criaturas.DEUSES.items():
-    g, a = deuses2.deus(k, pos); anim('deus_' + k, a); anim('escala_' + k, {"root": {"scale": esc}}); forma('deus_' + k, '§d' + deuses2.NOMES[k]); attach('deus_' + k, [(geo(g), AT)], ['deus_' + k, 'escala_' + k], None, TODAS, deuses2.PRE, ini=deuses2.INI)
-g, a = deuses2.fogueira(pos); anim('deus_furia', a); anim('escala_furia', {"root": {"scale": furia.ESCALA}}); forma('deus_furia', '§cRaposa da Fúria'); attach('deus_furia', [(geo(g), AT)], ['deus_furia', 'escala_furia'], None, TODAS, deuses2.PRE, ini=deuses2.INI)
+    g, a = deuses2.deus(k, pos); anim('deus_' + k, a); anim('escala_' + k, {"root": {"scale": deuses2.cresce(esc)}}); forma('deus_' + k, '§d' + deuses2.NOMES[k]); attach('deus_' + k, [(geo(g), AT)], ['deus_' + k, 'escala_' + k], None, TODAS, deuses2.PRE, ini=deuses2.INI)
+g, a = deuses2.fogueira(pos); anim('deus_furia', a); anim('escala_furia', {"root": {"scale": deuses2.cresce(furia.ESCALA)}}); forma('deus_furia', '§cRaposa da Fúria'); attach('deus_furia', [(geo(g), AT)], ['deus_furia', 'escala_furia'], None, TODAS, deuses2.PRE, ini=deuses2.INI)
 for i in range(1, 10):
     g, a = cauda2.manto(pos, i); anim(f'furia_{i}', a); ANIM[f'animation.njsakura.furia_nasce_{i}'] = furia.nascer(i, 8); forma(f'furia_{i}', f'§cFúria {i}', 'head', ('njsakura:furia',)); attach(f'furia_{i}', [(geo(g), AT)], [f'furia_{i}', f'furia_nasce_{i}'], FORMA, CAMADAS['head'], cauda2.PRE)
 g, a = criaturas.avatar(pos); anim('avatar', a); forma('avatar', '§dAvatar da Cerejeira'); attach('avatar', [(geo(g), AT)], ['avatar'], None, TODAS)
@@ -132,8 +132,8 @@ def visual(n, ga, extras=(), nome=None):
     g, a = ga; nome = nome or n; g.nome = nome; anim(nome, a); G = geo(g); VISUAIS.append(nome)
     entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
 anim('mira', {"raiz": {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}})
-MIRA = {*('corte' + c for c in criaturas.CORES), *('risco' + c for c in criaturas.CORES), 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante', 'borboleta', 'vespa'}
-EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos)
+MIRA = {*('corte' + c for c in criaturas.CORES), *('risco' + c for c in criaturas.CORES), 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante', 'borboleta', 'vespa', 'mao_gigante_ouro', 'meteoro_fogo', 'meteoro_azul'}
+EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
 for n, ga in EF.items(): visual(n, ga, ('mira',) if n in MIRA else ())
 visual('espada_guardia', monstros2.guardia(pos), ('mira',))
 # o bloco vivo: tres modelos (lado, topo, fundo), cada um com a sua textura do jogo
@@ -145,7 +145,7 @@ g, a = monstros2.maldicao_viva(pos); anim('maldicao', a); G = geo(g); GM = criat
 entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
 # ceu do jardim
 c = json.load(open(AQUI + '/base/ceu.geo.json')); c['minecraft:geometry'][0]['description']['identifier'] = 'geometry.njsakura.ceu'; grava(RP + '/models/entity/ceu.geo.json', c); VISUAIS.append('ceu')
-anim('ceu_gira', {"ceu": {"rotation": [0, "q.life_time*0.25", 0]}}); entidade('ceu', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('ceu', 'geometry.njsakura.ceu', ['ceu_gira'], escala="q.property('njsakura:some')?0.001:1.65", rc=["controller.render.njsakura.ceu"], tex=TEX + 'ceu')
+anim('ceu_gira', {"ceu": {"rotation": [0, "q.life_time*0.25", 0]}}); entidade('ceu', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('ceu', 'geometry.njsakura.ceu', ['ceu_gira'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=["controller.render.njsakura.ceu"], tex=TEX + 'ceu')
 # tiros iguais aos do jogo: os originais nao podem nascer por script, entao vai uma copia fiel de cada um
 for n, (be, ce) in json.load(open(AQUI + '/base/tiros.json')).items():
     be['description'].update(identifier=N + n, is_summonable=True); ce['identifier'] = N + n; cs = be['components']
@@ -279,7 +279,7 @@ comando('subida', "v.tempo*(0.7+v.particle_random_3*0.6)", f"(0.08+{r3}*0.1)*{so
 comando('luzes', "v.tempo*(0.7+v.particle_random_3*0.6)", f"(0.07+{r3}*0.1)*{some_}", [f"math.cos({fase})*v.r0*math.sqrt({r2})", f"{u_}*v.alto*(0.6+{r3}*0.8)", f"math.sin({fase})*v.r0*math.sqrt({r2})"], giro="0", quad=(6, 0), quadros=False, cor=[1, .8, .9, 1], mat='particles_add')
 # ---------- neblinas ----------
 def nevoa(n, a, b, cor): grava(f'{RP}/fogs/{n}.json', {"format_version": "1.16.100", "minecraft:fog_settings": {"description": {"identifier": N + n}, "distance": {m: {"fog_start": a if m != 'water' else 0, "fog_end": b if m != 'water' else 50, "fog_color": cor, "render_distance_type": "fixed"} for m in ('air', 'weather', 'water')}}})
-nevoa('jardim', 110, 380, '#fbdfea'); nevoa('veu', 2, 26, '#f6e6ee'); nevoa('furia', 26, 120, '#a8325c')
+nevoa('jardim', 150, 520, '#fbdfea'); nevoa('veu', 2, 26, '#f6e6ee'); nevoa('furia', 26, 120, '#a8325c')
 # ---------- blocos ----------
 TERR, FLIP, SOM = {}, [], {"format_version": "1.21.40"}
 def tb(n, im, quadros=1):
@@ -325,7 +325,9 @@ for k, (tela, grupo, f) in estruturas.CATALOGO.items():
     CAT[k] = dict(nome=tela, grupo=grupo, tam=[w, h, d], partes=T, **({'pend': True} if any(p[0] == 'minecraft:lantern' and dict(p[1]).get('hanging') and (o.v == q).any() for q, p in enumerate(o.pal)) else {}))
 o, info = estruturas.dominio(); T = []
 for arqv, dx, dz, dados in estruturas.partes(o, 'dominio', 32): open(f'{BP}/structures/njsakura/{arqv}.mcstructure', 'wb').write(dados); T.append([arqv, dx, dz])
-DOM = dict(partes=T, corte=32, **info)
+V = []
+for arqv, i, j, dados in estruturas.vastidao(): open(f'{BP}/structures/njsakura/{arqv}.mcstructure', 'wb').write(dados); V.append([i, j])
+DOM = dict(partes=T, corte=32, vastidao=V, marcos=estruturas.MARCOS, **info)
 # ---------- dados para os scripts ----------
 def js(n, d): return f'export const {n} = {json.dumps(d, ensure_ascii=False)};\n'
 os.makedirs(BP + '/scripts', exist_ok=True)

@@ -34,9 +34,9 @@ export function mortal(p) { const c = controle(p), f = frente(p), k = Math.hypot
 const baixo = (p) => p.getHeadLocation().y - p.location.y < 0.9;
 cada(2, () => { for (const p of jogadores()) { const s = est(p); if (!solto(p, s) || cfg(p, "rastejar", true) === false || !p.isSneaking || (!p.isOnGround && !s.rasteja) || apertando(p, InputButton.Jump)) { s.rasteja = undefined; s.agachou = 0; continue; }
   const c = controle(p), anda = Math.hypot(c.x, c.z) > 0.3, t = system.currentTick; s.agachou = anda ? (s.agachou ?? 0) + 2 : s.agachou ?? 0; if (!s.rasteja && s.agachou >= 20) s.rasteja = { desde: t }; if (!s.rasteja) continue;
-  if (baixo(p)) { pararLaco(p); continue; }   // dentro do vão o jogo já deita o corpo sozinho
+  if (baixo(p)) { s.vaoN = 0; pararLaco(p); continue; }   // dentro do vão o jogo já deita o corpo sozinho
   if (t >= (s.acaoAte ?? 0)) laco(p, "rastejar"); if (!anda || t < (s.vao ?? 0)) continue; const v = Math.abs(c.x) > Math.abs(c.z) ? { x: Math.sign(c.x), y: 0, z: 0 } : { x: 0, y: 0, z: Math.sign(c.z) }, l = p.location, q = { x: Math.floor(l.x + v.x) + 0.5, y: Math.floor(l.y + 0.01), z: Math.floor(l.z + v.z) + 0.5 };
-  const perto = Math.abs(v.x ? q.x - l.x : q.z - l.z) < 1.05; if (perto && vazio(bloco(p.dimension, q)) && solido(p.dimension, acima(q, 1.1)) && solido(p.dimension, acima(q, -0.5))) { s.vao = t + 12; tentar(() => p.teleport(q), "vão"); som(p.dimension, "step.cherry_leaves", q, 1, 0.6); }
+  const perto = Math.abs(v.x ? q.x - l.x : q.z - l.z) < 1.05; if (perto && vazio(bloco(p.dimension, q)) && solido(p.dimension, acima(q, 1.1)) && solido(p.dimension, acima(q, -0.5))) { s.vao = t + 12; if ((s.vaoN = (s.vaoN ?? 0) + 1) > 2) { s.vao = t + 60; s.vaoN = 0; continue; } tentar(() => p.teleport(q), "vão"); som(p.dimension, "step.cherry_leaves", q, 1, 0.6); }
 } }, "rastejar");
 export const rastejando = (p) => !!est(p).rasteja;
 
