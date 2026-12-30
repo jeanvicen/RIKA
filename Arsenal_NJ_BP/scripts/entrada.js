@@ -1,4 +1,4 @@
-// Conta agachadas: 2 = travesseiro, 3 = menu. Descer do travesseiro (que também é agachar) conta como a primeira.
+// Conta agachadas: 2 = voar na katana, 3 = menu. Descer dela (que também é agachar) conta como a primeira.
 import { system } from "@minecraft/server";
 const JANELA = 8;                    // ticks entre uma agachada e outra (0,4 s)
 const est = new Map();

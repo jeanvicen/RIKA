@@ -3,8 +3,8 @@
 import { world } from "@minecraft/server";
 
 export const PADRAO = {
-  // Travesseiro que JÁ estava com o jogador quando ele sai do Criativo:
-  //   0 = permitir (continua usando) | 1 = bloquear (fica no inventário, mas não funciona) | 2 = remover
+  // Katana que JÁ estava com o jogador quando ele sai do Criativo:
+  //   0 = permitir (continua usando) | 1 = bloquear (fica no inventário, mas sem poderes) | 2 = remover
   travesseiroSobrevivencia: 0,
   // Quem pode usar armas, mísseis, domínio e roupas: 0 = todos | 1 = só Criativo | 2 = só operadores
   quemUsa: 0,

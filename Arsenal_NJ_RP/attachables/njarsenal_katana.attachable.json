@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "njarsenal:katana",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/njarsenal/katana"
+      },
+      "geometry": {
+        "default": "geometry.njarsenal.katana"
+      },
+      "animations": {
+        "primeira": "animation.njarsenal.katana_primeira",
+        "terceira": "animation.njarsenal.katana_terceira"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "primeira": "c.is_first_person"
+          },
+          {
+            "terceira": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njarsenal.padrao"
+      ]
+    }
+  }
+}

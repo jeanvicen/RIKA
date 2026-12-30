@@ -1,7 +1,8 @@
 pack.name=Arsenal Infinito NJ
 pack.description=Criado por 0neajx
-item.njarsenal:travesseiro_voador=Travesseiro Voador
+item.njarsenal:katana=Katana do Arsenal
 item.njarsenal:gatilho=Gatilho do Arsenal
+item.njarsenal:cristal=Cristal de Controle
 item.njarsenal:roupa_preta=Manto da Bandana Negra
 item.njarsenal:roupa_vermelha=Capuz Carmesim
 item.njarsenal:roupa_azul=Traje Neon Futurista
@@ -15,6 +16,6 @@ item.njarsenal:roupa_galactica=Imperador do Arsenal Infinito
 entity.njarsenal:formacao.name=Arsenal
 entity.njarsenal:frota.name=Arsenal Infinito
 entity.njarsenal:missil.name=Chuva de Mísseis
-entity.njarsenal:travesseiro.name=Travesseiro Voador
+entity.njarsenal:katana.name=Katana do Arsenal
 entity.njarsenal:cenario.name=Domínio
 entity.njarsenal:semente.name=Domínio

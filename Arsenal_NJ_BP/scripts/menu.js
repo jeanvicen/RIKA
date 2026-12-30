@@ -7,6 +7,7 @@ import { ativos, invoca, dispensa } from "./formacao.js";
 import { chuva } from "./chuva.js";
 import { abre, fecha, sessaoDe, noDominio } from "./dominio.js";
 import { veste, vestindo } from "./roupas.js";
+import { dono, dica } from "./dono.js";
 
 // O JSON UI do pacote de recursos reconhece estas marcas no título e desenha a roda.
 const RODA = "§n§j§r", ROUPEIRO = "§n§j§w", IC = `textures/ui/${NS}/`;
@@ -19,10 +20,12 @@ async function mostra(p, form) {
   }
   return { canceled: true };
 }
-/** Devolve true se a pessoa escolheu algo que mexe com o corpo dela (não deve remontar no travesseiro). */
+/** Devolve true se a pessoa escolheu algo que mexe com o corpo dela (não deve remontar na katana). */
 export async function menu(p) {
-  if (abertos.has(p.id) || !podeUsar(p)) return false;
+  if (abertos.has(p.id)) return false;
   const ses = sessaoDe(p);
+  if (!ses && !dono(p)) { dica(p); return false; }        // os poderes só existem pra quem é dono da katana
+  if (!podeUsar(p)) return false;
   if (ses && ses.fase !== "aberto") return false;
   abertos.add(p.id);
   try {
@@ -32,6 +35,7 @@ export async function menu(p) {
     f.button("Chuva de Mísseis", `${IC}chuva`).button(ses ? "Encerrar Domínio" : "Expansão de Domínio", `${IC}dominio`).button("Roupas Lendárias", `${IC}roupas`).button("Dispensar armas", `${IC}dispensar`).button("Ajustes", `${IC}ajustes`);
     const r = await mostra(p, f);
     if (r.canceled || r.selection === undefined || !p.isValid) return false;
+    if (!sessaoDe(p) && !dono(p)) return false;            // ficou sem a katana com a roda aberta
     const i = r.selection;
     if (i < 50) {
       if (ses || noDominio(p)) barra(p, "§6Dentro do domínio as 1.000 armas já são suas"); else invoca(p, i);
@@ -53,7 +57,7 @@ async function guardaRoupa(p) {
 async function ajustes(p) {
   if (!operador(p)) { barra(p, "§cSó operadores mudam os ajustes"); return; }
   const f = new ModalFormData().title("Ajustes do Arsenal")
-    .dropdown("Travesseiro equipado ao ir pra Sobrevivência", ["Permitir: continua funcionando", "Bloquear: fica, mas não funciona", "Remover do inventário"], { defaultValueIndex: cfg.travesseiroSobrevivencia })
+    .dropdown("Katana que já estava com o jogador ao ir pra Sobrevivência", ["Permitir: continua funcionando", "Bloquear: fica, mas não funciona", "Remover do inventário"], { defaultValueIndex: cfg.travesseiroSobrevivencia })
     .dropdown("Quem pode usar os poderes", ["Todos", "Só no modo Criativo", "Só operadores"], { defaultValueIndex: cfg.quemUsa })
     .slider("Mísseis na chuva", 24, 72, { defaultValue: cfg.misseis, valueStep: 4 })
     .slider("Duração do domínio (segundos)", 20, 120, { defaultValue: cfg.dominioSegundos, valueStep: 10 })

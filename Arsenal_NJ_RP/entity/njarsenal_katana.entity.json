@@ -2,18 +2,18 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "njarsenal:travesseiro",
+      "identifier": "njarsenal:katana",
       "materials": {
         "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/njarsenal/travesseiro"
+        "default": "textures/entity/njarsenal/katana"
       },
       "geometry": {
-        "default": "geometry.njarsenal.travesseiro"
+        "default": "geometry.njarsenal.katana_voadora"
       },
       "animations": {
-        "travesseiro": "animation.njarsenal.travesseiro"
+        "katana_voadora": "animation.njarsenal.katana_voadora"
       },
       "scripts": {
         "initialize": [
@@ -33,7 +33,7 @@
           "v.rol=v.rol+(math.clamp(v.dy*3.5,-24,24)*v.at-v.rol)*v.k;"
         ],
         "animate": [
-          "travesseiro"
+          "katana_voadora"
         ]
       },
       "render_controllers": [

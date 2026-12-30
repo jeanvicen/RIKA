@@ -143,14 +143,16 @@
   ]
  },
  "arsenal": {
-  "version": "1.0.0",
-  "download_url": "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
-  "file_name": "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
+  "version": "1.1.0",
+  "download_url": "arquivos/Arsenal-Infinito-NJ-v1.1.0.mcaddon",
+  "file_name": "Arsenal-Infinito-NJ-v1.1.0.mcaddon",
   "highlights": [
-   "50 armas flutuantes que miram sozinhas no alvo — agacha 3x e escolhe no menu circular",
+   "NOVO: Katana do Arsenal roxa no lugar do travesseiro — agacha 2x, deita nela e voa",
+   "NOVO: os poderes só abrem pra quem tem a katana e usou o Cristal de Controle",
+   "50 armas flutuantes que miram sozinhas no alvo — usa a katana ou agacha 3x e escolhe no menu circular",
    "Expansão de Domínio: 1.000 armas numa dimensão própria, 10 de dano por tiro",
    "Chuva de 48 mísseis com 50 de dano por impacto",
-   "Travesseiro Voador (só no Criativo): agacha 2x, deita e voa — e mais 10 roupas lendárias"
+   "10 roupas lendárias"
   ]
  },
  "samuraisakura": {

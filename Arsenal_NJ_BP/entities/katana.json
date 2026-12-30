@@ -2,7 +2,7 @@
   "format_version": "1.26.30",
   "minecraft:entity": {
     "description": {
-      "identifier": "njarsenal:travesseiro",
+      "identifier": "njarsenal:katana",
       "is_spawnable": false,
       "is_summonable": true,
       "properties": {

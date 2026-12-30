@@ -2,11 +2,14 @@
   "resource_pack_name": "njarsenal",
   "texture_name": "atlas.items",
   "texture_data": {
-    "njarsenal_travesseiro": {
-      "textures": "textures/items/njarsenal/travesseiro"
+    "njarsenal_katana": {
+      "textures": "textures/items/njarsenal/katana"
     },
     "njarsenal_gatilho": {
       "textures": "textures/items/njarsenal/gatilho"
+    },
+    "njarsenal_cristal": {
+      "textures": "textures/items/njarsenal/cristal"
     },
     "njarsenal_roupa_preta": {
       "textures": "textures/items/njarsenal/roupa_preta"

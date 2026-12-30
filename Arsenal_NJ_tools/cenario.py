@@ -1,4 +1,4 @@
-"""Domínio (céu em cubemap com buraco negro, chão ritual, monólitos, anéis), esfera de abertura, míssil e travesseiro."""
+"""Domínio (céu em cubemap com buraco negro, chão ritual, monólitos, anéis), esfera de abertura, míssil e a katana."""
 from base import *
 import numpy as np, arte, armas
 from PIL import Image, ImageDraw, ImageFilter
@@ -116,56 +116,66 @@ def anim_missil():
         "dir": {"rotation": [f"{math.degrees(math.atan2(700, 170)):.2f}", 90, 0]}, "corpo": {"rotation": [0, 0, "q.life_time*500"]},          # nariz (-Z) apontado para a trajetória
         "fogo": {"scale": ["1+math.sin(q.life_time*2600)*0.15"] * 2 + ["1.1+math.sin(q.life_time*3100)*0.3"]}, "rastro": {"scale": [f"1.2-0.5*{t}"] * 2 + [1]}}}
 
-# ---------------------------------------------------------------- travesseiro
+# ---------------------------------------------------------------- katana do Arsenal
 TR = {}
-def tex_travesseiro():
-    A = np.zeros((256, 256, 4)); n = 128; y, x = np.mgrid[0:n, 0:n] / (n - 1) * 2 - 1
-    def tecido(cor, s, bord):
-        v = arte.ruido(128, s, 5); q = np.abs(np.sin((x + y) * 6.3)) ** .35 * np.abs(np.sin((x - y) * 6.3)) ** .35
-        a = np.array(cor, float) * (.8 + .16 * q + (v - .5) * .16 + .1 * (1 - np.hypot(x, y)))[..., None]
-        im = Image.fromarray(np.clip(a, 0, 255).astype("uint8")); d = ImageDraw.Draw(im)
-        if bord:
-            o, c2 = (226, 172, 58), (255, 226, 130); d.rounded_rectangle([7, 7, 120, 120], 14, outline=o, width=3); d.rounded_rectangle([12, 12, 115, 115], 11, outline=c2, width=1)
-            d.ellipse([42, 38, 90, 86], fill=c2, outline=o, width=2); d.ellipse([54, 32, 98, 76], fill=tuple(int(v) for v in cor))       # lua
-            for cx, cy, r in ((84, 54, 9), (28, 30, 6), (100, 100, 7), (30, 98, 6), (98, 26, 5), (64, 104, 4)):
-                d.polygon([(cx + (r if k % 2 == 0 else r * .4) * math.sin(k * math.pi / 5), cy - (r if k % 2 == 0 else r * .4) * math.cos(k * math.pi / 5)) for k in range(10)], fill=c2, outline=o)
-        return np.dstack([np.asarray(im, float), np.full((n, n), 215.)])
-    A[:128, :128] = tecido((122, 150, 236), 1, True); TR["topo"] = (0, 0, 128, 128); A[:128, 128:] = tecido((236, 240, 252), 2, False); TR["branco"] = (128, 0, 128, 128)
-    c64 = lambda a: np.asarray(Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA").resize((64, 64), Image.LANCZOS), float)
-    A[128:192, :64] = c64(tecido((122, 150, 236), 3, False)); TR["azul"] = (0, 128, 64, 64)
-    A[128:192, 64:128] = arte.cel_metal("ouro", 3); TR["ouro"] = (64, 128, 64, 64); A[128:192, 128:192] = arte.cel_brilho((255, 220, 120), 3); TR["luz"] = (128, 128, 64, 64)
-    v = arte.ruido(64, 9, 5); A[128:192, 192:] = np.dstack([225 + 30 * v, 235 + 20 * v, np.full((64, 64), 255.), np.full((64, 64), 110.)]); TR["nuvem"] = (192, 128, 64, 64)
-    A[192:, :64] = arte.cel_brilho((120, 220, 255), 4); TR["vento"] = (0, 192, 64, 64); A[192:, 64:128] = arte.circulo_magico(64, (255, 215, 110), 3); TR["selo"] = (64, 192, 64, 64)
+def tex_katana():
+    A = np.zeros((256, 256, 4)); y, x = np.mgrid[0:64, 0:64] / 63.
+    def poe(n, i, a): A[i // 4 * 64:i // 4 * 64 + 64, i % 4 * 64:i % 4 * 64 + 64] = np.asarray(a, float); TR[n] = (i % 4 * 64, i // 4 * 64, 64, 64)
+    def aco(c1, c2, s, alfa):                                        # aço polido: veios ao longo da lâmina e um reflexo atravessado
+        v = arte.ruido(64, s, 5); k = np.clip(.5 + (v - .5) * .9 + .35 * np.exp(-((x + y * .35 - .6) / .09) ** 2), 0, 1)[..., None]
+        return np.dstack([np.array(c1, float) * (1 - k) + np.array(c2, float) * k, np.full((64, 64), float(alfa))])
+    poe("dorso", 0, aco((38, 14, 66), (92, 44, 150), 1, 235)); poe("aco", 1, aco((104, 48, 178), (190, 128, 246), 2, 210)); poe("fio", 2, aco((214, 170, 255), (255, 244, 255), 3, 60))
+    d = np.abs(np.mod(x * 4 + y * 4, 1) - .5) + np.abs(np.mod(x * 4 - y * 4, 1) - .5); t = (d > .5)[..., None]        # trançado do cabo: losangos claros
+    poe("cabo", 3, np.dstack([np.where(t, (44, 20, 72), (196, 150, 236)) * (.8 + .3 * arte.ruido(64, 5, 4))[..., None], np.full((64, 64), 240.)]))
+    poe("ouro", 4, arte.cel_metal("ouro", 3)); poe("luz", 5, arte.cel_brilho((190, 110, 255), 3)); poe("selo", 6, arte.circulo_magico(64, (190, 120, 255), 3)); poe("vento", 7, arte.cel_brilho((200, 150, 255), 4))
+    poe("corda", 8, aco((88, 24, 120), (168, 70, 205), 6, 230))
     return Image.fromarray(np.clip(A, 0, 255).astype("uint8"), "RGBA")
-def geo_travesseiro():
-    """31 x 38 px, topo a 8 px do chão; frente = -Z"""
-    al = [cubo(TR["azul"], (0, 5, 0), (29, 5, 36)), cubo(TR["topo"], (0, 7.2, 0), (25, 1.4, 32), faces=("up",)), cubo(TR["azul"], (0, 7.0, 0), (25, 1.4, 32), faces=("north", "south", "east", "west")), cubo(TR["branco"], (0, 2.6, 0), (25, 1.8, 32)),
-          cubo(TR["ouro"], (0, 5, 0), (30, .9, 37)), cubo(TR["branco"], (0, 8.2, 14), (20, 4.6, 7), (-8, 0, 0)), cubo(TR["ouro"], (0, 8.4, 14), (20.6, 3.4, 1), (-8, 0, 0))]
-    B = [osso("raiz", (0, 4, 0)), osso("almofada", (0, 4, 0), "raiz", al)]
-    for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
-        p = (sx * 14, 5, sz * 17.5)
-        B.append(osso(f"canto{i}", p, "almofada", [cubo(TR["azul"], (sx * 15, 5.4, sz * 18.6), (6, 4, 6), (0, 45, 0)), cubo(TR["ouro"], (sx * 17.6, 5.2, sz * 21), (1.8, 1.8, 1.8), (45, 0, 45)), cubo(TR["ouro"], (sx * 17.6, 1.8, sz * 21), (1.1, 5.4, 1.1)), cubo(TR["luz"], (sx * 17.6, -1.4, sz * 21), (1.5, 1.5, 1.5), (45, 0, 45))]))
-    for i in range(10):
-        a = math.radians(i * 36); p = (11.5 * math.sin(a), -1 - (i % 3), 15 * math.cos(a)); t = (9, 11, 7.5)[i % 3]
-        B.append(osso(f"n{i}", p, "raiz", [cubo(TR["nuvem"], p, (t, t * .62, t), (0, i * 27, 0)), cubo(TR["nuvem"], (p[0], p[1] - 1.6, p[2]), (t * .7, t * .6, t * .7), (0, i * 40, 12))]))
-    B.append(osso("n10", (0, -1, 0), "raiz", [cubo(TR["nuvem"], (0, -1, 0), (17, 6, 22))]))
+def lamina(n=16, comp=36., larg=3.4, esp=.9, sori=3.4):
+    """Segmentos (posição no comprimento, desvio da curva, largura, tamanho, ângulo) do habaki até a ponta."""
+    L = []
+    for i in range(n):
+        t = (i + .5) / n; w = larg * (1 - .22 * t) * (1 if i < n - 2 else (.78, .42)[i - n + 2]); L.append((t * comp, sori * t * t, w, comp / n, math.degrees(math.atan(2 * sori * t / comp)), esp * (1 - .25 * t)))
+    return L
+def geo_katana():
+    """Na mão: cabo no pivô (0, 24, 0), lâmina pra cima, fio pra -Z."""
+    C = [cubo(TR["cabo"], (0, 21.6, 0), (1.7, 13.6, 2.3)), cubo(TR["ouro"], (0, 14.4, 0), (2.1, 1.3, 2.7)), cubo(TR["ouro"], (0, 28.2, 0), (2, .8, 2.6)), cubo(TR["ouro"], (0, 21.6, 0), (1.9, 2.6, .8)),
+         cubo(TR["ouro"], (0, 29.2, 0), (5.4, .8, 6.2)), cubo(TR["dorso"], (0, 29.2, 0), (4.4, 1, 7.4)), cubo(TR["ouro"], (0, 30.6, 0), (1.3, 2, 3.2))]
+    for y, dz, w, h, a, e in lamina():
+        p, r_ = (0, 30.6 + y, dz), (-a, 0, 0)
+        C += [cubo(TR["dorso"], (0, p[1], dz + w * .36), (e * 1.15, h + .25, w * .28), r_, p), cubo(TR["aco"], (0, p[1], dz - w * .06), (e, h + .25, w * .58), r_, p), cubo(TR["fio"], (0, p[1], dz - w * .43), (e * .45, h + .25, w * .2), r_, p)]
+    B = [{**osso("katana", (0, 24, 0), None, C), "binding": "q.item_slot_to_bone_name(c.item_slot)"}]
+    for i in range(2):
+        pai = "katana"
+        for k in range(3): p = (0, 14 - k * 3, 0); B.append(osso(f"cordao{i}{k}", p, pai, [cubo(TR["ouro" if k == 2 else "corda"], (0, p[1] - 1.5, 0), (.5, 3.1, .5))])); pai = f"cordao{i}{k}"
+    return geo(f"geometry.{NS}.katana", B, 256, 256, (6, 6, (0, 2, 0)))
+def geo_katana_voadora():
+    """Gigante e deitada: ponta = -Z, topo da lâmina a 8 px do chão, onde a pessoa deita."""
+    C = [cubo(TR["cabo"], (0, 6.6, 34), (5, 4, 25)), cubo(TR["ouro"], (0, 6.6, 47), (6, 5, 2.4)), cubo(TR["ouro"], (0, 6.6, 34), (2, 4.5, 6)), cubo(TR["ouro"], (0, 6.6, 20.4), (17, 7, 2)), cubo(TR["dorso"], (0, 6.6, 20.4), (20, 5, 2.4)), cubo(TR["ouro"], (0, 6.6, 17.6), (10.6, 3.4, 4))]
+    for z, dx, w, h, a, e in lamina(18, 74., 13., 2.6, 7.):
+        p, r_ = (dx, 6.7, 16 - z), (0, -a, 0)
+        C += [cubo(TR["dorso"], (dx + w * .36, 6.7, p[2]), (w * .28, e * 1.12, h + .8), r_, p), cubo(TR["aco"], (dx - w * .06, 6.7, p[2]), (w * .58, e, h + .8), r_, p), cubo(TR["fio"], (dx - w * .43, 6.7, p[2]), (w * .2, e * .45, h + .8), r_, p)]
+    B = [osso("raiz", (0, 4, 0)), osso("espada", (0, 4, 0), "raiz", C)]
     for i, s in enumerate((1, -1)):
-        pai = "almofada"
+        pai = "espada"
         for k in range(5):
-            p = (s * 9, 4.6, 18 + k * 7); B.append(osso(f"fita{i}{k}", p, pai, [cubo(TR["ouro" if k == 4 else "branco"], (p[0], p[1], p[2] + 3.5), (4.4 - k * .4, .5, 7.2))])); pai = f"fita{i}{k}"
-    B.append(osso("selo", (0, -6, 0), "raiz", [cubo(TR["selo"], (0, -6, 0), (46, 0, 46), faces=("up", "down"))]))
+            p = (s * 1.6, 6.6, 48 + k * 6); B.append(osso(f"fita{i}{k}", p, pai, [cubo(TR["ouro" if k == 4 else "corda"], (p[0], p[1], p[2] + 3), (2.6 - k * .2, .6, 6.2))])); pai = f"fita{i}{k}"
+    B.append(osso("selo", (0, -3, 0), "raiz", [cubo(TR["selo"], (0, -3, 0), (46, 0, 46), faces=("up", "down"))]))
     for i in range(6):
-        a = math.radians(i * 60); p = (24 * math.sin(a), 5, 24 * math.cos(a)); B.append(osso(f"e{i}", p, "raiz", [cubo(TR["luz"], p, (1.8, 1.8, 1.8), (45, 0, 45)), cubo(TR["luz"], p, (.6, 4.4, .6)), cubo(TR["luz"], p, (4.4, .6, .6))]))
+        a = math.radians(i * 60); p = (20 * math.sin(a), 5, 24 * math.cos(a)); B.append(osso(f"e{i}", p, "raiz", [cubo(TR["luz"], p, (1.8, 1.8, 1.8), (45, 0, 45)), cubo(TR["luz"], p, (.6, 4.4, .6)), cubo(TR["luz"], p, (4.4, .6, .6))]))
     for i in range(6):
         p = (((i % 3) - 1) * 17, 3 + (i // 3) * 9, 0); B.append(osso(f"v{i}", p, "raiz", [cubo(TR["vento"], p, (.5, .5, 18))]))
-    return geo(f"geometry.{NS}.travesseiro", B, 256, 256, (5, 4, (0, 1, 0)))
-def anim_travesseiro():
-    B = {"raiz": {"position": [0, "math.sin(q.life_time*95)*1.1", 0], "rotation": [f"v.inc+math.sin(q.life_time*70)*1.6*(1.6-v.at)", f"(1-v.at)*math.sin(q.life_time*48)*14", "v.rol+math.cos(q.life_time*58)*2*(1.6-v.at)"], "scale": "0.55+0.45*v.at"},
-         "almofada": {"scale": ["1+math.sin(q.life_time*110)*0.012", "1+math.sin(q.life_time*110+180)*0.045", "1+math.sin(q.life_time*110)*0.012"]}, "selo": {"rotation": [0, "q.life_time*50", 0], "scale": "v.at*(0.9+math.sin(q.life_time*160)*0.08)"}}
-    for i in range(4): B[f"canto{i}"] = {"rotation": [f"math.sin(q.life_time*{130 + i * 11}+{i * 90})*7-v.vel*{8 if i < 2 else -8}", 0, f"math.cos(q.life_time*{120 + i * 9}+{i * 70})*7"]}
-    for i in range(11): B[f"n{i}"] = {"position": [f"math.sin(q.life_time*{50 + i * 4}+{i * 40})*1.3", f"math.cos(q.life_time*{66 + i * 5}+{i * 36})*0.9", f"v.vel*{1 + i % 3}"], "scale": f"1+math.sin(q.life_time*{88 + i * 7}+{i * 51})*0.1"}
+    return geo(f"geometry.{NS}.katana_voadora", B, 256, 256, (8, 6, (0, 1, 0)))
+def anim_katana_mao(pos, rot, esc):
+    B = {"katana": {"position": pos, "rotation": rot, "scale": esc}}
     for i in range(2):
-        for k in range(5): B[f"fita{i}{k}"] = {"rotation": [f"math.sin(q.life_time*(150+v.vel*260)-{k * 55}+{i * 40})*{6 + k * 3}+(1-v.vel)*{7 if k < 3 else 4}", f"math.cos(q.life_time*90-{k * 50}+{i * 120})*{4 + k * 2}", 0]}
+        for k in range(3): B[f"cordao{i}{k}"] = {"rotation": [f"math.sin(q.life_time*150-{k * 50}+{i * 70})*{8 + k * 4}", 0, f"{(1, -1)[i] * (16 if k == 0 else 4)}+math.cos(q.life_time*110-{k * 40}+{i * 50})*{5 + k * 3}"]}
+    return {"loop": True, "bones": B}
+def anim_katana_voadora():
+    # v.at: 0 = em pé do lado, ponta pra baixo e girando devagar; 1 = deitada, com a pessoa em cima
+    B = {"raiz": {"position": [0, "math.sin(q.life_time*95)*1.1+(1-v.at)*12", 0], "rotation": ["-90*(1-v.at)+v.inc", 0, "v.rol+math.cos(q.life_time*58)*2*v.at"], "scale": "0.4+0.6*v.at"},
+         "espada": {"rotation": [0, 0, "(1-v.at)*math.sin(q.life_time*45)*40"]}, "selo": {"rotation": [0, "q.life_time*50", 0], "scale": "v.at*(0.9+math.sin(q.life_time*160)*0.08)"}}
+    for i in range(2):
+        for k in range(5): B[f"fita{i}{k}"] = {"rotation": [f"math.sin(q.life_time*(150+v.vel*260)-{k * 55}+{i * 40})*{6 + k * 3}", f"math.cos(q.life_time*90-{k * 50}+{i * 120})*{4 + k * 2}+{(8, -8)[i] if k == 0 else 0}", 0]}
     for i in range(6):
         B[f"e{i}"] = {"position": [f"math.sin(q.life_time*60+{i * 60})*6", f"math.sin(q.life_time*{85 + i * 8}+{i * 77})*7", f"math.cos(q.life_time*60+{i * 60})*6"], "rotation": [0, "q.life_time*120", 0], "scale": f"0.6+math.sin(q.life_time*{230 + i * 20}+{i * 60})*0.5"}
         B[f"v{i}"] = {"position": [f"math.sin({i * 73})*4", f"math.cos({i * 51})*3", f"-26+math.mod(q.life_time*{(95 + i * 13)}+{i * 17},60)"], "scale": ["v.vel"] * 2 + ["v.vel*1.4"]}
@@ -173,16 +183,16 @@ def anim_travesseiro():
 
 def tudo():
     T, E, G = RP + f"/textures/entity/{NS}/", RP + "/entity/", RP + f"/models/entity/{NS}/"
-    img(T + "ceu.png", ceu()); img(T + "chao.png", tex_chao()); img(T + "travesseiro.png", tex_travesseiro())
-    for n, g in (("ceu", geo_ceu), ("chao", geo_chao), ("semente", geo_semente), ("missil", geo_missil), ("travesseiro", geo_travesseiro)): grava(G + n + ".geo.json", g(), True)
-    A = {"chao": anim_chao(), "ceu": {"loop": True, "bones": {"ceu": {"rotation": [0, "math.sin(q.life_time*2)*2", 0], "scale": f"1-0.97*math.pow(math.clamp(v.sa/0.9,0,1),2)"}}}, "semente": anim_semente(), "missil": anim_missil(), "travesseiro": anim_travesseiro()}
+    img(T + "ceu.png", ceu()); img(T + "chao.png", tex_chao()); img(T + "katana.png", tex_katana())
+    for n, g in (("ceu", geo_ceu), ("chao", geo_chao), ("semente", geo_semente), ("missil", geo_missil), ("katana", geo_katana), ("katana_voadora", geo_katana_voadora)): grava(G + n + ".geo.json", g(), True)
+    A = {"chao": anim_chao(), "ceu": {"loop": True, "bones": {"ceu": {"rotation": [0, "math.sin(q.life_time*2)*2", 0], "scale": f"1-0.97*math.pow(math.clamp(v.sa/0.9,0,1),2)"}}}, "semente": anim_semente(), "missil": anim_missil(), "katana_voadora": anim_katana_voadora(), "katana_terceira": anim_katana_mao([0, -3, -1.5], [72, 0, 0], .74), "katana_primeira": anim_katana_mao([4.03, -1.53, 2.5], [83.1, 44.3, -87], .8)}
     grava(RP + f"/animations/{NS}_cenario.animation.json", {"format_version": "1.8.0", "animations": {f"animation.{NS}.{k}": v for k, v in A.items()}}, True)
     mat = {"default": "entity_emissive_alpha"}; tx = lambda n: f"textures/entity/{NS}/{n}"; a = lambda *n: {k: f"animation.{NS}.{k}" for k in n}; rc = lambda *n: [f"controller.render.{NS}.{k}" for k in n]
     sai = ["v.sa=0;"], [f"v.sa={P('saindo')}?v.sa+q.delta_time:0;"]
     grava(E + f"{NS}_cenario.entity.json", ent(f"{NS}:cenario", mat, {"ceu": tx("ceu"), "chao": tx("chao")}, {"ceu": f"geometry.{NS}.ceu", "chao": f"geometry.{NS}.chao"}, a("ceu", "chao"), rc("ceu", "chao"), *sai))
     grava(E + f"{NS}_semente.entity.json", ent(f"{NS}:semente", mat, {"default": tx("chao")}, {"default": f"geometry.{NS}.semente"}, a("semente"), rc("padrao")))
     grava(E + f"{NS}_missil.entity.json", ent(f"{NS}:missil", mat, {"default": tx("armas")}, {"default": f"geometry.{NS}.missil"}, a("missil"), rc("padrao")))
-    grava(E + f"{NS}_travesseiro.entity.json", ent(f"{NS}:travesseiro", mat, {"default": tx("travesseiro")}, {"default": f"geometry.{NS}.travesseiro"}, a("travesseiro"), rc("padrao"),
+    grava(E + f"{NS}_katana.entity.json", ent(f"{NS}:katana", mat, {"default": tx("katana")}, {"default": f"geometry.{NS}.katana_voadora"}, a("katana_voadora"), rc("padrao"),
         ["v.at=0;", "v.vel=0;", "v.inc=0;", "v.rol=0;", "v.yo=0;"], ["v.k=math.min(1,q.delta_time*5);", f"v.at=v.at+(({P('ativo')}?1:0)-v.at)*v.k;", "v.vel=v.vel+(math.clamp(q.ground_speed/9,0,1)-v.vel)*v.k;",
         "v.inc=v.inc+(math.clamp(q.vertical_speed*-3+v.vel*6,-24,24)*v.at-v.inc)*v.k;", "v.dy=math.min_angle(q.body_y_rotation-v.yo);", "v.yo=q.body_y_rotation;", "v.rol=v.rol+(math.clamp(v.dy*3.5,-24,24)*v.at-v.rol)*v.k;"]))
     out = {}

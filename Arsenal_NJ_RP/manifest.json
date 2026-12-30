@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Arsenal Infinito NJ (RP)",
-    "description": "§650 armas flutuantes, chuva de mísseis, travesseiro voador, 10 roupas e a Expansão de Domínio: Arsenal Infinito§r\n§7Criado por 0neajx",
+    "description": "§650 armas flutuantes, chuva de mísseis, katana voadora, 10 roupas e a Expansão de Domínio: Arsenal Infinito§r\n§7Criado por 0neajx",
     "uuid": "0b5a9f39-77b5-4a62-8f49-44e5b2b2c3b9",
     "version": [
       1,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "f19d6d52-9a0b-43cf-8d5a-b8b2ae5f2cf7",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     }

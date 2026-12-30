@@ -3,10 +3,11 @@ import { world, system, InputButton, ButtonState, EntitySwingSource } from "@min
 import { carregaConfig } from "./config.js";
 import { NS, DOMINIO } from "./util.js";
 import { ativos, minhas, aperta, seguraGatilho, dispensa, tiqueFormacao, tiraGatilho } from "./formacao.js";
-import { tiqueTravesseiro, fiscaliza, barraColeta, decola, guarda, noAr, voando } from "./travesseiro.js";
+import { tiqueKatana, fiscaliza, barraColeta, decola, guarda, noAr, voando, ESTADO, ITEM as KATANA, esqueceKatana } from "./katana.js";
 import { sessoes, sessaoDe, salva, tiqueDominio, participa, devolve, limpaJogador, noDominio, saiuDoJogo } from "./dominio.js";
 import { agachou, esquece } from "./entrada.js";
 import { menu } from "./menu.js";
+import { CRISTAL, usaCristal, fiscalizaDono, esqueceDono, dica } from "./dono.js";
 
 const GATILHO = `${NS}:gatilho`;
 system.beforeEvents.startup.subscribe((ev) => { ev.dimensionRegistry.registerCustomDimension(DOMINIO); });
@@ -19,9 +20,9 @@ world.afterEvents.entityLoad.subscribe(({ entity }) => { if (entity.isValid && e
 
 // ---------- agachadas ----------
 const acao = (p) => async (n, descendo) => {
-  if (n === 2) { if (!descendo && !sessaoDe(p)) decola(p); return; }
+  if (n === 2) { if (!descendo && !sessaoDe(p)) { if (p.getDynamicProperty(ESTADO) === "oculto") dica(p); else decola(p); } return; }
   const voava = descendo || noAr(p), mexeu = await menu(p);
-  if (voava && !mexeu && p.isValid && !p.isOnGround && !sessaoDe(p)) decola(p);          // escolheu a arma no ar? volta pro travesseiro
+  if (voava && !mexeu && p.isValid && !p.isOnGround && !sessaoDe(p)) decola(p);          // escolheu a arma no ar? volta pra katana
 };
 world.afterEvents.playerButtonInput.subscribe(({ player }) => agachou(player, acao(player)), { buttons: [InputButton.Sneak], state: ButtonState.Pressed });
 
@@ -29,7 +30,7 @@ world.afterEvents.playerButtonInput.subscribe(({ player }) => agachou(player, ac
 const toque = (p) => { if (sessaoDe(p)) salva(p); else aperta(p); };
 const segura = (p, sim) => { const s = sessaoDe(p); if (s) { s.segura = sim; if (sim) salva(p); } else { seguraGatilho(p, sim); if (sim) aperta(p); } };
 world.afterEvents.playerSwingStart.subscribe(({ player }) => { if (ativos.has(player.id) || sessaoDe(player)) toque(player); }, { swingSource: EntitySwingSource.Attack });
-world.afterEvents.itemUse.subscribe(({ source, itemStack }) => { if (itemStack.typeId === GATILHO) toque(source); });
+world.afterEvents.itemUse.subscribe(({ source, itemStack }) => { if (itemStack.typeId === GATILHO) toque(source); else if (itemStack.typeId === CRISTAL) usaCristal(source); else if (itemStack.typeId === KATANA) menu(source); });
 world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => { if (itemStack.typeId === GATILHO) segura(source, true); });
 const solta = (ev) => { if (!ev.itemStack || ev.itemStack.typeId === GATILHO) segura(ev.source, false); };
 world.afterEvents.itemStopUse.subscribe(solta);
@@ -37,14 +38,10 @@ world.afterEvents.itemReleaseUse.subscribe(solta);
 
 // ---------- vida do jogador ----------
 world.beforeEvents.entityItemPickup.subscribe(barraColeta);
-world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
+world.afterEvents.playerSpawn.subscribe(({ player }) => {
   if (!sessaoDe(player)) {
     if (!ativos.has(player.id)) tiraGatilho(player);
     if (!participa(player.id) || !noDominio(player)) { limpaJogador(player); devolve(player); }
-  }
-  if (initialSpawn && !player.getDynamicProperty("njarsenal:guia")) {
-    player.setDynamicProperty("njarsenal:guia", true);
-    player.sendMessage("§6§lArsenal Infinito NJ§r\n§7• §fAgache 3x§7: menu circular (50 armas, mísseis, domínio, roupas)\n§7• §fTravesseiro na mão secundária + agache 2x§7: deitar e voar\n§7• §fGatilho ou botão de ataque§7: disparar");
   }
 });
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
@@ -54,7 +51,7 @@ world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
 });
 world.beforeEvents.playerLeave.subscribe(({ player }) => {
   const id = player.id, s = ativos.get(id);
-  system.run(() => { ativos.delete(id); if (s?.ent?.isValid) { minhas.delete(s.ent.id); s.ent.remove(); } guarda(player, id); saiuDoJogo(id); esquece(id); });
+  system.run(() => { ativos.delete(id); if (s?.ent?.isValid) { minhas.delete(s.ent.id); s.ent.remove(); } guarda(player, id); saiuDoJogo(id); esquece(id); esqueceDono(id); esqueceKatana(id); });
 });
 
 // ---------- laço principal ----------
@@ -64,8 +61,9 @@ system.runInterval(() => {
   const t = system.currentTick;
   for (const p of world.getAllPlayers()) {
     if (!p.isValid) continue;
-    if (seguro(() => tiqueTravesseiro(p))) seguro(() => agachou(p, acao(p), true));
+    if (seguro(() => tiqueKatana(p))) seguro(() => agachou(p, acao(p), true));
     seguro(() => tiqueFormacao(p, voando(p)));
+    if (t % 5 === 2) seguro(() => fiscalizaDono(p, t % 20 === 12));
     if (t % 20 === 7) seguro(() => fiscaliza(p));
   }
   for (const s of [...sessoes.values()]) seguro(() => tiqueDominio(s));

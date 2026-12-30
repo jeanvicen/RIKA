@@ -69,11 +69,29 @@ def tela():
     grava(RP + "/ui/server_form.json", {"namespace": "server_form", "main_screen_content": {"type": "panel", "size": ["100%", "100%"], "controls": [{"server_form_factory": {"type": "factory", "control_ids": {"long_form": f"@{NS}_ui.raiz", "custom_form": "@server_form.custom_form"}}}]}})
     return POS, P2
 def item(n, im): img(f"{RP}/textures/items/{NS}/{n}.png", im)
+def icone_katana():
+    im = Image.open(os.path.dirname(os.path.abspath(__file__)) + "/icones/katana.png").convert("RGBA").rotate(-45, Image.BICUBIC, expand=True); im = im.crop(im.getbbox()); l = max(im.size)
+    q = Image.new("RGBA", (l, l)); q.alpha_composite(im, ((l - im.width) // 2, (l - im.height) // 2)); return q.resize((64, 64), Image.LANCZOS)
+def cristal():
+    """Pérola facetada com uma lua dentro, em pixel art de 32 ampliada."""
+    n = 32; im = Image.new("RGBA", (n, n)); px = im.load(); c = 15.5
+    for y in range(n):
+        for x in range(n):
+            dx, dy = x - c, y - c; R_ = math.hypot(dx, dy); a = math.atan2(dy, dx)
+            if R_ > 13.4 - .9 * abs(math.sin(a * 4)): continue
+            faceta = int((a + math.pi) / (math.pi / 4)); luz = .5 - .5 * (dx + dy) / 19 + (.07 if faceta % 2 else -.05)
+            cor = [95 + 130 * luz, 35 + 130 * luz, 165 + 90 * luz]
+            if R_ > 11.6: cor = [v * .42 for v in cor]
+            elif math.hypot(dx, dy) < 6.6 and math.hypot(dx - 3, dy + 2) > 5.4: cor = [255, 232, 150]
+            elif R_ < 7.4: cor = [v * .72 for v in cor]
+            if (x, y) in ((9, 8), (10, 8), (9, 9), (8, 10), (11, 7)): cor = [255, 255, 255]
+            px[x, y] = tuple(int(max(0, min(255, v))) for v in cor) + (255,)
+    item("cristal", im.resize((64, 64), Image.NEAREST))
 def itens():
     for r in roupas.ROUPAS: item("roupa_" + r[0], recorta("roupa_" + r[0], 64, .01))
-    item("travesseiro", recorta("travesseiro", 64, .01)); g = disco(64, (255, 200, 90), True, .07); s = arte.circulo_magico(128, (120, 220, 255), 2, False); q = Image.fromarray(s.astype("uint8"), "RGBA").resize((50, 50), Image.LANCZOS); g.alpha_composite(q, (7, 7)); d = ImageDraw.Draw(g)
+    item("katana", icone_katana()); g = disco(64, (255, 200, 90), True, .07); s = arte.circulo_magico(128, (120, 220, 255), 2, False); q = Image.fromarray(s.astype("uint8"), "RGBA").resize((50, 50), Image.LANCZOS); g.alpha_composite(q, (7, 7)); d = ImageDraw.Draw(g)
     d.ellipse([22, 22, 42, 42], outline=(255, 80, 80), width=2); [d.line(l, fill=(255, 80, 80), width=2) for l in ([32, 15, 32, 26], [32, 38, 32, 49], [15, 32, 26, 32], [38, 32, 49, 32])]; d.ellipse([30, 30, 34, 34], fill=(255, 240, 200)); item("gatilho", g)
-    nomes = ["travesseiro", "gatilho"] + ["roupa_" + r[0] for r in roupas.ROUPAS]
+    cristal(); nomes = ["katana", "gatilho", "cristal"] + ["roupa_" + r[0] for r in roupas.ROUPAS]
     grava(RP + "/textures/item_texture.json", {"resource_pack_name": NS, "texture_name": "atlas.items", "texture_data": {f"{NS}_{n}": {"textures": f"textures/items/{NS}/{n}"} for n in nomes}})
 def previa(pos, f):
     K = 4; im = Image.new("RGBA", (330 * K, 240 * K), (70, 110, 70, 255)); im.alpha_composite(Image.open(f"{RP}/{UI}roda.png").resize((232 * K, 232 * K)), (49 * K, 4 * K))

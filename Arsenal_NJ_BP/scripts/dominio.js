@@ -3,7 +3,7 @@ import { world, system, BlockVolume, EasingType, InputPermissionCategory, GameMo
 import { cfg } from "./config.js";
 import { NS, DOMINIO, soma, dist, sorteia, espalha, limita, part, som, somPara, tremor, barra, gesto, vivo, vida, perto, centro, ferir, explode } from "./util.js";
 import { minhas, apaga, atualizaMira, mostraMira, nomeAlvo, poeMira, daGatilho, tiraGatilho, temGatilho, dispensa } from "./formacao.js";
-import { desce } from "./travesseiro.js";
+import { desce } from "./katana.js";
 
 export const CAMADAS = 20, POR_CAMADA = 50, ARMAS_TOTAL = CAMADAS * POR_CAMADA, DANO_TIRO = 10;
 const PISO = 64, BORDA = 31, VAGAS = 4, VOLTA = "njarsenal:volta", OURO = [1, 0.78, 0.35], ROXO = [0.68, 0.35, 1];

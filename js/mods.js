@@ -35,18 +35,19 @@ var MODS = {
     cores: { fundo: "#1d1a52", topo: "#6b3fd1", luz: "#ffd166" },
     frase: "Cinquenta armas flutuam em volta de você e miram em quem você olhar.",
     partes: [
-      ["Arsenal de 50 armas", "Agache 3 vezes pra abrir a roda e escolher. As armas acompanham o alvo, dão recuo no tiro e nunca ficam paradas."],
+      ["Katana do Arsenal", "Só quem tem a katana usa os poderes. Pegue ela no Criativo e toque no Cristal de Controle que aparece no inventário pra virar o dono. Tocar de novo esconde ou chama a katana."],
+      ["Arsenal de 50 armas", "Use a katana ou agache 3 vezes pra abrir a roda e escolher. As armas acompanham o alvo, dão recuo no tiro e nunca ficam paradas."],
       ["Chuva de mísseis", "48 mísseis caem do céu ao seu redor, com 50 de dano em cada impacto."],
       ["Expansão de Domínio", "Você e quem estiver perto vão pra uma dimensão própria com 1.000 armas. Um disparo manda todas de uma vez, 10 de dano por tiro."],
-      ["Travesseiro Voador", "Coloque na mão do escudo e agache 2 vezes pra deitar e voar. Só existe no modo Criativo."],
+      ["Voo na katana", "Agache 2 vezes pra deitar na katana gigante e sair voando."],
       ["10 roupas lendárias", "Capuzes, bandanas e tecidos que balançam enquanto você anda, corre e voa."]
     ],
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.51 ou mais novo",
-    versao: "1.0.0", tamanho: 6050178,
-    arquivo: "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
-    baixar: "Arsenal-Infinito-NJ-v1.0.0.mcaddon"
+    versao: "1.1.0", tamanho: 6009107,
+    arquivo: "Arsenal-Infinito-NJ-v1.1.0.mcaddon",
+    baixar: "arquivos/Arsenal-Infinito-NJ-v1.1.0.mcaddon"
   },
   kurokami: {
     nome: "Kurokami: Deus do Vazio", largo: true,
