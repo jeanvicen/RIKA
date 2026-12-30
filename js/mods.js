@@ -16,19 +16,21 @@ var MODS = {
     frase: "Vista o chapéu de palha e as pétalas de cerejeira obedecem a você.",
     partes: [
       ["Tudo num cristal", "O chapéu coloca um cristal preto na sua mão. Agache 2 vezes com ele e o painel de poderes abre. Os poderes ficam mesmo sem o chapéu."],
-      ["Katana Sakura", "Sai da bainha cortando e volta sozinha quando a luta acaba. São cinco respirações: Sakura, Noite, Aurora, Carmesim e Vento."],
+      ["Katana Sakura", "Uma katana curva que sai da bainha cortando. São dez respirações e 50 combos que se misturam sozinhos enquanto você luta."],
+      ["Supremos e Insetos", "Oito golpes gigantes com câmera de cinema, e um bando de borboletas roxas que caça junto com você."],
+      ["Modo Instinto", "Um brilho branco cobre o corpo e você desvia de 100% dos golpes. Também dá para subir paredes correndo e dar mortal no ar."],
       ["Corpo de pétalas", "Vire um enxame de folhas que ninguém acerta, abra asas gigantes ou solte tsunami e tornados de pétalas."],
-      ["Fúria do 1 ao 10", "As caudas crescem a cada nível e protegem você. No 10, você vira a raposa gigante."],
-      ["Expansão de Domínio", "Um botão de flor colossal fecha em volta de todos e abre num jardim com uma cerejeira gigantesca."],
+      ["Fúria do 1 ao 10", "Uma cauda a cada nível, e elas protegem você. No 10, você vira a raposa gigante."],
+      ["Expansão de Domínio", "Um botão de flor colossal fecha em volta de todos e abre num jardim de 512 blocos, com a Árvore-Mãe, rio, serra nevada, ilhas no céu e castelo."],
       ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, cinco deuses gigantes ou uma katana viva na mão de um amigo."],
       ["Vila Sakura", "Moradores que plantam, mineram e lutam, e dão tudo de graça pra você."]
     ],
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.1.0", tamanho: 2826487,
-    arquivo: "Samurai_Sakura_NJ_v1.1.0.mcaddon",
-    baixar: "arquivos/Samurai_Sakura_NJ_v1.1.0.mcaddon"
+    versao: "1.3.0", tamanho: 4623806,
+    arquivo: "Samurai_Sakura_NJ_v1.3.0.mcaddon",
+    baixar: "arquivos/Samurai_Sakura_NJ_v1.3.0.mcaddon"
   },
   arsenal: {
     nome: "Arsenal Infinito NJ", largo: true,
