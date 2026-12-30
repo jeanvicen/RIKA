@@ -1,4 +1,4 @@
-# Samurai Sakura: Mil Pétalas (v1.3.0)
+# Samurai Sakura: Mil Pétalas (v1.3.1)
 
 Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa de Beta APIs.
 
@@ -46,6 +46,11 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 - **Voltar ao normal:** agache 2 vezes em qualquer corpo diferente.
 - **Habilidade do bicho ou sopro do dragão:** use o cristal.
 - **Desvio:** metade dos golpes nem encosta. Dá para desligar em Ajustes.
+
+## O que mudou na 1.3.1
+
+- O painel do cristal volta a mostrar os botões quando outro mod altera a lista de botões do jogo.
+- Se ainda assim ele vier vazio, feche e abra de novo: depois de duas vezes ele troca para uma janela simples, sem ícones. O último botão volta ao painel com ícones.
 
 ## O que mudou na 1.3.0
 
