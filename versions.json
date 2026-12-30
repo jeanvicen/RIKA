@@ -121,12 +121,14 @@
   ]
  },
  "sukuna": {
-  "version": "7.0.0",
-  "download_url": "arquivos/Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
-  "file_name": "Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
+  "version": "8.0.0",
+  "download_url": "arquivos/Sukuna-20-Dedos-v8.0.0.mcaddon",
+  "file_name": "Sukuna-20-Dedos-v8.0.0.mcaddon",
   "highlights": [
+   "NOVO: animações refeitas, transformação com câmera de cinema e quatro braços que lutam junto",
+   "NOVO: técnicas mais fortes, Black Flash em sequência e lança Hiten com 3 golpes. O voo saiu",
    "Máscara do Sukuna + roda de 10 técnicas: Dismantle, Cleave, Santuário Malevolente, Black Flash",
-   "Os 20 dedos: cada um +2 corações, +10% de dano e libera poderes",
+   "Os 20 dedos: cada um +2 corações, +15% de dano e libera poderes",
    "Forma Verdadeira Heian: 4 braços, 4 olhos e a lança Hiten",
    "Precisa de Beta APIs ligado no mundo"
   ]
