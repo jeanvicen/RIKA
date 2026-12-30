@@ -191,6 +191,7 @@ def atlas():
     A.por('rosto_h', rosto('#f0c8a4', '#6b4a8a', '#a35f50', '#2a1a20')); A.por('rosto_m', rosto('#f6d4b8', '#c2406f', '#d0506f', '#5a3a40', None, '#f3a59c')); A.por('rosto_v', rosto('#e4b48e', '#5a6a7a', '#8a5040', '#e8e4ec', '#e8e4ec')); A.por('rosto_c', rosto('#f6d4b8', '#3f7a5c', '#d0506f', '#5a3a40', None, '#f3a59c'))
     A.por('corda', pano('#e8d6c0', 82, .3)); A.por('folha', coberto(['#7fae55', '#9cc76b', '#c3dd8f'], 83, '#547f3a')); A.por('carvao', base('#241c28', 8, 84)); A.por('verde_vivo', base('#8fd08a', 10, 85))
     im = base('#ffffff', 2, 86); A.por('branco', im); A.por('vermelho', base('#c4265f', 10, 87))
+    import arte2; arte2.junta(A)
     return A
 
 # ---------- chapeu ----------

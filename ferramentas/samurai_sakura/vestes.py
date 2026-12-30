@@ -137,7 +137,7 @@ def roupa(pos, chave):
         for i in range(3):
             ant, z = 'body', 2.8
             for k in range(8): n = g.osso(f'rabo{i}_{k}', ant, (0, 12.4, z), ((-46 + abs(i - 1) * 6, (i - 1) * 30, 0) if k == 0 else (15 if k > 1 else 5, (i - 1) * -3, 0))); w = (1.6, 2.4, 3.1, 3.6, 3.8, 3.5, 2.7, 1.5)[k]; g.cubo(n, (-w / 2, 12.4 - w / 2, z - .3), (w, w, 2.7), 'pelo_branco' if k < 5 else 'petalas_claras' if k < 7 else 'petalas'); an[n] = {"rotation": [onda(3, 85, -k * 34 + i * 50, 0, 3), onda(4.5, 70, -k * 34 + i * 70), 0]}; z += 2.3; ant = n
-    asas(g, an); return g, an
+    return g, an
 def gola(g, fora, dentro):
     for a, w in ((-70, 3.6), (-35, 4), (0, 4.4), (35, 4), (70, 3.6)): o = g.osso(f'gola{a}', 'body', (0, 24.2, 0), (0, a, 0)); g.cubo(o, (-w / 2, 24.2, 4.5), (w, 3.4, .4), fora, rot=(12, 0, 0), piv=(0, 24.2, 4.6)); g.cubo(o, (-w / 2, 24.3, 4.3), (w, 3.1, .2), dentro, rot=(12, 0, 0), piv=(0, 24.2, 4.6))
 def so_asas(pos): g = Geo('so_asas', pos, 8, 6, 1.5); an = {}; g.osso('body', None, (0, 24, 0)); asas(g, an); return g, an
@@ -245,7 +245,6 @@ def armadura(pos, peca):
             for k, (y, h_) in enumerate(((25, 6), (24, 4.4), (23, 3.2))): g.haste(b, (s * (6.6 + k * 1.3), y - 1.4, -1 + k * .9), (s * (8 + k * 2), y + h_ - 1, -1.6 + k * 1.8), 1.4 - k * .25, 'gema_luz' if k % 2 else 'gema')
         for i in range(5): x = (i - 2) * 1.9; o = g.osso(f'saia{i}', 'body', (x, 12.6, -2.9 if abs(i - 2) < 2 else -2)); [g.cubo(o, (x - 1.1, 9.8 - k * 2.4, -3.3 - k * .1), (2.2, 2.7, .5), 'laca' if k % 2 else 'gema_escura') for k in range(2)]; an[o] = {"rotation": [onda(2, 90, i * 40, -4, -8), 0, 0]}
         for i, x in enumerate((-3.4, 0, 3.4)): fita(g, an, f'capa{i}_', 'body', (x, 24, 3.3 + (i % 2) * .1), 3.6, 6, 3.8, ['pano_petala', 'pano_petala', 'petalas_escuras', 'petalas', 'petalas_claras', 'penugem'], 5.5, 82, i * 55, 6, 26, 24, 1.6, .35, 5, (i - 1) * 4)
-        asas(g, an)
     elif peca == 'calca':
         g.osso('body', None, (0, 24, 0)); g.cubo('body', (-4, 11.4, -2), (8, 1.6, 4), 'pano', inf=.35)
         for s, b in ((-1, 'rightLeg'), (1, 'leftLeg')): x = s * 1.95; g.osso(b, None, (s * 1.9, 12, 0)); g.cubo(b, (x - 2, 3.4, -2), (4, 8.6, 4), 'pano_petala', inf=.34); g.cubo(b, (x - 2.1, 7, -2.7), (4.2, 4.4, 1), 'laca', inf=.2); g.centro(b, (x, 6.4, -2.9), (2.2, 2.2, .8), 'gema', rot=(0, 0, 45)); g.cubo(b, (s * 3.7 - .4, 5.6, -2.2), (.9, 6, 4.4), 'gema_escura', inf=.12)

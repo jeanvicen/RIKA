@@ -26,10 +26,24 @@ def assa(ks, tol, passo=.03):
         for i in range(a + 1, b): u = (P[i][0] - ta) / (tb - ta); e = max(abs(P[i][1][c] - (P[a][1][c] + (P[b][1][c] - P[a][1][c]) * u)) for c in range(3)); (pior, q) = (e, i) if e > pior else (pior, q)
         if pior > tol: fica.add(q); corta(a, q); corta(q, b)
     corta(0, len(P) - 1); return [P[i] for i in sorted(fica)]
+CARREGA = ('body', 'waist', 'root')
+def cabeca(ossos, dur, ini, fim):
+    """no jogo a cabeca gira em relacao ao corpo INTEIRO, nao ao tronco (look_at_target usa relative_to entity). As poses aqui sao
+    pensadas como se ela fosse presa ao tronco, entao somo o que o tronco girou: sem isso ela apontava para o ceu ao correr"""
+    tem = [o for o in CARREGA if o in ossos or o in ini]; gira = any(abs(k) >= 60 for o in ('root',) for t, v in ossos.get(o, []) for k in v)
+    if not tem or ('head' not in ossos and 'head' not in ini and not gira): return ossos, fim
+    quais = tem if 'head' in ossos or 'head' in ini else ['root']; F = []
+    for o in ['head', *quais]:
+        ks = [(0., tuple(ini.get(o, (0, 0, 0))))] + [(t, tuple(v)) for t, v in ossos.get(o, []) if t > 0]; m = tuple((fim or {}).get(o, (0, 0, 0))); ks = [k for k in ks if k[0] < dur] + [(dur, m)]
+        if o not in ossos: ks = [ks[0], (min(.13, dur * .5), (0, 0, 0)), (dur, m)]
+        F.append(curva(ks))
+    n = max(8, round(dur / .04)); ossos = {**ossos, 'head': [(dur * i / n, tuple(sum(f(dur * i / n)[c] for f in F) for c in range(3))) for i in range(1, n)]}
+    soma = tuple(sum((fim or {}).get(o, (0, 0, 0))[c] for o in ['head', *quais]) for c in range(3)); fim = {**(fim or {}), 'head': soma} if any(soma) else fim
+    ini['head'] = tuple(sum(ini.get(o, (0, 0, 0))[c] for o in ['head', *quais]) for c in range(3)); return ossos, fim
 def quadros(ossos, dur, ini=None, fim=None, mais=None):
     """ossos: {osso: [(t, (x,y,z)), ...]} ('osso@' = posicao). Comeca na pose do jogo (ou em ini) e volta para ela.
     fim: giro completo com que o osso termina; vira 0 num quadro so, senao o jogo desenrola o corpo de volta. mais(osso, t) soma uma conta a cada quadro"""
-    B = {}; ini = ini or {}; ossos = {**{o: [] for o in ini}, **ossos}
+    B = {}; ini = dict(ini or {}); ossos, fim = cabeca(ossos, dur, ini, fim); ossos = {**{o: [] for o in ini}, **ossos}
     for o, ks in ossos.items():
         pos = o.endswith('@'); n = o[:-1] if pos else o; meta = (fim or {}).get(o, (0, 0, 0)); a = ini.get(o, (0, 0, 0))
         ks = [(0., tuple(a))] + ([(.13, (0, 0, 0))] if not ks and dur > .14 else []) + [(t, tuple(v)) for t, v in ks if t > 0] + [(dur, tuple(meta))]; q = {}
@@ -39,7 +53,13 @@ def quadros(ossos, dur, ini=None, fim=None, mais=None):
         B.setdefault(n, {})['position' if pos else 'rotation'] = q
     return {"loop": False, "animation_length": dur, "bones": B}
 def laco(**b): return {'laco': b}
-def _laco(b, peso): return {o: {('position' if k == 'p' else 'rotation'): [0 if v == 0 else f"({v})*{F}*{peso}" for v in w] for k, w in d.items()} for o, d in b.items()}
+def _cab(b):
+    """o mesmo acerto da cabeca, para os lacos"""
+    if 'r' not in b.get('head', {}): return b
+    r_ = []
+    for c in range(3): p = [str(b[o]['r'][c]) for o in ('head', *CARREGA) if 'r' in b.get(o, {}) and b[o]['r'][c] != 0]; r_.append('+'.join(f'({k})' for k in p) if p else 0)
+    return {**b, 'head': {**b['head'], 'r': tuple(r_)}}
+def _laco(b, peso): b = _cab(b); return {o: {('position' if k == 'p' else 'rotation'): [0 if v == 0 else f"({v})*{F}*{peso}" for v in w] for k, w in d.items()} for o, d in b.items()}
 def abre_lacos(A):
     """cada laco entra e sai aos poucos: 'nome' cresce ate valer 1, 'nome_sai' parte de 1 e morre"""
     for k, v in list(A.items()):

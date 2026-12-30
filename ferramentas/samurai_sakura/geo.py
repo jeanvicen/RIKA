@@ -1,12 +1,12 @@
 """Construtor de modelos do Bedrock: ossos, cubos com ladrilho por face e malhas redondas."""
 import math
 T, S = 32, 512
-INTEIROS = {'flor', 'petala', 'olho', 'mascara', 'mascara_oni', 'aro', 'pena', 'ouro', 'chama', 'cristal', 'xadrez', 'luz_rosa', 'olho_deus', 'boca', 'rosto_h', 'rosto_m', 'rosto_v', 'rosto_c', 'joia'}
+INTEIROS = {'flor', 'petala', 'olho', 'mascara', 'mascara_oni', 'aro', 'pena', 'ouro', 'chama', 'cristal', 'xadrez', 'luz_rosa', 'olho_deus', 'boca', 'rosto_h', 'rosto_m', 'rosto_v', 'rosto_c', 'joia', 'pluma', 'pluma_curta', 'pluma_meia', 'pluma_noite', 'mascara_ouro', 'mascara_furia', 'mascara_trovao', 'petala_ouro', 'petala_fogo', 'petala_mar', 'petala_azul', 'folha_rubra', 'flor_ouro', 'flor_fogo', 'flor_mar', 'flor_azul', 'flor_roxa', 'aro_ouro', 'aro_azul', 'aro_fogo', 'aro_roxo', 'aro_jade', 'olho_azul', 'olho_serpente', 'fogo_a', 'fogo_azul2', 'mecha_a', 'mecha_b', 'mecha_c', 'mechap_a', 'mechap_b', 'mechap_c', 'mecha_l', 'mechap_l', 'mecha_treva'}
 class Geo:
     def __init__(s, nome, pos, larg=6, alt=6, off=1.5, troca=None):
         s.nome, s.pos, s.troca = nome, pos, troca or {}
         s.d = {"identifier": f"geometry.njsakura.{nome}", "texture_width": S, "texture_height": S, "visible_bounds_width": larg, "visible_bounds_height": alt, "visible_bounds_offset": [0, off, 0]}
-        s.o, s.idx, s.vez = [], {}, 7
+        s.o, s.idx, s.vez, s.canos = [], {}, 7, {}
     def osso(s, n, pai=None, piv=(0, 0, 0), rot=None):
         b = {"name": n, "pivot": [r3(v) for v in piv]}
         if pai: b["parent"] = pai
@@ -48,7 +48,24 @@ class Geo:
             for k in range(4): P.append([r3(v) for v in q[k]]); U.append([r5(uv[k][0] / s.d["texture_width"]), r5(1 - uv[k][1] / s.d["texture_height"])]); F.append([len(P) - 1, len(N) - 1, len(U) - 1])
             L.append(F)
         s.idx[o]["poly_mesh"] = {"normalized_uvs": True, "positions": P, "normals": N, "uvs": U, "polys": L}
-    def json(s): return {"format_version": "1.12.0", "minecraft:geometry": [{"description": s.d, "bones": s.o}]}
+    def cano(s, o, a, b, r0, r1, t, n=8, ex=1., ey=1., v0=0., v1=1., barriga=None, gira=.5):
+        """pedaco de tubo redondo de a ate b (raios r0 e r1); ex/ey achatam. Varios canos no mesmo osso viram uma malha so. barriga: ladrilho dos lados de baixo"""
+        d = [b[i] - a[i] for i in range(3)]; L = math.sqrt(sum(v * v for v in d)) or .01; d = [v / L for v in d]; u = (1, 0, 0) if abs(d[0]) < .9 else (0, 1, 0); w = cruz(d, u); m = math.sqrt(sum(v * v for v in w)); w = [v / m for v in w]; u = cruz(w, d)
+        if w[1] < 0: w = [-v for v in w]; u = [-v for v in u]
+        P = lambda c, r, k: tuple(c[i] + u[i] * math.cos((k + gira) * math.tau / n) * r * ex + w[i] * math.sin((k + gira) * math.tau / n) * r * ey for i in range(3)); Q, U = s.canos.setdefault(o, ([], []))
+        for k in range(n):
+            baixo = barriga and math.sin((k + gira + .5) * math.tau / n) < -.55; x, y = s.pos[s.troca.get(barriga, barriga) if baixo else s.troca.get(t, t)]; f = lambda i: abs(((i * 2 / n) % 2) - 1); x0, x1, y0, y1 = x + .5 + f(k) * 31, x + .5 + f(k + 1) * 31, y + .5 + v0 * 31, y + .5 + v1 * 31
+            if baixo: x0, x1 = x + .5, x + 31.5
+            q = [P(a, r0, k), P(a, r0, k + 1), P(b, r1, k + 1), P(b, r1, k)]; c = [sum(p[i] for p in q) / 4 for i in range(3)]; nn = cruz([q[1][i] - q[0][i] for i in range(3)], [q[2][i] - q[0][i] for i in range(3)]); meio = [(a[i] + b[i]) / 2 for i in range(3)]; uv = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+            if sum(nn[i] * (c[i] - meio[i]) for i in range(3)) < 0: q.reverse(); uv.reverse()
+            Q.append(q); U.append(uv)
+    def fecha(s, o, c, d, r, t, n=8):
+        """tampa arredondada na ponta de um cano, apontando para d"""
+        m = math.sqrt(sum(v * v for v in d)); d = [v / m for v in d]; ant = c; ra = r
+        for k in (1, 2, 3): e = math.sin(k * math.pi / 6) * r; rr = math.cos(k * math.pi / 6) * r; p = tuple(c[i] + d[i] * e for i in range(3)); s.cano(o, ant, p, ra, max(rr, .02), t, n, v0=.9, v1=1); ant, ra = p, rr
+    def json(s):
+        for o, (Q, U) in s.canos.items(): s.malha(o, Q, uvs=U)
+        s.canos = {}; s.d["identifier"] = f"geometry.njsakura.{s.nome}"; return {"format_version": "1.12.0", "minecraft:geometry": [{"description": s.d, "bones": s.o}]}
 def r3(v): v = round(float(v), 3); return int(v) if v == int(v) else v
 def r5(v): return round(float(v), 5)
 def cruz(a, b): return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]

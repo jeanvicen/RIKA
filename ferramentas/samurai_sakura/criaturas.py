@@ -4,7 +4,7 @@ from geo import *
 from vestes import fita, onda, petalas_soltas, asas, VEL
 AND = "math.min(q.modified_move_speed,1)"
 def passo(amp, fase, k=38): return f"math.sin(q.modified_distance_moved*{k}+{fase})*{amp}*{AND}"
-SOCO = "math.sin(math.clamp(v.attack_time,0,1)*180)"
+SOCO = "math.sin(math.clamp(v.attack_time,0,1)*180)"   # nas entidades; na peca vestida o montar troca por v.nj_s
 OLHA = {"rotation": ["q.target_x_rotation", "q.target_y_rotation", 0]}
 
 def tufo(g, o, c, r, n, seed=1, t=('petalas', 'petalas_claras'), chato=.8):
@@ -167,8 +167,8 @@ def golpes_maldicao():
      'sumir': A(.7, {'raiz': {"scale": {"0.00": [1, 1, 1], "0.25": [1.12, 1.15, 1.12], "0.70": [.02, .02, .02]}}}, True)}
 
 # ---------- deuses (vestem o jogador, com os proprios ossos) ----------
-def deus(nome, pos, f, larg=26, alt=24, off=8):
-    g = Geo('deus_' + nome, pos, larg, alt, off); an = {}; g.osso('root'); g.osso('f_raiz', 'root'); f(g, an); return g, an
+def deus(nome, pos, f, larg=26, alt=24, off=8, troca=None):
+    g = Geo('deus_' + nome, pos, larg, alt, off, troca); an = {}; g.osso('root'); g.osso('f_raiz', 'root'); f(g, an); return g, an
 def _kannon(g, an):
     for a in range(3):   # flor de lotus aberta embaixo
         o = g.osso(f'lotus{a}', 'f_raiz', (0, 4, 0)); an[o] = {"rotation": [0, f"q.life_time*{(8, -6, 5)[a]}", 0]}
@@ -222,7 +222,7 @@ def avatar(pos):
     for s, b in ((-1, 'rightArm'), (1, 'leftArm')):
         x = s * 6; g.cubo(b, (x - 2, 12, -2), (4, 12, 4), 'porcelana', inf=.3); tufo(g, b, (s * 7, 23.6, 0), 3.4, 5, 7 + s); g.cubo(b, (x - 2.2, 13, -2.2), (4.4, 5, 4.4), 'casca_flor', inf=.4); [g.cubo(b, (x - 1.8, 9, 1.6 + i * .3), (3.6, 7 - i, .3), 'petalas_claras' if i % 2 else 'petalas', rot=(18 + i * 10, 0, 0), piv=(x, 15, 2)) for i in range(3)]
     for s, b in ((-1, 'rightLeg'), (1, 'leftLeg')): x = s * 1.95; g.cubo(b, (x - 2, 0, -2), (4, 12, 4), 'porcelana', inf=.26); g.cubo(b, (x - 2.2, 0, -2.2), (4.4, 6.5, 4.4), 'casca_flor', inf=.36); g.centro(b, (x, .6, -3), (4.4, 1.6, 3), 'petalas_claras')
-    asas(g, an); o = g.osso('aureola', 'body', (0, 29, 5)); g.centro(o, (0, 29, 5.6), (24, 24, .02), 'aro'); [g.centro(g.osso(f'au{i}', o, (0, 29, 5.6), (0, 0, i * 45)), (0, 40, 5.6), (3.6, 3.6, .02), 'flor') for i in range(8)]; an[o] = {"rotation": [0, 0, "q.life_time*26"]}; petalas_soltas(g, an, 'body', (0, 16, 0), 13, 12, tam=2, vel=64, alt=9); return g, an
+    o = g.osso('aureola', 'body', (0, 29, 5)); g.centro(o, (0, 29, 5.6), (24, 24, .02), 'aro'); [g.centro(g.osso(f'au{i}', o, (0, 29, 5.6), (0, 0, i * 45)), (0, 40, 5.6), (3.6, 3.6, .02), 'flor') for i in range(8)]; an[o] = {"rotation": [0, 0, "q.life_time*26"]}; petalas_soltas(g, an, 'body', (0, 16, 0), 13, 12, tam=2, vel=64, alt=9); return g, an
 
 # ---------- efeitos ----------
 CORES = {'': 'luz_rosa', '_noite': 'luz_roxa', '_aurora': 'luz_azul', '_carmesim': 'luz_rubra', '_vento': 'luz_jade'}
