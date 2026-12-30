@@ -1,107 +1,121 @@
 import { world, system, ButtonState, InputButton, EntitySwingSource } from '@minecraft/server';
-import { KATANA, NS, PODER, PODERES, cfg } from './config.js';
+import { KATANA, NS, PODER } from './config.js';
 import { add, clamp, tente, avisar, depois } from './util.js';
-import { part, som, anim } from './efeitos.js';
-import { est, agora, falta, recarregar, comKatana, possui, dizer, equipar, naMao } from './estado.js';
-import { EXEC } from './poderes.js';
-import { desfazerDisfarce } from './disfarce.js';
+import { part, som, apagar, semNeblina } from './efeitos.js';
+import { est, agora, falta, recarregar, comKatana, possui, dizer, naMao, poderDe } from './estado.js';
+import { purple, shrine, fuga, ice, path } from './feiticaria.js';
+import { supernova, singularity, atomic, gate } from './cosmos.js';
+import { swords, drill, cannon, dominion } from './arsenal.js';
 import { abrirMenu } from './menu.js';
 
-const NIVEIS = [10, 22, 38];               // ticks segurando para cada nível de carga
-const SEM_CARGA = new Set(['dominio', 'apocalipse', 'muralha', 'casa', 'arvore']);
-export const nivelDe = t => (t >= NIVEIS[2] ? 3 : t >= NIVEIS[1] ? 2 : t >= NIVEIS[0] ? 1 : 0);
+/** @type {Record<string, any>} */
+const EXEC = { purple, shrine, fuga, ice, path, supernova, singularity, atomic, gate, swords, drill, cannon, dominion };
+const TOQUE = 8;                       // ticks: menos que isso é toque, mais é segurar
+const TRAVA = { atirar: 3, rasgo: 8, lanca: 8 };
+const nivelDe = (k, t) => (k.estagios ? k.estagios.filter(e => t >= e).length : 0);
+const TIT = { azul: '§9', vermelho: '§c', roxo: '§5', horizonte: '§9' };
 
-/** Porta única de entrada de todos os poderes: valida, trava repetição, executa e só então gasta a recarga. */
-export function lancar(p, id, nivel = 0) {
-  const s = est(p), k = PODER[id];
-  if (!k || !p.isValid) return false;
-  if (String(p.getGameMode()) === 'Spectator') return false;
+/** Porta única de entrada: valida, trava repetição, executa e só então gasta a recarga. */
+export function lancar(p, id, golpe, nivel = 0, carga = undefined) {
+  const s = est(p), k = PODER[id], g = k?.golpes[golpe];
+  if (!g || !p.isValid || String(p.getGameMode()) === 'Spectator') return false;
   if (!possui(p)) { dizer(p, '§cVocê precisa carregar a katana Kurokami'); return false; }
-  if (s.trava > agora() && !(id === 'dominio' && s.dominio?.aberto)) return false;
-  if (s.apoc) { dizer(p, '§5O Apocalipse está em curso'); return false; }
-  if (s.disfarce && s.disfarce.tipo !== id && id !== 'casa' && id !== 'arvore') desfazerDisfarce(p, s.disfarce, true);
-  const f = (id === 'casa' || id === 'arvore') && s.disfarce ? 0 : falta(p, id);
-  if (f > 0) { dizer(p, `§8${k.nome}: §7${Math.ceil(f)}s`); som(p.dimension, 'menu', p.location, .4, .6); return false; }
-  s.trava = agora() + k.trava;
+  const chave = id + ':' + golpe, f = falta(p, chave);
+  if (s.trava > agora() && !s.dominio) return false;
+  if (f > 0) { dizer(p, `§8${g[0]}: §7${Math.ceil(f)}s`); som(p.dimension, 'menu', p.location, .4, .6); return false; }
+  s.trava = agora() + (TRAVA[golpe] ?? 14);
   let ok;
-  try { ok = EXEC[id](p, clamp(nivel, 0, 3)); } catch (e) { avisar(e); ok = false; }
-  if (ok === false) { s.trava = agora() + 8; return false; }
-  recarregar(p, id, k.cd);
+  try { ok = EXEC[id].golpes[golpe](p, clamp(nivel, 0, 3), carga); } catch (e) { avisar(e); ok = false; }
+  if (ok === false) { s.trava = agora() + 6; return false; }
+  recarregar(p, chave, g[1]);
+  if (Object.keys(k.golpes).length > 1) dizer(p, (TIT[golpe] ?? '§d') + g[0], 16);
   return true;
 }
 
-function comecar(p) {
-  const s = est(p); s.inicioUso = agora();
-  if (p.isSneaking) { s.carga = undefined; return abrirMenu(p); }
-  s.carga = { t0: agora(), n: 0 };
+function limpar(p, c) {
+  for (const e of c.ents) apagar(e);
+  if (c.neblina) { const f = c.neblina; depois(f === 'estrela' ? 40 : 4, () => { if (f !== 'atomico' || est(p).imune <= agora()) semNeblina(p, f); }); }
+}
+/** Interrompe a carga sem lançar nada. */
+export function cancelar(p, s = est(p)) {
+  const c = s.carga; if (!c) return;
+  s.carga = undefined; limpar(p, c); tente(() => EXEC[c.id].cancelar?.(p, c));
+}
+function comecar(p, item) {
+  const s = est(p), id = poderDe(p, item), k = PODER[id];
+  s.inicioUso = agora(); cancelar(p, s);
+  if (item === NS + ':selo_menu' || (p.isSneaking && !k?.agacha)) return abrirMenu(p);
+  if (!k || !possui(p)) { if (k) dizer(p, '§cVocê precisa carregar a katana Kurokami'); return; }
+  s.carga = { id, item, t0: agora(), n: 0, ag: p.isSneaking, ents: [], golpe: undefined, mudo: false };
 }
 function soltar(p) {
-  const s = est(p), c = s.carga; s.carga = undefined;
-  if (!c || !comKatana(p)) return;
-  lancar(p, s.eq, nivelDe(agora() - c.t0));
+  const s = est(p), c = s.carga; if (!c) return;
+  const t = agora() - c.t0;
+  if (naMao(p)?.typeId !== c.item) return cancelar(p, s);
+  s.carga = undefined;
+  const g = c.golpe ?? EXEC[c.id].gesto(p, t >= TOQUE, c.ag);
+  // começou em recarga: só avisa quanto falta, mesmo que ela tenha acabado no meio
+  const ok = c.mudo && falta(p, c.id + ':' + g) <= 0 ? dizer(p, '§7Pronto de novo') : lancar(p, c.id, g, nivelDe(PODER[c.id], t), c);
+  limpar(p, c); if (!ok) tente(() => EXEC[c.id].cancelar?.(p, c));
+}
+
+function carregando(p) {
+  const s = est(p), c = s.carga; if (!c) return;
+  if (naMao(p)?.typeId !== c.item) return cancelar(p, s);
+  const k = PODER[c.id], X = EXEC[c.id], t = agora() - c.t0, dim = p.dimension;
+  if (t < TOQUE) return;
+  if (!c.golpe) { c.golpe = X.gesto(p, true, c.ag); c.mudo = falta(p, c.id + ':' + c.golpe) > 0; }
+  if (c.mudo || !k.estagios || !X.carregar) return;
+  const n = nivelDe(k, t);
+  if (n > c.n) { c.n = n; som(dim, 'nivel', p.location, .9, .8 + n * .22); part(dim, 'anel', add(p.location, { x: 0, y: .1, z: 0 }), { raio: 1.6 + n, vida: .45, cor: k.cor }); }
+  X.carregar(p, c, t);
+  if (k.auto && t >= k.auto) soltar(p);
 }
 
 export function iniciarControles() {
-  world.afterEvents.itemStartUse.subscribe(ev => tente(() => { if (ev.itemStack?.typeId === KATANA) comecar(ev.source); }));
+  const meu = id => id === KATANA || !!id?.startsWith(NS + ':selo_');
+  world.afterEvents.itemStartUse.subscribe(ev => tente(() => { const id = ev.itemStack?.typeId; if (meu(id)) comecar(ev.source, id); }));
   world.afterEvents.itemReleaseUse.subscribe(ev => tente(() => soltar(ev.source)));
   world.afterEvents.itemStopUse.subscribe(ev => tente(() => soltar(ev.source)));
   world.afterEvents.itemUse.subscribe(ev => tente(() => {
-    const p = ev.source, id = ev.itemStack?.typeId ?? '';
-    if (id === KATANA) {
-      // aparelhos que mandam só "usar" (toque curto): vale como lançamento básico
-      const t = agora();
-      if (est(p).usoTick === t) return;
-      est(p).usoTick = t;
-      depois(2, () => { const s = est(p); if (!p.isValid || s.inicioUso >= t - 1 || s.carga) return; if (p.isSneaking) abrirMenu(p); else lancar(p, s.eq, 0); });
-    } else if (id.startsWith(NS + ':selo_')) {
-      const k = id.slice(NS.length + 6);
-      if (p.isSneaking) abrirMenu(p); else lancar(p, k, 1);
-    }
+    // aparelhos que mandam só "usar" (toque curto) valem como toque
+    const p = ev.source, id = ev.itemStack?.typeId ?? '', t = agora(), s = est(p);
+    if (!meu(id) || s.usoTick === t) return;
+    s.usoTick = t;
+    depois(2, () => { if (!p.isValid || s.inicioUso >= t - 1 || s.carga) return; comecar(p, id); if (s.carga) soltar(p); });
   }));
-  // agachar + atacar: passa para o próximo poder
+  // agachar + atacar no ar: menu
   world.afterEvents.playerSwingStart.subscribe(ev => tente(() => {
     const p = ev.player, s = est(p);
-    if (ev.swingSource !== EntitySwingSource.Attack || !comKatana(p)) return;
-    if (s.disfarce) return desfazerDisfarce(p, s.disfarce, true);
-    if (!p.isSneaking || agora() - (s.troca ?? -99) < 6) return;
-    s.troca = agora();
-    const i = PODERES.findIndex(k => k.id === s.eq), n = PODERES[(i + 1) % PODERES.length];
-    equipar(p, n.id); som(p.dimension, 'menu', p.location, .6, 1.2); dizer(p, '§d' + n.nome);
+    if (ev.swingSource !== EntitySwingSource.Attack || !p.isSneaking || !comKatana(p) || agora() - (s.troca ?? -99) < 12) return;
+    s.troca = agora(); cancelar(p, s); abrirMenu(p);
   }));
-  // duplo agachar = Passo Entre Mundos (opcional, desligado de fábrica)
+  // pulo: asas (duplo) e pilar (agachado), só com blocos em volta
   world.afterEvents.playerButtonInput.subscribe(ev => tente(() => {
-    if (ev.button !== InputButton.Sneak || ev.newButtonState !== ButtonState.Pressed) return;
+    if (ev.newButtonState !== ButtonState.Pressed) return;
     const p = ev.player, s = est(p);
-    if (!cfg(p).duploPasso || !comKatana(p)) return;
-    if (agora() - (s.agachou ?? -99) < 9) { s.agachou = -99; lancar(p, 'passo', 1); } else s.agachou = agora();
-  }), { buttons: [InputButton.Sneak] });
+    if (!s.blocos || s.asas || poderDe(p, naMao(p)?.typeId) !== 'dominion') return;
+    if (p.isSneaking) { s.pulou = -99; lancar(p, 'dominion', 'pilar'); return; }
+    if (agora() - (s.pulou ?? -99) < 10) { s.pulou = -99; lancar(p, 'dominion', 'asas'); } else s.pulou = agora();
+  }), { buttons: [InputButton.Jump] });
 
-  // carga: brilho, som e barra
-  system.runInterval(() => {
-    for (const p of world.getAllPlayers()) {
-      try {
-        const s = est(p), c = s.carga;
-        if (!c) continue;
-        if (!comKatana(p)) { s.carga = undefined; continue; }
-        const t = agora() - c.t0, simples = SEM_CARGA.has(s.eq);
-        if (t >= 6 && !c.pose) { c.pose = true; anim(p, 'carregar'); if (!simples) som(p.dimension, 'carga', p.location, .7); }
-        const n = simples ? 0 : nivelDe(t);
-        if (n > c.n) { c.n = n; som(p.dimension, 'nivel', p.location, .9, .8 + n * .22); part(p.dimension, 'anel', add(p.location, { x: 0, y: .1, z: 0 }), { raio: 1.6 + n, vida: .45 }); }
-        if (t >= 6 && t % 6 < 2 && !simples) part(p.dimension, 'convergir', add(p.location, { x: 0, y: 1.2, z: 0 }), { raio: 2 + n * .6 });
-      } catch (e) { avisar(e); }
-    }
-  }, 2);
+  system.runInterval(() => { for (const p of world.getAllPlayers()) try { carregando(p); } catch (e) { avisar(e); } }, 2);
   system.runInterval(() => { for (const p of world.getAllPlayers()) try { barra(p); } catch (e) { avisar(e); } }, 5);
 }
 
 function barra(p) {
   const s = est(p), t = agora();
   if (s.msg) { if (s.msg.ate > t) return p.onScreenDisplay.setActionBar(s.msg.t); s.msg = undefined; }
-  const it = naMao(p)?.typeId;
-  if (it !== KATANA) return;
-  const k = PODER[s.eq], f = falta(p, s.eq); let x = `§5◆ §d${k.nome} `;
-  if (s.carga && !SEM_CARGA.has(s.eq)) { const n = nivelDe(t - s.carga.t0); x += '§d' + '■'.repeat(n) + '§8' + '■'.repeat(3 - n); } else if (f > 0) x += `§8${Math.ceil(f)}s`; else x += s.eq === 'dominio' && s.dominio ? '§b(use para fechar)' : '§apronto';
+  const id = poderDe(p, naMao(p)?.typeId), k = PODER[id];
+  if (!k) return;
+  let x = `§5◆ §d${k.nome} `;
+  const c = s.carga;
+  if (c && k.estagios && !c.mudo) { const n = nivelDe(k, t - c.t0); x += '§d' + '■'.repeat(n) + '§8' + '■'.repeat(3 - n); }
+  else {
+    const esp = Object.entries(k.golpes).map(([g, v]) => [v[0], falta(p, id + ':' + g)]).filter(v => /** @type {number} */ (v[1]) > 0);
+    x += esp.length ? '§8' + esp.map(([g, f]) => `${Object.keys(k.golpes).length > 1 ? g + ' ' : ''}${Math.ceil(/** @type {number} */ (f))}s`).join(' · ') : '§apronto';
+  }
   if (s.dominio) x += ' §8| §5Domínio aberto';
-  if (s.escudo) x += ` §8| §bManto ${Math.ceil((s.escudo.ate - t) / 20)}s`;
+  if (s.blocos) x += ` §8| §a${s.blocos.n} blocos`;
   p.onScreenDisplay.setActionBar(x);
 }

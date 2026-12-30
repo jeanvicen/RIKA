@@ -16,56 +16,60 @@ var MODS = {
     frase: "Vista o chapéu de palha e as pétalas de cerejeira obedecem a você.",
     partes: [
       ["Tudo num cristal", "O chapéu coloca um cristal preto na sua mão. Agache 2 vezes com ele e o painel de poderes abre. Os poderes ficam mesmo sem o chapéu."],
-      ["Katana Sakura", "Sai da bainha cortando e volta sozinha quando a luta acaba. São cinco respirações: Sakura, Noite, Aurora, Carmesim e Vento."],
+      ["Katana Sakura", "Uma katana curva que sai da bainha cortando. São dez respirações e 50 combos que se misturam sozinhos enquanto você luta."],
+      ["Supremos e Insetos", "Oito golpes gigantes com câmera de cinema, e um bando de borboletas roxas que caça junto com você."],
+      ["Modo Instinto", "Um brilho branco cobre o corpo e você desvia de 100% dos golpes. Também dá para subir paredes correndo e dar mortal no ar."],
       ["Corpo de pétalas", "Vire um enxame de folhas que ninguém acerta, abra asas gigantes ou solte tsunami e tornados de pétalas."],
-      ["Fúria do 1 ao 10", "As caudas crescem a cada nível e protegem você. No 10, você vira a raposa gigante."],
-      ["Expansão de Domínio", "Um botão de flor colossal fecha em volta de todos e abre num jardim com uma cerejeira gigantesca."],
+      ["Fúria do 1 ao 10", "Uma cauda a cada nível, e elas protegem você. No 10, você vira a raposa gigante."],
+      ["Expansão de Domínio", "Um botão de flor colossal fecha em volta de todos e abre num jardim de 512 blocos, com a Árvore-Mãe, rio, serra nevada, ilhas no céu e castelo."],
       ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, cinco deuses gigantes ou uma katana viva na mão de um amigo."],
       ["Vila Sakura", "Moradores que plantam, mineram e lutam, e dão tudo de graça pra você."]
     ],
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.1.0", tamanho: 2826487,
-    arquivo: "Samurai_Sakura_NJ_v1.1.0.mcaddon",
-    baixar: "arquivos/Samurai_Sakura_NJ_v1.1.0.mcaddon"
+    versao: "1.3.1", tamanho: 4625365,
+    arquivo: "Samurai_Sakura_NJ_v1.3.1.mcaddon",
+    baixar: "arquivos/Samurai_Sakura_NJ_v1.3.1.mcaddon"
   },
   arsenal: {
     nome: "Arsenal Infinito NJ", largo: true,
     cores: { fundo: "#1d1a52", topo: "#6b3fd1", luz: "#ffd166" },
     frase: "Cinquenta armas flutuam em volta de você e miram em quem você olhar.",
     partes: [
-      ["Katana do Arsenal", "Só quem tem a katana usa os poderes. Pegue ela no Criativo e toque no Cristal de Controle que aparece no inventário pra virar o dono. Tocar de novo esconde ou chama a katana."],
-      ["Arsenal de 50 armas", "Use a katana ou agache 3 vezes pra abrir a roda e escolher. As armas acompanham o alvo, dão recuo no tiro e nunca ficam paradas."],
+      ["Arsenal de 50 armas", "Agache 3 vezes pra abrir a roda e escolher. As armas acompanham o alvo, dão recuo no tiro e nunca ficam paradas."],
       ["Chuva de mísseis", "48 mísseis caem do céu ao seu redor, com 50 de dano em cada impacto."],
       ["Expansão de Domínio", "Você e quem estiver perto vão pra uma dimensão própria com 1.000 armas. Um disparo manda todas de uma vez, 10 de dano por tiro."],
-      ["Voo na katana", "Agache 2 vezes pra deitar na katana gigante e sair voando."],
+      ["Katana Voadora", "Uma cópia gigante da katana flutua do seu lado. Agache 2 vezes pra deitar nela e voar."],
+      ["Cristal de Controle", "Toque no cristal pra virar o dono do Arsenal e liberar os poderes. Toque de novo pra esconder a katana e fechar os poderes."],
       ["10 roupas lendárias", "Capuzes, bandanas e tecidos que balançam enquanto você anda, corre e voa."]
     ],
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.51 ou mais novo",
     versao: "1.1.0", tamanho: 6009107,
-    arquivo: "Arsenal-Infinito-NJ-v1.1.0.mcaddon",
-    baixar: "arquivos/Arsenal-Infinito-NJ-v1.1.0.mcaddon"
+    arquivo: "Arsenal-Infinito-NJ-v1.1.0_0_auui.mcaddon",
+    baixar: "Arsenal-Infinito-NJ-v1.1.0_0_auui.mcaddon"
   },
   kurokami: {
     nome: "Kurokami: Deus do Vazio", largo: true,
     cores: { fundo: "#2e0f66", topo: "#8f35ff", luz: "#d3b0ff" },
-    frase: "Uma katana que corta as dimensões, com 13 poderes.",
+    frase: "A katana voltou com 13 poderes novos.",
     partes: [
-      ["Cortes e fendas", "Corte da Atmosfera, Mil Cortes do Vazio, Chuva de Fendas, Divisor de Realidades e o Núcleo da Antimatéria."],
-      ["Trono do Vazio Absoluto", "A Expansão de Domínio da katana, sem recarga e sem limite de tempo."],
-      ["Muralha do Vazio", "Uma muralha gigante sobe em volta de você, com portão que abre sozinho quando você chega."],
-      ["Disfarces", "Vire uma casa ou uma árvore no meio da luta."],
-      ["Do seu jeito", "Segure e solte pra carregar o poder. Agache e use pra abrir o menu, ou pegue os selos e deixe cada poder num botão da barra."],
+      ["Roxo Vazio", "Lance a esfera azul que puxa, a vermelha que explode, e junte as duas no Roxo que apaga tudo no caminho."],
+      ["Três domínios", "Santuário Carmesim, Domo de Gelo e Horizonte. Sem recarga e sem limite de tempo."],
+      ["Fogo e cosmos", "O arco da Fuga, a Supernova, a Singularidade, o Portão Silencioso e o Eu Sou Atômico, que é um exagero."],
+      ["Terra e aço", "Chuva de Espadas, Broca de Terra, Canhão de Pedra e o Domínio dos Blocos, que até te dá asas pra voar."],
+      ["Caminho Espacial", "Abra um túnel na montanha ou uma ponte de luz. Depois o terreno volta ao normal sozinho."],
+      ["Fácil no toque", "Toque, segure ou use agachado: cada jeito solta uma técnica. Os selos deixam cada poder num botão da barra."],
       ["Sua construção fica de pé", "No modo padrão os poderes desviam do que você construiu, e dá pra desfazer a última destruição no menu."]
     ],
-    credito: "Criado por @0neajx.",
+    aviso: "Versão recém-lançada, ainda em teste no celular. Teste primeiro numa cópia do mundo. Os poderes da versão 1 saíram.",
+    credito: "Criado por @0neajx. Poderes inspirados no God Caster, de TheDemonTuan.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.0.0", tamanho: 1302256,
-    arquivo: "Kurokami-v1.0.0.mcaddon",
-    baixar: "Kurokami-v1.0.0.mcaddon"
+    versao: "2.0.0", tamanho: 2389003,
+    arquivo: "Kurokami-v2.0.0.mcaddon",
+    baixar: "arquivos/Kurokami-v2.0.0.mcaddon"
   },
   mahoraga: {
     nome: "Mahoraga PT-BR",

@@ -1,6 +1,7 @@
 """KUROKAMI - geometrias, animacoes e entidades de efeito (16 px = 1 bloco; frente do modelo = -Z)."""
 import json, math, os
 import numpy as np
+from texturas import VARIA
 
 NS = 'kurokami'
 P = lambda n: f"q.property('{NS}:{n}')"
@@ -122,7 +123,7 @@ RAIZ = {'raiz': {'rotation': [0, f"{P('yaw')} - q.body_y_rotation", 0]},
         'giro': {'rotation': [0, 0, P('roll')]}}
 
 
-def entidade(nome, camadas, anim, entra=.4, sai=.4, pre=(), larg=40, alt=40, off=(0, 4, 0)):
+def entidade(nome, camadas, anim, entra=.4, sai=.4, pre=(), larg=40, alt=40, off=(0, 4, 0), cor=True):
     """camadas: lista de (Geo, textura, tipo, opcoes). tipo: solido | brilho | fantasma."""
     geo, tex, rcs, mats = {}, {}, [], {}
     for i, (g, t, tipo, *op) in enumerate(camadas):
@@ -131,6 +132,11 @@ def entidade(nome, camadas, anim, entra=.4, sai=.4, pre=(), larg=40, alt=40, off
         GEOS.setdefault(nome, []).append(g.json())
         geo[f'g{i}'], tex[f't{i}'] = g.id, f'textures/entity/{NS}/{t}'
         rc = {'geometry': f'Geometry.g{i}', 'textures': [f'Texture.t{i}'], 'ignore_lighting': True}
+        if t in VARIA and cor:
+            for c in VARIA[t]:
+                tex[f't{i}_{c}'] = f'textures/entity/{NS}/{t}_c{c}'
+            rc['arrays'] = {'textures': {'Array.cor': [f'Texture.t{i}_{c}' if c in VARIA[t] else f'Texture.t{i}' for c in range(9)]}}
+            rc['textures'] = [f"Array.cor[{P('cor')}]"]
         if tipo == 'normal':
             mats['normal'] = 'entity_alphatest'
             del rc['ignore_lighting']
@@ -167,6 +173,9 @@ def G(nome, tw=64, th=64):
     return Geo(f'geometry.{NS}.{nome}', tw, th)
 
 
+# voo em linha reta: `dist` blocos na direcao yaw/pitch durante a vida do efeito
+FV = 'math.clamp(v.t / v.dur, 0.0, 1.0)'
+VOO = {'position': [0, f"-{P('dist')} * 16.0 * math.sin({P('pitch')}) * {FV}", f"-{P('dist')} * 16.0 * math.cos({P('pitch')}) * {FV}"]}
 SOL = (50, 2, 12, 12)            # energia solida (atlas lamina)
 
 
@@ -179,7 +188,7 @@ def fenda():
         o.plano(80 * k, 160 * k, (0, 0, 64, 128), (0, 0, 0), (0, a, 0))
     b = G('fenda_brilho', 64, 128); q = base(b)
     q.plano(190, 240, (0, 0, 64, 128)); q.plano(150, 220, (0, 0, 64, 128), rot=(0, 50, 0)); q.plano(150, 220, (0, 0, 64, 128), rot=(0, -50, 0))
-    c = G('fenda_cacos'); base(c)
+    c = G('fenda_cacos', 32, 32); base(c)
     an = {'giro': {'rotation': [0, 0, P('roll')]}, 'eixo': {'rotation': [P('pitch'), 0, 0], 'scale': ["v.k * math.min(1.0, v.ab * v.ab * 1.15)", 'v.k', 'v.k']}}
     for i in range(12):
         y = r.uniform(-70, 70)
@@ -188,10 +197,10 @@ def fenda():
         z = r.uniform(-16, 16)
         t = r.uniform(3, 8)
         n = f'caco{i}'
-        c.osso(n, 'giro', (x, y, z), r.uniform(-40, 40, 3)).cubo((x - t / 2, y - t * .7, z - t * .3), (t, t * 1.4, t * .6), (16, 16, 16, 16) if i % 3 else (32, 16, 16, 16))
+        c.osso(n, 'giro', (x, y, z), r.uniform(-40, 40, 3)).cubo((x - t / 2, y - t * .7, z - t * .3), (t, t * 1.4, t * .6), (0, 16, 16, 16) if i % 3 else (16, 16, 16, 16))
         f = r.uniform(0, 360)
         an[n] = {'position': [f'math.sin(v.t * 90.0 + {f:.0f}) * 3.0', f'math.cos(v.t * 70.0 + {f:.0f}) * 6.0', 0], 'rotation': [f'v.t * {r.uniform(20, 70):.0f}', f'v.t * {r.uniform(20, 70):.0f}', 0]}
-    entidade('fenda', [(g, 'fenda', 'solido'), (c, 'fragmentos', 'solido'), (b, 'fenda_brilho', 'brilho')], an, .55, .45, larg=90, alt=90)
+    entidade('fenda', [(g, 'fenda', 'solido'), (c, 'blocos', 'normal'), (b, 'fenda_brilho', 'brilho')], an, .55, .45, larg=90, alt=90)
 
 
 # ---------------------------------------------------------------- PORTAL
@@ -220,10 +229,12 @@ def portal():
 
 
 # ---------------------------------------------------------------- LAMINA
-def lamina_geo(nome, topo=False, brilho=False):
-    """Espada gigante. Ponta em y=0 (cabo para cima) ou, com topo=True, cabo em y=0 e lamina para baixo."""
-    oy = -150 if topo else 0
+def lamina_geo(nome, brilho=False, pai=None):
+    """Espada gigante. Ponta em y=0, cabo para cima."""
+    oy = 0
     g = G(nome, 64, 128 if brilho else 64); o = base(g)
+    if pai:
+        o = g.osso('corpo', 'giro', rot=pai)
     if brilho:
         for a in (0, 60, 120):
             o.plano(56, 190, (0, 0, 64, 128), (0, 62 + oy, 0), (0, a, 0))
@@ -248,23 +259,6 @@ def lamina_geo(nome, topo=False, brilho=False):
     return g
 
 
-def laminas():
-    q = {'desl': {'position': [0, f"{P('dist')} * 16.0 * math.pow(1.0 - math.clamp(v.t / 0.42, 0.0, 1.0), 1.4) - 10.0 * {P('escala')}", 0]},
-         'eixo': {'rotation': [P('pitch'), 0, 0], 'scale': [f"{P('escala')} * v.fe", P('escala') + ' * (0.4 + 0.6 * v.fe)', f"{P('escala')} * v.fe"]},
-         'giro': {'rotation': [0, 0, f"{P('roll')} + (v.t > 0.42 ? math.sin(v.t * 2200.0) * 5.0 * math.clamp(0.8 - v.t, 0.0, 1.0) : 0.0)"]}}
-    entidade('lamina', [(lamina_geo('lamina'), 'lamina', 'solido'), (lamina_geo('lamina_brilho', brilho=True), 'fenda_brilho', 'brilho')], q, .2, .35, larg=50, alt=90, off=(0, 16, 0))
-    # COLOSSAL: desce das nuvens (0-3 s), deita (3-4.6 s) e varre na horizontal (5-5.5 s)
-    des, dei, var = 'v.p1', 'v.p2', 'v.p3'
-    pre = ['v.p1 = 1.0 - math.pow(1.0 - math.clamp(v.t / 3.0, 0.0, 1.0), 3.0);',
-           'v.p2 = math.clamp((v.t - 3.0) / 1.5, 0.0, 1.0);', 'v.p2 = v.p2 * v.p2 * (3.0 - 2.0 * v.p2);',
-           'v.p3 = math.clamp((v.t - 5.0) / 0.5, 0.0, 1.0);', 'v.p3 = 1.0 - math.pow(1.0 - v.p3, 2.0);']
-    an = {'desl': {'position': [0, f'(96.0 - {des} * 44.0 - {dei} * 48.0) * 16.0', f'-26.0 * 16.0 * (1.0 - {dei})']},
-          'raiz': {'rotation': [0, f"{P('yaw')} - q.body_y_rotation + {dei} * 105.0 - {var} * 210.0", 0]},
-          'eixo': {'rotation': [f'-90.0 * {dei} + math.sin(v.t * 60.0) * 1.5 * (1.0 - {dei})', 0, 0], 'scale': [f"{P('escala')} * v.fe * v.ab", P('escala'), f"{P('escala')} * v.fe * v.ab"]},
-          'giro': {'rotation': [0, f'90.0 * {dei} + v.t * 25.0 * (1.0 - {dei}) * (v.t < 3.0 ? 1.0 : 0.0)', 0]}}
-    entidade('lamina_colossal', [(lamina_geo('lamina_colossal', True), 'lamina', 'solido'), (lamina_geo('lamina_colossal_brilho', True, True), 'fenda_brilho', 'brilho')], an, 1.2, .5, pre, larg=220, alt=220, off=(0, 40, 0))
-
-
 # ---------------------------------------------------------------- ONDA
 def onda():
     g = G('onda', 128, 64); o = base(g)
@@ -275,7 +269,7 @@ def onda():
     for i, (a, b) in enumerate(zip(pts, pts[1:])):
         f.segmento(a, b, 2.2 + 3.4 * math.sin(math.pi * (i + .5) / 12), SOL)
     r = np.random.default_rng(7)
-    an = {'desl': {'position': [0, 0, f"-{P('dist')} * 16.0 * math.clamp(v.t / v.dur, 0.0, 1.0)"]},
+    an = {'desl': VOO,
           'eixo': {'rotation': [P('pitch'), 0, 0], 'scale': [f"{P('escala')} * v.ab * (0.35 + 0.65 * v.fe)", f"{P('escala')} * v.fe", f"{P('escala')} * v.fe"]}}
     for i in range(8):
         x, z, t = r.uniform(-50, 50), r.uniform(6, 44), r.uniform(2, 5)
@@ -287,20 +281,25 @@ def onda():
 
 
 # ---------------------------------------------------------------- NUCLEO
-def nucleo():
-    g = G('nucleo'); base(g)
+def nucleo(nome='nucleo', tex='nucleo', disco='disco'):
+    """nucleo = buraco escuro; orbe = esfera de energia clara. Com `dist` voa como projetil."""
+    g = G(nome); base(g)
     esfera(g, 'giro', 'bola', 16, 12, 6, lambda i, j: (i % 4 * 16, j % 4 * 16, 16, 16))
-    d = G('nucleo_disco', 128, 128); base(d)
+    d = G(nome + '_disco', 128, 128); base(d)
     d.osso('disco', 'giro', rot=(14, 0, 10)).plano(110, 110, (0, 0, 128, 128), rot=(-90, 0, 0)).plano(96, 96, (0, 0, 128, 128), (0, 1.5, 0), (-90, 0, 0))
     d.osso('orb1', 'giro').plano(66, 66, (0, 0, 128, 128)); d.osso('orb2', 'giro').plano(72, 72, (0, 0, 128, 128), rot=(0, 90, 0))
-    h = G('nucleo_halo'); o = base(h)
+    h = G(nome + '_halo'); o = base(h)
     for a in (0, 60, 120):
         o.plano(74, 74, (0, 0, 64, 64), rot=(0, a, 0))
     o.plano(74, 74, (0, 0, 64, 64), rot=(90, 0, 0))
-    entidade('nucleo', [(g, 'nucleo', 'solido'), (d, 'disco', 'brilho'), (h, 'halo', 'brilho')], {
+    entidade(nome, [(g, tex, 'solido'), (d, disco, 'brilho'), (h, 'halo', 'brilho')], {'desl': VOO,
         'bola': {'rotation': [0, 'v.t * 140.0', 'v.t * 60.0'], 'scale': '1.0 + math.sin(v.t * 520.0) * 0.06'},
         'disco': {'rotation': [0, 'v.t * 420.0', 0]}, 'orb1': {'rotation': ['v.t * 130.0', 'v.t * 210.0', 0]}, 'orb2': {'rotation': ['v.t * -170.0', 'v.t * 90.0', 0]},
-        'eixo': {'rotation': [P('pitch'), 0, 0], 'scale': 'v.k * (1.0 + 0.5 * math.clamp(v.t / v.dur, 0.0, 1.0))'}}, .6, .22, larg=40, alt=40)
+        'eixo': {'rotation': [P('pitch'), 0, 0], 'scale': 'v.k'}}, .3, .15, larg=180, alt=140)
+
+
+def orbe():
+    nucleo('orbe', 'plasma')
 
 
 # ---------------------------------------------------------------- CUPULA (barreira + ceu cosmico)
@@ -332,95 +331,6 @@ def circulo():
         cam.append((b, f'circulo_{i}', 'brilho'))
         an[f'c{i}'] = {'rotation': [0, f'v.t * {vel}.0', 0], 'position': [0, f'math.sin(v.t * 80.0 + {i * 90}) * {i + 1}.0', 0], 'scale': f'(1.0 - math.pow(1.0 - math.clamp(v.t * 1.5 - {at}, 0.0, 1.0), 3.0))'}
     entidade('circulo', cam, an, .3, .5, larg=110, alt=30)
-
-
-# ---------------------------------------------------------------- PILAR
-def pilar():
-    F = {f: (0, 0, 32, 64) for f in ('north', 'south', 'east', 'west')}
-    F |= {'up': (32, 0, 16, 16), 'down': (32, 0, 16, 16)}
-    PED = (32, 16, 16, 16)
-    g = G('pilar'); o = base(g)
-    o.cubo((-17, -30, -17), (34, 38, 34), PED).cubo((-14, 8, -14), (28, 6, 28), PED)
-    for y, h, w in ((14, 60, 20), (74, 56, 17), (130, 44, 14)):
-        o.cubo((-w / 2, y, -w / 2), (w, h, w), F)
-        o.cubo((-w / 2 - 1.5, y + h - 4, -w / 2 - 1.5), (w + 3, 4, w + 3), PED)
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            o.cubo((sx * 12 - 2, 8, sz * 12 - 2), (4, 44, 4), PED, None, (sz * -5, 0, sx * 5))
-            o.cubo((sx * 7 - 1.5, 172, sz * 7 - 1.5), (3, 20, 3), PED, None, (sz * 9, 0, sx * -9))
-    k = g.osso('cristal', 'giro', (0, 196, 0), (0, 45, 0))
-    k.cubo((-5, 186, -5), (10, 20, 10), (48, 0, 16, 32)).cubo((-3, 180, -3), (6, 32, 6), (48, 0, 16, 32))
-    for i in range(2):
-        a = g.osso(f'anel{i}', 'giro', (0, 60 + i * 70, 0), (90, 0, 0))
-        R = 19 - i * 3
-        for s in range(10):
-            an = 36 * s
-            x, z = math.cos(math.radians(an)) * R, math.sin(math.radians(an)) * R
-            a.cubo((x - 3.6, 60 + i * 70 + z - 1.2, -1.2), (7.2, 2.4, 2.4), (50, 0, 12, 32), (x, 60 + i * 70 + z, 0), (0, 0, 90 - an))
-    h = G('pilar_halo', 64, 128); q = base(h)
-    for a in (0, 60, 120):
-        q.plano(80, 250, (0, 0, 64, 128), (0, 100, 0), (0, a, 0))
-    entidade('pilar', [(g, 'pilar', 'solido'), (h, 'fenda_brilho', 'brilho')], {
-        'desl': {'position': [0, f"-230.0 * {P('escala')} * (1.0 - v.ab * v.fe)", 0]}, 'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')},
-        'cristal': {'position': [0, 'math.sin(v.t * 120.0) * 4.0', 0], 'rotation': [0, 'v.t * 130.0', 0]},
-        'anel0': {'rotation': [0, 0, 'v.t * 70.0'], 'position': [0, 'math.sin(v.t * 60.0) * 18.0', 0]}, 'anel1': {'rotation': [0, 0, 'v.t * -90.0'], 'position': [0, 'math.cos(v.t * 60.0) * 18.0', 0]}}, 1.0, .7, larg=20, alt=50, off=(0, 8, 0))
-
-
-# ---------------------------------------------------------------- FRAGMENTOS FLUTUANTES
-def fragmentos():
-    r = np.random.default_rng(31)
-    g = G('fragmentos'); base(g)
-    for k in range(3):
-        g.osso(f'orb{k}', 'giro')
-    an = {'orb0': {'rotation': [0, 'v.t * 9.0', 0]}, 'orb1': {'rotation': [0, 'v.t * -6.0', 0]}, 'orb2': {'rotation': [0, 'v.t * 4.0', 0]}, 'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')}}
-    T = lambda i: (i % 4 * 16, i // 4 * 16, 16, 16)
-    for i in range(30):
-        k = i % 3
-        R, a, y = r.uniform(90, 300), r.uniform(0, math.tau), r.uniform(40, 230)
-        x, z, t = math.cos(a) * R, math.sin(a) * R, r.uniform(8, 20)
-        o = g.osso(f'f{i}', f'orb{k}', (x, y, z), r.uniform(-30, 30, 3))
-        tipo = int(r.choice([0, 0, 1, 1, 3, 5, 6, 7]))
-        uv = T(tipo)
-        if tipo == 3:
-            uv = {f: T(4) for f in ('north', 'south', 'east', 'west')} | {'up': T(3), 'down': T(2)}
-        o.cubo((x - t / 2, y - t / 2, z - t / 2), (t, t, t), uv)
-        for _ in range(int(r.integers(1, 3))):
-            s = t * r.uniform(.3, .6)
-            p = np.array([x, y, z]) + r.uniform(-.6, .6, 3) * t
-            o.cubo(p - s / 2, (s, s, s), T(int(r.choice([tipo if tipo != 3 else 2, 6]))))
-        f = int(r.integers(360))
-        an[f'f{i}'] = {'position': [0, f'math.sin(v.t * {r.uniform(30, 60):.0f} + {f}) * 10.0 - 160.0 * (1.0 - v.ab)', 0], 'rotation': [f'v.t * {r.uniform(-22, 22):.0f}', f'v.t * {r.uniform(-30, 30):.0f}', 0], 'scale': f'v.fe * math.clamp(v.t * 1.4 - {r.uniform(0, .6):.2f}, 0.0, 1.0)'}
-    entidade('fragmentos', [(g, 'fragmentos', 'solido')], an, 1.8, .8, larg=60, alt=50, off=(0, 8, 0))
-
-
-# ---------------------------------------------------------------- ECO (imagem fantasma)
-def eco():
-    g = G('eco'); base(g)
-    g.osso('corpo', 'giro', (0, 24, 0), (14, 0, 0)).caixa((-4, 12, -2), (8, 12, 4), 16, 16)
-    g.osso('cabeca', 'corpo', (0, 24, 0), (-6, 0, 0)).caixa((-4, 24, -4), (8, 8, 8), 0, 0)
-    b = g.osso('braco_d', 'corpo', (-5, 22, 0), (-62, 22, 0)); b.caixa((-8, 12, -2), (4, 12, 4), 40, 16)
-    b.cubo((-6.5, 11, -30), (1, 3.6, 30), (0, 40, 16, 16))
-    g.osso('braco_e', 'corpo', (5, 22, 0), (38, 0, -14)).caixa((4, 12, -2), (4, 12, 4), 32, 48)
-    g.osso('perna_d', 'giro', (-1.9, 12, 0), (-34, 0, 0)).caixa((-3.9, 0, -2), (4, 12, 4), 0, 16)
-    g.osso('perna_e', 'giro', (1.9, 12, 0), (36, 0, 0)).caixa((-.1, 0, -2), (4, 12, 4), 16, 48)
-    entidade('eco', [(g, 'eco', 'fantasma', {'alfa': 'math.clamp(1.0 - v.t / v.dur, 0.0, 1.0) * 0.8'})],
-             {'eixo': {'rotation': [0, 0, 0], 'scale': f"{P('escala')} * (0.94 + 0.12 * math.clamp(v.t / v.dur, 0.0, 1.0))"}}, .05, .05, larg=5, alt=5)
-
-
-# ---------------------------------------------------------------- MANTO (escudo)
-def escudo():
-    C = (0, 16, 0)
-    g = G('escudo', 128, 128); base(g); esfera(g, 'giro', 'bolha', 27, 12, 6, lambda i, j: (i % 4 * 32, j % 4 * 32, 32, 32), C)
-    p = G('escudo_placas'); base(p)
-    for k in range(2):
-        o = p.osso(f'placas{k}', 'giro', C)
-        for i in range(4):
-            y = 90 * i + 45 * k
-            d = direcao(y, 12 if k else -16) * 31
-            m = np.array(C) + d
-            o.cubo(m - np.array([5, 7, .8]), (10, 14, 1.6), {'north': (32, 32, 32, 32), 'south': (32, 32, 32, 32), 'east': (50, 0, 8, 16), 'west': (50, 0, 8, 16), 'up': (50, 0, 8, 8), 'down': (50, 0, 8, 8)}, m, (12 if k else -16, y, 0))
-    entidade('escudo', [(p, 'pilar', 'solido'), (g, 'hex', 'brilho', {'uv': ['v.t * 0.03', 'v.t * 0.05']})], {
-        'placas0': {'rotation': [0, 'v.t * 80.0', 0]}, 'placas1': {'rotation': [0, 'v.t * -110.0', 0]}, 'bolha': {'scale': '1.0 + math.sin(v.t * 160.0) * 0.025'}}, .5, .3, larg=8, alt=8)
 
 
 # ---------------------------------------------------------------- MIL CORTES
@@ -484,92 +394,7 @@ def explosao():
     an |= {'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')}, 'casca': {'scale': 'v.e', 'rotation': [0, 'v.t * 50.0', 0]}, 'casca2': {'scale': 'v.e * 1.05', 'rotation': ['v.t * 40.0', 'v.t * -90.0', 0]},
            'caroco': {'scale': 'v.p < 0.18 ? v.p * 5.5 : math.clamp(1.0 - (v.p - 0.18) * 2.2, 0.0, 1.0)'},
            'an0': {'scale': 'v.e * 2.3'}, 'an1': {'scale': 'v.e * 1.7'}, 'an2': {'scale': 'v.e * 1.5'}}
-    entidade('explosao', [(k, 'nucleo', 'solido'), (s, 'raio', 'solido'), (g, 'energia_alfa', 'fantasma', {'alfa': A}), (n, 'anel_alfa', 'fantasma', {'alfa': A})], an, .05, .05, pre, larg=120, alt=120)
-
-
-# ---------------------------------------------------------------- TRONO DO VAZIO
-def trono():
-    PED, RUN, EN, OLHO = (32, 16, 16, 16), (0, 0, 32, 64), (50, 0, 12, 32), (32, 32, 32, 32)
-    g = G('trono'); o = base(g)
-    o.cubo((-60, -40, -60), (120, 46, 110), PED).cubo((-48, 6, -44), (96, 8, 90), PED).cubo((-38, 14, -30), (76, 8, 72), PED)
-    o.cubo((-60.5, 4, -60.5), (121, 1.6, 111), EN).cubo((-48.5, 12, -44.5), (97, 1.4, 91), EN)
-    o.cubo((-18, 22, -14), (36, 14, 34), PED).cubo((-17, 36, -13), (34, 3, 30), EN)
-    for s in (-1, 1):
-        o.cubo((s * 22 - 4, 22, -16), (8, 30, 36), RUN).cubo((s * 22 - 5, 50, -18), (10, 5, 40), PED)
-        o.cubo((s * 24 - 5, 22, 16), (10, 120, 10), RUN, None, (0, 0, s * -5))
-        o.cubo((s * 34 - 3, 60, 18), (6, 110, 6), PED, None, (0, 0, s * -13)).cubo((s * 48 - 2.5, 70, 20), (5, 84, 5), PED, None, (0, 0, s * -24))
-        o.cubo((s * 34 - 1, 66, 16.6), (2, 96, 1.6), EN, (s * 34, 115, 21), (0, 0, s * -13))
-    o.cubo((-20, 36, 16), (40, 92, 8), RUN).cubo((-14, 128, 16), (28, 22, 8), PED).cubo((-7, 150, 17), (14, 26, 6), PED).cubo((-2.5, 176, 18), (5, 22, 4), EN)
-    g.osso('olho', 'giro', (0, 118, 14)).plano(40, 40, OLHO, (0, 118, 13)).plano(40, 40, OLHO, (0, 118, 26))
-    h = G('trono_halo', 256, 256); base(h); h.osso('aur', 'giro', (0, 118, 34)).plano(230, 230, (0, 0, 256, 256), (0, 118, 34))
-    entidade('trono', [(g, 'pilar', 'solido'), (h, 'circulo_1', 'brilho')], {
-        'desl': {'position': [0, f"-240.0 * {P('escala')} * (1.0 - v.ab * v.fe)", 0]}, 'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')},
-        'olho': {'scale': [1, 'math.mod(v.t, 4.0) > 3.8 ? 0.1 : 1.0', 1]}, 'aur': {'rotation': [0, 0, 'v.t * 16.0']}}, 1.6, .8, larg=30, alt=50, off=(0, 8, 0))
-
-
-# ---------------------------------------------------------------- DISFARCES: CASA E ARVORE
-def disfarces():
-    T = lambda i: (i % 4 * 16, i // 4 * 16, 16, 16)
-    TAB, TORA, TOPO, FOLHA, PEDRA, PORTA_C, PORTA_B, JANELA, TELHA, TERRA, FLOR, FOGO = (T(i) for i in range(12))
-    pop = {'eixo': {'rotation': [0, 0, 0], 'scale': [f"{P('escala')} * v.k2 * (2.0 - v.k2)", f"{P('escala')} * v.k2", f"{P('escala')} * v.k2 * (2.0 - v.k2)"]}}
-    # surge "quicando" como bloco colocado com forca
-    pre = ['v.k2 = v.t < 0.45 ? math.sin(v.t / 0.45 * 90.0) * 1.0 + math.sin(v.t / 0.45 * 180.0) * 0.18 : 1.0;', 'v.k2 = v.k2 * v.fe;']
-    TOR = {f: TORA for f in ('north', 'south', 'east', 'west')} | {'up': TOPO, 'down': TOPO}
-    g = G('casa'); o = base(g)
-    B = 16
-    for x in range(5):                       # paredes bloco a bloco (textura nunca estica)
-        for z in range(5):
-            if 0 < x < 4 and 0 < z < 4:
-                continue
-            canto = x in (0, 4) and z in (0, 4)
-            for y in range(4):
-                p = ((x - 2.5) * B, y * B, (z - 2.5) * B)
-                if z == 0 and x == 2 and y < 2:
-                    o.cubo((p[0], p[1], p[2] + 1), (16, 16, 3), PORTA_B if y == 0 else PORTA_C)
-                    continue
-                jan = y == 2 and not canto and ((z in (0, 4) and x in (1, 3)) or (x in (0, 4) and z == 2))
-                if jan and z in (0, 4):
-                    o.cubo((p[0], p[1], p[2] + 5), (16, 16, 6), JANELA)
-                elif jan:
-                    o.cubo((p[0] + 5, p[1], p[2]), (6, 16, 16), JANELA)
-                else:
-                    o.cubo(p, (16, 16, 16), TOR if canto else (PEDRA if y == 0 else TAB))
-    for k in range(4):                       # telhado em degraus, com beiral
-        for s_ in (-1, 1):
-            if k == 3 and s_ == 1:
-                continue
-            for z in range(7):
-                x0 = -56 + k * 16 if s_ < 0 else 40 - k * 16
-                x0 = -8 if k == 3 else x0
-                o.cubo((x0, 56 + k * 12, (z - 3.5) * B), (16, 12, 16), TELHA)
-    for z in (0, 4):                         # empenas
-        for k in range(3):
-            n = 5 - 2 * k
-            for i in range(n):
-                o.cubo(((i - n / 2) * B, 64 + k * 12, (z - 2.5) * B + 1), (16, 12, 14), TAB)
-    for y in range(4):                       # chamine
-        o.cubo((14, 72 + y * 12, 12), (12, 12, 12), PEDRA)
-    o.cubo((16, 118, 14), (8, 4, 8), FOGO)
-    for sx in (-1, 1):                       # canteiros e lampioes
-        o.cubo((sx * 24 - 8, 0, -52), (16, 8, 10), TERRA).plano(16, 14, FLOR, (sx * 24, 15, -47))
-        o.cubo((sx * 13 - 2.5, 27, -45), (5, 7, 5), FOGO)
-    entidade('casa', [(g, 'disfarces', 'normal')], pop, .1, .25, pre, larg=10, alt=10, off=(0, 4, 0))
-    g = G('arvore'); o = base(g)
-    for y in range(5):
-        o.cubo((-8, y * B, -8), (16, 16, 16), TOR)
-    r = np.random.default_rng(8)
-    copa = g.osso('copa', 'giro', (0, 56, 0))
-    for y, R in ((3, 2), (4, 2), (5, 1), (6, 1)):
-        for x in range(-R, R + 1):
-            for z in range(-R, R + 1):
-                if (x, z) == (0, 0) and y < 5:
-                    continue
-                if abs(x) == R and abs(z) == R and (y == 6 or r.random() < .55):
-                    continue
-                if R == 2 and max(abs(x), abs(z)) < 2 and y == 3:
-                    pass
-                copa.cubo((x * B - 8, y * B, z * B - 8), (16, 16, 16), FOLHA)
-    entidade('arvore', [(g, 'disfarces', 'normal')], {**pop, 'copa': {'rotation': ['math.sin(v.t * 50.0) * 0.6', 0, 'math.cos(v.t * 41.0) * 0.6']}}, .1, .25, pre, larg=10, alt=10, off=(0, 4, 0))
+    entidade('explosao', [(k, 'plasma', 'solido'), (s, 'raio', 'solido'), (g, 'energia_alfa', 'fantasma', {'alfa': A}), (n, 'anel_alfa', 'fantasma', {'alfa': A})], an, .05, .05, pre, larg=120, alt=120)
 
 
 # ---------------------------------------------------------------- KATANA (attachable)
@@ -627,12 +452,263 @@ def katana():
 PRIM_POS, PRIM_ROT = [4.03, -1.53, 2.5], [83.1, 44.3, -87]
 
 
+# ---------------------------------------------------------------- ESPADA (paira; com var=1 dispara `dist` blocos)
+def espada():
+    T = P('var') + ' > 0.5'
+    f = 'math.clamp(v.tf / 0.28, 0.0, 1.0)'
+    an = {'desl': {'position': [0, f"-{P('dist')} * 16.0 * math.sin({P('pitch')}) * {f} + ({T} ? 0.0 : math.sin(v.t * 150.0 + {P('roll')} * 7.0) * 3.0)", f"-{P('dist')} * 16.0 * math.cos({P('pitch')}) * {f}"]}}
+    entidade('espada', [(lamina_geo('espada', False, (-90, 0, 0)), 'lamina', 'solido'), (lamina_geo('espada_brilho', True, (-90, 0, 0)), 'fenda_brilho', 'brilho')], an, .35, .25,
+             [f"v.tf = {T} ? v.tf + q.delta_time : 0.0;"], larg=160, alt=120)
+    ENTS['espada']['minecraft:client_entity']['description']['scripts']['initialize'].append('v.tf = 0.0;')
+
+
+# ---------------------------------------------------------------- FOGO: arco e flecha
+def fogo():
+    BR, EN = (32, 0, 16, 16), SOL
+    g = G('arco'); o = base(g)
+    ch = G('arco_chama', 32, 64); c = base(ch)
+    pts = [(0, math.sin(math.radians(a)) * 34, 16 - math.cos(math.radians(a)) * 26) for a in range(-78, 79, 13)]
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        e = 2.4 + 3 * math.sin(math.pi * (i + .5) / 12)
+        o.segmento(a, b, e, EN)
+        m = [(x + y) / 2 for x, y in zip(a, b)]
+        for r in (0, 90):
+            c.plano(10, 17, (0, 0, 32, 64), (m[0], m[1] + 3, m[2]), (0, r + 45, 0))
+    o.cubo((-2.4, -7, -13), (4.8, 14, 5), BR)
+    puxa = "4.0 + 22.0 * math.clamp(v.t / 1.6, 0.0, 1.0)"
+    for s in (-1, 1):                    # corda que recua com a carga
+        g.osso(f'corda{(s + 1) // 2}', 'giro', (0, s * 33.3, 10.6)).cubo((-.5, min(0, s * 33.3), 10.1), (1, 33.3, 1), EN)
+    fl = g.osso('flecha', 'giro'); fl.cubo((-1.1, -1.1, -34), (2.2, 2.2, 44), EN)
+    fl.cubo((-3.4, -3.4, -40), (6.8, 6.8, 8), EN, (0, 0, -36), (0, 0, 45)).cubo((-1.8, -1.8, -46), (3.6, 3.6, 7), EN, (0, 0, -42), (0, 0, 45))
+    f2 = ch.osso('flecha', 'giro')
+    for r in (0, 90):
+        f2.plano(13, 44, (0, 0, 32, 64), (0, 0, -14), (90, 0, r))
+    entidade('arco', [(g, 'lamina', 'solido'), (ch, 'chama', 'brilho', {'uv': [0.0, 'v.t * 1.4']})], {
+        'flecha': {'position': [0, 0, puxa + ' + math.sin(v.t * 2000.0) * 0.4']},
+        **{f'corda{k}': {'rotation': [f"{s} * math.atan2({puxa} - 2.0, 33.3)", 0, 0], 'scale': [1, f'math.sqrt(1.0 + math.pow(({puxa} - 2.0) / 33.3, 2.0))', 1]} for k, s in ((0, 1), (1, -1))}}, .35, .12, larg=10, alt=10)
+    g = G('flecha'); o = base(g)
+    o.cubo((-1.8, -1.8, -30), (3.6, 3.6, 52), EN)
+    for k, w in enumerate((13, 9, 5)):
+        o.cubo((-w / 2, -w / 2, -34 - k * 6), (w, w, 8), EN, (0, 0, -30 - k * 6), (0, 0, 45))
+    ch = G('flecha_chama', 32, 64); c = base(ch)
+    for r in (0, 60, 120):
+        c.plano(26, 44, (0, 64, 32, -64), (0, 0, -8), (-90, 0, r)); c.plano(17, 60, (0, 64, 32, -64), (0, 0, 34), (-90, 0, r))
+    ra = G('flecha_rastro', 64, 128); q = base(ra)
+    for a in (0, 60, 120):
+        q.plano(70, 260, (0, 0, 64, 128), (0, 0, 50), (90, 0, a))
+    entidade('flecha', [(g, 'lamina', 'solido'), (ra, 'fenda_brilho', 'brilho'), (ch, 'chama', 'brilho', {'uv': [0.0, 'v.t * -2.6']})], {'desl': VOO, 'giro': {'rotation': [0, 0, 'v.t * 720.0']}}, .08, .08, larg=200, alt=160)
+    # coluna/onda de fogo no chao
+    g = G('labareda', 32, 64); o = base(g)
+    for i in range(6):
+        o.plano(34, 76, (0, 0, 32, 64), (0, 34, 0), (0, i * 30, 0))
+    for i in range(5):
+        a = math.radians(72 * i)
+        o.plano(22, 44, (0, 0, 32, 64), (math.cos(a) * 15, 19, math.sin(a) * 15), (0, 72 * i, 0))
+    entidade('labareda', [(g, 'chama', 'brilho', {'uv': [0.0, 'v.t * 1.7']})], {'eixo': {'rotation': [0, 0, 0], 'scale': [f"{P('escala')} * v.ab", f"{P('escala')} * v.ab * v.fe * (1.0 + math.sin(v.t * 900.0) * 0.08)", f"{P('escala')} * v.ab"]}}, .22, .35, larg=16, alt=20)
+
+
+# ---------------------------------------------------------------- GELO: lanca, cristais e prisao
+def cristal(o, base_, topo, esp, uv=(0, 0, 32, 32)):
+    """Prisma pontudo de base_ ate topo."""
+    b, t = np.array(base_, float), np.array(topo, float)
+    for k, (a, c, e) in enumerate(((0, .62, 1), (.55, .84, .72), (.8, 1, .4))):
+        o.segmento(b + (t - b) * a, b + (t - b) * c, esp * e, uv)
+
+
+def gelo():
+    r = np.random.default_rng(41)
+    g = G('lanca', 32, 32); o = base(g)
+    cristal(o, (0, 0, 26), (0, 0, -44), 8)
+    for i in range(6):
+        a = math.radians(60 * i)
+        cristal(o, (math.cos(a) * 3, math.sin(a) * 3, 10), (math.cos(a) * 13, math.sin(a) * 13, 30), 3.4)
+    h = G('lanca_halo', 64, 128); q = base(h)
+    for a in (0, 60, 120):
+        q.plano(40, 130, (0, 0, 64, 128), (0, 0, 6), (90, 0, a))
+    entidade('lanca', [(g, 'cristal', 'solido'), (h, 'fenda_brilho', 'brilho')], {'desl': VOO, 'giro': {'rotation': [0, 0, 'v.t * 900.0']}}, .06, .06, larg=180, alt=120)
+    g = G('cristais', 32, 32); base(g)
+    an = {'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')}}
+    for i in range(9):
+        a, d = i * 137.5, (0 if i == 0 else r.uniform(7, 17))
+        x, z = math.cos(math.radians(a)) * d, math.sin(math.radians(a)) * d
+        H = 46 if i == 0 else r.uniform(18, 34)
+        o = g.osso(f'c{i}', 'giro', (x, 0, z))
+        cristal(o, (x, -4, z), (x + (x * .6 if i else 2), H, z + (z * .6 if i else 1)), 11 if i == 0 else r.uniform(5, 8))
+        an[f'c{i}'] = {'scale': ['v.fe', f'math.clamp(v.t * 5.0 - {i * .09:.2f}, 0.0, 1.0) * v.fe', 'v.fe']}
+    h = G('cristais_halo'); q = base(h); q.chao(76, (0, 0, 64, 64), 1.5)
+    for a in (0, 90):
+        q.plano(62, 62, (0, 0, 64, 64), (0, 16, 0), (0, a, 0))
+    entidade('cristais', [(g, 'cristal', 'solido'), (h, 'halo', 'brilho')], an, .15, .35, larg=16, alt=16)
+    g = G('prisao', 32, 32); o = base(g)
+    o.cubo((-13, 0, -13), (26, 36, 26), (0, 0, 32, 32))
+    e = G('prisao_pontas', 32, 32); q = base(e)
+    for i in range(10):
+        a = math.radians(36 * i); y = r.uniform(0, 30)
+        cristal(q, (math.cos(a) * 11, y, math.sin(a) * 11), (math.cos(a) * r.uniform(19, 25), y + r.uniform(3, 12), math.sin(a) * r.uniform(19, 25)), r.uniform(3.4, 5.6))
+    entidade('prisao', [(e, 'cristal', 'solido'), (g, 'gelo_alfa', 'fantasma', {'alfa': 0.85})], {'eixo': {'rotation': [0, 0, 0], 'scale': [f"{P('escala')} * v.fe", f"{P('escala')} * v.ab * v.fe", f"{P('escala')} * v.fe"]}}, .16, .2, larg=8, alt=8)
+
+
+# ---------------------------------------------------------------- TERRENO: esfera de blocos, broca, bloco solto, orbita e asas
+TILE = lambda i: (i % 2 * 16, i // 2 * 16, 16, 16)
+GRAMA = {**{f: TILE(1) for f in ('north', 'south', 'east', 'west', 'down')}, 'up': TILE(0)}
+
+
+def pedacos():
+    r = np.random.default_rng(23)
+    # esfera de terreno: miolo + 2 cascas que giram em sentidos opostos
+    g = G('terra', 32, 32); base(g)
+    an = {'desl': VOO, 'giro': {'rotation': ['v.t * 40.0', 'v.t * 65.0', 0]}}
+    m = g.osso('miolo', 'giro')
+    for i in range(16):
+        d = direcao(i * 137.5, math.degrees(math.asin(1 - 2 * (i + .5) / 16))) * 15
+        t = r.uniform(13, 17)
+        m.cubo(d - t / 2, (t, t, t), TILE(int(r.choice([1, 2, 2, 3]))), d, r.uniform(-40, 40, 3))
+    for k, (R, n) in enumerate(((27, 14), (36, 12))):
+        q = g.osso(f'casca{k}', 'giro')
+        for i in range(n):
+            d = direcao(i * 137.5 + k * 50, math.degrees(math.asin(1 - 2 * (i + .5) / n))) * R
+            t = r.uniform(7, 12) - k * 2
+            q.cubo(d - t / 2, (t, t, t), GRAMA if i % 3 == 0 else TILE(int(r.choice([1, 2, 3]))), d, r.uniform(-60, 60, 3))
+        an[f'casca{k}'] = {'rotation': [f'v.t * {(90, -130)[k]}.0', f'v.t * {(-120, 90)[k]}.0', 0], 'scale': f'math.clamp(v.t * 2.2 - {k * .5}, 0.0, 1.0)'}
+    entidade('terra', [(g, 'blocos', 'normal')], an, .5, .08, larg=180, alt=140)
+    # rocha compacta do canhao
+    g = G('rocha', 32, 32); base(g); m = g.osso('miolo', 'giro')
+    for i in range(22):
+        d = direcao(i * 137.5, math.degrees(math.asin(1 - 2 * (i + .5) / 22))) * 14
+        t = r.uniform(12, 17)
+        m.cubo(d - t / 2, (t, t, t), TILE(2 if i % 4 else 3), d, r.uniform(-45, 45, 3))
+    entidade('rocha', [(g, 'blocos', 'normal')], {'desl': VOO, 'giro': {'rotation': ['v.t * -420.0', 'v.t * 90.0', 0]}}, .4, .06, larg=180, alt=140)
+    # broca: aneis de blocos afunilando para -Z
+    g = G('broca', 32, 32); base(g)
+    an = {'desl': VOO, 'giro': {'rotation': [0, 0, 'v.t * 760.0']}}
+    for k in range(7):
+        R, z, n = 23 - k * 3.1, 26 - k * 11, 10 - k
+        o = g.osso(f'a{k}', 'giro')
+        for i in range(max(3, n)):
+            a = 360 / max(3, n) * i + k * 17
+            t = 13 - k * 1.1
+            x, y = math.cos(math.radians(a)) * R, math.sin(math.radians(a)) * R
+            o.cubo((x - t / 2, y - t / 2, z - t / 2), (t, t, t), GRAMA if k == 0 and i % 2 else TILE((1, 2, 3, 2)[(i + k) % 4]), (x, y, z), (18, 26, 45 - a))
+        an[f'a{k}'] = {'scale': f'math.clamp(v.t * 4.0 - {k * .22:.2f}, 0.0, 1.0)', 'rotation': [0, 0, f'v.t * {k * 45}.0']}
+    p = g.osso('ponta', 'giro'); p.cubo((-4, -4, -62), (8, 8, 20), TILE(2), (0, 0, -52), (0, 0, 45)).cubo((-2.2, -2.2, -74), (4.4, 4.4, 14), TILE(3), (0, 0, -66), (0, 0, 45)).cubo((-13, -13, -30), (26, 26, 52), TILE(2), (0, 0, -4), (0, 0, 20))
+    entidade('broca', [(g, 'blocos', 'normal')], an, .25, .1, larg=180, alt=140)
+    # um bloco so
+    g = G('bloco', 32, 32); base(g).cubo((-7, -7, -7), (14, 14, 14), {**{f: TILE(1) for f in ('north', 'south', 'east', 'west', 'down')}, 'up': TILE(0)})
+    entidade('bloco', [(g, 'blocos', 'normal')], {'desl': VOO, 'giro': {'rotation': ['v.t * 620.0', 'v.t * 300.0', 0]}}, .05, .05, larg=120, alt=90)
+    # blocos em volta do jogador: `var` = quantos restam
+    g = G('orbita', 32, 32); base(g)
+    an = {'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')}}
+    for i in range(14):
+        a, R, y = 360 / 14 * i, 27 + (i % 3) * 4, 14 + (i * 5 % 14) * 1.9
+        x, z = math.cos(math.radians(a)) * R, math.sin(math.radians(a)) * R
+        t = r.uniform(6.5, 9)
+        g.osso(f'o{i}', 'giro'); g.osso(f'b{i}', f'o{i}', (x, y, z)).cubo((x - t / 2, y - t / 2, z - t / 2), (t, t, t), GRAMA if i % 3 == 0 else TILE(1 + i % 3))
+        an[f'o{i}'] = {'rotation': [0, f'v.t * {80 + i % 3 * 14}.0', 0]}
+        an[f'b{i}'] = {'rotation': [f'v.t * {50 + i * 9}.0', f'v.t * {90 - i * 5}.0', 0], 'position': [0, f'math.sin(v.t * 100.0 + {i * 50}) * 3.0', 0], 'scale': f"{P('var')} > {i} ? v.ab * v.fe : 0.0"}
+    entidade('orbita', [(g, 'blocos', 'normal')], an, .5, .25, larg=10, alt=8)
+    # asas de blocos
+    g = G('asas', 32, 32); base(g)
+    an = {'eixo': {'rotation': [0, 0, 0], 'scale': 'v.k'}}
+    for s in (-1, 1):
+        pai = 'giro'
+        for k in range(3):                    # braco > antebraco > ponta
+            n = f'asa{(s + 1) // 2}{k}'
+            x0 = s * (3 + k * 17)
+            o = g.osso(n, pai, (x0, 25, 6))
+            for i in range(2):
+                t = 9 - k * 1.2
+                x = x0 + s * (i * 8.5 + 4.2)
+                o.cubo((x - t / 2, 25 - t / 2, 6 - t / 2), (t, t, t), GRAMA if (i + k) % 2 else TILE(2), (x, 25, 6), (12 * i, 20, s * 9))
+                for j in range(4 - k):        # penas: blocos que diminuem descendo
+                    q, y = t * (.86 - j * .13), 25 - t * .5 - 3.4 - j * 7.2
+                    o.cubo((x - q / 2, y - 3.6, 5 + j * .6), (q, 7.4, 3.4), TILE((1, 2, 3)[(i + j + k) % 3]), (x, 25, 6), (0, 0, s * (6 + k * 7 + i * 4)))
+            an[n] = {'rotation': [0, f'{s} * (14.0 + math.sin(v.t * 480.0) * 10.0)' if k == 0 else 0, f'{s} * ({(-24, 14, 20)[k]} + math.sin(v.t * 480.0 - {k * 45}) * {(24, 14, 12)[k]})']}
+            pai = n
+    entidade('asas', [(g, 'blocos', 'normal')], an, .35, .25, larg=10, alt=8)
+
+
+# ---------------------------------------------------------------- ATOMICO: malha de energia   | FEIXE vertical de luz
+def malha():
+    g = G('malha'); base(g)
+    an = {'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')}}
+    for k, (R, n, rot) in enumerate(((44, 24, (0, 0, 0)), (44, 24, (90, 0, 0)), (44, 24, (0, 90, 0)), (58, 28, (62, 30, 0)), (58, 28, (-62, 30, 0)))):
+        anel_seg(g.osso(f'aro{k}', 'giro', (0, 24, 0), rot), R, n, 1.5, 1.5, SOL)
+        for c in g.b[-1]['cubes']:
+            c['origin'][1] += 24; c['pivot'][1] += 24
+        an[f'aro{k}'] = {'rotation': [f'v.t * {(40, 0, -55, 25, -30)[k]}.0', f'v.t * {(60, 90, 0, 70, -80)[k]}.0', 0], 'scale': f'math.clamp(v.t * 1.2 - {k * .35:.2f}, 0.0, 1.0) * v.fe'}
+    r = np.random.default_rng(9)
+    e = g.osso('linhas', 'giro')
+    for i in range(10):                      # tracos que sobem do chao
+        a = math.radians(36 * i + r.uniform(-9, 9)); R = r.uniform(50, 84)
+        p = [np.array([math.cos(a) * R, 1.0, math.sin(a) * R])]
+        for q in range(3):
+            a += r.uniform(-.24, .24); R *= .72
+            p.append(np.array([math.cos(a) * R, 1.0, math.sin(a) * R]))
+        for u, v in zip(p, p[1:]):
+            e.segmento(u, v, 1.4, SOL)
+    an['linhas'] = {'scale': ['v.ab * v.fe', 1, 'v.ab * v.fe']}
+    b = G('malha_brilho', 256, 256); q = base(b); b.osso('selo', 'giro').chao(190, (0, 0, 256, 256), 1.5)
+    an['selo'] = {'rotation': [0, 'v.t * 30.0', 0], 'scale': 'v.ab * v.fe'}
+    entidade('malha', [(g, 'lamina', 'solido'), (b, 'circulo_0', 'brilho')], an, .8, .3, larg=60, alt=50)
+    g = G('feixe', 32, 32); o = base(g); m = G('feixe_nucleo', 16, 64); c = base(m)
+    for a in (0, 60, 120):
+        o.plano(48, 160, (0, 0, 32, 32), (0, 80, 0), (0, a, 0))
+    c.cubo((-3.5, 0, -3.5), (7, 160, 7), (4, 0, 8, 64)).cubo((-3.5, 0, -3.5), (7, 160, 7), (4, 0, 8, 64), (0, 0, 0), (0, 45, 0))
+    entidade('feixe', [(m, 'raio', 'solido'), (g, 'feixe', 'brilho', {'uv': [0.0, 'v.t * 2.0']})], {
+        'eixo': {'rotation': [0, 0, 0], 'scale': ['v.k * (1.0 + math.sin(v.t * 1500.0) * 0.08)', f"{P('dist')} / 10.0 * math.clamp(v.t * 9.0, 0.0, 1.0)", 'v.k * (1.0 + math.sin(v.t * 1500.0) * 0.08)']}}, .1, .3, larg=60, alt=300, off=(0, 60, 0))
+
+
+# ---------------------------------------------------------------- SANTUARIO CARMESIM
+def santuario():
+    MAD, LACA, OSSO, BRASA, TEL, FUNDO, OLHO = (0, 0, 16, 16), (16, 0, 16, 16), (32, 0, 16, 16), (48, 0, 16, 16), (0, 16, 16, 16), (16, 16, 16, 16), (32, 16, 32, 32)
+    g = G('santuario'); o = base(g)
+    for y, w, d in ((-10, 150, 116), (6, 132, 98), (14, 114, 80)):
+        o.cubo((-w / 2, y, -d / 2), (w, 8 if y > 0 else 16, d), MAD); o.cubo((-w / 2 - .6, y + (6 if y > 0 else 14), -d / 2 - .6), (w + 1.2, 1.6, d + 1.2), LACA)
+    for i in range(3):                      # escada
+        o.cubo((-16, 0 + i * 7, -70 + i * 9), (32, 7, 12), LACA)
+    for sx in (-1, 1):
+        for z in (-30, 0, 30):
+            o.cubo((sx * 46 - 4.5, 22, z - 4.5), (9, 62, 9), LACA).cubo((sx * 46 - 6, 22, z - 6), (12, 5, 12), MAD).cubo((sx * 46 - 6, 78, z - 6), (12, 6, 12), OSSO)
+        o.cubo((sx * 22 - 2.5, 22, -30), (5, 62, 5), MAD)
+    o.cubo((-42, 22, 24), (84, 62, 6), FUNDO)
+    o.plano(64, 40, OLHO, (0, 54, 23.4))
+    for s in (-1, 1):                       # mandibula: dentes de osso em cima e embaixo do vao
+        for i in range(8):
+            x = -35 + i * 10
+            o.cubo((x - 3, (22 if s < 0 else 70), -33), (6, 14, 5), OSSO, (x, 22 if s < 0 else 84, -30), (0, 0, (i - 3.5) * 2)).cubo((x - 1.6, (35 if s < 0 else 64), -32), (3.2, 7, 3), OSSO)
+    for y, w, d, h in ((84, 124, 92, 9), (112, 88, 64, 8)):
+        o.cubo((-w / 2 + 8, y, -d / 2 + 8), (w - 16, 7, d - 16), LACA)
+        for s in (-1, 1):                   # aguas do telhado curvo
+            for k in range(4):
+                z = s * (d / 2 - k * d / 8 - d / 16)
+                o.cubo((-w / 2 + k * 3, y + 6 + k * h * .72, z - d / 14), (w - k * 6, 5, d / 7), TEL, None, (s * (12 + k * 9), 0, 0))
+            for q in (-1, 1):               # pontas que sobem
+                X, Z = q * (w / 2 - 2), s * (d / 2 - 3)
+                o.segmento((X, y + 6, Z), (X + q * 9, y + 13, Z + s * 6), 5, OSSO).segmento((X + q * 9, y + 13, Z + s * 6), (X + q * 13, y + 24, Z + s * 8), 3.2, OSSO)
+        o.cubo((-w / 2 + 14, y + 6 + h * 2.9, -4), (w - 28, 6, 8), LACA)
+    o.cubo((-30, 98, -20), (60, 15, 40), FUNDO)
+    for s in (-1, 1):                       # chifres
+        pts = [(s * 26, 142, 0), (s * 40, 152, 0), (s * 48, 168, 0), (s * 46, 186, 0)]
+        for i, (a, b) in enumerate(zip(pts, pts[1:])):
+            o.segmento(a, b, 8 - i * 2.2, OSSO)
+        for i in range(3):                  # laminas fincadas
+            x, z, a = s * (64 + i * 9), -34 + i * 26, s * (-8 - i * 5)
+            o.cubo((x - 1.6, 4, z - 4), (3.2, 58 - i * 9, 8), BRASA, (x, 4, z), (i * 6 - 6, 0, a)).cubo((x - 2.2, 4, z - 1.5), (4.4, 54 - i * 9, 5), MAD, (x, 4, z), (i * 6 - 6, 0, a))
+    h = G('santuario_halo', 256, 256); base(h); h.osso('aur', 'giro', (0, 110, 44)).plano(230, 230, (0, 0, 256, 256), (0, 110, 44))
+    f = G('santuario_fogo', 32, 64); q = base(f)
+    for s in (-1, 1):
+        for a in (0, 90):
+            q.plano(20, 34, (0, 0, 32, 64), (s * 30, 38, -46), (0, a + 45, 0))
+    entidade('santuario', [(g, 'templo', 'normal'), (h, 'circulo_0', 'brilho'), (f, 'chama', 'brilho', {'uv': [0.0, 'v.t * 1.2']})], {
+        'desl': {'position': [0, f"-200.0 * {P('escala')} * (1.0 - v.ab * v.fe)", 0]}, 'eixo': {'rotation': [0, 0, 0], 'scale': P('escala')}, 'aur': {'rotation': [0, 0, 'v.t * 12.0']}}, 1.4, .8, larg=40, alt=50, off=(0, 8, 0))
+
+
 # ---------------------------------------------------------------- ANIMACOES DO JOGADOR
 def portao():
-    """Portao duplo da muralha: 5 blocos de largura x 7 de altura, arco gotico, estandartes e olho que se divide ao abrir."""
+    """Portao Silencioso: portao duplo celeste (marmore e ouro) com asas de luz; abre sozinho e despeja luz."""
     OURO, MET, ENE, PED = (160, 0, 32, 32), (192, 0, 32, 32), (224, 0, 32, 32), (160, 32, 32, 32)
-    g = G('portao', 256, 256); base(g)
-    lz = G('portao_luz', 256, 256); base(lz)
+    g = G('portao_luz', 256, 256); base(g)
+    lz = G('portao_luz_frisos', 256, 256); base(lz)
     an = {'eixo': {'rotation': [0, 0, 0], 'scale': 1.0}, 'giro': {'rotation': [0, 0, 0]}}
     for s, n in ((-1, 'folha_d'), (1, 'folha_e')):
         # no arquivo, +X aparece do lado esquerdo de quem olha a frente (-Z)
@@ -697,17 +773,22 @@ def portao():
         m.cubo((-13, 124, zc + z * 4), (26, 26, 0), {f: (160, 64, 96, 96)}); k.cubo((-13, 124, zc + z * 4.2), (26, 26, 0), {f: (160, 64, 96, 96)})
         for i, (x, h) in enumerate(((0, 30), (-13, 20), (13, 20), (-24, 12), (24, 12))):
             k.cubo((x - 2.6, 172 - abs(x) * .45, zc - 2.6), (5.2, h, 5.2), (224, 32, 32, 32), (x, 172, zc), (0, 45, 0))
-    b = G('portao_brilho', 256, 256); base(b)
-    b.osso('selo_a', 'giro', (0, 137, -33)).plano(84, 84, (0, 0, 256, 256), (0, 137, -33)); b.osso('selo_b', 'giro', (0, 137, 33)).plano(84, 84, (0, 0, 256, 256), (0, 137, 33))
-    an['selo_a'] = {'rotation': [0, 0, 'q.life_time * 20.0'], 'scale': '0.92 + math.sin(q.life_time * 110.0) * 0.05 + v.p2 * 0.35'}
-    an['selo_b'] = {'rotation': [0, 0, 'q.life_time * -20.0'], 'scale': '0.92 + math.sin(q.life_time * 110.0) * 0.05 + v.p2 * 0.35'}
-    AB = f"q.property('{NS}:aberto')"
-    entidade('portao', [(g, 'portao', 'normal'), (lz, 'portao_luz', 'solido'), (b, 'circulo_1', 'brilho')], an, .8, .8,
-             [f'v.p = math.clamp(v.p + ({AB} ? q.delta_time : -q.delta_time) / 1.3, 0.0, 1.0);', 'v.p2 = v.p * v.p * (3.0 - 2.0 * v.p);'], larg=16, alt=20, off=(0, 6, 0))
-    d = ENTS['portao']['minecraft:client_entity']['description']
-    d['scripts']['initialize'].append(f'v.p = {AB} ? 1.0 : 0.0;')
-    # a muralha nao usa as propriedades de efeito: so 'yaw' e 'aberto'
-    d['scripts']['pre_animation'] = [x for x in d['scripts']['pre_animation'] if x.startswith('v.p')]
+    b = G('portao_luz_selo', 256, 256); base(b)
+    b.osso('selo_a', 'giro', (0, 104, 38)).plano(290, 290, (0, 0, 256, 256), (0, 104, 38))
+    an['selo_a'] = {'rotation': [0, 0, 'v.t * 20.0'], 'scale': '0.92 + math.sin(v.t * 110.0) * 0.05 + v.p2 * 0.35'}
+    h = G('portao_luz_brilho', 64, 128); q = base(h)
+    vao = h.osso('vao', 'giro', (0, 60, 6))                       # luz que vaza pelo vao
+    for z, w, a in ((8, 150, 210), (2, 110, 190), (-10, 84, 170)):
+        vao.plano(w, a, (0, 0, 64, 128), (0, 66, z))
+    for s in (-1, 1):                                             # asas: penas de luz em leque
+        for i in range(7):
+            n = f'pena{(s + 1) // 2}{i}'
+            L = 150 - abs(i - 2) * 14
+            h.osso(n, 'giro', (s * 48, 96, 20), (0, 0, s * (24 + i * 17))).plano(30, L, (0, 0, 64, 128), (s * 48, 96 + L * .5, 20 + i))
+            an[n] = {'rotation': [0, 0, f'{s} * (math.sin(v.t * 70.0 - {i * 22}) * 4.0 - 60.0 * (1.0 - v.ab))'], 'scale': 'v.ab'}
+    an['vao'] = {'scale': ['v.p2 * 1.1', '0.3 + v.p2 * 0.7', 1]}
+    entidade('portao_luz', [(g, 'portao', 'normal'), (lz, 'portao_luz', 'solido'), (b, 'circulo_0', 'brilho'), (h, 'fenda_brilho', 'brilho')], an, .9, .6,
+             ['v.p = math.clamp((v.t - 1.0) / 0.8, 0.0, 1.0);', 'v.p2 = v.p * v.p * (3.0 - 2.0 * v.p);'], larg=60, alt=60, off=(0, 6, 0))
 
 
 def jogador():
@@ -724,29 +805,25 @@ def jogador():
     D, E_, C, H, PD, PE, R, I = 'rightArm', 'leftArm', 'body', 'head', 'rightLeg', 'leftLeg', 'root', 'rightItem'   # rightItem +108 = lamina alinhada com o braco
     an('carregar', 1, {D: {'rotation': {0: (-20, 0, 0), .3: (-115, 35, 10), 1: (-118, 38, 10)}}, E_: {'rotation': {0: (0, 0, 0), .3: (-88, -42, 0), 1: (-90, -44, 0)}},
                        C: {'rotation': {0: (0, 0, 0), .3: (8, 24, 0), 1: (9, 26, 0)}}, PD: {'rotation': {0: (0, 0, 0), .3: (24, 0, 6), 1: (24, 0, 6)}}, PE: {'rotation': {0: (0, 0, 0), .3: (-22, 0, -6), 1: (-22, 0, -6)}}}, 'hold_on_last_frame')
-    an('corte_ceu', 1.1, {I: {'rotation': {0: (0, 0, 0), .25: (20, 0, 0), .42: (96, 0, 0), .7: (92, 0, 0), 1.1: (0, 0, 0)}}, D: {'rotation': {0: (30, 0, 0), .25: (55, 30, 0), .42: (-190, -10, 0), .7: (-178, 0, 0), 1.1: (0, 0, 0)}}, E_: {'rotation': {0: (0, 0, 0), .25: (30, 0, -20), .42: (-40, 0, -50), .7: (-36, 0, -48), 1.1: (0, 0, 0)}},
-                          C: {'rotation': {0: (0, 0, 0), .25: (18, 34, 0), .42: (-14, -18, 0), .7: (-12, -14, 0), 1.1: (0, 0, 0)}}, H: {'rotation': {0: (0, 0, 0), .42: (-26, 0, 0), .7: (-26, 0, 0), 1.1: (0, 0, 0)}}})
-    an('invocar', 1.3, {E_: {'rotation': {0: (0, 0, 0), .25: (-95, 20, 0), 1: (-92, 12, 0), 1.3: (0, 0, 0)}}, D: {'rotation': {0: (0, 0, 0), .25: (20, 0, 40), 1: (20, 0, 42), 1.3: (0, 0, 0)}}, C: {'rotation': {0: (0, 0, 0), .25: (6, -26, 0), 1: (6, -24, 0), 1.3: (0, 0, 0)}}})
-    an('mil_cortes', 2.6, {I: {'rotation': {0: (0, 0, 0), .15: (80, 0, 0), 2.45: (80, 0, 0), 2.6: (0, 0, 0)}}, D: {'rotation': {0: (-60, 0, 0), .15: (-120, 60, 0), 2.3: (-120, 60, 0), 2.45: (-40, -60, 0), 2.6: (0, 0, 0)}}, E_: {'rotation': {0: (0, 0, 0), .15: (-20, 0, -70), 2.3: (-20, 0, -70), 2.6: (0, 0, 0)}},
-                           R: {'rotation': {0: (0, 0, 0), .15: (0, -30, 0), 2.3: (0, 1770, 0), 2.6: (0, 1800, 0)}}, C: {'rotation': {0: (0, 0, 0), .15: (16, 0, 0), 2.3: (16, 0, 0), 2.6: (0, 0, 0)}}})
-    an('nucleo', 1.4, {I: {'rotation': {0: (0, 0, 0), .4: (100, 0, 0), .9: (100, 0, 0), 1.05: (30, 0, 0), 1.4: (0, 0, 0)}}, D: {'rotation': {0: (0, 0, 0), .4: (-165, 0, -22), .9: (-165, 0, -22), 1.05: (-70, 0, 0), 1.4: (0, 0, 0)}}, E_: {'rotation': {0: (0, 0, 0), .4: (-165, 0, 22), .9: (-165, 0, 22), 1.05: (-85, 0, 0), 1.4: (0, 0, 0)}}, H: {'rotation': {0: (0, 0, 0), .4: (-22, 0, 0), .9: (-22, 0, 0), 1.4: (0, 0, 0)}}})
-    an('passo', .55, {I: {'rotation': {0: (40, 0, 0), .18: (40, 0, 0), .55: (0, 0, 0)}}, D: {'rotation': {0: (50, 0, 20), .18: (60, 0, 30), .55: (0, 0, 0)}}, E_: {'rotation': {0: (40, 0, -20), .18: (50, 0, -30), .55: (0, 0, 0)}}, C: {'rotation': {0: (34, 0, 0), .18: (30, 0, 0), .55: (0, 0, 0)}}, PD: {'rotation': {0: (-40, 0, 0), .55: (0, 0, 0)}}, PE: {'rotation': {0: (46, 0, 0), .55: (0, 0, 0)}}})
-    an('manto', 1.0, {I: {'rotation': {0: (0, 0, 0), .5: (70, 0, 0), .8: (70, 0, 0), 1: (0, 0, 0)}}, D: {'rotation': {0: (0, 0, 0), .22: (-80, -45, 0), .5: (-30, 0, 78), .8: (-26, 0, 70), 1: (0, 0, 0)}}, E_: {'rotation': {0: (0, 0, 0), .22: (-80, 45, 0), .5: (-30, 0, -78), .8: (-26, 0, -70), 1: (0, 0, 0)}}})
-    an('chuva', 1.5, {I: {'rotation': {0: (0, 0, 0), .3: (104, 0, 0), .85: (104, 0, 0), 1.05: (40, 0, 0), 1.5: (0, 0, 0)}}, D: {'rotation': {0: (0, 0, 0), .3: (-178, 0, -8), .85: (-176, 0, -8), 1.05: (-40, 0, 0), 1.5: (0, 0, 0)}}, C: {'rotation': {0: (0, 0, 0), .3: (-10, 0, 0), .85: (-10, 0, 0), 1.05: (20, 0, 0), 1.5: (0, 0, 0)}}, H: {'rotation': {0: (0, 0, 0), .3: (-30, 0, 0), .85: (-30, 0, 0), 1.5: (0, 0, 0)}}})
-    an('divisor', 1.0, {I: {'rotation': {0: (0, 0, 0), .28: (60, 0, 0), .42: (62, 0, 0), .75: (62, 0, 0), 1: (0, 0, 0)}}, D: {'rotation': {0: (-120, 0, 0), .28: (-205, 0, -8), .42: (-28, 0, 0), .75: (-22, 0, 0), 1: (0, 0, 0)}}, E_: {'rotation': {0: (-120, 0, 0), .28: (-200, 0, 10), .42: (-32, 18, 0), .75: (-28, 18, 0), 1: (0, 0, 0)}}, C: {'rotation': {0: (0, 0, 0), .28: (-18, 0, 0), .42: (38, 0, 0), .75: (34, 0, 0), 1: (0, 0, 0)}}, PD: {'rotation': {0: (0, 0, 0), .42: (30, 0, 0), .75: (30, 0, 0), 1: (0, 0, 0)}}, PE: {'rotation': {0: (0, 0, 0), .42: (-34, 0, 0), .75: (-34, 0, 0), 1: (0, 0, 0)}}})
-    an('dominio', 3.2, {I: {'rotation': {0: (0, 0, 0), .5: (-20, 0, 0), 1.0: (106, 0, 0), 2.4: (106, 0, 0), 2.6: (50, 0, 0), 2.9: (50, 0, 0), 3.2: (0, 0, 0)}}, D: {'rotation': {0: (0, 0, 0), .5: (-60, 30, 0), 1.0: (-184, 0, -4), 2.4: (-182, 0, -4), 2.6: (-50, 0, 0), 2.9: (-46, 0, 0), 3.2: (0, 0, 0)}}, E_: {'rotation': {0: (0, 0, 0), .5: (-60, -20, 0), 1.0: (-30, 0, -50), 2.4: (-34, 0, -58), 2.6: (0, 0, -20), 3.2: (0, 0, 0)}},
-                        H: {'rotation': {0: (0, 0, 0), .5: (22, 0, 0), 1.0: (-24, 0, 0), 2.4: (-24, 0, 0), 2.6: (8, 0, 0), 3.2: (0, 0, 0)}}, C: {'rotation': {0: (0, 0, 0), 1.0: (-8, 0, 0), 2.4: (-8, 0, 0), 2.6: (18, 0, 0), 2.9: (16, 0, 0), 3.2: (0, 0, 0)}},
-                        R: {'position': {0: (0, 0, 0), 1.0: (0, 5, 0), 2.4: (0, 7, 0), 2.6: (0, 0, 0), 3.2: (0, 0, 0)}}})
-    an('apocalipse', 9.6, {I: {'rotation': {0: (0, 0, 0), .8: (106, 0, 0), 7.2: (106, 0, 0), 7.8: (84, 0, 0), 9.0: (84, 0, 0), 9.6: (0, 0, 0)}}, D: {'rotation': {0: (0, 0, 0), .8: (-182, 0, -4), 7.2: (-182, 0, -4), 7.8: (-96, 88, 0), 8.0: (-96, 92, 0), 8.3: (-96, -88, 0), 9.0: (-90, -84, 0), 9.6: (0, 0, 0)}}, E_: {'rotation': {0: (0, 0, 0), .8: (-40, 0, -62), 7.2: (-46, 0, -70), 7.8: (-80, 60, 0), 8.3: (10, 0, -40), 9.6: (0, 0, 0)}},
-                           C: {'rotation': {0: (0, 0, 0), .8: (-10, 0, 0), 7.2: (-10, 0, 0), 7.8: (4, 44, 0), 8.0: (4, 46, 0), 8.3: (8, -46, 0), 9.0: (8, -42, 0), 9.6: (0, 0, 0)}}, H: {'rotation': {0: (0, 0, 0), .8: (-30, 0, 0), 7.0: (-30, 0, 0), 7.6: (0, 0, 0), 9.6: (0, 0, 0)}},
-                           R: {'position': {0: (0, 0, 0), 1.2: (0, 8, 0), 7.2: (0, 10, 0), 7.8: (0, 3, 0), 9.6: (0, 0, 0)}}, PD: {'rotation': {0: (0, 0, 0), 1.2: (12, 0, 4), 7.2: (12, 0, 4), 7.8: (34, 0, 0), 9.0: (34, 0, 0), 9.6: (0, 0, 0)}}, PE: {'rotation': {0: (0, 0, 0), 1.2: (-8, 0, -4), 7.2: (-8, 0, -4), 7.8: (-34, 0, 0), 9.0: (-34, 0, 0), 9.6: (0, 0, 0)}}})
-
-
-    an('muralha', 1.6, {I: {'rotation': {0: (0, 0, 0), .4: (110, 0, 0), .6: (150, 0, 0), 1.3: (148, 0, 0), 1.6: (0, 0, 0)}}, D: {'rotation': {0: (0, 0, 0), .4: (-190, 0, 14), .6: (-52, -24, 0), 1.3: (-50, -24, 0), 1.6: (0, 0, 0)}}, E_: {'rotation': {0: (0, 0, 0), .4: (-190, 0, -14), .6: (-52, 24, 0), 1.3: (-50, 24, 0), 1.6: (0, 0, 0)}},
-                        C: {'rotation': {0: (0, 0, 0), .4: (-10, 0, 0), .6: (20, 0, 0), 1.3: (18, 0, 0), 1.6: (0, 0, 0)}}, R: {'position': {0: (0, 0, 0), .4: (0, 3, 0), .6: (0, -2, 0), 1.3: (0, -2, 0), 1.6: (0, 0, 0)}}})
-
-    # some com o corpo (disfarce): escala zero no osso raiz leva junto armadura e katana
-    ANIMS[f'animation.{NS}.j.sumir'] = {'loop': True, 'bones': {'root': {'scale': 0.0}}}
+    FIM = 'hold_on_last_frame'
+    Z = (0, 0, 0)
+    an('gesto', .8, {E_: {'rotation': {0: Z, .15: (-96, 14, 0), .5: (-92, 10, 0), .8: Z}}, C: {'rotation': {0: Z, .15: (4, -22, 0), .5: (4, -20, 0), .8: Z}}})
+    an('horizontal', .7, {I: {'rotation': {0: Z, .12: (70, 0, 0), .45: (70, 0, 0), .7: Z}}, D: {'rotation': {0: (-70, 60, 0), .1: (-88, 82, 0), .24: (-88, -74, 0), .45: (-84, -70, 0), .7: Z}}, E_: {'rotation': {0: Z, .24: (30, 0, -34), .7: Z}},
+                         C: {'rotation': {0: (0, 24, 0), .1: (2, 38, 0), .24: (6, -38, 0), .45: (6, -34, 0), .7: Z}}})
+    an('vertical', 1.0, {I: {'rotation': {0: Z, .28: (60, 0, 0), .75: (62, 0, 0), 1: Z}}, D: {'rotation': {0: (-120, 0, 0), .28: (-205, 0, -8), .42: (-28, 0, 0), .75: (-22, 0, 0), 1: Z}}, E_: {'rotation': {0: (-120, 0, 0), .28: (-200, 0, 10), .42: (-32, 18, 0), .75: (-28, 18, 0), 1: Z}},
+                       C: {'rotation': {0: Z, .28: (-18, 0, 0), .42: (38, 0, 0), .75: (34, 0, 0), 1: Z}}, PD: {'rotation': {0: Z, .42: (30, 0, 0), .75: (30, 0, 0), 1: Z}}, PE: {'rotation': {0: Z, .42: (-34, 0, 0), .75: (-34, 0, 0), 1: Z}}})
+    an('rajada', 1.3, {I: {'rotation': {0: (70, 0, 0), 1.15: (70, 0, 0), 1.3: Z}}, D: {'rotation': {0: (-90, 70, 0), .16: (-90, -70, 0), .32: (-120, 60, 0), .48: (-40, -60, 0), .64: (-90, 76, 0), .8: (-100, -72, 0), .96: (-150, 40, 0), 1.12: (-30, -40, 0), 1.3: Z}},
+                      C: {'rotation': {0: (4, 30, 0), .16: (4, -30, 0), .32: (0, 26, 0), .48: (12, -26, 0), .64: (4, 32, 0), .8: (4, -30, 0), .96: (-6, 18, 0), 1.12: (18, -14, 0), 1.3: Z}}})
+    an('erguer', 1, {I: {'rotation': {0: Z, .35: (100, 0, 0), 1: (100, 0, 0)}}, D: {'rotation': {0: Z, .35: (-166, 0, -20), 1: (-170, 0, -22)}}, E_: {'rotation': {0: Z, .35: (-166, 0, 20), 1: (-170, 0, 22)}}, H: {'rotation': {0: Z, .35: (-20, 0, 0), 1: (-22, 0, 0)}}, C: {'rotation': {0: Z, .35: (-6, 0, 0), 1: (-7, 0, 0)}}}, FIM)
+    an('arremesso', .8, {I: {'rotation': {0: (100, 0, 0), .2: (40, 0, 0), .8: Z}}, D: {'rotation': {0: (-170, 0, -20), .18: (-60, 0, 0), .5: (-52, 0, 0), .8: Z}}, E_: {'rotation': {0: (-170, 0, 20), .18: (-74, 0, 0), .5: (-66, 0, 0), .8: Z}}, C: {'rotation': {0: (-8, 0, 0), .18: (24, 0, 0), .5: (20, 0, 0), .8: Z}}, PD: {'rotation': {0: Z, .18: (26, 0, 0), .5: (24, 0, 0), .8: Z}}, PE: {'rotation': {0: Z, .18: (-24, 0, 0), .5: (-22, 0, 0), .8: Z}}})
+    an('arco', 1, {E_: {'rotation': {0: Z, .3: (-90, 4, 0), 1: (-90, 4, 0)}}, D: {'rotation': {0: Z, .3: (-88, -30, 0), 1: (-86, 44, 0)}}, C: {'rotation': {0: Z, .3: (0, 30, 0), 1: (0, 42, 0)}}, H: {'rotation': {0: Z, 1: Z}}, PD: {'rotation': {0: Z, .3: (18, 0, 8), 1: (18, 0, 8)}}, PE: {'rotation': {0: Z, .3: (-16, 0, -8), 1: (-16, 0, -8)}}}, FIM)
+    an('tensao', 1.2, {I: {'rotation': {0: Z, .5: (92, 0, 0), 1.2: (92, 0, 0)}}, D: {'rotation': {0: Z, .5: (-46, 0, 46), 1.2: (-42, 0, 52)}}, E_: {'rotation': {0: Z, .5: (-46, 0, -46), 1.2: (-42, 0, -52)}}, C: {'rotation': {0: Z, .5: (16, 0, 0), 1.2: (14, 0, 0)}}, H: {'rotation': {0: Z, .5: (22, 0, 0), 1.2: (18, 0, 0)}},
+                       R: {'position': {0: Z, .5: (0, -1.6, 0), 1.2: (0, -1.6, 0)}}, PD: {'rotation': {0: Z, .5: (-16, 0, 10), 1.2: (-16, 0, 10)}}, PE: {'rotation': {0: Z, .5: (18, 0, -10), 1.2: (18, 0, -10)}}}, FIM)
+    an('cravar', 1.6, {I: {'rotation': {0: Z, .4: (110, 0, 0), .6: (150, 0, 0), 1.3: (148, 0, 0), 1.6: Z}}, D: {'rotation': {0: Z, .4: (-190, 0, 14), .6: (-52, -24, 0), 1.3: (-50, -24, 0), 1.6: Z}}, E_: {'rotation': {0: Z, .4: (-190, 0, -14), .6: (-52, 24, 0), 1.3: (-50, 24, 0), 1.6: Z}},
+                       C: {'rotation': {0: Z, .4: (-10, 0, 0), .6: (20, 0, 0), 1.3: (18, 0, 0), 1.6: Z}}, R: {'position': {0: Z, .4: (0, 3, 0), .6: (0, -2, 0), 1.3: (0, -2, 0), 1.6: Z}}})
+    an('dominio', 2.2, {I: {'rotation': {0: Z, .5: (106, 0, 0), 1.5: (106, 0, 0), 1.7: (50, 0, 0), 2.0: (50, 0, 0), 2.2: Z}}, D: {'rotation': {0: Z, .5: (-184, 0, -4), 1.5: (-182, 0, -4), 1.7: (-50, 0, 0), 2.0: (-46, 0, 0), 2.2: Z}}, E_: {'rotation': {0: Z, .5: (-92, -34, 0), 1.5: (-94, -38, 0), 1.7: (0, 0, -20), 2.2: Z}},
+                        H: {'rotation': {0: Z, .5: (-14, 0, 0), 1.5: (-14, 0, 0), 1.7: (8, 0, 0), 2.2: Z}}, C: {'rotation': {0: Z, .5: (-8, 0, 0), 1.5: (-8, 0, 0), 1.7: (18, 0, 0), 2.0: (16, 0, 0), 2.2: Z}}})
+    an('voo', 1, {D: {'rotation': {0: Z, .3: (24, 0, 26), 1: (24, 0, 26)}}, E_: {'rotation': {0: Z, .3: (24, 0, -26), 1: (24, 0, -26)}}, C: {'rotation': {0: Z, .3: (20, 0, 0), 1: (20, 0, 0)}}, PD: {'rotation': {0: Z, .3: (28, 0, 0), 1: (28, 0, 0)}}, PE: {'rotation': {0: Z, .3: (36, 0, 0), 1: (36, 0, 0)}}}, FIM)
 
 
 def gravar(cam, obj):
@@ -759,7 +836,7 @@ def gravar(cam, obj):
 def gerar(rp):
     for d in (GEOS, ANIMS, ENTS, RCS):
         d.clear()
-    for f in (fenda, portal, laminas, onda, nucleo, cupula, circulo, pilar, fragmentos, eco, escudo, milcortes, raio, explosao, trono, disfarces, portao):
+    for f in (fenda, portal, espada, onda, nucleo, orbe, cupula, circulo, milcortes, raio, explosao, fogo, gelo, pedacos, malha, santuario, portao):
         f()
     at = katana()
     jogador()

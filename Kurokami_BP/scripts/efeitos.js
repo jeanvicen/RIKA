@@ -1,11 +1,11 @@
 import { world, system, MolangVariableMap, EasingType } from '@minecraft/server';
-import { NS, cfg, leve } from './config.js';
+import { NS, TOM, cfg } from './config.js';
 import { avisar, tente, depois, yaw180, clamp } from './util.js';
 
 /** Efeitos 3D vivos: id -> entidade. O que não estiver aqui é sobra de sessão antiga e é removido. */
 const vivos = new Map();
 const LIMITE = 72;
-const PADRAO = { escala: 1, yaw: 0, pitch: 0, roll: 0, dur: 2, dist: 0, var: 0, fechar: false };
+const PADRAO = { escala: 1, yaw: 0, pitch: 0, roll: 0, dur: 2, dist: 0, var: 0, cor: 0, fechar: false };
 export const SEM_FIM = 99999;
 
 /** Cria um efeito 3D. dur em segundos; some sozinho no fim (exceto SEM_FIM). */
@@ -16,7 +16,7 @@ export function vfx(dim, tipo, pos, o = {}) {
     const e = dim.spawnEntity(`${NS}:${tipo}`, pos);
     vivos.set(e.id, e);
     e.setProperty(NS + ':yaw', yaw180(p.yaw)); e.setProperty(NS + ':pitch', clamp(p.pitch, -90, 90)); e.setProperty(NS + ':roll', yaw180(p.roll));
-    e.setProperty(NS + ':dur', p.dur); e.setProperty(NS + ':dist', p.dist); e.setProperty(NS + ':var', p.var);
+    e.setProperty(NS + ':dur', p.dur); e.setProperty(NS + ':dist', p.dist); e.setProperty(NS + ':var', p.var); e.setProperty(NS + ':cor', p.cor);
     e.setProperty(NS + ':escala', p.escala);
     if (p.dur < SEM_FIM) depois(p.dur * 20 + 3, () => apagar(e));
     return e;
@@ -34,7 +34,12 @@ export function encerrar(e, ticks = 30) {
   depois(ticks, () => apagar(e));
 }
 export function mover(e, pos) { try { if (e?.isValid) e.teleport(pos); } catch (x) { avisar(x); } }
-export function contar() { return vivos.size; }
+/** Muda propriedades de um efeito vivo (o cliente recebe na hora). */
+export function ajustar(e, o) {
+  if (!e?.isValid) return;
+  tente(() => { for (const k in o) e.setProperty(`${NS}:${k}`, k === 'yaw' || k === 'roll' ? yaw180(o[k]) : k === 'pitch' ? clamp(o[k], -90, 90) : o[k]); });
+}
+export const folga = () => LIMITE - vivos.size;
 
 function sobra(e) {
   try { if (e.isValid && !vivos.has(e.id) && e.matches({ families: ['kurokami_vfx'] })) e.remove(); } catch (x) { avisar(x); }
@@ -48,11 +53,12 @@ export function iniciarLimpeza() {
   }, 200);
 }
 
+/** vars.cor: número da paleta ou [r,g,b]. As outras viram variable.* da partícula. */
 export function part(dim, nome, pos, vars) {
   try {
-    if (!vars) return dim.spawnParticle(`${NS}:${nome}`, pos);
-    const m = new MolangVariableMap();
-    for (const k in vars) m.setFloat('variable.' + k, vars[k]);
+    const m = new MolangVariableMap(), { cor = 0, ...v } = vars ?? {}, t = Array.isArray(cor) ? cor : TOM[cor];
+    m.setFloat('variable.r', t[0]); m.setFloat('variable.g', t[1]); m.setFloat('variable.b', t[2]);
+    for (const k in v) m.setFloat('variable.' + k, v[k]);
     dim.spawnParticle(`${NS}:${nome}`, pos, m);
   } catch (e) { avisar(e); }
 }
@@ -60,24 +66,26 @@ export function som(dim, id, pos, volume = 1, pitch = 1) {
   try { dim.playSound(`${NS}.${id}`, pos, { volume, pitch }); } catch (e) { avisar(e); }
 }
 /** Impacto padrão: clarão, estilhaços e anel. */
-export function impacto(dim, pos, tam = 1) {
-  part(dim, 'flash', pos, { tam: tam * 1.6 }); part(dim, 'impacto', pos, { tam });
-  part(dim, 'anel', { x: pos.x, y: pos.y + .1, z: pos.z }, { raio: tam * 2.2, vida: .5 });
+export function impacto(dim, pos, tam = 1, cor = 0) {
+  part(dim, 'flash', pos, { tam: tam * 1.6, cor }); part(dim, 'impacto', pos, { tam, cor });
+  part(dim, 'anel', { x: pos.x, y: pos.y + .1, z: pos.z }, { raio: tam * 2.2, vida: .5, cor });
 }
-export function golpe(dim, pos, tam = 1.6) { part(dim, 'corte', pos, { tam, ang: Math.random() * 360 }); }
+export function golpe(dim, pos, tam = 1.6, cor = 0) { part(dim, 'corte', pos, { tam, ang: Math.random() * 360, cor }); }
 
 const perto = (dim, pos, r) => { try { return dim.getPlayers({ location: pos, maxDistance: r }); } catch { return []; } };
 export function tremer(dim, pos, r, forca, seg) {
   for (const p of perto(dim, pos, r)) if (cfg(p).tremor) tente(() => p.runCommand(`camerashake add @s ${forca} ${seg} positional`));
 }
+/** poses que ficam enquanto o jogador segura o item */
+const SEGURA = new Set(['carregar', 'erguer', 'arco', 'tensao']);
 export function anim(p, nome) {
-  try { p.playAnimation(`animation.${NS}.j.${nome}`, { controller: 'kurokami_ctrl', blendOutTime: .15, ...(nome === 'carregar' ? { stopExpression: '!q.is_using_item' } : {}), ...(nome === 'sumir' ? { stopExpression: '0' } : {}) }); } catch (e) { avisar(e); }
+  try { p.playAnimation(`animation.${NS}.j.${nome}`, { controller: 'kurokami_ctrl', blendOutTime: .15, ...(SEGURA.has(nome) ? { stopExpression: '!q.is_using_item' } : nome === 'voo' ? { stopExpression: 'q.is_on_ground' } : {}) }); } catch (e) { avisar(e); }
 }
 
 // ---------------------------------------------------------------- neblina (escurece o céu)
 export function neblina(p, id) { tente(() => p.runCommand(`fog @s push ${NS}:fog_${id} kurokami_${id}`)); }
 export function semNeblina(p, id) { try { if (p.isValid) p.runCommand(`fog @s remove kurokami_${id}`); } catch (e) { avisar(e); } }
-export function limparNeblina(p) { for (const i of ['dominio', 'apocalipse', 'abismo']) semNeblina(p, i); }
+export function limparNeblina(p) { for (const i of ['gelo', 'horizonte', 'santuario', 'atomico', 'estrela', 'dominio', 'apocalipse', 'abismo']) semNeblina(p, i); }
 
 export function clarao(p, cor, entra, fica, sai) {
   tente(() => p.camera.fade({ fadeColor: { red: cor[0], green: cor[1], blue: cor[2] }, fadeTime: { fadeInTime: entra, holdTime: fica, fadeOutTime: sai } }));
@@ -104,4 +112,3 @@ export function cinema(p, quadros, fim) {
   }
   depois(fim, () => { if (p.isValid) p.camera.clear(); });
 }
-export const parts = p => (leve(p) ? .5 : 1);

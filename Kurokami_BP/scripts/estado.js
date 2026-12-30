@@ -1,5 +1,5 @@
 import { system } from '@minecraft/server';
-import { KATANA, NS, PODERES } from './config.js';
+import { KATANA, NS, PODERES, cfgMundo } from './config.js';
 
 /** @type {Map<string, any>} */
 const M = new Map();
@@ -8,9 +8,10 @@ export function est(p) {
   if (!s) {
     let cds = {};
     try { cds = JSON.parse(String(p.getDynamicProperty(NS + ':cds') ?? '{}')); } catch { /* dado antigo */ }
-    let eq = String(p.getDynamicProperty(NS + ':eq') ?? 'corte');
-    if (!PODERES.some(k => k.id === eq)) eq = 'corte';
-    M.set(p.id, s = { eq, cds, trava: 0, imune: 0, semQueda: 0, bonus: 0, carga: undefined, inicioUso: -99, usoTick: -99, menu: false, escudo: undefined, dominio: undefined, apoc: false, disfarce: undefined, defensivo: 0, golpe: 0, msg: undefined });
+    for (const k in cds) if (!k.includes(':') || cds[k] < Date.now()) delete cds[k];
+    let eq = String(p.getDynamicProperty(NS + ':eq') ?? 'purple');
+    if (!PODERES.some(k => k.id === eq)) eq = 'purple';
+    M.set(p.id, s = { eq, cds, trava: 0, imune: 0, semQueda: 0, carga: undefined, inicioUso: -99, usoTick: -99, menu: false, azul: undefined, dominio: undefined, blocos: undefined, asas: undefined, msg: undefined });
   }
   return s;
 }
@@ -18,17 +19,19 @@ export function esquecer(id) { M.delete(id); }
 export const agora = () => system.currentTick;
 export function equipar(p, id) { est(p).eq = id; p.setDynamicProperty(NS + ':eq', id); }
 
-export function falta(p, id) { return Math.max(0, ((est(p).cds[id] ?? 0) - Date.now()) / 1000); }
-export function recarregar(p, id, seg) {
+/** recargas: chave "poder:golpe" */
+export function falta(p, k) { return cfgMundo().recargas ? Math.max(0, ((est(p).cds[k] ?? 0) - Date.now()) / 1000) : 0; }
+export function recarregar(p, k, seg) {
   if (seg <= 0) return;
-  const s = est(p); s.cds[id] = Date.now() + seg * 1000;
-  p.setDynamicProperty(NS + ':cds', JSON.stringify(s.cds));
-  try { p.startItemCooldown('kurokami_' + id, Math.round(seg * 20)); } catch { /* sem selo */ }
+  const s = est(p); s.cds[k] = Date.now() + seg * 1000;
+  if (seg >= 8) p.setDynamicProperty(NS + ':cds', JSON.stringify(s.cds));
 }
 export function naMao(p) {
   try { return p.getComponent('minecraft:inventory')?.container?.getItem(p.selectedSlotIndex); } catch { return undefined; }
 }
 export const comKatana = p => naMao(p)?.typeId === KATANA;
+/** poder que o item na mão comanda: a katana usa o equipado, o selo usa o dele */
+export function poderDe(p, id) { return id === KATANA ? est(p).eq : id?.startsWith(NS + ':selo_') ? id.slice(NS.length + 6) : undefined; }
 export function possui(p) {
   try {
     const c = p.getComponent('minecraft:inventory')?.container;
@@ -37,5 +40,4 @@ export function possui(p) {
   return false;
 }
 /** Mensagem curta na barra de ação, segura por ~1,5 s. */
-export function dizer(p, t) { const s = est(p); s.msg = { t, ate: agora() + 30 }; try { p.onScreenDisplay.setActionBar(t); } catch { /* saiu */ } }
-export const imune = p => { const s = est(p); return s.imune > agora() || !!s.dominio || s.apoc; };
+export function dizer(p, t, ticks = 30) { const s = est(p); s.msg = { t, ate: agora() + ticks }; try { p.onScreenDisplay.setActionBar(t); } catch { /* saiu */ } }

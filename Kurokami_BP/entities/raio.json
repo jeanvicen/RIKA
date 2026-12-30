@@ -51,6 +51,15 @@
           "default": 2.0,
           "client_sync": true
         },
+        "kurokami:cor": {
+          "type": "int",
+          "range": [
+            0,
+            8
+          ],
+          "default": 0,
+          "client_sync": true
+        },
         "kurokami:dist": {
           "type": "float",
           "range": [

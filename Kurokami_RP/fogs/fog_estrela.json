@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "kurokami:fog_estrela"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 44.0,
+        "fog_end": 96.0,
+        "fog_color": "#3A0A28",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": 44.0,
+        "fog_end": 96.0,
+        "fog_color": "#3A0A28",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

@@ -14,6 +14,23 @@ def rampa(v):
     return np.stack([np.interp(v, xs, [p[1][c] for p in RAMPA]) for c in range(3)], -1)
 
 
+# cor -> (matiz escuro, matiz claro). 0 = roxo original
+PAL = {1: ((.08, .32, 1), (.25, .66, 1)), 2: ((.8, 0, .05), (1, .2, .15)), 3: ((.16, .6, 1), (.55, .92, 1)), 4: ((1, .13, 0), (1, .62, .1)), 5: ((1, .06, .45), (1, .5, .82)),
+       6: ((.85, .45, .02), (1, .82, .28)), 7: ((.5, .72, 1), (.92, .97, 1)), 8: ((.02, .6, .36), (.4, 1, .68))}
+
+
+def trocar(im, cor):
+    """Troca so o matiz: a parte branca do pixel fica, a parte colorida vira a cor nova."""
+    if not cor:
+        return im
+    a = np.asarray(im.convert('RGBA')).astype(float)
+    c = a[..., :3]
+    lo, hi = c.min(-1, keepdims=True), c.max(-1, keepdims=True)
+    e, k = (np.array(x) for x in PAL[cor])
+    a[..., :3] = lo + (hi - lo) * (e + (k - e) * hi / 255)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
+
+
 def grade(w, h):
     y, x = np.mgrid[0:h, 0:w]
     return (x + .5) / w, (y + .5) / h
@@ -234,22 +251,6 @@ def energia(n=64, sem=50):
     return img(rampa(v) * (v[..., None] ** .6) - 4)
 
 
-def hexagonos(n=128):
-    im = Image.new('RGBA', (n, n), (0, 0, 0, 255))
-    d = ImageDraw.Draw(im)
-    s = n / 4
-    for j in range(-1, 6):
-        for i in range(-1, 6):
-            cx, cy = i * s + (j % 2) * s / 2, j * n / 4
-            R = s * .56
-            p = [(cx + math.cos(k / 6 * math.tau + math.pi / 6) * R, cy + math.sin(k / 6 * math.tau + math.pi / 6) * R * 1.16) for k in range(7)]
-            b = 1 if (i % 4 * 3 + j % 4) % 5 == 0 else 0
-            if b:
-                d.polygon(p, fill=(26, 7, 52, 255))
-            d.line(p, fill=(120, 52, 200, 255) if b else (54, 18, 104, 255), width=2)
-    return im
-
-
 def crescente(w=128, h=64, brilho=False):
     """Lua cortante; ponta da curva para CIMA da textura (= frente da onda)."""
     x, y = grade(w, h)
@@ -289,103 +290,6 @@ def pilar(n=64):
     d.ellipse([34, 38, 61, 57], fill=(18, 6, 34, 255), outline=(190, 110, 255, 255), width=2)
     d.ellipse([41, 40, 54, 55], fill=(132, 44, 224, 255))
     d.ellipse([46, 41, 49, 54], fill=(255, 246, 255, 255))
-    return im
-
-
-def fragmentos(n=64):
-    """8 tiles 16x16: pedra, ardosia, terra, grama-topo, grama-lado, obsidiana, obsidiana chorona, ametista."""
-    im = Image.new('RGBA', (n, n), (0, 0, 0, 0))
-
-    def tile(ix, iy, base, var, sem, extra=None):
-        r = np.random.default_rng(sem)
-        t = np.zeros((16, 16, 3)) + np.array(base) + (r.random((16, 16, 1)) - .5) * var + (ruido(16, 16, 4, 2, sem)[..., None] - .5) * var
-        if extra:
-            extra(t, r)
-        im.paste(img(t), (ix * 16, iy * 16))
-
-    def choro(t, r):
-        for _ in range(9):
-            x, y = r.integers(1, 15), r.integers(1, 13)
-            t[y:y + r.integers(1, 4), x] = (178, 84, 255)
-            t[y, x] = (238, 190, 255)
-
-    def lado(t, r):
-        for x in range(16):
-            h = r.integers(3, 6)
-            t[:h, x] = np.array([88, 132, 60]) + r.integers(-16, 16)
-    tile(0, 0, (122, 120, 126), 34, 1)
-    tile(1, 0, (72, 70, 82), 34, 2)
-    tile(2, 0, (128, 92, 66), 38, 3)
-    tile(3, 0, (92, 140, 62), 40, 4)
-    tile(0, 1, (128, 92, 66), 38, 5, lado)
-    tile(1, 1, (22, 14, 36), 22, 6)
-    tile(2, 1, (24, 12, 42), 20, 7, choro)
-    tile(3, 1, (142, 92, 206), 66, 8)
-    return im
-
-
-def disfarces(n=64):
-    """12 tiles 16x16 da casa e da arvore, no estilo dos blocos do jogo."""
-    im = Image.new('RGBA', (n, n), (0, 0, 0, 0))
-
-    def b(c, var, sem):
-        r = np.random.default_rng(sem)
-        return np.zeros((16, 16, 3)) + np.array(c, float) + (r.random((16, 16, 1)) - .5) * var
-
-    def poe(i, t, a=None):
-        im.paste(img(t, a), (i % 4 * 16, i // 4 * 16))
-    r = np.random.default_rng(5)
-
-    def tabua(c, sem):
-        t = b(c, 18, sem)
-        for y in (3, 7, 11, 15):
-            t[y] *= .68
-        for y, x in ((1, 5), (5, 12), (9, 3), (13, 9)):
-            t[y - 1:y + 2, x] *= .72
-        return t
-    poe(0, tabua((166, 134, 80), 1))
-    t = b((104, 82, 50), 22, 2)
-    for x in range(0, 16, 3):
-        t[:, x] *= .74
-    poe(1, t)
-    t = b((158, 128, 78), 14, 3)
-    y, x = np.mgrid[0:16, 0:16]
-    q = np.maximum(abs(x - 7.5), abs(y - 7.5)).astype(int)
-    t[q % 2 == 0] *= .82
-    t[q >= 7] = (96, 76, 46)
-    poe(2, t)
-    rr = r.random((16, 16))
-    t = b((62, 116, 34), 10, 4) * (.62 + .62 * rr)[..., None]
-    poe(3, t, np.where(rr < .13, 0, 255))
-    t = b((128, 126, 128), 26, 5)
-    for (x0, y0) in ((0, 0), (6, 0), (12, 1), (3, 5), (9, 5), (0, 10), (6, 10), (12, 9)):
-        t[y0:y0 + 1, x0:x0 + 5] *= .6
-        t[y0:y0 + 5, x0:x0 + 1] *= .6
-    poe(4, t)
-    for i, alto in ((5, True), (6, False)):
-        t = tabua((140, 104, 60), 6 + i)
-        t[:, 0] *= .55; t[:, 15] *= .55
-        t[0 if alto else 15] *= .55
-        if alto:
-            for (x0, x1) in ((3, 7), (9, 13)):
-                t[3:9, x0:x1] = (150, 196, 224); t[3, x0:x1] = (90, 64, 36); t[8, x0:x1] = (90, 64, 36); t[5, x0 + 1] = (230, 244, 250)
-        else:
-            t[1:3, 12:14] = (60, 52, 48)
-        poe(i, t)
-    t = b((250, 206, 112), 12, 9)
-    t[:, (0, 15)] = (104, 78, 44); t[(0, 15), :] = (104, 78, 44); t[7:9, :] = (120, 92, 54); t[:, 7:9] = (120, 92, 54)
-    poe(7, t)
-    t = tabua((92, 60, 34), 10)
-    t[::4, ::5] *= 1.2
-    poe(8, t)
-    poe(9, b((122, 86, 60), 30, 11))
-    t, a = b((70, 140, 50), 30, 12), np.zeros((16, 16))
-    for x0, c in ((2, (226, 70, 70)), (6, (250, 214, 80)), (10, (186, 98, 255)), (13, (246, 240, 250))):
-        a[5:16, x0 + 1] = 255
-        t[3:6, x0:x0 + 3] = c; a[3:6, x0:x0 + 3] = 255; t[4, x0 + 1] = (255, 240, 150)
-    poe(10, t, a)
-    t = b((255, 170, 60), 40, 13); t[5:11, 5:11] = (255, 240, 170)
-    poe(11, t)
     return im
 
 
@@ -482,18 +386,6 @@ def raio(w=16, h=64):
     x, y = grade(w, h)
     v = np.clip(1.15 - np.abs(x - .5) * 2.3, 0, 1)
     return img(rampa(quant(.55 + v * .45, 8)))
-
-
-def eco(n=64):
-    """Skin-holograma: silhueta roxa com linhas de energia e olhos brancos."""
-    r = ruido(n, n, 16, 3, 91)
-    x, y = grade(n, n)
-    v = .42 + (r - .5) * .4 + .14 * (np.sin(y * n * 2.1) > .4)
-    im = img(rampa(quant(v, 14)))
-    d = ImageDraw.Draw(im)
-    for x0 in (9, 13):
-        d.rectangle([x0, 11, x0 + 1, 12], fill=(255, 250, 255, 255))
-    return im
 
 
 def nucleo(n=64):
@@ -679,134 +571,220 @@ def anel(n=128):
 
 
 # --- icones de poderes -------------------------------------------------------
+TEMAS = 6      # 0 campo, 1 areia, 2 nether, 3 end, 4 neve, 5 profundezas
+
+
+def blocos(tema, n=32):
+    """4 tiles 16x16: superficie, miolo, pedra, detalhe."""
+    im = Image.new('RGBA', (n, n))
+    B = [((96, 148, 62), (134, 96, 67), (126, 126, 128), (104, 104, 106)), ((219, 207, 163), (214, 198, 146), (196, 172, 112), (182, 98, 44)), ((112, 38, 38), (98, 30, 32), (74, 68, 76), (255, 142, 40)),
+         ((222, 226, 160), (206, 210, 146), (168, 122, 168), (40, 22, 54)), ((246, 250, 252), (150, 190, 246), (126, 126, 128), (118, 164, 240)), ((80, 80, 84), (66, 66, 72), (92, 92, 98), (74, 214, 232))][tema]
+    for i, c in enumerate(B):
+        r = np.random.default_rng(tema * 10 + i)
+        g = ruido(16, 16, 4, 2, tema * 10 + i)[..., None] - .5
+        t = np.array(c, float) * (1 + (r.random((16, 16, 1)) - .5) * .26 + g * .34)
+        if i == 2:                                   # rejunte de pedregulho
+            for _ in range(5):
+                x, y = r.integers(0, 13), r.integers(0, 15)
+                t[y, x:x + r.integers(2, 5)] *= .72
+        if i == 3 and tema in (2, 5):                # veio incandescente / minerio
+            m = ruido(16, 16, 5, 2, 90 + tema) < .54
+            t[m] = np.array(B[2], float) * (.8 + r.random((16, 16, 1))[m] * .3)
+        im.paste(img(t), (i % 2 * 16, i // 2 * 16))
+    return im
+
+
+def cristal(n=32):
+    """Gelo facetado: metade clara, metade funda, riscos brancos."""
+    x, y = grade(n, n)
+    v = .5 + (x < .5) * .24 - y * .22 + (ruido(n, n, 4, 2, 61) - .5) * .3
+    v = np.where(np.abs(x + y * .5 - .7) < .04, 1.1, v)
+    v = np.where(np.abs(x - y * .35 - .2) < .025, 1.0, v)
+    c = np.stack([np.interp(v, (0, .5, .85, 1), q) for q in ((24, 96, 196, 255), (92, 196, 246, 255), (196, 244, 255, 255))], -1)
+    return img(np.round(c / 9) * 9)
+
+
+def gelo_alfa(n=32):
+    a = np.asarray(cristal(n)).copy()
+    a[..., 3] = np.where(np.asarray(a[..., 0]) > 170, 235, 130)
+    a[[0, -1], :, 3] = 245; a[:, [0, -1], 3] = 245
+    return Image.fromarray(a, 'RGBA')
+
+
+def plasma(n=64):
+    """Superficie de esfera de energia: clara, com veios brancos."""
+    a, b = ruido(n, n, 4, 4, 31), ruido(n, n, 5, 4, 32)
+    v = .5 + (a - .5) * .9 + np.clip(1 - np.abs(a - b) * 11, 0, 1) * .42
+    return img(rampa(quant(v, 12)))
+
+
+def chama(w=32, h=64):
+    """Lingua de fogo aditiva (rola na vertical)."""
+    x, y = grade(w, h)
+    n = ruido(w, h, 4, 3, 77)
+    v = np.clip(1.15 - np.abs(x - .5) * 2.3, 0, 1) * np.clip(n * 2.1 - .55, 0, 1)
+    v = quant(v, 10)
+    c = np.stack([np.interp(v, (0, .3, .6, .85, 1), q) for q in ((0, 150, 250, 255, 255), (0, 24, 110, 210, 250), (0, 2, 10, 70, 200))], -1)
+    return img(c)
+
+
+def feixe(n=32):
+    x, y = grade(n, n)
+    v = quant(np.clip(1 - np.abs(x - .5) * 2.05, 0, 1) ** 1.7 * (.86 + .14 * np.sin(y * math.tau * 2)), 20)
+    return img(rampa(v) * (v[..., None] ** .5) - 4)
+
+
+def templo(n=64):
+    """0,0 madeira negra | 16,0 laca vermelha | 32,0 osso | 48,0 brasa | 0,16 telha | 32,16 olho (32x32)."""
+    im = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+
+    def t(x, y, c, var, sem, veio=0):
+        r = ruido(16, 16, 4, 3, sem)[..., None] - .5
+        g = np.array(c, float) * (1 + r * var)
+        if veio:
+            g *= (1 - veio * (np.sin(np.arange(16) * 1.9 + sem)[None, :, None] > .4))
+        im.paste(img(g), (x, y))
+    t(0, 0, (38, 22, 26), .9, 201, .3); t(16, 0, (150, 18, 24), .6, 202, .22); t(32, 0, (222, 208, 178), .35, 203); t(48, 0, (255, 74, 40), .5, 204); t(16, 16, (92, 10, 18), .5, 206)
+    g = np.zeros((16, 16, 3)) + (30, 16, 22)
+    g[::4] = (74, 40, 48); g[1::4, ::4] = (56, 28, 36); g[3::4] = (12, 6, 10)
+    im.paste(img(g), (0, 16))
+    d = ImageDraw.Draw(im)
+    d.ellipse([33, 23, 62, 41], fill=(250, 226, 196), outline=(60, 4, 8), width=2); d.ellipse([40, 22, 55, 42], fill=(214, 16, 22)); d.ellipse([46, 23, 49, 41], fill=(14, 2, 4))
+    return im
+
+
+def marmore(im):
+    """Portao da muralha antiga -> portao celeste: pedra escura vira marmore, roxo vira luz azulada, ouro fica."""
+    a = np.asarray(im).astype(float)
+    c = a[..., :3]
+    ouro = (c[..., 0] > c[..., 2] + 24)[..., None]
+    m = c.max(-1, keepdims=True)
+    claro = 128 + m * .62
+    b = np.concatenate([claro * .93, claro * .98, claro * 1.04], -1)
+    a[..., :3] = np.where(ouro, c * 1.12 + 8, b)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
+
+
 def icones():
     S = 4
     n = 64 * S
-    V, L, B, K = (112, 34, 204, 255), (186, 98, 255, 255), (250, 236, 255, 255), (12, 5, 24, 255)
-
-    def base():
-        x, y = grade(64, 64)
-        r = np.hypot(x - .5, y - .5) * 2
-        v = np.clip(.34 - r * .22 + (ruido(64, 64, 5, 3, 3) - .5) * .2, 0.02, 1)
-        im = img(rampa(quant(v, 20)), np.where(r < .97, 255, 0)).resize((n, n), Image.NEAREST)
-        d = ImageDraw.Draw(im)
-        d.ellipse([6, 6, n - 7, n - 7], outline=V, width=3 * S)
-        d.ellipse([6 + 3 * S, 6 + 3 * S, n - 7 - 3 * S, n - 7 - 3 * S], outline=(46, 14, 92, 255), width=S)
-        return im, d
+    B, K = (255, 250, 255, 255), (12, 8, 20, 255)
     P = lambda *a: [(x * S, y * S) for x, y in a]
+    cor_h = lambda c, k: tuple(int(v * 255 * k) for v in (PAL[c][1] if c else (.73, .38, 1))) + (255,)
     out = {}
 
-    def fim(nome, im):
+    def ic(nome, cor, desenha):
+        x, y = grade(64, 64)
+        r = np.hypot(x - .5, y - .5) * 2
+        v = np.clip(.34 - r * .22 + (ruido(64, 64, 5, 3, 3) - .5) * .2, .02, 1)
+        im = trocar(img(rampa(quant(v, 20)), np.where(r < .97, 255, 0)), cor).resize((n, n), Image.NEAREST)
+        d = ImageDraw.Draw(im)
+        L, V, E = cor_h(cor, 1), cor_h(cor, .66), cor_h(cor, .24)
+        d.ellipse([6, 6, n - 7, n - 7], outline=V, width=3 * S); d.ellipse([6 + 3 * S, 6 + 3 * S, n - 7 - 3 * S, n - 7 - 3 * S], outline=E, width=S)
+        desenha(d, L, V, E)
         out[nome] = im.resize((64, 64), Image.LANCZOS)
-    # corte: rasgo no ceu + arco
-    im, d = base()
-    d.polygon(P((32, 8), (38, 22), (35, 32), (40, 44), (32, 57), (28, 42), (30, 31), (25, 20)), fill=K, outline=B, width=S)
-    d.arc([10 * S, 22 * S, 54 * S, 62 * S], 200, 340, fill=L, width=3 * S)
-    fim('corte', im)
-    # portal: espiral
-    im, d = base()
-    for k in range(3):
-        pts = [(32 + math.cos(t + k * math.tau / 3) * t * 5.4, 32 + math.sin(t + k * math.tau / 3) * t * 5.4) for t in np.linspace(.4, 4.1, 40)]
-        d.line(P(*pts), fill=(L, B, V)[k], width=3 * S, joint='curve')
-    d.ellipse([27 * S, 27 * S, 37 * S, 37 * S], fill=K, outline=B, width=S)
-    fim('portal', im)
-    # mil cortes
-    im, d = base()
-    r = np.random.default_rng(4)
-    for i in range(9):
-        a, o = r.uniform(0, math.pi), r.uniform(-9, 9)
-        cx, cy = 32 - math.sin(a) * o, 32 + math.cos(a) * o
-        L0 = 23 - abs(o) * .5
-        dx, dy = math.cos(a), math.sin(a)
-        w = 1.6
-        d.polygon(P((cx - dx * L0, cy - dy * L0), (cx - dy * w, cy + dx * w), (cx + dx * L0, cy + dy * L0), (cx + dy * w, cy - dx * w)), fill=(L, B, V)[i % 3])
-    fim('mil', im)
-    # nucleo
-    im, d = base()
-    d.ellipse([8 * S, 25 * S, 56 * S, 39 * S], outline=L, width=3 * S)
-    d.ellipse([20 * S, 20 * S, 44 * S, 44 * S], fill=K, outline=B, width=2 * S)
-    d.arc([8 * S, 25 * S, 56 * S, 39 * S], 5, 175, fill=B, width=2 * S)
-    fim('nucleo', im)
-    # passo: silhuetas
-    im, d = base()
-    for i, c in enumerate(((54, 18, 110, 255), V, L, B)):
-        x = 14 + i * 9
-        d.ellipse([(x - 3.5) * S, 15 * S, (x + 3.5) * S, 22 * S], fill=c)
-        d.polygon(P((x - 5, 24), (x + 5, 24), (x + 3, 37), (x + 6, 49), (x + 2, 49), (x, 40), (x - 4, 49), (x - 7, 47), (x - 3, 36)), fill=c)
-    fim('passo', im)
-    # manto: escudo
-    im, d = base()
-    d.polygon(P((32, 11), (49, 18), (47, 38), (32, 53), (17, 38), (15, 18)), fill=(40, 12, 82, 255), outline=B, width=2 * S)
-    d.polygon(P((32, 19), (42, 24), (41, 36), (32, 45), (23, 36), (22, 24)), outline=L, width=2 * S)
-    d.ellipse([28 * S, 27 * S, 36 * S, 36 * S], fill=B)
-    fim('manto', im)
-    # chuva de laminas
-    im, d = base()
-    for x, y, c in ((18, 14, L), (32, 20, B), (46, 13, L)):
-        d.ellipse([(x - 7) * S, (y - 3) * S, (x + 7) * S, (y + 3) * S], fill=K, outline=V, width=2 * S)
-        d.polygon(P((x - 2.5, y), (x + 2.5, y), (x + 2.5, y + 24), (x, y + 32), (x - 2.5, y + 24)), fill=c)
-    fim('chuva', im)
-    # divisor
-    im, d = base()
-    d.polygon(P((8, 50), (24, 40), (27, 44), (40, 26), (43, 30), (56, 12), (46, 36), (42, 33), (32, 50), (28, 47), (14, 56)), fill=K, outline=B, width=S)
-    d.line(P((10, 40), (50, 10)), fill=L, width=2 * S)
-    d.line(P((20, 58), (58, 26)), fill=V, width=2 * S)
-    fim('divisor', im)
-    # dominio: trono/olho
-    im, d = base()
-    for i in range(12):
-        a = i / 12 * math.tau
-        d.line(P((32 + math.cos(a) * 20, 32 + math.sin(a) * 20), (32 + math.cos(a) * 26, 32 + math.sin(a) * 26)), fill=L, width=2 * S)
-    pts = [(32 + math.cos(t) * 19, 32 + math.sin(t) * abs(math.sin(t)) ** .7 * 12) for t in np.linspace(0, math.tau, 60)]
-    d.polygon(P(*pts), fill=K, outline=B, width=2 * S)
-    d.ellipse([24 * S, 24 * S, 40 * S, 40 * S], fill=L)
-    d.ellipse([30 * S, 24 * S, 34 * S, 40 * S], fill=K)
-    fim('dominio', im)
-    # apocalipse: lamina colossal descendo
-    im, d = base()
-    for i in range(10):
-        a = i / 10 * math.tau
-        d.polygon(P((32, 40), (32 + math.cos(a) * 27, 40 + math.sin(a) * 18), (32 + math.cos(a + .16) * 24, 40 + math.sin(a + .16) * 16)), fill=V)
-    d.polygon(P((28, 6), (36, 6), (36, 40), (32, 52), (28, 40)), fill=K, outline=B, width=2 * S)
-    d.line(P((32, 9), (32, 44)), fill=L, width=S)
-    d.ellipse([12 * S, 44 * S, 52 * S, 54 * S], outline=B, width=2 * S)
-    fim('apocalipse', im)
-    # disfarces
-    im, d = base()
-    d.polygon(P((10, 32), (32, 13), (54, 32)), fill=L, outline=B, width=2 * S)
-    d.rectangle([17 * S, 32 * S, 47 * S, 51 * S], fill=(40, 12, 82, 255), outline=B, width=2 * S)
-    d.rectangle([28 * S, 38 * S, 36 * S, 51 * S], fill=B)
-    fim('casa', im)
-    im, d = base()
-    d.rectangle([28 * S, 34 * S, 36 * S, 54 * S], fill=B)
-    for x, y, r_ in ((32, 20, 11), (21, 29, 9), (43, 29, 9), (32, 31, 10)):
-        d.ellipse([(x - r_) * S, (y - r_) * S, (x + r_) * S, (y + r_) * S], fill=L, outline=B, width=S)
-    fim('arvore', im)
-    # muralha: ameias, torres e portao
-    im, d = base()
-    d.polygon(P((9, 50), (9, 22), (12, 22), (12, 26), (15, 26), (15, 22), (18, 22), (18, 30), (22, 30), (22, 26), (26, 26), (26, 30), (30, 30), (30, 26), (34, 26), (34, 30), (38, 30), (38, 26), (42, 26), (42, 30), (46, 30), (46, 22), (49, 22), (49, 26), (52, 26), (52, 22), (55, 22), (55, 50)), fill=(40, 12, 82, 255), outline=B, width=2 * S)
-    d.polygon(P((24, 50), (24, 41), (27, 36), (32, 33), (37, 36), (40, 41), (40, 50)), fill=L, outline=B, width=S)
-    d.line(P((32, 34), (32, 50)), fill=K, width=S)
-    d.polygon(P((32, 11), (36, 17), (32, 23), (28, 17)), fill=B)
-    fim('muralha', im)
-    # utilitarios
-    im, d = base()
-    for i in range(8):
-        a = i / 8 * math.tau
-        d.line(P((32, 32), (32 + math.cos(a) * 19, 32 + math.sin(a) * 19)), fill=L, width=6 * S)
-    d.ellipse([18 * S, 18 * S, 46 * S, 46 * S], fill=L)
-    d.ellipse([25 * S, 25 * S, 39 * S, 39 * S], fill=K, outline=B, width=S)
-    fim('config', im)
-    im, d = base()
-    d.polygon(P((14, 20), (32, 13), (50, 20), (50, 44), (32, 52), (14, 44)), outline=B, width=2 * S)
-    d.line(P((14, 20), (32, 27), (50, 20)), fill=L, width=2 * S)
-    d.line(P((32, 27), (32, 52)), fill=L, width=2 * S)
-    fim('terreno', im)
-    im, d = base()
-    d.rectangle([17 * S, 12 * S, 47 * S, 52 * S], fill=(40, 12, 82, 255), outline=B, width=2 * S)
-    for i in range(5):
-        d.line(P((23, 20 + i * 6), (41 - (i % 2) * 6, 20 + i * 6)), fill=L, width=2 * S)
-    fim('livro', im)
+    bola = lambda d, x, y, r, f, o=None, w=2: d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=f, outline=o, width=w * S)
+
+    def roxo(d, L, V, E):
+        bola(d, 23, 38, 11, (40, 120, 255, 255), (170, 214, 255, 255)); bola(d, 41, 38, 11, (232, 30, 44, 255), (255, 190, 180, 255)); bola(d, 32, 25, 12, (132, 44, 224, 255), B); bola(d, 32, 25, 5, B)
+
+    def gelo(d, L, V, E):
+        for i in range(6):
+            a = i / 6 * math.tau
+            p = lambda r, t=0: (32 + math.cos(a + t) * r, 32 + math.sin(a + t) * r)
+            d.line(P(p(0), p(21)), fill=B, width=3 * S)
+            for r in (10, 16):
+                d.line(P(p(r + 5, .32), p(r), p(r + 5, -.32)), fill=L, width=2 * S)
+
+    def templo_(d, L, V, E):
+        d.polygon(P((9, 22), (15, 15), (49, 15), (55, 22), (50, 24), (14, 24)), fill=L, outline=B, width=S)
+        for x in (18, 41):
+            d.rectangle([x * S, 24 * S, (x + 5) * S, 51 * S], fill=V, outline=B, width=S)
+        d.rectangle([14 * S, 29 * S, 50 * S, 33 * S], fill=L, outline=B, width=S)
+        d.line(P((22, 54), (43, 36)), fill=B, width=2 * S); d.line(P((26, 37), (41, 53)), fill=B, width=2 * S)
+
+    def arco(d, L, V, E):
+        d.arc([14 * S, 12 * S, 54 * S, 52 * S], 95, 265, fill=L, width=4 * S)
+        d.line(P((32, 13), (44, 32), (32, 51)), fill=B, width=S); d.line(P((12, 32), (50, 32)), fill=B, width=3 * S)
+        d.polygon(P((7, 32), (18, 25), (16, 32), (18, 39)), fill=B)
+
+    def atomo(d, L, V, E):
+        for a in (0, 60, 120):
+            p = [(32 + math.cos(t) * 21 * math.cos(math.radians(a)) - math.sin(t) * 8 * math.sin(math.radians(a)), 32 + math.cos(t) * 21 * math.sin(math.radians(a)) + math.sin(t) * 8 * math.cos(math.radians(a))) for t in np.linspace(0, math.tau, 50)]
+            d.line(P(*p), fill=(L, B, V)[a // 60], width=2 * S)
+        bola(d, 32, 32, 6, B, L)
+
+    def estrela(d, L, V, E):
+        p = [(32 + math.cos(i * math.pi / 8) * (22 if i % 4 == 0 else 7 if i % 2 else 13), 32 + math.sin(i * math.pi / 8) * (22 if i % 4 == 0 else 7 if i % 2 else 13)) for i in range(16)]
+        d.polygon(P(*p), fill=L, outline=B, width=2 * S); bola(d, 32, 32, 6, B)
+
+    def portal_(d, L, V, E):
+        for x0, x1 in ((15, 30), (34, 49)):
+            d.rectangle([x0 * S, 24 * S, x1 * S, 52 * S], fill=V, outline=B, width=S)
+        d.pieslice([15 * S, 9 * S, 49 * S, 41 * S], 180, 360, fill=L, outline=B, width=S)
+        d.polygon(P((30, 12), (34, 12), (37, 53), (27, 53)), fill=B)
+
+    def espadas(d, L, V, E):
+        for x, y, c in ((17, 12, L), (32, 8, B), (47, 12, L)):
+            d.polygon(P((x - 3, y + 11), (x + 3, y + 11), (x + 2.6, y + 33), (x, y + 41), (x - 2.6, y + 33)), fill=c, outline=E, width=S)
+            d.rectangle([(x - 6) * S, (y + 8) * S, (x + 6) * S, (y + 11) * S], fill=V); d.rectangle([(x - 1.4) * S, y * S, (x + 1.4) * S, (y + 8) * S], fill=c)
+
+    def singular(d, L, V, E):
+        r = np.random.default_rng(5)
+        for i in range(12):
+            a = i / 12 * math.tau; q = r.uniform(18, 22); t = r.uniform(2.4, 4.4); x, y = 32 + math.cos(a) * q, 32 + math.sin(a) * q
+            d.rectangle([(x - t) * S, (y - t) * S, (x + t) * S, (y + t) * S], fill=((134, 96, 67, 255), (126, 126, 128, 255), (96, 148, 62, 255))[i % 3], outline=K, width=S)
+        bola(d, 32, 32, 11, K, L, 3); bola(d, 32, 32, 4, B)
+
+    def broca_(d, L, V, E):
+        for i in range(6):
+            w = 19 - i * 3.1
+            d.polygon(P((32 - w, 13 + i * 6), (32 + w, 11 + i * 6), (32 + w - 2.4, 16 + i * 6), (32 - w + 2.4, 18.6 + i * 6)), fill=((134, 96, 67, 255), (170, 170, 172, 255))[i % 2], outline=K, width=S)
+        d.polygon(P((28.6, 48), (35.4, 47), (32, 57)), fill=B)
+
+    def canhao(d, L, V, E):
+        for i, x in enumerate((9, 15, 21)):
+            d.line(P((x, 49 - i * 1), (x + 12, 40 - i * 4)), fill=L, width=2 * S)
+        d.polygon(P((26, 27), (34, 15), (47, 15), (54, 26), (51, 39), (40, 45), (28, 39)), fill=(126, 126, 128, 255), outline=K, width=2 * S)
+        d.polygon(P((34, 15), (47, 15), (43, 26), (31, 27)), fill=(172, 172, 174, 255)); d.line(P((43, 26), (40, 45)), fill=(84, 84, 88, 255), width=S)
+
+    def dominio_(d, L, V, E):
+        for x, y, c in ((14, 28, (134, 96, 67)), (42, 24, (126, 126, 128)), (28, 42, (96, 148, 62)), (27, 11, (150, 150, 152))):
+            d.rectangle([x * S, y * S, (x + 10) * S, (y + 10) * S], fill=c + (255,), outline=K, width=S); d.rectangle([x * S, y * S, (x + 10) * S, (y + 3) * S], fill=tuple(min(255, k + 40) for k in c) + (255,))
+        d.arc([9 * S, 14 * S, 55 * S, 54 * S], 20, 160, fill=L, width=2 * S); d.arc([9 * S, 10 * S, 55 * S, 50 * S], 200, 340, fill=B, width=2 * S)
+
+    def caminho(d, L, V, E):
+        d.polygon(P((7, 50), (23, 17), (31, 31), (39, 20), (57, 50)), fill=E, outline=L, width=2 * S)
+        d.ellipse([23 * S, 32 * S, 41 * S, 54 * S], fill=K, outline=B, width=2 * S)
+        d.polygon(P((29, 53), (35, 53), (33, 41), (31, 41)), fill=L)
+    for nome, cor, f in (('purple', 0, roxo), ('shrine', 2, templo_), ('fuga', 4, arco), ('ice', 3, gelo), ('path', 1, caminho), ('supernova', 5, estrela), ('singularity', 1, singular), ('atomic', 0, atomo),
+                         ('gate', 7, portal_), ('swords', 6, espadas), ('drill', 6, broca_), ('cannon', 7, canhao), ('dominion', 8, dominio_)):
+        ic(nome, cor, f)
+
+    def menu_(d, L, V, E):
+        for i in range(9):
+            x, y = 18 + i % 3 * 10, 18 + i // 3 * 10
+            d.rectangle([x * S, y * S, (x + 7) * S, (y + 7) * S], fill=(L, B, V)[(i + i // 3) % 3])
+
+    def engre(d, L, V, E):
+        for i in range(8):
+            a = i / 8 * math.tau
+            d.line(P((32, 32), (32 + math.cos(a) * 19, 32 + math.sin(a) * 19)), fill=L, width=6 * S)
+        bola(d, 32, 32, 14, L); bola(d, 32, 32, 7, K, B, 1)
+
+    def cubo_(d, L, V, E):
+        d.polygon(P((14, 20), (32, 13), (50, 20), (50, 44), (32, 52), (14, 44)), outline=B, width=2 * S)
+        d.line(P((14, 20), (32, 27), (50, 20)), fill=L, width=2 * S); d.line(P((32, 27), (32, 52)), fill=L, width=2 * S)
+
+    def livro_(d, L, V, E):
+        d.rectangle([17 * S, 12 * S, 47 * S, 52 * S], fill=(40, 12, 82, 255), outline=B, width=2 * S)
+        for i in range(5):
+            d.line(P((23, 20 + i * 6), (41 - (i % 2) * 6, 20 + i * 6)), fill=L, width=2 * S)
+
+    def volta(d, L, V, E):
+        d.arc([15 * S, 15 * S, 49 * S, 49 * S], 200, 500, fill=B, width=4 * S); d.polygon(P((9, 27), (24, 27), (16, 14)), fill=B)
+    for nome, f in (('menu', menu_), ('config', engre), ('terreno', cubo_), ('livro', livro_), ('desfazer', volta)):
+        ic(nome, 0, f)
     return out
 
 
@@ -838,6 +816,12 @@ def capa(n=256):
     return out
 
 
+TODAS = tuple(range(1, 9))
+# textura -> cores alem do roxo (o modelo usa a mesma lista para montar o seletor)
+VARIA = {'nucleo': (1,), 'plasma': TODAS, 'disco': TODAS, 'halo': TODAS, 'raio': TODAS, 'fenda_brilho': TODAS, 'energia_alfa': TODAS, 'anel_alfa': TODAS, 'onda': (2, 3), 'onda_brilho': (2, 3), 'lamina': (2, 3, 4, 6, 7),
+         'feixe': TODAS, 'circulo_0': (1, 2, 3, 4, 5, 6, 7), 'circulo_1': (1, 2, 3, 4, 5, 6, 7), 'circulo_2': (1, 2, 3), 'chao': (1, 2, 3), 'ceu': (1, 3), 'portal': (1,), 'fenda': (2,), 'blocos': tuple(range(1, TEMAS))}
+
+
 def gerar(rp):
     E, P, I, U = (os.path.join(rp, 'textures', p) for p in ('entity/kurokami', 'particle/kurokami', 'items/kurokami', 'ui/kurokami'))
     for p in (E, P, I, U):
@@ -845,32 +829,39 @@ def gerar(rp):
 
     def sv(im, pasta, nome):
         im.save(os.path.join(pasta, nome + '.png'), optimize=True)
+
+    def ent(nome, im):
+        sv(im, E, nome)
+        for c in VARIA.get(nome, ()):
+            sv(trocar(im, c), E, f'{nome}_c{c}')
     for i in range(4):
         sv(katana(i), E, f'katana_{i}')
-    sv(ceu(), E, 'ceu')
-    sv(chao(), E, 'chao')
+    ent('ceu', ceu()); ent('chao', chao())
     for i in range(3):
-        sv(circulo(512, i), E, f'circulo_{i}')
+        ent(f'circulo_{i}', circulo(512, i))
     esp = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
     esp.paste(espiral(64, 3, 5.5, 1.0, .1, 2, .70), (0, 0)); esp.paste(espiral(64, 4, 7, .85, .16, 8, .66), (64, 0))
     esp.paste(espiral(64, 2, 8, .62, .22, 14), (0, 64))
     esp.paste(pilar().crop((32, 0, 64, 32)), (64, 64)); esp.paste(pilar().crop((0, 0, 32, 32)), (96, 64))
-    sv(esp, E, 'portal')
-    sv(halo(64, .95, 1.6, (.8, .2)), E, 'halo_anel')
-    sv(halo(64, .8, 2.0), E, 'halo')
-    sv(fenda(), E, 'fenda'); sv(fenda_brilho(), E, 'fenda_brilho')
-    sv(energia(), E, 'energia'); sv(hexagonos(), E, 'hex')
-    sv(com_alfa(energia()), E, 'energia_alfa'); sv(com_alfa(halo(64, .95, 1.4, (.8, .2))), E, 'anel_alfa')
-    sv(crescente(), E, 'onda'); sv(crescente(brilho=True), E, 'onda_brilho')
-    sv(pilar(), E, 'pilar'); sv(fragmentos(), E, 'fragmentos'); sv(lamina(), E, 'lamina')
+    ent('portal', esp); ent('halo', halo(64, .8, 2.0)); ent('fenda', fenda()); ent('fenda_brilho', fenda_brilho())
+    ent('energia_alfa', com_alfa(energia())); ent('anel_alfa', com_alfa(halo(64, .95, 1.4, (.8, .2))))
+    ent('onda', crescente()); ent('onda_brilho', crescente(brilho=True)); ent('lamina', lamina()); ent('raio', raio()); ent('nucleo', nucleo()); ent('plasma', plasma()); ent('disco', disco()); ent('feixe', feixe())
     pc, pl = portao()
-    sv(pc, E, 'portao'); sv(pl, E, 'portao_luz')
-    sv(disfarces(), E, 'disfarces'); sv(raio(), E, 'raio'); sv(eco(), E, 'eco'); sv(nucleo(), E, 'nucleo'); sv(disco(), E, 'disco')
-    sv(atlas_particulas(), P, 'atlas'); sv(corte_flip(), P, 'corte'); sv(rachadura(), P, 'rachadura'); sv(anel(), P, 'anel')
+    sv(marmore(pc), E, 'portao'); sv(trocar(pl, 7), E, 'portao_luz')
+    sv(cristal(), E, 'cristal'); sv(gelo_alfa(), E, 'gelo_alfa'); sv(chama(), E, 'chama'); sv(templo(), E, 'templo')
+    for t in range(TEMAS):
+        sv(blocos(t), E, 'blocos' + (f'_c{t}' if t else ''))
+    sv(atlas_particulas(), P, 'atlas'); sv(alfa_cinza(corte_flip()), P, 'corte'); sv(alfa_cinza(rachadura()), P, 'rachadura'); sv(alfa_cinza(anel()), P, 'anel')
     sv(icone_katana(), I, 'katana')
-    ic = icones()
-    for k, im in ic.items():
+    for k, im in icones().items():
         sv(im, U, k)
-        if k not in ('config', 'terreno', 'livro'):
+        if k not in ('config', 'terreno', 'livro', 'desfazer'):
             sv(im.resize((32, 32), Image.LANCZOS), I, 'selo_' + k)
     capa().save(os.path.join(rp, 'pack_icon.png'), optimize=True)
+
+
+def alfa_cinza(im):
+    """Tira o roxo da particula: a cor passa a vir do script."""
+    a = np.asarray(im).astype(float)
+    a[..., :3] = a[..., :3].max(-1, keepdims=True)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')

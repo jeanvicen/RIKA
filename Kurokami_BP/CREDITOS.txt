@@ -1,0 +1,6 @@
+Kurokami: Deus do Vazio v2.0.0
+Criado por 0neajx.
+
+Os 13 poderes desta versao sao inspirados no addon God Caster, de TheDemonTuan.
+Codigo, modelos, texturas, animacoes, particulas e sons foram feitos do zero para o Kurokami:
+nenhum arquivo do God Caster esta neste pacote.

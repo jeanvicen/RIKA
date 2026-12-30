@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "kurokami:fog_santuario"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 24.0,
+        "fog_end": 74.0,
+        "fog_color": "#2A0308",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": 24.0,
+        "fog_end": 74.0,
+        "fog_color": "#2A0308",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

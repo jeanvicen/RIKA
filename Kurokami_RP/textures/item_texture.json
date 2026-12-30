@@ -5,44 +5,47 @@
     "kurokami_katana": {
       "textures": "textures/items/kurokami/katana"
     },
-    "kurokami_selo_corte": {
-      "textures": "textures/items/kurokami/selo_corte"
+    "kurokami_selo_purple": {
+      "textures": "textures/items/kurokami/selo_purple"
     },
-    "kurokami_selo_portal": {
-      "textures": "textures/items/kurokami/selo_portal"
+    "kurokami_selo_shrine": {
+      "textures": "textures/items/kurokami/selo_shrine"
     },
-    "kurokami_selo_mil": {
-      "textures": "textures/items/kurokami/selo_mil"
+    "kurokami_selo_fuga": {
+      "textures": "textures/items/kurokami/selo_fuga"
     },
-    "kurokami_selo_nucleo": {
-      "textures": "textures/items/kurokami/selo_nucleo"
+    "kurokami_selo_ice": {
+      "textures": "textures/items/kurokami/selo_ice"
     },
-    "kurokami_selo_passo": {
-      "textures": "textures/items/kurokami/selo_passo"
+    "kurokami_selo_path": {
+      "textures": "textures/items/kurokami/selo_path"
     },
-    "kurokami_selo_manto": {
-      "textures": "textures/items/kurokami/selo_manto"
+    "kurokami_selo_supernova": {
+      "textures": "textures/items/kurokami/selo_supernova"
     },
-    "kurokami_selo_chuva": {
-      "textures": "textures/items/kurokami/selo_chuva"
+    "kurokami_selo_singularity": {
+      "textures": "textures/items/kurokami/selo_singularity"
     },
-    "kurokami_selo_divisor": {
-      "textures": "textures/items/kurokami/selo_divisor"
+    "kurokami_selo_atomic": {
+      "textures": "textures/items/kurokami/selo_atomic"
     },
-    "kurokami_selo_dominio": {
-      "textures": "textures/items/kurokami/selo_dominio"
+    "kurokami_selo_gate": {
+      "textures": "textures/items/kurokami/selo_gate"
     },
-    "kurokami_selo_apocalipse": {
-      "textures": "textures/items/kurokami/selo_apocalipse"
+    "kurokami_selo_swords": {
+      "textures": "textures/items/kurokami/selo_swords"
     },
-    "kurokami_selo_muralha": {
-      "textures": "textures/items/kurokami/selo_muralha"
+    "kurokami_selo_drill": {
+      "textures": "textures/items/kurokami/selo_drill"
     },
-    "kurokami_selo_casa": {
-      "textures": "textures/items/kurokami/selo_casa"
+    "kurokami_selo_cannon": {
+      "textures": "textures/items/kurokami/selo_cannon"
     },
-    "kurokami_selo_arvore": {
-      "textures": "textures/items/kurokami/selo_arvore"
+    "kurokami_selo_dominion": {
+      "textures": "textures/items/kurokami/selo_dominion"
+    },
+    "kurokami_selo_menu": {
+      "textures": "textures/items/kurokami/selo_menu"
     }
   }
 }
