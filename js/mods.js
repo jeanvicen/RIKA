@@ -21,16 +21,17 @@ var MODS = {
       ["Modo Instinto", "Um brilho branco cobre o corpo e você desvia de 100% dos golpes. Também dá para subir paredes correndo e dar mortal no ar."],
       ["Corpo de pétalas", "Vire um enxame de folhas que ninguém acerta, abra asas gigantes ou solte tsunami e tornados de pétalas."],
       ["Fúria do 1 ao 10", "Uma cauda a cada nível, e elas protegem você. No 10, você vira a raposa gigante."],
+      ["Kagune", "Cinco tipos que nascem das suas costas e lutam sozinhos. Vão do Rank C ao Dragão, e quando você agacha elas se fecham em volta e nada passa."],
       ["Expansão de Domínio", "Um botão de flor colossal fecha em volta de todos e abre num jardim de 512 blocos, com a Árvore-Mãe, rio, serra nevada, ilhas no céu e castelo."],
-      ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, cinco deuses gigantes ou uma katana viva na mão de um amigo."],
+      ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, cinco deuses gigantes ou uma katana viva: o amigo que carrega você ganha todos os seus poderes."],
       ["Vila Sakura", "Moradores que plantam, mineram e lutam, e dão tudo de graça pra você."]
     ],
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.3.1", tamanho: 4625365,
-    arquivo: "Samurai_Sakura_NJ_v1.3.1.mcaddon",
-    baixar: "arquivos/Samurai_Sakura_NJ_v1.3.1.mcaddon"
+    versao: "1.5.0", tamanho: 5570684,
+    arquivo: "Samurai_Sakura_NJ_v1.5.0.mcaddon",
+    baixar: "arquivos/Samurai_Sakura_NJ_v1.5.0.mcaddon"
   },
   arsenal: {
     nome: "Arsenal Infinito NJ", largo: true,
