@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "kurokami:katana"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " E ",
+      "CNC",
+      " S "
+    ],
+    "key": {
+      "E": {
+        "item": "minecraft:ender_eye"
+      },
+      "C": {
+        "item": "minecraft:crying_obsidian"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      },
+      "S": {
+        "item": "minecraft:netherite_sword"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:nether_star"
+      }
+    ],
+    "result": {
+      "item": "kurokami:katana",
+      "count": 1
+    }
+  }
+}

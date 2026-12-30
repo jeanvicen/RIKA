@@ -131,9 +131,20 @@
    "Precisa de Beta APIs ligado no mundo"
   ]
  },
+ "kurokami": {
+  "version": "1.0.0",
+  "download_url": "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Kurokami-v1.0.0.mcaddon",
+  "file_name": "Kurokami-v1.0.0.mcaddon",
+  "highlights": [
+   "Expansão de Domínio sem recarga e sem limite de tempo: o Trono do Vazio Absoluto",
+   "Muralha gigante em volta de você, com portão que abre sozinho quando você chega",
+   "Vire casa ou árvore, e use o Apocalipse das Mil Dimensões pra sumir com tudo",
+   "Não precisa ligar experimentos — Minecraft 1.26.30 ou mais novo"
+  ]
+ },
  "arsenal": {
   "version": "1.0.0",
-  "download_url": "https://github.com/jeanvicen/RIKA/releases/download/arsenal-infinito-nj-v1.0.0/Arsenal-Infinito-NJ-v1.0.0.mcaddon",
+  "download_url": "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Arsenal-Infinito-NJ-v1.0.0.mcaddon",
   "file_name": "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
   "highlights": [
    "50 armas flutuantes que miram sozinhas no alvo — agacha 3x e escolhe no menu circular",

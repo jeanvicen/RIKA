@@ -1,0 +1,48 @@
+{
+  "resource_pack_name": "kurokami",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "kurokami_katana": {
+      "textures": "textures/items/kurokami/katana"
+    },
+    "kurokami_selo_corte": {
+      "textures": "textures/items/kurokami/selo_corte"
+    },
+    "kurokami_selo_portal": {
+      "textures": "textures/items/kurokami/selo_portal"
+    },
+    "kurokami_selo_mil": {
+      "textures": "textures/items/kurokami/selo_mil"
+    },
+    "kurokami_selo_nucleo": {
+      "textures": "textures/items/kurokami/selo_nucleo"
+    },
+    "kurokami_selo_passo": {
+      "textures": "textures/items/kurokami/selo_passo"
+    },
+    "kurokami_selo_manto": {
+      "textures": "textures/items/kurokami/selo_manto"
+    },
+    "kurokami_selo_chuva": {
+      "textures": "textures/items/kurokami/selo_chuva"
+    },
+    "kurokami_selo_divisor": {
+      "textures": "textures/items/kurokami/selo_divisor"
+    },
+    "kurokami_selo_dominio": {
+      "textures": "textures/items/kurokami/selo_dominio"
+    },
+    "kurokami_selo_apocalipse": {
+      "textures": "textures/items/kurokami/selo_apocalipse"
+    },
+    "kurokami_selo_muralha": {
+      "textures": "textures/items/kurokami/selo_muralha"
+    },
+    "kurokami_selo_casa": {
+      "textures": "textures/items/kurokami/selo_casa"
+    },
+    "kurokami_selo_arvore": {
+      "textures": "textures/items/kurokami/selo_arvore"
+    }
+  }
+}
