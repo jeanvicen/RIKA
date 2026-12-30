@@ -56,14 +56,14 @@ def chapeu_enfeites(pos, costas=False):
 
 # ---------- roupas ----------
 ESTILOS = {
- 'noite': dict(nome='Noite de Sakura', capa='longa', t={}, capa_t=['pano', 'pano', 'pano_petala', 'pano_petala', 'barra'], ombro='laca'),
- 'primavera': dict(nome='Primavera Branca', capa='cachecol', t={'pano': 'pano_branco', 'barra': 'barra_branco', 'pano_petala': 'pano_branco_petala', 'obi': 'obi_ouro', 'gola': 'pano_rosa'}, capa_t=['pano_branco', 'pano_branco', 'pano_branco_petala', 'barra_branco'], ombro='laca_branca'),
- 'carmesim': dict(nome='Lua Carmesim', capa='casaca', t={'pano': 'pano_vinho', 'barra': 'barra_vinho', 'pano_petala': 'pano_vinho_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_vinho', 'pano_vinho', 'pano_vinho_petala', 'pano_vinho_petala', 'barra_vinho'], ombro='laca_rosa'),
- 'jade': dict(nome='Guardião de Jade', capa='haori', t={'pano': 'pano_verde', 'barra': 'barra_verde', 'pano_petala': 'pano_verde_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['pano_verde', 'pano_verde_petala', 'pano_verde_petala', 'barra_verde'], ombro='laca_verde', mon='obi_ouro'),
- 'violeta': dict(nome='Tempestade Violeta', capa='haori', t={'pano': 'pano_roxo', 'barra': 'barra_roxo', 'pano_petala': 'pano_roxo_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_roxo', 'pano_roxo', 'pano_roxo_petala', 'pano_roxo_petala', 'barra_roxo'], ombro='laca_roxa', faixas='pano_rosa'),
- 'imperador': dict(nome='Imperador das Flores', capa='longa', t={'pano': 'pano_neve', 'barra': 'barra_ouro', 'pano_petala': 'pano_ouro_petala', 'obi': 'obi_vermelho', 'gola': 'pano_ouro', 'laca': 'laca_ouro'}, capa_t=['pano_neve', 'pano_neve', 'pano_ouro_petala', 'pano_ouro_petala', 'barra_ouro'], ombro='laca_ouro', extra='aureola'),
- 'kitsune': dict(nome='Kitsune das Neves', capa='haori', t={'pano': 'pano_neve', 'barra': 'barra_neve', 'pano_petala': 'pano_neve_petala', 'obi': 'obi_vermelho', 'gola': 'pano_vinho', 'laca': 'laca_vermelha'}, capa_t=['pano_neve', 'pano_neve_petala', 'pano_neve_petala', 'pano_vinho_petala', 'barra_vinho'], ombro='laca_vermelha', extra='rabos'),
- 'aurora': dict(nome='Hashira da Aurora', capa='haori', t={'pano': 'pano_azul', 'barra': 'barra_azul', 'pano_petala': 'pano_azul_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['xadrez', 'xadrez', 'pano_azul_petala', 'barra_azul'], ombro=None, meio='xadrez'),
+ 'noite': dict(nome='Noite de Sakura', capa='longa', t={}, capa_t=['pano', 'pano', 'pano_petala', 'pano', 'pano'], ombro='laca'),
+ 'primavera': dict(nome='Primavera Branca', capa='cachecol', t={'pano': 'pano_branco', 'barra': 'barra_branco', 'pano_petala': 'pano_branco_petala', 'obi': 'obi_ouro', 'gola': 'pano_rosa'}, capa_t=['pano_branco', 'pano_branco', 'pano_branco_petala', 'pano_branco'], ombro='laca_branca'),
+ 'carmesim': dict(nome='Lua Carmesim', capa='casaca', t={'pano': 'pano_vinho', 'barra': 'barra_vinho', 'pano_petala': 'pano_vinho_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_vinho', 'pano_vinho', 'pano_vinho_petala', 'pano_vinho', 'pano_vinho'], ombro='laca_rosa'),
+ 'jade': dict(nome='Guardião de Jade', capa='haori', t={'pano': 'pano_verde', 'barra': 'barra_verde', 'pano_petala': 'pano_verde_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['pano_verde', 'pano_verde_petala', 'pano_verde', 'pano_verde'], ombro='laca_verde', mon='obi_ouro'),
+ 'violeta': dict(nome='Tempestade Violeta', capa='haori', t={'pano': 'pano_roxo', 'barra': 'barra_roxo', 'pano_petala': 'pano_roxo_petala', 'obi': 'obi_preto', 'gola': 'pano'}, capa_t=['pano_roxo', 'pano_roxo', 'pano_roxo_petala', 'pano_roxo', 'pano_roxo'], ombro='laca_roxa', faixas='pano_rosa'),
+ 'imperador': dict(nome='Imperador das Flores', capa='longa', t={'pano': 'pano_neve', 'barra': 'barra_ouro', 'pano_petala': 'pano_ouro_petala', 'obi': 'obi_vermelho', 'gola': 'pano_ouro', 'laca': 'laca_ouro'}, capa_t=['pano_neve', 'pano_neve', 'pano_neve', 'pano_neve', 'pano_ouro'], ombro='laca_ouro'),
+ 'kitsune': dict(nome='Kitsune das Neves', capa='haori', t={'pano': 'pano_neve', 'barra': 'barra_neve', 'pano_petala': 'pano_neve_petala', 'obi': 'obi_vermelho', 'gola': 'pano_vinho', 'laca': 'laca_vermelha'}, capa_t=['pano_neve', 'pano_neve_petala', 'pano_neve', 'pano_neve', 'pano_vinho'], ombro='laca_vermelha'),
+ 'aurora': dict(nome='Hashira da Aurora', capa='haori', t={'pano': 'pano_azul', 'barra': 'barra_azul', 'pano_petala': 'pano_azul_petala', 'obi': 'obi_ouro', 'gola': 'pano_branco'}, capa_t=['xadrez', 'xadrez', 'pano_azul_petala', 'xadrez'], ombro=None, meio='xadrez'),
 }
 def asas(g, an, pai='body'):
     """asas de petalas; a animacao de quem nao tem asas encolhe o osso"""
@@ -94,7 +94,7 @@ def roupa(pos, chave):
         P = lado(s); g.cubo('body', (s * 3.75 - .95, 13, -2.8), (1.9, 11.1, .5), P, inf=.16); g.cubo('body', (s * 2.72 - .24, 13, -2.95), (.48, 11, .5), 'ouro', inf=.03); g.cubo('body', (s * 4.5 - .25, 13, -2.5), (.5, 11, 5), P, inf=.14); g.cubo('body', (s * 3 - 1.7, 23.9, -2.6), (3.4, .6, 5.2), P, inf=.1)
         fita(g, an, f'aba{s + 1}', 'body', (s * 3.45, 13.1, -2.75), 2.7, 3, 3.3, [P, 'pano_petala', 'barra'], 2.4, 85, s * 40, -5, -7, -6, .8, .35, 3.1, s * 3)
         g.osso(f'ladoo{s + 1}', 'body', (s * 4.6, 13, 0)); g.cubo(f'ladoo{s + 1}', (s * 4.6 - .2, 9.6, -2.6), (.4, 3.6, 5.2), P); g.osso(f'lado{s + 1}', f'ladoo{s + 1}', (s * 4.6, 9.6, 0)); g.cubo(f'lado{s + 1}', (s * 4.6 - .2, 3.6, -2.8), (.4, 6.1, 5.6), 'barra'); an[f'ladoo{s + 1}'] = {"rotation": [0, 0, onda(1.2, 80, s * 60, s * 5)]}; an[f'lado{s + 1}'] = {"rotation": [onda(1.6, 90, s * 30, 0, 6), 0, onda(1.8, 80, s * 60 - 50, s * 3)]}
-    capa(g, an, 'cauda', ['pano', 'pano_petala', 'pano_petala', 'barra'], 8.8, 10.4, 11.6 if c == 'haori' else 9.6, 4, 3, 13.1, 2.7, 13)
+    capa(g, an, 'cauda', ['pano', 'pano', 'pano_petala', 'pano'], 8.8, 10.4, 11.6 if c == 'haori' else 9.6, 4, 3, 13.1, 2.7, 13)
     # laco nas costas so aparece quando nao ha capa por cima
     if c in ('haori', 'cachecol'):
         g.cubo('body', (-1.3, 12.7, 2.9), (2.6, 2.8, 1), 'obi'); [g.cubo('body', (s * 2.5 - 1.6, 13.1, 3), (3.2, 2, .7), 'obi', rot=(0, 0, s * 20)) for s in (-1, 1)]

@@ -8,6 +8,7 @@ import { poder } from "./registro.js";
 import { mudar } from "./viagem.js";
 import { comArea } from "./construir.js";
 import { voar } from "./voo.js";
+import { soldados } from "./vila.js";
 import { cena, rodear, soltarCamera } from "./camera.js";
 const Y0 = 40, PASSO = 1024, FEITO = N + "jardim_v2_";
 export const noJardim = (e) => e?.isValid && e.dimension.id === JARDIM;
@@ -101,7 +102,7 @@ la("espadas", "Mil Espadas da Primavera", "Espadas de flor nascem no céu e caem
 la("maos", "As Mãos da Árvore-Mãe", "Mãos colossais descem e esmagam cada um deles", "m_mao_gigante", (p, l) => { acao(p, "bater"); for (const [i, e] of l.slice(0, 10).entries()) depois(i * 4, () => { if (!e.isValid || !p.isValid) return; const c = { ...e.location }, m = visual(p.dimension, "mao_gigante", acima(c, 14), 34, { escala: 4, dir: { x: 0, y: -1, z: 0.01 } }); repetir(p, 10, 1, (k) => levar(m, acima(c, 14 - k * 1.2)), () => { fx(p.dimension, "explosao", acima(c, 1)); fx(p.dimension, "onda", c); som(p.dimension, "random.explode", c, 0.7, 1.4); tremer(p, 0.5, 0.4); area(p, c, 6, 48); }); }); }, 130);
 la("reunir", "Venham Todos", "As pétalas arrastam todos os inimigos para a sua frente", "m_tornado", (p, l) => { acao(p, "apontar"); const c = soma(p.location, frente(p), 5); repetir(p, 24, 2, () => { for (const e of l) if (e.isValid) { puxar(e, c, 2.4, 2.5); fx(p.dimension, "petala", peito(e)); } }); }, 40);
 la("perdao", "Primavera que Cura", "Cura você, os amigos e os servos por completo", "m_casulo", (p) => { acao(p, "conjurar"); for (const e of p.dimension.getEntities({ location: p.location, maxDistance: 96 })) if (e.id === p.id || e.typeId.startsWith(N) || e.hasTag("njsakura_amigo")) { curar(e, 999); fx(p.dimension, "junta", acima(e.location, 1)); } }, 60);
-la("legiao", "A Legião Desperta", "Doze cavaleiros de pétala nascem do chão por 60 segundos", "m_servos", (p) => { acao(p, "bater"); for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.28, v = cabe(p.dimension, { x: p.location.x + Math.cos(a) * 6, y: p.location.y, z: p.location.z + Math.sin(a) * 6 }); fx(p.dimension, "redemoinho", v); depois(8 + i, () => { const e = tentar(() => p.dimension.spawnEntity(/** @type {any} */ (N + "cavaleiro"), v), "legião"); if (!e) return; tentar(() => e.getComponent("minecraft:tameable")?.tame(p), "legião"); e.setDynamicProperty(N + "jardim_de", p.id); depois(1200, () => { if (e.isValid) { fx(e.dimension, "explosao", acima(e.location, 1)); e.remove(); } }); }); } }, 300);
+la("legiao", "A Legião Desperta", "Doze guerreiros nascem das flores por 60 segundos", "m_servos", (p) => { acao(p, "bater"); soldados(p, 12, undefined, 1200, 6); }, 300);
 la("expulsar", "Mandar Embora", "Quem você olha volta para o mundo dele", "petala", (p) => { const e = naMira(p, 60); if (!e) return aviso(p, "§7Mire em alguém"); linha(p.dimension, peito(p), peito(e), "petala"); fx(p.dimension, "explosao", peito(e)); paraCasa(e); }, 10);
 la("lugar", "Onde Eu Quiser", "Aparece em qualquer canto do jardim que você olhar, até no céu", "petala", (p) => { const h = p.getBlockFromViewDirection({ maxDistance: 150 }), v = h ? cabe(p.dimension, acima(h.block.location, 1)) : soma(p.location, p.getViewDirection(), 40); fx(p.dimension, "estouro", p.location); p.teleport(v); fx(p.dimension, "junta", acima(v, 1)); acao(p, "surgir"); }, 6);
 export { sumir, sub, escolha, vazio, desperto };

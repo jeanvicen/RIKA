@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.njsakura.forma.gosma":{"loop":true,"bones":{"f_raiz":{"scale":["1+math.sin(q.life_time*220+0)*0.05","1-(math.sin(q.life_time*220+0)*0.06)+(q.is_on_ground?0:0.18)","1+math.sin(q.life_time*220+0)*0.05"]}}}}}

@@ -26,7 +26,7 @@ export function virarBicho(p, f) {
   if (s.forma === f) return; s.trocando = true; giroDePetalas(p); pararLaco(p);
   depois(7, () => { s.trocando = false; if (!p.isValid) return; const nova = !s.forma, o = x[5];
     for (const k of ["Head", "Legs", "Feet"]) if (nova && veste(p, k) && !veste(p, k).typeId.startsWith(N)) guardarPeca(p, k);
-    guardarPeca(p, "Chest"); vestir(p, "Chest", item("forma_" + f)); s.forma = f; s.velForma = o.v || 1; s.seco = 0; s.furiaAntes = s.furia; voar(p, false);
+    guardarPeca(p, "Chest"); vestir(p, "Chest", item("forma_" + f)); s.provocados = {}; s.forma = f; s.velForma = o.v || 1; s.seco = 0; s.furiaAntes = s.furia; voar(p, false);
     p.nameTag = ""; tentar(() => mov(p)?.setCurrentValue(x[4]), "velocidade"); fx(p.dimension, "estouro", acima(p.location, 0.6)); empunharOrbe(p); manter(p);
     p.sendMessage(`§d✿ §f${x[0]}§r\n§7Vida de verdade: §f${x[2]}§7 • Dano: §f${x[3]}§7${o.v ? "\nVoa: §f2 pulos§7" : ""}${o.esc ? "\nSobe parede: §fpule encostado§7" : ""}\nUsar o cristal: §f${HABS[o.hab] ?? "nada"}§7${fraquezas(o)}\n§8Agache 2 vezes para o painel ou para voltar`); falar(p, "say");
   });
@@ -66,6 +66,14 @@ cada(10, () => {
 cada(2, () => { for (const p of jogadores()) { const s = est(p); if (!s.forma) continue; const o = op(p); if (o.cam) { if (cfg(p, "camera", true)) seguir(p, o.cam[0], o.cam[1]); else soltarCamera(p); }
   if (o.esc && p.isJumping) { const v = frente(p), b = bloco(p.dimension, soma(acima(p.location, 0.6), v, 0.7)); if (b && !b.isAir && !b.isLiquid) p.applyKnockback({ x: v.x * 0.05, z: v.z * 0.05 }, 0.24); }
   if (o.lava && /lava/.test(bloco(p.dimension, acima(p.location, -0.2))?.typeId ?? "")) p.applyKnockback({ x: frente(p).x * 0.4, z: frente(p).z * 0.4 }, 0.1); } }, "corpo do bicho");
+
+// ---------- disfarce: os monstros do jogo veem mais um bicho igual a eles ----------
+/** quem ele atacou pode revidar por 20 segundos; o resto deixa ele em paz */
+const provocou = (p, e) => { (est(p).provocados ??= {})[e.id] = system.currentTick + 400; };
+/** o monstro esquece dele: por um instante vê outra coisa mais longe, e ela some */
+function esquecer(p, e) { const s = est(p), t = system.currentTick, k = (s.esqueceu ??= {}); if ((k[e.id] ?? 0) > t) return; k[e.id] = t + 30; const d = e.dimension, v = norm({ ...sub(e.location, p.location), y: 0 }), isca = visual(d, "petala_lamina", soma(e.location, v, 5), 6, { escala: 0.05 }); if (!isca) return; golpeDoMod.on = true; try { e.applyDamage(0.01, { cause: /** @type {any} */ ("entityAttack"), damagingEntity: isca }); } catch (x) { /* sumiu */ } finally { golpeDoMod.on = false; } }
+defesa(8, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity; if (!s.forma || !o?.isValid || o.typeId === "minecraft:player" || (s.provocados?.[o.id] ?? 0) > system.currentTick) return; ev.cancel = true; system.run(() => { if (p.isValid && o.isValid && s.forma) esquecer(p, o); }); return true; });
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource: q }) => { const p = q.damagingEntity; if (p?.typeId === "minecraft:player" && e?.isValid && est(p).forma) provocou(p, e); });
 
 // ---------- dano: a vida dele vira a vida do bicho ----------
 defesa(10, (p, ev) => {

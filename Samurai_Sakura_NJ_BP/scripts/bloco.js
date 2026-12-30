@@ -1,43 +1,71 @@
-// Virar um bloco de verdade: anda, encaixa sozinho na grade, é sólido, e quem quebrar leva ele na mão.
-import { world, system, ItemStack } from "@minecraft/server";
-import { N, est, tentar, jogadores, cada, depois, fx, som, soma, acima, chao, bloco, vazio, sairDoCorpo, voltarAoCorpo, cabe, aviso, inv, mao, dist, peito } from "./nucleo.js";
+// Virar um bloco de verdade: ele anda como bloco, para e se encaixa sozinho na grade, é sólido, e quem quebrar leva ele na mão.
+// Nunca usa o modo espectador: o corpo dele só fica escondido, e a sobrevivência continua normal.
+import { world, system, ItemStack, InputButton } from "@minecraft/server";
+import { N, est, tentar, jogadores, cada, depois, fx, som, soma, acima, chao, bloco, vazio, corpoLeve, voltarAoCorpo, cabe, aviso, inv, mao, dist, peito, visual, remover, levar, setCfg, cfg, liquido } from "./nucleo.js";
+import { BLOCOS } from "./dados.js";
 import { seguir, soltarCamera } from "./camera.js";
+import { controle, apertando } from "./voo.js";
+import { pararLaco } from "./passos.js";
+import { empunharOrbe } from "./formas.js";
 import { poder } from "./registro.js";
 import { voltarAoNormal } from "./formas.js";
 
 const NAO = /air$|command_block|barrier|structure_|jigsaw|portal|moving_block|piston_arm|bed$|_door$|bedrock_border|light_block|chest$|shulker_box|furnace|barrel|hopper|dispenser|dropper|sign|banner|skull|head$|water|lava|double_|spawner|vault|beacon|lectern|campfire|jukebox|frame/;
+/** o corpo que anda: um cubo com as mesmas texturas do bloco */
+function vestirCubo(p) { const b = est(p).bloco, t = BLOCOS[b.tipo.replace("minecraft:", "")] ?? BLOCOS.cherry_leaves; remover(b.e); b.e = visual(p.dimension, "bloco_vivo", p.location, 0, { giro: 0 }); if (b.e) ["lado", "topo", "fundo"].forEach((k, i) => b.e.setProperty(N + k, t[i])); b.e2 = p.dimension.id; }
 /** troca o corpo pelo bloco */
 export function virarBloco(p, tipo, perm) {
   const s = est(p); if (NAO.test(tipo)) return aviso(p, "§cEsse bloco eu não copio"); if (s.forma) voltarAoNormal(p, false);
-  if (s.fora && s.fora !== "bloco") return aviso(p, "§dVolte ao corpo primeiro");
-  if (s.bloco) { desocupar(p); s.bloco.tipo = tipo; s.bloco.perm = perm; return; }
-  fx(p.dimension, "estouro", acima(p.location, 1)); fx(p.dimension, "junta", acima(p.location, 0.8)); som(p.dimension, "break.cherry_leaves", p.location, 1, 1); sairDoCorpo(p, "bloco"); s.bloco = { tipo, perm, em: undefined };
-  aviso(p, "§dVocê é um bloco. §7Ande: ele encaixa sozinho. Agache 2 vezes para o menu");
+  if (s.fora && s.fora !== "bloco") return aviso(p, "§dVolte ao corpo primeiro"); if (s.gigante || s.avatar || s.furia > 0) return aviso(p, "§dVolte ao normal primeiro");
+  if (s.bloco) { desocupar(p); s.bloco.tipo = tipo; s.bloco.perm = perm; s.bloco.parado = 0; vestirCubo(p); fx(p.dimension, "estouro", acima(p.location, 0.5)); return; }
+  pararLaco(p); empunharOrbe(p); fx(p.dimension, "estouro", acima(p.location, 1)); fx(p.dimension, "junta", acima(p.location, 0.8)); som(p.dimension, "break.cherry_leaves", p.location, 1, 1); corpoLeve(p, "bloco"); s.bloco = { tipo, perm, em: undefined, parado: 0 }; vestirCubo(p);
+  aviso(p, "§dVocê é um bloco. §7Ande à vontade e pare: ele encaixa sozinho. Agache 2 vezes para voltar");
 }
-function desocupar(p) { const b = est(p).bloco; if (!b?.em) return; const k = bloco(b.dim, b.em); if (k && k.typeId === b.posto) tentar(() => k.setPermutation(b.antes), "desocupar"); b.em = undefined; }
-/** o melhor lugar perto dele: vazio, apoiado em alguma coisa, de preferência no chão */
+function desocupar(p) { const b = est(p).bloco; if (!b?.em) return; const k = bloco(b.dim, b.em); if (k && k.typeId === b.posto) tentar(() => k.setPermutation(b.antes), "desocupar"); b.em = undefined; setCfg(p, "bloco_em", undefined); }
+const LADOS = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]];
+/** o melhor lugar perto dele: um buraco que pede um bloco ganha de um canto aberto */
 function encaixe(dim, v) {
-  const c = chao(v), ok = (q) => { const b = bloco(dim, q); return b && vazio(b) && !b.isLiquid; }; let q = c;
-  if (!ok(q)) { let m = 99, r; for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) { const t = { x: c.x + x, y: c.y + y, z: c.z + z }, k = Math.abs(x) + Math.abs(y) * 0.9 + Math.abs(z); if (k < m && ok(t)) { m = k; r = t; } } if (!r) return; q = r; }
-  const lados = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]], apoio = (t) => lados.some(([x, y, z]) => !vazio(bloco(dim, { x: t.x + x, y: t.y + y, z: t.z + z })));
-  for (let i = 0; i < 14 && !apoio(q) && ok({ ...q, y: q.y - 1 }); i++) q = { ...q, y: q.y - 1 }; return q;
+  const c = chao(acima(v, 0.1)), ok = (q) => { const b = bloco(dim, q); return b && vazio(b) && !liquido(b); }; let m = 99, r;
+  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+    const q = { x: c.x + x, y: c.y + y, z: c.z + z }; if (!ok(q)) continue; const apoio = LADOS.filter(([a, b, d]) => { const k = bloco(dim, { x: q.x + a, y: q.y + b, z: q.z + d }); return k && !vazio(k); }).length; if (!apoio) continue;
+    const k = Math.hypot(q.x + 0.5 - v.x, (q.y - v.y) * 1.3, q.z + 0.5 - v.z) - (apoio >= 4 ? apoio * 0.38 : apoio * 0.06); if (k < m) { m = k; r = q; }
+  }
+  return r;
 }
-cada(2, () => { for (const p of jogadores()) { const s = est(p), b = s.bloco; if (!b || s.fora !== "bloco") continue;
-  if (b.mao) { const dono = world.getEntity(b.mao); if (!dono?.isValid) { b.mao = undefined; continue; } if (dono.dimension.id !== p.dimension.id || dist(dono.location, p.location) > 6) p.teleport(acima(dono.location, 1.5), { dimension: dono.dimension }); seguir(p, 1.5, 4, dono.location); if (system.currentTick % 40 === 0) aviso(p, `§dVocê está na mão de §f${dono.typeId === "minecraft:player" ? "quem te quebrou" : "alguém"}`); continue; }
-  if (b.em && b.dim.id === p.dimension.id) { const k = bloco(b.dim, b.em); if (k && k.typeId !== b.posto) { const c = b.em; b.em = undefined; sairDoBloco(p, c); continue; } }
-  const v = b.quieto ? b.em : encaixe(p.dimension, p.location); if (v && (!b.em || v.x !== b.em.x || v.y !== b.em.y || v.z !== b.em.z || b.dim.id !== p.dimension.id)) { desocupar(p); const k = bloco(p.dimension, v); if (k) { b.antes = k.permutation; b.dim = p.dimension; tentar(() => { if (b.perm) k.setPermutation(b.perm); else k.setType(b.tipo); b.posto = k.typeId; b.em = v; }, "encaixar"); som(p.dimension, "dig.stone", v, 1.4, 0.25); } }
-  if (b.em) seguir(p, 0.6, 3.4, { x: b.em.x + 0.5, y: b.em.y, z: b.em.z + 0.5 });
+/** encaixa e deixa o corpo escondido em cima do próprio bloco */
+function encaixar(p, v) {
+  const b = est(p).bloco, d = p.dimension, k = bloco(d, v); if (!k || d.getPlayers({ location: k.center(), maxDistance: 0.95 }).some((q) => q.id !== p.id)) return;
+  b.antes = k.permutation; b.dim = d; if (!tentar(() => { if (b.perm) k.setPermutation(b.perm); else k.setType(b.tipo); return true; }, "encaixar")) return; b.posto = k.typeId; b.em = v; setCfg(p, "bloco_em", JSON.stringify({ d: d.id, ...v, t: b.posto }));
+  remover(b.e); b.e = undefined; const a = bloco(d, acima(v, 1)), c = bloco(d, acima(v, 2)); b.poleiro = a && c && vazio(a) && vazio(c) ? { x: v.x + 0.5, y: v.y + 1, z: v.z + 0.5 } : cabe(d, acima(v, 1)); p.clearVelocity(); p.teleport(b.poleiro); som(d, "dig.stone", v, 1.4, 0.35);
+}
+function desencaixar(p) { const b = est(p).bloco, v = b.em; desocupar(p); p.teleport({ x: v.x + 0.5, y: v.y, z: v.z + 0.5 }); b.parado = 0; vestirCubo(p); }
+/** acompanha quem o carrega, um pouco acima da cabeça, sem atrapalhar os golpes */
+export function carona(p, q) { const a = bloco(q.dimension, acima(q.location, 2.4)), v = acima(q.location, a && vazio(a) ? 2.3 : 0.1); if (q.dimension.id !== p.dimension.id) return p.teleport(v, { dimension: q.dimension }); p.clearVelocity(); p.teleport(v); }
+cada(1, () => { for (const p of jogadores()) { const s = est(p), b = s.bloco; if (!b || s.fora !== "bloco") continue; const t = system.currentTick;
+  if (b.mao) { const q = world.getEntity(b.mao); if (!q?.isValid) { b.mao = undefined; vestirCubo(p); continue; } if (t % 2 === 0) { carona(p, q); seguir(p, 1.5, 4, q.location); } if (t % 40 === 0) aviso(p, "§dVocê está na mão de quem te quebrou"); continue; }
+  const c = controle(p), quer = Math.hypot(c.x, c.z) > 0.2 || apertando(p, InputButton.Jump);
+  if (b.em) {
+    if (b.dim.id !== p.dimension.id) { desocupar(p); vestirCubo(p); continue; }
+    const k = bloco(b.dim, b.em); if (k && k.typeId !== b.posto) { const v = b.em; b.em = undefined; setCfg(p, "bloco_em", undefined); sairDoBloco(p, v); continue; }
+    if (quer && !b.quieto) { desencaixar(p); continue; } if (t % 5 === 0 && dist(p.location, b.poleiro) > 0.6) p.teleport(b.poleiro);
+    if (t % 2 === 0) seguir(p, 0.6, 3.6, { x: b.em.x + 0.5, y: b.em.y, z: b.em.z + 0.5 }); continue;
+  }
+  if (!b.e?.isValid || b.e2 !== p.dimension.id) vestirCubo(p); levar(b.e, p.location, 0); if (t % 2 === 0) seguir(p, 0.6, 3.6);
+  const v = p.getVelocity(); b.parado = !quer && Math.hypot(v.x, v.z) < 0.05 && p.isOnGround ? b.parado + 1 : 0; if (b.parado >= 7) { const q = encaixe(p.dimension, p.location); if (q) encaixar(p, q); b.parado = 0; }
 } }, "bloco vivo");
-export function sairDoBloco(p, onde) { const s = est(p); if (!s.bloco) return; const c = onde ?? s.bloco.em ?? p.location; desocupar(p); tirarMarcado(p.id); s.bloco = undefined; soltarCamera(p); const v = cabe(p.dimension, c); voltarAoCorpo(p, v); fx(p.dimension, "explosao", acima(v, 1)); som(p.dimension, "place.cherry_leaves", v, 1, 1); }
+export function sairDoBloco(p, onde) { const s = est(p); if (!s.bloco) return; const c = onde ?? s.bloco.em ?? p.location; desocupar(p); tirarMarcado(p.id); remover(s.bloco.e); s.bloco = undefined; soltarCamera(p); const v = cabe(p.dimension, c); voltarAoCorpo(p, v); fx(p.dimension, "explosao", acima(v, 1)); som(p.dimension, "place.cherry_leaves", v, 1, 1); }
+/** saiu do mundo encaixado: o bloco dele não fica para trás */
+export function limparBloco(p) { const g = cfg(p, "bloco_em", undefined); if (!g) return; setCfg(p, "bloco_em", undefined); tentar(() => { const o = JSON.parse(String(g)), k = world.getDimension(o.d).getBlock(o); if (k?.typeId === o.t) k.setType("minecraft:air"); }, "limpar bloco"); }
+world.beforeEvents.playerLeave.subscribe(({ player: p }) => { const b = est(p).bloco; if (!b?.em) return; const { dim, em, posto, antes } = b; system.run(() => { const k = bloco(dim, em); if (k?.typeId === posto) k.setPermutation(antes); }); });
 const marca = (id) => [...String(id)].map((c) => "§" + (/[0-9]/.test(c) ? c : "f")).join("");
 function tirarMarcado(id) { const m = marca(id); for (const q of world.getAllPlayers()) tentar(() => { const c = inv(q); for (let i = 0; i < c.size; i++) if (c.getItem(i)?.getLore().includes(m)) c.setItem(i); }, "tirar marcado"); }
 const donoDo = (dim, v) => jogadores().find((p) => { const b = est(p).bloco; return b?.em && b.dim.id === dim.id && b.em.x === v.x && b.em.y === v.y && b.em.z === v.z; });
 world.beforeEvents.playerBreakBlock.subscribe((ev) => { const p = donoDo(ev.block.dimension, ev.block.location); if (!p) return; ev.cancel = true; const q = ev.player, b = est(p).bloco; if (q.id === p.id) return;
-  system.run(() => tentar(() => { if (!p.isValid || !b.em) return; const it = new ItemStack(b.posto, 1); it.setLore([marca(p.id)]); som(b.dim, "dig.stone", b.em, 1, 1); desocupar(p); const v = inv(q); if (!mao(q)) v.setItem(q.selectedSlotIndex, it); else if (v.addItem(it)) { q.dimension.spawnItem(it, q.location); } b.mao = q.id; }, "quebraram ele")); });
-world.afterEvents.playerPlaceBlock.subscribe(({ player: q, block }) => tentar(() => { for (const p of jogadores()) { const b = est(p).bloco; if (b?.mao !== q.id || block.typeId !== b.posto) continue; const m = marca(p.id), c = inv(q); let tem = false; for (let i = 0; i < c.size; i++) if (c.getItem(i)?.getLore().includes(m)) tem = true; if (tem) continue; b.mao = undefined; b.dim = block.dimension; b.em = { ...block.location }; b.antes = block.dimension.getBlock(acima(block.location, 1))?.isAir ? block.dimension.getBlock(acima(block.location, 1)).permutation : block.permutation; b.quieto = true; p.teleport(peito(q)); aviso(p, "§dColocaram você no lugar"); depois(60, () => { if (est(p).bloco) est(p).bloco.quieto = false; }); return; } }, "colocaram ele"));
+  system.run(() => tentar(() => { if (!p.isValid || !b.em) return; const it = new ItemStack(b.posto, 1); it.setLore([marca(p.id)]); som(b.dim, "dig.stone", b.em, 1, 1); desocupar(p); const v = inv(q); if (!mao(q)) v.setItem(q.selectedSlotIndex, it); else if (v.addItem(it)) { q.dimension.spawnItem(it, q.location); } b.mao = q.id; remover(b.e); b.e = undefined; }, "quebraram ele")); });
+world.afterEvents.playerPlaceBlock.subscribe(({ player: q, block }) => tentar(() => { for (const p of jogadores()) { const b = est(p).bloco; if (b?.mao !== q.id || block.typeId !== b.posto) continue; const m = marca(p.id), c = inv(q); let tem = false; for (let i = 0; i < c.size; i++) if (c.getItem(i)?.getLore().includes(m)) tem = true; if (tem) continue; b.mao = undefined; b.dim = block.dimension; b.em = { ...block.location }; b.antes = block.dimension.getBlock(acima(block.location, 1))?.isAir ? block.dimension.getBlock(acima(block.location, 1)).permutation : block.permutation; b.quieto = true; setCfg(p, "bloco_em", JSON.stringify({ d: block.dimension.id, ...block.location, t: b.posto })); { const a = acima(block.location, 1), k = block.dimension.getBlock(a), w = block.dimension.getBlock(acima(a, 1)); b.poleiro = k && w && vazio(k) && vazio(w) ? { x: a.x + 0.5, y: a.y, z: a.z + 0.5 } : cabe(block.dimension, a); } p.teleport(b.poleiro); aviso(p, "§dColocaram você no lugar"); depois(60, () => { if (est(p).bloco) est(p).bloco.quieto = false; }); return; } }, "colocaram ele"));
 export const prender = (p) => { const b = est(p).bloco; if (b) { b.quieto = !b.quieto; aviso(p, b.quieto ? "§dParado no lugar" : "§dSolto: ele acompanha você"); } };
 export const POPULARES = [["Terra", "dirt"], ["Grama", "grass_block"], ["Pedra", "stone"], ["Pedregulho", "cobblestone"], ["Tábuas", "oak_planks"], ["Tronco", "oak_log"], ["Tronco de Cerejeira", "cherry_log"], ["Folhas de Cerejeira", "cherry_leaves"], ["Areia", "sand"], ["Cascalho", "gravel"], ["Vidro", "glass"], ["Tijolos", "brick_block"], ["Tijolos de Pedra", "stone_bricks"], ["Estante", "bookshelf"], ["Bancada", "crafting_table"], ["Dinamite", "tnt"], ["Abóbora", "pumpkin"], ["Melancia", "melon_block"], ["Feno", "hay_block"], ["Obsidiana", "obsidian"], ["Ferro", "iron_block"], ["Ouro", "gold_block"], ["Diamante", "diamond_block"], ["Esmeralda", "emerald_block"], ["Netherita", "netherite_block"], ["Minério de Diamante", "diamond_ore"], ["Netherrack", "netherrack"], ["Pedra Luminosa", "glowstone"], ["Neve", "snow"], ["Gelo Compacto", "packed_ice"], ["Lã Branca", "white_wool"], ["Lã Rosa", "pink_wool"], ["Pedra do End", "end_stone"], ["Ardósia", "deepslate"], ["Rocha-matriz", "bedrock"], ["Musgo", "moss_block"]];
 export const olhando = (p) => p.getBlockFromViewDirection({ maxDistance: 32 })?.block;
 export function copiarBloco(p) { const b = olhando(p); if (!b) return aviso(p, "§7Olhe para um bloco"); virarBloco(p, b.typeId, b.permutation); }
 poder("Virar", "bloco_mira", "Virar o Bloco que Olho", "Copia o bloco da mira e encaixa no lugar", "petala", copiarBloco, 10, { solto: true });
-export { N, soma };
+export { N, soma, peito };

@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.njsakura.orbe":{"loop":true,"bones":{"luzes":{"rotation":["q.life_time*70","q.life_time*50",0]},"bola":{"rotation":[0,"q.life_time*40",0],"position":[0,"math.sin(q.life_time*110)*0.35",0]}}}}}

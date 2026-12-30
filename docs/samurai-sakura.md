@@ -1,4 +1,4 @@
-# Samurai Sakura: Mil Pétalas (v1.1.0)
+# Samurai Sakura: Mil Pétalas (v1.2.0)
 
 Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa de Beta APIs.
 
@@ -20,14 +20,17 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 | Corpo de Pétalas | Enxame, sumir, passo das pétalas, asas gigantes, véu de névoa, Transformação Sakura |
 | Proteção | Cúpula, casulo, folhas ao longe, Espada Guardiã, Chapéu Guardião |
 | Ataques | Tsunami, tornados, tentáculos, meteoro, flor devoradora |
+| Instinto da Sakura | Ligado, os poderes saem sozinhos em quem ameaça você |
+| Mil Pétalas | Rio de lâminas autônomo, prisão que implode, corredor de espadas, asas brancas, mar de flores |
+| Serpente Imperial | Serpente colossal que luta sozinha, obedece e deixa montar |
 | Virar | 88 bichos do jogo, qualquer bloco, Lâmina Viva e 5 deuses |
 | Fúria | Níveis 1 a 10: uma cauda por nível; no 10, a raposa gigante |
 | Maldição | O bichão que não deixa você morrer |
-| Servos | Cavaleiros, arqueira, golem, fênix, dragão para montar e animais |
+| Servos | Samurais, arqueiros e esquadrão (homens e mulheres), golem, fênix, dragão para montar e animais |
 | Construir | De casa a castelo, formas livres e desfazer |
-| Vila Sakura | 14 construções, moradores com 13 ofícios, soldados e armazém de graça |
+| Vila e Acampamento | Vila com 14 construções e moradores com ofício; acampamento de sobreviventes que constroem a vida do zero |
 | Expansão de Domínio | O Jardim Eterno, com poderes que só existem lá dentro |
-| Natureza, Aparência e Ajustes | Clima, colheita, roupas, chapéu, amigos e força dos poderes |
+| Natureza, Aparência e Ajustes | Amigos da Floresta, clima, colheita, roupas, chapéu, amigos e força dos poderes |
 
 ## Controles
 
@@ -40,17 +43,22 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 - **Habilidade do bicho ou sopro do dragão:** use o cristal.
 - **Desvio:** metade dos golpes nem encosta. Dá para desligar em Ajustes.
 
-## O que mudou na 1.1.0
+## O que mudou na 1.2.0
 
-- Uma katana de flores no lugar das várias espadas, com bainha de verdade, saque, volta sozinha e animação para cada golpe.
-- Roupas refeitas: agora acompanham o corpo. Capa só na Noite, na Carmesim e na Imperador.
-- Virar enxame de folhas não usa mais o modo espectador.
-- Pétalas de proteção fluidas, e só com a aura ligada.
-- Expansão de Domínio: um botão gigante fecha em volta de todos e desabrocha no Jardim, que ganhou ilhas flutuantes, anéis de pétalas no céu e borboletas. Quem já tinha o Jardim vê ele ser plantado de novo uma vez.
-- Tiros rápidos não atravessam mais chão e parede finos.
+- Nenhum poder usa mais o modo espectador, e todo corpo diferente tem volta (painel, agachar 2 vezes ou `/njsakura:voltar`).
+- Animações religadas em tudo: katana no braço, asas, caudas, orelhas, maldição, deuses e braços retos do zumbi.
+- Virou monstro, os monstros do jogo ignoram você.
+- Lâmina Viva: quem pega você faz um pacto. Você anda com o corpo dele, mexe no inventário e usa os poderes.
+- Espada Guardiã menor, que luta sozinha e corta flechas. Proteções ficam ligadas até você desligar.
+- Povo novo: 28 pessoas, homens e mulheres, com cotovelo, joelho, cabelo e pano que balançam com o movimento. Soldados emendam golpes, desviam e aparam.
+- Acampamento de Sobreviventes: cortam árvore, mineram, erguem casa bloco por bloco, plantam, caçam, cozinham, trocam e dormem.
+- Serpente Imperial com corpo que segue o caminho da cabeça, gomo por gomo.
+- Amigos da Floresta: todo bicho em volta, até monstro, luta por você.
+- Dez poderes novos em Mil Pétalas e o modo automático Instinto da Sakura.
+- Roupas com as costas limpas.
 
 ## O que foi testado
 
-No servidor oficial do Bedrock (1.26.71), com dois jogadores simulados: todos os poderes, as 88 formas, a fúria do 1 ao 10, o chapéu, o bloco quebrado por outro jogador, a Lâmina Viva na mão de outro, os golpes mortais, todas as construções, a vila, os soldados e a ida e volta do Jardim.
+No servidor oficial do Bedrock (1.26.71), com dois jogadores simulados: todos os poderes de ataque e proteção, os bichos, o disfarce contra 12 monstros, a fúria do 1 ao 10, o bloco, o pacto da Lâmina Viva, a Espada Guardiã, os Amigos da Floresta, a serpente, os soldados, a vila, o acampamento e a ida e volta do Jardim.
 
 O que o servidor não mostra é a **imagem**: modelos, animações e partículas foram conferidos só em desenho fora do jogo. Falta o teste no celular.
