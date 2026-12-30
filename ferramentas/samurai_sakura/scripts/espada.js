@@ -16,7 +16,7 @@ export function talho(p, e, cor = "") { const v = peito(e), c = tinta(cor); fx(p
 export function acertar(p, l, dano, cor, joga = 0.3, cima = 0.16) { for (const e of l) { talho(p, e, cor); ferir(p, e, dano, { quieto: true }); if (e.isValid) empurrar(e, frente(p), joga, cima); } return l.length; }
 const VIRA = new Set(["volta", "ergue"]), SOM = { leve: ["item.trident.throw", 1.7], pesado: ["mace.smash_air", 0.9] };
 /** um golpe da sequência */
-function cortar(p) {
+export function cortar(p) {
   const s = est(p), t = system.currentTick, k = estilo(p), l = LUTA[k], n = l.seq.length, cor = corDe(p), d = p.dimension; if (s.arma !== k) { s.arma = k; s.combo = 0; s.ultimo = -2; }
   const i = t < (s.comboAte ?? 0) ? s.combo : 0, /** @type {any[]} */ [nome, hit, emenda, trava, alcance, forca, inc, g] = l.seq[i], segue = t - (s.corteEm ?? -99) <= (s.emenda ?? 12) + 2;
   acao(p, i === 0 && s.ultimo === -1 && segue ? l.c + "0s" : segue && s.ultimo === (i - 1 + n) % n ? nome + "c" : nome);

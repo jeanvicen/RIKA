@@ -58,11 +58,11 @@ def guardia(pos):
     # solta ela respira e balanca; atacando gira em broca; defendendo vira de lado e roda como escudo
     M = "q.property('njsakura:modo')"; an['giro'] = {"rotation": [f"({M}==0)*({onda(95, 0, 7)})+({M}==3)*{L}*1400", f"({M}==0)*({onda(61, 0, 12)})", f"({M}==1)*{L}*900+({M}==2)*{L}*1500+({M}==0)*({onda(73, 30, 10)})"], "position": [0, f"({M}==0)*({onda(110, 0, 1.6)})", 0]}
     return g, an
-NS = 26; PASSO = 11.5
+NS = 26; PASSO = 11.5; NOS = 10   # nos da corda: cada um dobra dois gomos
 def _raio(k): return (6.4, 6.0, 6.6, 7.6, 8.4, 9.0, 9.4, 9.6)[k] if k < 8 else 9.6 * (1 - ((k - 7) / (NS - 7)) ** 1.7) + .7
 def serpente(pos):
     """a Serpente Imperial: cabeca de dragao, pescoco em pe, vinte e seis pedacos que ondulam no chao e cauda de petalas"""
-    g = Geo('serpente', pos, 44, 22, 5); an = {}; g.osso('raiz'); g.osso('corpo', 'raiz', (0, 10, 0)); an['corpo'] = {"position": [0, onda(60, 0, .8), 0]}
+    g = Geo('serpente', pos, 44, 22, 5); an = {}; g.osso('raiz'); g.osso('corpo', 'raiz', (0, 10, 0)); an['corpo'] = {"position": [0, f"{onda(60, 0, .8)}-v.cbate*0.5", 0], "rotation": ["v.cbate*0.5", 0, "v.cvira*-0.12"]}
     V = "(0.45+math.min(q.modified_move_speed*1.6,1)*0.55)"; T = f"({L}*70+q.modified_distance_moved*16)"
     # tronco: do meio para tras rasteja; o pescoco sobe para a frente
     ant = 'corpo'; z = 0.
@@ -71,7 +71,7 @@ def serpente(pos):
         for q_ in range(2): zz = z + 1 + q_ * 5.4; h = max(1.4, r0 * .62); g.cubo(o, (-.5, 10 - (9.6 - r0) * .9 + r0 * .84, zz), (1, h, 4.6), 'escama_dorso', rot=(-26, 0, 0), piv=(0, 10, zz)); 
         g.cubo(o, (-r0 * .36, 10 - (9.6 - r0) * .9 + r0 * .9, z), (r0 * .72, .5, PASSO), 'escama_dorso')
         if i % 3 == 1: [g.cubo(o, (s * r0 * .9 - (0 if s > 0 else 3.6), 10, z + 2), (3.6, .02, 6), 'petala', rot=(0, s * -20, s * 24), piv=(s * r0 * .9, 10, z + 2)) for s in (-1, 1)]
-        u = i / (NS - 8); an[o] = {"rotation": [f"math.sin({T}-{i * 41})*{r3(1.2 + u * 2)}", f"math.sin({T}-{i * 41})*{r3(12 + 9 * u)}*{V}+math.sin({L}*17-{i * 9})*{r3(5)}", 0]}; z += PASSO; ant = o
+        u = i / (NS - 8); no = i // 2 + 1; par = 2 if i < NS - 8 else 1; an[o] = {"rotation": [f"v.ci{no}/{par}+math.sin({T}-{i * 41})*{r3(1 + u * 1.4)}", f"v.cg{no}/{par}+math.sin({T}-{i * 41})*{r3(9 + 7 * u)}*{V}+math.sin({L}*17-{i * 9})*{r3(3 + u * 3)}", f"-v.cg{no}*{r3(.3 * (1 - u))}"]}; z += PASSO; ant = o
     for i in range(7): a = i * 360 / 7; q_ = g.osso(f'leque{i}', ant, (0, 1.6, z), (0, 0, a)); g.cubo(q_, (-3, 1.6, z), (6, .02, 13), 'pluma', rot=(-34, 0, 0), piv=(0, 1.6, z)); an[q_] = {"rotation": [onda(90, i * 51, 8), 0, 0]}
     # pescoco: sete pedacos que sobem em S; o rotulo n0..n6
     ant = 'corpo'; y, z = 10., 0.; SUBIDA = (38, 24, 12, 0, -14, -26, -26)
@@ -79,7 +79,7 @@ def serpente(pos):
         r0, r1 = _raio(7 - k), _raio(max(0, 6 - k)); o = g.osso(f'n{k}', ant, (0, 10, z), (-SUBIDA[k], 0, 0)); g.cano(o, (0, 10, z + .8), (0, 10, z - PASSO * 1.02), r0, r1, 'escama_serpente', 12, ey=.94, barriga='ventre_perola'); g.cubo(o, (-r0 * .36, 10 + r0 * .84, z - PASSO), (r0 * .72, .6, PASSO), 'escama_dorso')
         for q_ in range(2): zz = z - 9 + q_ * 5.4; m = g.osso(f'crina{k}{q_}', o, (0, 10 + r0 * .8, zz)); g.cubo(m, (-3.2, 10 + r0 * .7, zz), (6.4, 0, 10), 'mecha_a', rot=(-40, 0, 0), piv=(0, 10 + r0 * .7, zz)); g.cubo(m, (0, 10 + r0 * .5, zz), (0, 8, 9), 'crina_serpente', rot=(-30, 0, 0), piv=(0, 10 + r0 * .7, zz)); an[m] = {"rotation": [f"{onda(140, -k * 50 - q_ * 25, 9)}", onda(100, -k * 40, 7), 0]}
         if k in (2, 3, 4): [g.cubo(o, (s * r0 * .8 - (0 if s > 0 else 9), 9, z - 10), (9, .02, 11), 'pluma_meia', rot=(0, 0, s * 18), piv=(s * r0 * .8, 10, z)) for s in (-1, 1)]     # capuz
-        an[o] = {"rotation": [f"{onda(52, -k * 36, r3(2.6 + k * .5))}", f"{onda(38, -k * 34, r3(3.4 + k * .8))}+q.target_y_rotation*{r3(.09)}", onda(44, -k * 30, 2)]}; z -= PASSO; ant = o
+        an[o] = {"rotation": [f"{onda(52, -k * 36, r3(2.6 + k * .5))}+v.cbate*{r3((-1.1, -.8, -.4, .3, .8, 1.1, 1.1)[k])}", f"{onda(38, -k * 34, r3(3.4 + k * .8))}+q.target_y_rotation*{r3(.09)}+v.cvira*{r3(.16 if k < 5 else -.1)}+math.sin({T}+{k * 41})*{r3(4 - k * .5)}*{V}", f"{onda(44, -k * 30, 2)}-v.cvira*0.08"]}; z -= PASSO; ant = o
     c = g.osso('cabeca', ant, (0, 10, z + 1), (-8, 0, 0)); Z = z
     g.cubo(c, (-6.4, 8, Z - 11), (12.8, 9, 13), 'escama_serpente'); g.cubo(c, (-5, 9, Z - 21), (10, 5.4, 11), 'escama_serpente'); g.cubo(c, (-5.6, 14, Z - 14), (11.2, 3.6, 6), 'escama_dorso', rot=(12, 0, 0), piv=(0, 14, Z - 14)); g.cubo(c, (-4, 13.4, Z - 20), (8, 1.4, 12), 'escama_dorso'); g.cubo(c, (-3.6, 10.6, Z - 22), (7.2, 3.6, 1.4), 'escama_dorso'); g.cubo(c, (-4.6, 8.4, Z - 20), (9.2, .8, 20), 'boca')
     m = g.osso('boca', c, (0, 8.6, Z - 1), (9, 0, 0)); g.cubo(m, (-5.2, 4.4, Z - 19.6), (10.4, 3.2, 20), 'ventre_perola'); g.cubo(m, (-4.6, 7.4, Z - 19), (9.2, .6, 19), 'boca'); an[m] = {"rotation": [f"math.max(0,{onda(47, 0, 5)})+math.clamp(math.sin({L}*22)*5-3.8,0,1)*30", 0, 0]}

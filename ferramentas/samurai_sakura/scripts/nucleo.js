@@ -1,5 +1,5 @@
 // Samurai Sakura: Mil Pétalas - núcleo compartilhado (@0neajx)
-import { world, system, EquipmentSlot, ItemStack, GameMode } from "@minecraft/server";
+import { world, system, EquipmentSlot, ItemStack, MolangVariableMap } from "@minecraft/server";
 import { VISUAIS } from "./dados.js";
 
 export const N = "njsakura:";
@@ -72,6 +72,16 @@ export const tremer = (p, forca = 0.2, s = 0.3) => tentar(() => p.runCommand(`ca
 export const gesto = (p, nome, op) => { if (p.isValid && !est(p).forma && !est(p).fora) tentar(() => p.playAnimation("animation.njsakura.j." + nome, { blendOutTime: 0.18, ...op }), "gesto " + nome); };
 export function linha(dim, a, b, nome = "rastro", passo = 0.7) { const d = sub(b, a), n = Math.min(40, Math.ceil(tam(d) / passo)); for (let i = 0; i <= n; i++) fx(dim, nome, soma(a, d, i / (n || 1))); }
 export function anel(dim, c, r, nome = "petala", n = 14) { for (let i = 0; i < n; i++) fx(dim, nome, roda(c, r, (i / n) * 6.283)); }
+// ---------- pétalas em massa: uma chamada só, e quem move cada folha é o jogo, quadro a quadro ----------
+function comando(dim, nome, v, o) { const m = new MolangVariableMap(); for (const [k, x] of Object.entries(o)) m.setFloat("variable." + k, x); try { dim.spawnParticle(N + nome, v, m); } catch (e) { /* longe demais */ } }
+/** um rio de pétalas de a até b */
+export const rio = (dim, a, b, { qtd = 26, tempo = 0.6, abre = 0.5, giro = 420 } = {}) => comando(dim, "rio", a, { dx: b.x - a.x, dy: b.y - a.y, dz: b.z - a.z, qtd, tempo, abre, giro });
+/** uma esfera de pétalas que gira indo do raio r0 ao r1 */
+export const esfera = (dim, c, r0, r1, { qtd = 60, tempo = 1, giro = 200 } = {}) => comando(dim, "esfera", c, { r0, r1: r1 ?? r0, qtd, tempo, giro });
+/** um anel alto de pétalas girando */
+export const muralha = (dim, c, r0, { qtd = 70, tempo = 1.6, giro = 120, alto = 4 } = {}) => comando(dim, "muralha", c, { r0, qtd, tempo, giro, alto });
+/** pétalas (ou luzinhas) que brotam do chão e sobem */
+export const subida = (dim, c, r0, { qtd = 30, tempo = 1.6, giro = 90, alto = 3, luz = false } = {}) => comando(dim, luz ? "luzes" : "subida", c, { r0, qtd, tempo, giro, alto });
 export const ef = (e, nome, s, amplifier = 0) => tentar(() => { e.isValid && e.addEffect(nome, Math.max(1, Math.round(s * 20)), { amplifier, showParticles: false }); }, nome);
 
 /** pétalas que aparecem sozinhas só existem com a Aura de Pétalas ligada; poder escolhido por ele não passa por aqui */
@@ -142,6 +152,7 @@ export const aliado = (e) => e.typeId.startsWith(N);
 export function ehAlvo(p, e) {
   if (!e?.isValid || e.id === p.id || aliado(e) || INTOCAVEL.has(e.typeId) || !e.getComponent("minecraft:health")) return false;
   if (e.id === est(p).dono) return false;
+  if (e.typeId === "minecraft:player" && est(e).fora) return false;   // sem corpo não há o que acertar
   if (e.typeId === "minecraft:player") return cfg(p, "ferir_jogadores", true) && !["Creative", "Spectator"].includes(String(e.getGameMode())) && !e.hasTag("njsakura_amigo");
   const t = e.getComponent("minecraft:tameable"); if (t?.isTamed) return false;
   return true;
@@ -216,19 +227,22 @@ world.beforeEvents.entityHurt.subscribe((ev) => {
 });
 
 // ---------- quem está em outro corpo (enxame, sumido, bloco, espada) ----------
-/** troca para espectador e lembra o modo de antes, mesmo se o jogo fechar no meio. só para bloco e espada: ali o corpo de verdade é o bloco ou o item */
-export function sairDoCorpo(p, qual) { const s = est(p); if (!s.fora) setCfg(p, "modo_antes", String(p.getGameMode())); s.fora = qual; setCfg(p, "fora", qual); p.setGameMode(GameMode.Spectator); }
-const LEVES = new Set(["enxame", "sumir"]);
-/** enxame e sumiço: ele continua no mesmo modo de jogo, só o corpo muda. nada acerta, nem nome aparece */
+/** o mod nunca usa o modo espectador: ele continua no mesmo modo de jogo, só o corpo muda. nada acerta, nem nome aparece */
+const LEVES = new Set(["enxame", "sumir", "bloco", "espada"]);
 export function corpoLeve(p, qual) {
   const s = est(p); s.fora = qual; setCfg(p, "fora", qual); for (const k of ["Head", "Legs", "Feet"]) if (veste(p, k)) guardarPeca(p, k);
   guardarPeca(p, "Chest"); vestir(p, "Chest", item(qual === "enxame" ? "forma_enxame" : "forma_sumido")); p.nameTag = ""; ef(p, "invisibility", 12);
 }
 export const leve = (p) => LEVES.has(est(p).fora);
 export function voltarAoCorpo(p, v) {
-  const s = est(p), era = s.fora ?? cfg(p, "fora", undefined), m = cfg(p, "modo_antes", undefined); s.fora = undefined; setCfg(p, "fora", undefined); setCfg(p, "modo_antes", undefined);
+  const s = est(p), era = s.fora ?? cfg(p, "fora", undefined), m = cfg(p, "modo_antes", undefined); s.fora = undefined; setCfg(p, "fora", undefined);
   if (LEVES.has(era)) { for (const k of ["Chest", "Head", "Legs", "Feet"]) if (k === "Chest" || cfg(p, "peca_" + k, undefined)) devolverPeca(p, k); p.removeEffect("invisibility"); p.nameTag = p.name; }
-  if (m !== undefined || String(p.getGameMode()) === "Spectator") p.setGameMode(/** @type {any} */ (!m || m === "Spectator" ? "Survival" : m)); if (v) p.teleport(v); ef(p, "slow_falling", 3);
+  if (m !== undefined) resgatar(p); if (v) p.teleport(v); ef(p, "slow_falling", 3);
+}
+/** quem ficou preso no espectador por uma versão antiga do mod volta sozinho */
+export function resgatar(p, sempre = false) {
+  const m = cfg(p, "modo_antes", undefined), preso = String(p.getGameMode()) === "Spectator"; if (m === undefined && !sempre) return false;
+  setCfg(p, "modo_antes", undefined); if (preso) p.setGameMode(/** @type {any} */ (!m || m === "Spectator" ? "Survival" : m)); return preso;
 }
 cada(40, () => { for (const p of jogadores()) if (leve(p)) { ef(p, "invisibility", 12); if (p.nameTag !== "") p.nameTag = ""; } }, "corpo leve");
 defesa(1, (p, ev) => { if (!leve(p) || ev.damageSource.cause === "void" || ev.damageSource.cause === "selfDestruct") return; ev.cancel = true; return true; });
