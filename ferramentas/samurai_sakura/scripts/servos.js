@@ -8,7 +8,7 @@ import { atirar } from "./projeteis.js";
 const C = "Servos"; const TETO = 40;
 /** @type {any[][]} */
 export const SERVOS = [["golem", "Golem Cerejeira", "Uma muralha que bate", "m_mao_gigante", 1], ["lobo", "Lobo de Pétalas", "Rápido, dá para montar", "m_raposa", 1], ["lobo", "Matilha de 5 Lobos", "Cinco lobos caçando juntos", "m_raposa", 5], ["tigre", "Tigre de Pétalas", "Forte, dá para montar", "m_raposa", 1], ["cervo", "Cervo Sagrado", "Cura quem está perto; dá para montar", "m_servos", 1], ["cavalo", "Cavalo de Pétalas", "O mais rápido no chão", "m_servos", 1], ["fenix", "Fênix Sakura", "Voa e dá para montar", "m_dragao", 1], ["dragao", "Dragão de Pétalas", "Voa, cabe dois e sopra pétalas com o cristal", "m_dragao", 1]];
-const VOA = /fenix|dragao|borboleta/;
+const LONGO = /dragao|centopeia/, VOA = /fenix|dragao|borboleta/;
 export function meus(p) { const l = []; for (const d of DIMENSOES) tentarLer(() => { for (const e of world.getDimension(d).getEntities({ families: ["njsakura_servo"] })) if (e.getDynamicProperty(N + "dono") === p.id) l.push(e); for (const e of world.getDimension(d).getEntities({ type: GENTE })) if (e.getDynamicProperty(N + "dono") === p.id && e.getDynamicProperty(N + "soldado")) l.push(e); }); return l; }
 const GENTE = N + "aldeao";
 /** gente e bicho obedecem à mesma ordem, cada um com o seu jeito */
@@ -16,7 +16,7 @@ const mandar = (e, qual) => { if (e.typeId !== GENTE) return e.triggerEvent(N + 
 const tentarLer = (f) => { try { f(); } catch (e) { /* dimensão fechada */ } };
 export function invocar(p, tipo, n = 1) {
   const tem = meus(p).length; if (tem + n > TETO) return aviso(p, `§dVocê já tem ${tem} servos §7(máximo ${TETO})`); acao(p, "conjurar"); som(p.dimension, "beacon.power", p.location, 1.8, 0.6); const f = frente(p), d = p.dimension;
-  for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * 1.8, v = cabe(d, { x: p.location.x + f.x * (tipo === "dragao" ? 6 : 3.4) - f.z * a, y: p.location.y, z: p.location.z + f.z * (tipo === "dragao" ? 6 : 3.4) + f.x * a }); visual(d, "selo", acima(v, 0.05), 34, { escala: tipo === "dragao" ? 5 : 2 }); repetir(p, 6, 3, () => { fx(d, "redemoinho", v); fx(d, "junta", acima(v, 1)); });
+  for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * 1.8, v = cabe(d, { x: p.location.x + f.x * (LONGO.test(tipo) ? 6 : 3.4) - f.z * a, y: p.location.y, z: p.location.z + f.z * (LONGO.test(tipo) ? 6 : 3.4) + f.x * a }); visual(d, /kagune/.test(tipo) ? "selo_fogo" : "selo", acima(v, 0.05), 34, { escala: LONGO.test(tipo) ? 5 : 2 }); repetir(p, 6, 3, () => { fx(d, "redemoinho", v); fx(d, "junta", acima(v, 1)); });
     depois(12 + i * 2, () => { const e = tentar(() => d.spawnEntity(/** @type {any} */ (N + tipo), v), "servo"); if (!e) return; e.setDynamicProperty(N + "dono", p.id); if (p.isValid) tentar(() => e.getComponent("minecraft:tameable")?.tame(p), "amansar"); tentar(() => e.triggerEvent(N + "seguir"), "seguir"); som(d, "place.cherry_leaves", v, 0.7, 1.2); depois(16, () => { fx(d, "estouro", acima(v, 1)); fx(d, "onda", v); }); }); }
 }
 for (const [t, nome, desc, ic, n] of SERVOS) poder(C, `servo_${t}${n > 1 ? "_" + n : ""}`, nome, desc, ic, (p) => invocar(p, t, n), 14);

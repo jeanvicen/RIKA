@@ -1,6 +1,6 @@
 // O caminho de volta: qualquer corpo, qualquer trava, sempre dá para voltar ao normal.
 import { system, CommandPermissionLevel, CustomCommandStatus } from "@minecraft/server";
-import { proprio, N, JARDIM, est, tentar, registrar, depois, cfg, setCfg, veste, vestir, devolverPeca, voltarAoCorpo, cabe, inv, item, resgatar, aviso, fx, acima } from "./nucleo.js";
+import { proprio, N, JARDIM, est, tentar, registrar, depois, cfg, setCfg, veste, vestir, devolverPeca, voltarAoCorpo, cabe, inv, item, resgatar, aviso, fx, acima, largar } from "./nucleo.js";
 import { limparCorpo, desfazerEnxame, reaparecer, avatar } from "./petalas.js";
 import { voltarAoNormal } from "./formas.js";
 import { sairDoBloco, limparBloco } from "./bloco.js";
@@ -15,9 +15,9 @@ import { recolher } from "./maldicao.js";
 import { ordem, meus } from "./servos.js";
 import { minha, recolher as recolherSerpente } from "./serpente.js";
 
-export const diferente = (p) => { const s = est(p); return !!(s.fora || s.forma || s.gigante || s.avatar || s.furia > 0); };
+export const diferente = (p) => { const s = est(p); return !!(s.fora || s.forma || s.gigante || s.avatar || s.furia > 0 || s.kagune); };
 /** só desfaz o corpo: bicho, bloco, enxame, deus, avatar e fúria */
-export function voltarCorpo(p) { const s = est(p); for (const f of [() => naCama(p) && levantar(p), () => s.bloco && sairDoBloco(p), () => s.fora === "enxame" && desfazerEnxame(p), () => s.fora === "sumir" && reaparecer(p), () => s.gigante && voltarDoDeus(p), () => s.forma && voltarAoNormal(p, false), () => s.avatar && avatar(p, false), () => s.furia > 0 && acalmar(p)]) tentar(f, "voltar corpo"); }
+export function voltarCorpo(p) { const s = est(p); for (const f of [() => naCama(p) && levantar(p), () => s.bloco && sairDoBloco(p), () => s.fora === "enxame" && desfazerEnxame(p), () => s.fora === "sumir" && reaparecer(p), () => s.gigante && voltarDoDeus(p), () => s.forma && voltarAoNormal(p, false), () => s.avatar && avatar(p, false), () => s.furia > 0 && acalmar(p), () => largar.kagune(p)]) tentar(f, "voltar corpo"); }
 // ---------- poderes emprestados: quem carrega a Lâmina Viva recebe tudo e, no fim do pacto, volta a ser como era ----------
 const FICAM = /^njsakura:(antes_pacto|volta|jardim_de|no_jardim|bau|bloco_em|fora|modo_antes|peca_.*)$/;
 export function emprestar(q) {
@@ -32,12 +32,12 @@ export function cobrar(q) {
 }
 /** arruma quem entrou, renasceu, pediu para voltar ou caiu no meio de uma transformação */
 export function arrumar(p, morreu, mantem = false) {
-  const s = est(p); for (const f of [() => naCama(p) && levantar(p), () => s.bloco && sairDoBloco(p), () => s.viva && sairDaEspada(p), () => s.fora === "enxame" && desfazerEnxame(p), () => s.fora === "sumir" && reaparecer(p), () => s.gigante && voltarDoDeus(p), () => s.forma && voltarAoNormal(p, false), () => s.avatar && avatar(p, false), () => s.furia > 0 && acalmar(p), () => limparCorpo(p), () => limparBloco(p), () => !mantem && libertar(p)]) tentar(f, "arrumar");
-  s.furia = 0; s.guardando = undefined; s.voo = undefined; s.pose = undefined; s.trocando = false; s.virando = undefined;
+  const s = est(p); for (const f of [() => naCama(p) && levantar(p), () => s.bloco && sairDoBloco(p), () => s.viva && sairDaEspada(p), () => s.fora === "enxame" && desfazerEnxame(p), () => s.fora === "sumir" && reaparecer(p), () => s.gigante && voltarDoDeus(p), () => s.forma && voltarAoNormal(p, false), () => s.avatar && avatar(p, false), () => s.furia > 0 && acalmar(p), () => largar.kagune(p), () => limparCorpo(p), () => limparBloco(p), () => !mantem && libertar(p)]) tentar(f, "arrumar");
+  s.furia = 0; s.kagune = undefined; s.guardando = undefined; s.voo = undefined; s.pose = undefined; s.trocando = false; s.virando = undefined;
   if (cfg(p, "fora", undefined)) voltarAoCorpo(p, cabe(p.dimension, p.location)); resgatar(p);
-  for (const k of ["Head", "Chest", "Legs", "Feet"]) if (cfg(p, "peca_" + k, undefined) || /^njsakura:(forma_|deus_|furia_|avatar$|asas$)/.test(veste(p, k)?.typeId ?? "")) devolverPeca(p, k);
+  for (const k of ["Head", "Chest", "Legs", "Feet"]) if (cfg(p, "peca_" + k, undefined) || /^njsakura:(forma_|deus_|furia_|kagune_|avatar$|asas$)/.test(veste(p, k)?.typeId ?? "")) devolverPeca(p, k);
   if (p.nameTag === "") p.nameTag = p.name; tentar(() => p.getComponent("minecraft:movement")?.resetToDefaultValue(), "velocidade"); s.cam = true; soltarCamera(p);
-  tentar(() => { p.runCommand("fog @s remove njs_veu"); p.runCommand("fog @s remove njs_jardim"); }, "névoa"); const c = inv(p); for (let i = 0; i < c.size; i++) if (/^njsakura:(forma_|deus_|furia_|avatar$|espada_viva$)/.test(c.getItem(i)?.typeId ?? "") && !(mantem && c.getItem(i)?.typeId === N + "espada_viva")) c.setItem(i);
+  tentar(() => { p.runCommand("fog @s remove njs_veu"); p.runCommand("fog @s remove njs_jardim"); }, "névoa"); const c = inv(p); for (let i = 0; i < c.size; i++) if (/^njsakura:(forma_|deus_|furia_|kagune_|avatar$|espada_viva$)/.test(c.getItem(i)?.typeId ?? "") && !(mantem && c.getItem(i)?.typeId === N + "espada_viva")) c.setItem(i);
   if (cfg(p, "chapeu", "") === "cama") { const a = String(cfg(p, "chapeu_antes", "cabeca")); setCfg(p, "chapeu", a); if (!veste(p, "Head") && a !== "sumido" && a !== "guardiao") vestir(p, "Head", item(a === "costas" ? "chapeu_costas" : "chapeu")); }
   if (morreu && p.dimension.id !== JARDIM) { setCfg(p, "no_jardim", undefined); p.setDynamicProperty(N + "volta", undefined); p.setDynamicProperty(N + "jardim_de", undefined); } else if (p.dimension.id === JARDIM) depois(20, () => p.isValid && p.dimension.id === JARDIM && paraCasa(p));
 }

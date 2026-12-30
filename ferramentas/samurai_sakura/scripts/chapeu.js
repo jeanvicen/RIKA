@@ -1,6 +1,6 @@
 // O chapéu: dá os poderes, fica na cabeça, nas costas ou some; cresce e vira cama voadora; e luta como guardião.
 import { world, system, InputButton } from "@minecraft/server";
-import { pet, N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, acima, veste, vestir, item, dar, aviso, inv, mao, visual, remover, frente, ef, bloco, vazio } from "./nucleo.js";
+import { pet, N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, acima, veste, vestir, item, dar, aviso, inv, mao, visual, remover, frente, ef, bloco, vazio, largar as soltaKagune } from "./nucleo.js";
 import { acao, pose } from "./passos.js";
 import { chamar, guardar, ligado } from "./guardia.js";
 import { poder } from "./registro.js";
@@ -10,7 +10,7 @@ export const modoDoChapeu = (p) => String(cfg(p, "chapeu", "cabeca"));
 /** cabeca | costas | sumido | cama | guardiao */
 export function porChapeu(p, m) {
   const s = est(p), antes = modoDoChapeu(p); setCfg(p, "chapeu", m); if (antes === "guardiao" && m !== "guardiao") guardar(p, "chapeu");
-  if (s.furia > 0 && s.furia < 10 && m !== "cama") { if (s.pecas) delete s.pecas.Head; setCfg(p, "peca_Head", m === "cabeca" || m === "costas" ? JSON.stringify({ id: N + (m === "cabeca" ? "chapeu" : "chapeu_costas") }) : undefined); if (m === "guardiao") chamar(p, "chapeu"); return; }
+  if ((s.kagune || (s.furia > 0 && s.furia < 10)) && m !== "cama") { if (s.pecas) delete s.pecas.Head; setCfg(p, "peca_Head", m === "cabeca" || m === "costas" ? JSON.stringify({ id: N + (m === "cabeca" ? "chapeu" : "chapeu_costas") }) : undefined); if (m === "guardiao") chamar(p, "chapeu"); return; }
   const it = veste(p, "Head"); if (EH(it)) vestir(p, "Head"); else if (it && (m === "cabeca" || m === "costas")) { vestir(p, "Head"); dar(p, it); }
   if (m === "cabeca" || m === "costas") { vestir(p, "Head", item(m === "cabeca" ? "chapeu" : "chapeu_costas")); acao(p, "ajeitar_chapeu"); } else if (m === "sumido") { fx(p.dimension, "estouro", acima(p.location, 2)); som(p.dimension, "break.cherry_leaves", p.location, 1.3, 1); }
   else if (m === "guardiao") { acao(p, "lancar_chapeu"); fx(p.dimension, "petalas", acima(p.location, 2)); chamar(p, "chapeu"); }
@@ -27,7 +27,7 @@ cada(10, () => { for (const p of jogadores()) if (!desperto(p) && EH(veste(p, "H
 export const POSES = [["Mão atrás da cabeça", "deitar"], ["De ladinho", "deitar_lado"], ["Esparramado", "deitar_esparramado"], ["Sentado, apoiado nas mãos", "deitar_sentado"], ["De bruços, balançando os pés", "deitar_bruco"]], FLUTUA = ["Calmo", "Rede balançando", "Girando devagar", "Barquinho no vento"];
 export const naCama = (p) => !!est(p).cama;
 export function deitarNoChapeu(p) {
-  const s = est(p); if (s.cama) return levantar(p); if (s.fora || s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria antes de descansar"); voar(p, false); const antes = modoDoChapeu(p) === "cama" ? "cabeca" : modoDoChapeu(p); porChapeu(p, "cama"); setCfg(p, "chapeu_antes", antes);
+  const s = est(p); if (s.cama) return levantar(p); if (s.fora || s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria antes de descansar"); soltaKagune.kagune(p); voar(p, false); const antes = modoDoChapeu(p) === "cama" ? "cabeca" : modoDoChapeu(p); porChapeu(p, "cama"); setCfg(p, "chapeu_antes", antes);
   acao(p, "lancar_chapeu"); som(p.dimension, "item.trident.return", p.location, 1, 0.8); const v = acima(p.location, 0.7), e = tentar(() => p.dimension.spawnEntity(/** @type {any} */ (N + "chapeu_voador"), v), "chapéu voador"); if (!e) return porChapeu(p, antes); e.teleport(v, { rotation: { x: 0, y: p.getRotation().y } }); e.setDynamicProperty(N + "dono", p.id); e.setProperty(N + "modo", Number(cfg(p, "cama_modo", 0))); tentar(() => e.getComponent("minecraft:tameable")?.tame(p), "amansar chapéu");
   s.cama = { e, i: Math.max(0, POSES.findIndex((x) => x[1] === cfg(p, "cama_pose", "deitar"))), troca: system.currentTick + 400, em: { ...v }, parado: 0, nasce: system.currentTick }; fx(p.dimension, "redemoinho_grande", v); fx(p.dimension, "estouro", v);
   depois(17, () => { if (!p.isValid || !e.isValid) return; if (!tentar(() => e.getComponent("minecraft:rideable")?.addRider(p), "deitar")) { p.teleport(acima(e.location, 0.6)); depois(3, () => tentar(() => e.isValid && e.getComponent("minecraft:rideable")?.addRider(p), "deitar 2")); } pose(p, POSES[s.cama?.i ?? 0][1]); aviso(p, "§dRelaxa. §7Ande para voar, pule para subir; o painel muda a pose"); });

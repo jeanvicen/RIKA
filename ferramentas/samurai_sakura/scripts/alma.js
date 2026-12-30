@@ -28,7 +28,7 @@ export function armada(p) {
 }
 
 // ---------- a mochila de quem carrega ----------
-const CORPO = [["Head", "Cabeça"], ["Chest", "Peito"], ["Legs", "Pernas"], ["Feet", "Pés"], ["Offhand", "Outra mão"]], DISFARCE = /^njsakura:(forma_|deus_|furia_|avatar|asas)/;
+const CORPO = [["Head", "Cabeça"], ["Chest", "Peito"], ["Legs", "Pernas"], ["Feet", "Pés"], ["Offhand", "Outra mão"]], DISFARCE = /^njsakura:(forma_|deus_|furia_|kagune_|avatar|asas)/;
 const ondeVeste = (id) => (/helmet$|skull$|_head$|carved_pumpkin$|chapeu/.test(id) ? "Head" : /chestplate$|elytra$|roupa_|cristal_peito/.test(id) ? "Chest" : /leggings$|hakama_|cristal_pernas/.test(id) ? "Legs" : /boots$|tabi_|cristal_pes/.test(id) ? "Feet" : /shield$|totem_of_undying$|arrow$|map$/.test(id) ? "Offhand" : undefined);
 const lugar = (i, q) => (i < 9 ? `Mão ${i + 1}${i === q.selectedSlotIndex ? " (segurando)" : ""}` : `Mochila ${i - 8}`), alma = (it) => it?.typeId === N + "espada_viva";
 const nome = (antes, it, depois = "") => ({ rawtext: [{ text: antes }, it.nameTag ? { text: it.nameTag.replace(/§./g, "") } : { translate: it.localizationKey }, { text: (it.amount > 1 ? ` x${it.amount}` : "") + depois }] });

@@ -112,13 +112,13 @@ export function dar(p, it) { const sobra = inv(p).addItem(it); if (sobra) p.dime
 const cofre = (p) => { const e = p.getComponent("minecraft:ender_inventory"); return e?.container; };
 export function guardarPeca(p, slot) {
   const it = veste(p, slot); if (!it) return;
-  if (/^njsakura:(forma_|deus_|furia_|avatar|asas)/.test(it.typeId)) return vestir(p, slot);
+  if (/^njsakura:(forma_|deus_|furia_|kagune_|avatar|asas)/.test(it.typeId)) return vestir(p, slot);
   const s = est(p); (s.pecas ??= {})[slot] = it; vestir(p, slot);
   setCfg(p, "peca_" + slot, JSON.stringify({ id: it.typeId, nome: it.nameTag, dano: it.getComponent("minecraft:durability")?.damage, enc: it.getComponent("minecraft:enchantable")?.getEnchantments().map((e) => [e.type.id, e.level]) }));
 }
 export function devolverPeca(p, slot) {
   const s = est(p), g = cfg(p, "peca_" + slot, undefined); let it = s.pecas?.[slot];
-  const atual = veste(p, slot); if (atual && /^njsakura:(forma_|deus_|furia_|avatar|asas)/.test(atual.typeId)) vestir(p, slot);
+  const atual = veste(p, slot); if (atual && /^njsakura:(forma_|deus_|furia_|kagune_|avatar|asas)/.test(atual.typeId)) vestir(p, slot);
   if (!it && g) it = tentar(() => { const d = JSON.parse(String(g)), n = new ItemStack(d.id); if (d.nome) n.nameTag = d.nome; const dur = n.getComponent("minecraft:durability"); if (dur && d.dano) dur.damage = d.dano; const enc = n.getComponent("minecraft:enchantable"); for (const [type, level] of d.enc ?? []) tentar(() => enc?.addEnchantment({ type: /** @type {any} */ (tipoEnc(type)), level }), "encanto"); return n; }, "devolver peça");
   if (s.pecas) delete s.pecas[slot]; setCfg(p, "peca_" + slot, undefined);
   if (it) { if (veste(p, slot)) dar(p, it); else vestir(p, slot, it); }
@@ -209,6 +209,9 @@ export function ferir(p, alvo, dano, op = {}) {
   return r;
 }
 cada(60, () => { const t = system.currentTick - JANELA; for (const [k, v] of golpes) if (v.t < t) golpes.delete(k); }, "golpes");
+/** quem precisa sair do corpo antes de uma transformação se inscreve aqui (evita import em círculo) */
+/** @type {{ kagune: (p: any) => void }} */
+export const largar = { kagune: () => {} };
 export const FORCA = []; // quem aumenta a força: fúria, jardim, avatar
 export const forca = (p) => (p.typeId === "minecraft:player" ? FORCA.reduce((n, f) => n * (tentar(() => f(p), "força") ?? 1), Number(cfg(p, "potencia", 1))) : 1);
 export const empurrar = (e, d, f, cima = 0.3) => tentar(() => { if (!e.isValid) return; if (e.typeId === "minecraft:player" || e.getComponent("minecraft:health")) e.applyKnockback({ x: d.x * f, z: d.z * f }, cima); }, "empurrar");

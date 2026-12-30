@@ -1,6 +1,6 @@
 // Corpo de pétalas: virar enxame e voar, sumir, aparecer em outro lugar, asas, avatar e o véu de névoa.
 import { system } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, visual, remover, sumir, levar, inimigos, ferir, repetir, pontoMira, cabe, corpoLeve, pet, voltarAoCorpo, veste, vestir, item, guardarPeca, devolverPeca, aviso, ef, curar, linha, empurrar, tremer, FORCA, area, perto, giroDe, dist } from "./nucleo.js";
+import { N, est, tentar, desperto, cfg, setCfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, visual, remover, sumir, levar, inimigos, ferir, repetir, pontoMira, cabe, corpoLeve, pet, voltarAoCorpo, veste, vestir, item, guardarPeca, devolverPeca, aviso, ef, curar, linha, empurrar, tremer, FORCA, area, perto, giroDe, dist, largar as soltaKagune } from "./nucleo.js";
 import { acao, pararLaco } from "./passos.js";
 import { empunharOrbe } from "./formas.js";
 import { podeVoarSe, voar } from "./voo.js";
@@ -10,7 +10,7 @@ import { soltarCamera } from "./camera.js";
 
 const C = "Corpo de Pétalas";
 export function virarEnxame(p) {
-  const s = est(p), d = p.dimension, o = { ...p.location }; if (s.fora) return; if (s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria primeiro"); s.avatar = false; pararLaco(p); empunharOrbe(p); som(d, "break.cherry_leaves", o, 0.7, 1.5); for (const y of [0.3, 1, 1.7]) fx(d, "estouro", acima(o, y));
+  const s = est(p), d = p.dimension, o = { ...p.location }; if (s.fora) return; if (s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria primeiro"); soltaKagune.kagune(p); s.avatar = false; pararLaco(p); empunharOrbe(p); som(d, "break.cherry_leaves", o, 0.7, 1.5); for (const y of [0.3, 1, 1.7]) fx(d, "estouro", acima(o, y));
   fx(d, "redemoinho", o); corpoLeve(p, "enxame"); s.voo = undefined; voar(p, true); aviso(p, "§dVocê é pétala. §7Ande para voar, pule para subir; agache 2 vezes para voltar");
 }
 export function desfazerEnxame(p, v) {
@@ -25,7 +25,7 @@ poder(C, "enxame", "Virar Enxame", "Seu corpo vira folhas: voa por aí e nada ac
 export function aparecerEm(p, v) { const d = p.dimension, de = { ...p.location }; for (const y of [0.4, 1.2]) fx(d, "estouro", acima(de, y)); som(d, "break.cherry_leaves", de, 1, 1); linha(d, acima(de, 1), acima(v, 1), "rastro", 1.2); est(p).intocavel = system.currentTick + 10; p.teleport(v); fx(d, "junta", acima(v, 1)); depois(2, () => { if (p.isValid) { acao(p, "surgir"); fx(p.dimension, "estouro", acima(p.location, 1)); som(p.dimension, "place.cherry_leaves", p.location, 1.2, 1); } }); }
 poder(C, "passo", "Passo das Pétalas", "Some e aparece onde você olha", "petala", (p) => aparecerEm(p, cabe(p.dimension, pontoMira(p, 60))), 8);
 poder(C, "sumir", "Desaparecer", "Some de vez: ninguém vê, nem bicho nem jogador", "petala", (p) => {
-  const s = est(p); if (s.fora === "sumir") return reaparecer(p); if (s.fora) return; if (s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria primeiro"); s.avatar = false; pararLaco(p); empunharOrbe(p); for (const y of [0.4, 1, 1.6]) fx(p.dimension, "estouro", acima(p.location, y)); som(p.dimension, "break.cherry_leaves", p.location, 0.9, 1); corpoLeve(p, "sumir"); aviso(p, "§dVocê desapareceu. §7Agache 2 vezes para voltar");
+  const s = est(p); if (s.fora === "sumir") return reaparecer(p); if (s.fora) return; if (s.forma || s.gigante) return aviso(p, "§dVolte ao normal primeiro"); if (s.furia > 0) return aviso(p, "§dAcalme a fúria primeiro"); soltaKagune.kagune(p); s.avatar = false; pararLaco(p); empunharOrbe(p); for (const y of [0.4, 1, 1.6]) fx(p.dimension, "estouro", acima(p.location, y)); som(p.dimension, "break.cherry_leaves", p.location, 0.9, 1); corpoLeve(p, "sumir"); aviso(p, "§dVocê desapareceu. §7Agache 2 vezes para voltar");
 }, 10, { solto: true });
 export function reaparecer(p) { const c = cabe(p.dimension, p.location); voltarAoCorpo(p, dist(c, p.location) > 1.2 ? c : undefined); fx(p.dimension, "junta", acima(c, 1)); depois(3, () => p.isValid && acao(p, "surgir")); som(p.dimension, "place.cherry_leaves", c, 1, 1); }
 poder(C, "sombras", "Flor em Sete", "Sete vultos de pétala correm para todo lado e explodem", "m_avatar", (p) => { const c = { ...p.location }, d = p.dimension; ef(p, "invisibility", 1); for (let i = 0; i < 7; i++) { const v = emVolta(c, i, 7, 1, 0.8); atirar(p, { de: v, dir: sub(v, acima(c, 0.8)), modelo: "petala_lamina", escala: 2.2, vel: 0.7, vida: 26, dano: 14, trilha: "petalas", fim: (q) => { fx(d, "explosao", q); area(p, q, 3.4, 12, { joga: 1 }); som(d, "random.explode", q, 1.6, 0.4); } }); } aparecerEm(p, cabe(d, soma(c, frente(p), -7))); }, 60);
@@ -46,7 +46,7 @@ FORCA.push((p) => (est(p).avatar ? 1.6 : 1)); podeVoarSe((p) => !!est(p).avatar)
 export function avatar(p, quer = !(est(p).avatar || est(p).florindo)) {
   const s = est(p), d = p.dimension; if (!!(s.avatar || s.florindo) === quer) return; if (quer && (s.forma || s.gigante || s.fora)) return aviso(p, "§dVolte ao normal primeiro");
   if (!quer) { if (s.florindo) { remover(s.florindo.e); s.florindo = undefined; s.intocavel = system.currentTick + 6; fx(d, "estouro", acima(p.location, 1)); return aviso(p, "§dVocê voltou ao normal"); } s.avatar = false; devolverPeca(p, "Chest"); fx(d, "explosao", acima(p.location, 1)); voar(p, false); return aviso(p, "§dVocê voltou ao normal"); }
-  acao(p, "selo"); s.intocavel = system.currentTick + 44; const e = visual(d, "casulo", p.location, 34, { escala: 1.1 }); visual(d, "selo", acima(p.location, 0.05), 50, { escala: 5 }); som(d, "beacon.activate", p.location, 1.4, 1);
+  soltaKagune.kagune(p); acao(p, "selo"); s.intocavel = system.currentTick + 44; const e = visual(d, "casulo", p.location, 34, { escala: 1.1 }); visual(d, "selo", acima(p.location, 0.05), 50, { escala: 5 }); som(d, "beacon.activate", p.location, 1.4, 1);
   const vez = (s.florindo = { e }); repetir(p, 15, 2, () => { if (s.florindo !== vez) return false; levar(e, p.location, 0); fx(p.dimension, "junta", acima(p.location, 1)); });
   depois(32, () => { if (s.florindo !== vez) return; s.florindo = undefined; if (!p.isValid || s.forma || s.gigante || s.fora) return; const d = p.dimension; guardarPeca(p, "Chest"); vestir(p, "Chest", item("avatar")); s.avatar = true; curar(p, 20); fx(d, "explosao", acima(p.location, 1.2)); fx(d, "onda", p.location); visual(d, "flor_gigante", p.location, 40, { escala: 2.4 }); som(d, "random.explode", p.location, 1.4, 0.7); tremer(p, 0.4, 0.4); area(p, p.location, 6, 14, { joga: 1.6 }); aviso(p, "§d✿ Avatar da Cerejeira ✿ §7mais força, cura e voo"); });
 }

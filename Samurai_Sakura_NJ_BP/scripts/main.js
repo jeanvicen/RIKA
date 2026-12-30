@@ -13,6 +13,7 @@ import "./natureza.js";
 import "./aliados.js";
 import "./florada.js";
 import "./colonia.js";
+import "./kagune.js";
 import "./maldicao.js";
 import { repetirUltimo } from "./registro.js";
 import { habilidade } from "./formas.js";

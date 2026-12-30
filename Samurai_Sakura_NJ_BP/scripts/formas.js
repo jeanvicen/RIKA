@@ -1,7 +1,7 @@
 // Virar qualquer bicho do jogo, igualzinho: corpo, tamanho, velocidade, força, som e fraqueza.
 // As pétalas só aparecem no instante da troca. Depois: sem nome, sem ponto no mapa, sem efeito, sem armadura.
 import { world, system, ItemStack } from "@minecraft/server";
-import { N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, inimigos, naMira, pontoMira, cabe, ferir, area, repetir, empurrar, paraLonge, puxar, curar, vida, veste, vestir, item, guardarPeca, devolverPeca, inv, mao, aviso, ef, defesa, GOLPE, bloco, perto, tremer, golpeDoMod, ehAlvo, ehMonstro, registrar, dar, voltarAoCorpo, corpoLeve , visual } from "./nucleo.js";
+import { N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, acima, peito, frente, inimigos, naMira, pontoMira, cabe, ferir, area, repetir, empurrar, paraLonge, puxar, curar, vida, veste, vestir, item, guardarPeca, devolverPeca, inv, mao, aviso, ef, defesa, GOLPE, bloco, perto, tremer, golpeDoMod, ehAlvo, ehMonstro, registrar, dar, voltarAoCorpo, corpoLeve , visual, largar as soltaKagune } from "./nucleo.js";
 import { BICHOS, HABS } from "./bichos.js";
 import { SONS } from "./dados.js";
 import { podeVoarSe, voar } from "./voo.js";
@@ -23,7 +23,7 @@ const mov = (p) => p.getComponent("minecraft:movement");
 export function giroDePetalas(p) { const d = p.dimension; fx(d, "redemoinho_grande", p.location); for (const y of [0.3, 0.9, 1.5]) fx(d, "estouro", acima(p.location, y)); fx(d, "junta", acima(p.location, 1)); som(d, "break.cherry_leaves", p.location, 0.9, 1.2); }
 export function virarBicho(p, f) {
   const x = BICHOS[f], s = est(p); if (!x || s.trocando) return; if (s.fora || s.gigante || s.avatar) return aviso(p, "§dVolte ao normal primeiro");
-  if (s.forma === f) return; s.trocando = true; giroDePetalas(p); pararLaco(p);
+  if (s.forma === f) return; soltaKagune.kagune(p); s.trocando = true; giroDePetalas(p); pararLaco(p);
   depois(7, () => { s.trocando = false; if (!p.isValid) return; const nova = !s.forma, o = x[5];
     for (const k of ["Head", "Legs", "Feet"]) if (nova && veste(p, k) && !veste(p, k).typeId.startsWith(N)) guardarPeca(p, k);
     guardarPeca(p, "Chest"); vestir(p, "Chest", item("forma_" + f)); s.provocados = {}; s.forma = f; s.velForma = o.v || 1; s.seco = 0; s.furiaAntes = s.furia; voar(p, false);
@@ -92,7 +92,7 @@ defesa(10, (p, ev) => {
   } system.run(() => p.isValid && falar(p, "hurt")); return true;
 });
 function corpo(d, f, l, giro) { if (/wither$|ender_dragon|warden/.test(f)) return fx(d, "explosao", acima(l, 1)); tentar(() => { const e = d.spawnEntity(/** @type {any} */ ("minecraft:" + f), l); e.addTag("njs_corpo"); e.setRotation({ x: 0, y: giro }); system.runTimeout(() => e.isValid && e.kill(), 2); }, "corpo"); }
-world.afterEvents.entitySpawn.subscribe(({ entity: i }) => tentar(() => { if (i.isValid && i.typeId === "minecraft:item") { const id = i.getComponent("minecraft:item")?.itemStack?.typeId ?? ""; if (/^njsakura:(forma_|deus_|furia_|avatar$|asas$)/.test(id) || i.dimension.getEntities({ tags: ["njs_corpo"], location: i.location, maxDistance: 3 }).length) i.remove(); } }, "corpo"));
+world.afterEvents.entitySpawn.subscribe(({ entity: i }) => tentar(() => { if (i.isValid && i.typeId === "minecraft:item") { const id = i.getComponent("minecraft:item")?.itemStack?.typeId ?? ""; if (/^njsakura:(forma_|deus_|furia_|kagune_|avatar$|asas$)/.test(id) || i.dimension.getEntities({ tags: ["njs_corpo"], location: i.location, maxDistance: 3 }).length) i.remove(); } }, "corpo"));
 const TOQUE = { veneno: (e) => ef(e, "poison", 7), fome: (e) => ef(e, "hunger", 10), murchar: (e) => ef(e, "wither", 10), fogo: (e) => tentar(() => e.setOnFire(5, true), "fogo"), jogar: (e) => empurrar(e, { x: 0, z: 0 }, 0, 1) };
 GOLPE.push((p, ev) => { const s = est(p); if (!s.forma) return; const x = BICHOS[s.forma], o = x[5], e = ev.hurtEntity; ev.damage = x[3]; system.run(() => { if (!e.isValid || !p.isValid) return; TOQUE[o.golpe]?.(e); falar(p, "attack"); if (o.area) for (const q of inimigos(p, e.location, o.area)) if (q.id !== e.id) { ferir(p, q, x[3] * 0.6); paraLonge(q, p.location, 1); } }); });
 

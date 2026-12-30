@@ -1,7 +1,7 @@
 // Virar um bloco de verdade: ele anda como bloco, para e se encaixa sozinho na grade, é sólido, e quem quebrar leva ele na mão.
 // Nunca usa o modo espectador: o corpo dele só fica escondido, e a sobrevivência continua normal.
 import { world, system, ItemStack, InputButton } from "@minecraft/server";
-import { N, est, tentar, jogadores, cada, depois, fx, som, soma, acima, chao, bloco, vazio, corpoLeve, voltarAoCorpo, cabe, aviso, inv, mao, dist, peito, visual, remover, levar, setCfg, cfg, liquido } from "./nucleo.js";
+import { N, est, tentar, jogadores, cada, depois, fx, som, soma, acima, chao, bloco, vazio, corpoLeve, voltarAoCorpo, cabe, aviso, inv, mao, dist, peito, visual, remover, levar, setCfg, cfg, liquido, largar as soltaKagune } from "./nucleo.js";
 import { BLOCOS } from "./dados.js";
 import { seguir, soltarCamera } from "./camera.js";
 import { controle, apertando } from "./voo.js";
@@ -17,7 +17,7 @@ function vestirCubo(p) { const b = est(p).bloco; if (ehBau(b.tipo)) { remover(b.
 /** troca o corpo pelo bloco */
 export function virarBloco(p, tipo, perm) {
   const s = est(p); if (NAO.test(tipo)) return aviso(p, "§cEsse bloco eu não copio"); if (s.forma) voltarAoNormal(p, false);
-  if (s.fora && s.fora !== "bloco") return aviso(p, "§dVolte ao corpo primeiro"); if (s.gigante || s.avatar || s.furia > 0) return aviso(p, "§dVolte ao normal primeiro");
+  if (s.fora && s.fora !== "bloco") return aviso(p, "§dVolte ao corpo primeiro"); if (s.gigante || s.avatar || s.furia > 0) return aviso(p, "§dVolte ao normal primeiro"); soltaKagune.kagune(p);
   if (s.bloco) { desocupar(p); s.bloco.tipo = tipo; s.bloco.perm = perm; s.bloco.parado = 0; if (!ehBau(tipo)) largar(p); vestirCubo(p); fx(p.dimension, "estouro", acima(p.location, 0.5)); return; }
   pararLaco(p); empunharOrbe(p); fx(p.dimension, "estouro", acima(p.location, 1)); fx(p.dimension, "junta", acima(p.location, 0.8)); som(p.dimension, "break.cherry_leaves", p.location, 1, 1); corpoLeve(p, "bloco"); s.bloco = { tipo, perm, em: undefined, parado: 0 }; vestirCubo(p);
   aviso(p, "§dVocê é um bloco. §7Ande à vontade e pare: ele encaixa sozinho. Agache 2 vezes para voltar");

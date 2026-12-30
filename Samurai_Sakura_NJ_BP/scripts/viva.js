@@ -1,7 +1,7 @@
 // Lâmina Viva: ele vira a espada. Quem carrega ganha as defesas e os poderes, anda e decide quando bater;
 // a alma manda em todos os poderes, e eles saem do corpo de quem carrega, para onde essa pessoa olha.
 import { world, system, InputPermissionCategory } from "@minecraft/server";
-import { N, est, tentar, jogadores, cada, depois, fx, som, soma, acima, item, inv, dist, corpoLeve, voltarAoCorpo, cabe, aviso, curar, ef, inimigos, ferir, area, visual, levar, repetir, naMira, frente, remover, achaChao, mao, paraLonge, setCfg, cfg, FORCA, rio, esfera, subida, peito, bloco, vazio, dar, veste } from "./nucleo.js";
+import { N, est, tentar, jogadores, cada, depois, fx, som, soma, acima, item, inv, dist, corpoLeve, voltarAoCorpo, cabe, aviso, curar, ef, inimigos, ferir, area, visual, levar, repetir, naMira, frente, remover, achaChao, mao, paraLonge, setCfg, cfg, FORCA, rio, esfera, subida, peito, bloco, vazio, dar, veste, largar as soltaKagune } from "./nucleo.js";
 import { seguir, soltarCamera } from "./camera.js";
 import { atirar, emVolta } from "./projeteis.js";
 import { carona } from "./bloco.js";
@@ -21,7 +21,7 @@ function fincar(p, em, dim, espera) {
   depois(19, () => { if (!p.isValid || !s.viva?.e?.isValid) return; fx(dim, "onda", v); fx(dim, "explosao", acima(v, 0.4)); fx(dim, "clarao_rosa", acima(v, 1)); fx(dim, "sopro_rosa", v); som(dim, "random.anvil_land", v, 1.5, 0.6); som(dim, "break.cherry_leaves", v, 0.8, 1.4); for (const e of inimigos(p, v, 3.5, dim)) { ferir(p, e, 12); paraLonge(e, v, 1, 0.35); } });
 }
 export function virarEspada(p) {
-  const s = est(p); if (s.alma) return aviso(p, "§dA lâmina já é a alma que está com você"); if (s.fora || s.forma || s.gigante || s.avatar || s.furia > 0) return aviso(p, "§dVolte ao normal primeiro"); if (s.virando) return; s.virando = true; const d = p.dimension; s.intocavel = system.currentTick + 30;
+  const s = est(p); if (s.alma) return aviso(p, "§dA lâmina já é a alma que está com você"); if (s.fora || s.forma || s.gigante || s.avatar || s.furia > 0) return aviso(p, "§dVolte ao normal primeiro"); if (s.virando) return; soltaKagune.kagune(p); s.virando = true; const d = p.dimension; s.intocavel = system.currentTick + 30;
   acao(p, "virar_lamina"); fx(d, "sopro_rosa", p.location); som(d, "item.trident.riptide_1", p.location, 1.3, 1);
   repetir(p, 17, 1, (i) => { const l = p.location; if (i % 3 === 0) fx(d, "esteira", acima(l, 0.3 + i * 0.1)); if (i % 5 === 0) fx(d, "junta", acima(l, 1)); if (i > 9) fx(d, "fagulha_rosa", acima(l, 1.6)); }, () => {
     s.virando = undefined; if (s.fora || s.forma || s.gigante) return; const l = { ...p.location }; fx(d, "clarao_rosa", acima(l, 1.3)); fx(d, "estouro", acima(l, 1)); som(d, "item.trident.return", l, 1.2, 1); pararLaco(p); empunharOrbe(p); corpoLeve(p, "espada"); fincar(p, l, d, 26); aviso(p, "§dVocê é uma espada. §7Espere alguém encostar e pegar; agache 2 vezes para o menu"); });

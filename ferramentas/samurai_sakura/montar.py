@@ -1,8 +1,8 @@
 """Monta o Samurai Sakura: python3 montar.py [pasta de saida]. Gera as duas pastas do mod e o .mcaddon."""
 import json, os, re, shutil, sys, zipfile
 from geo import Geo, espinha
-import luta as golpes, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos
-VERSAO = [1, 4, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
+import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos
+VERSAO = [1, 5, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
 BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
 UUID = dict(rp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10001', rpm='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10002', bp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10003', bpd='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10004', bps='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10005')
@@ -24,7 +24,7 @@ imagem(RP + '/' + TEX + 'icones/cristal_sakura.png', blocos_arte.cristal_item())
 icp = blocos_arte.pacote(ceu, ICONES); imagem(RP + '/pack_icon.png', icp); imagem(BP + '/pack_icon.png', icp)
 ANIM, LANG, ITEX = {}, {}, {}
 def anim(n, ossos, loop=True, **k): ANIM['animation.njsakura.' + n] = {"loop": loop, **k, "bones": ossos}
-VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_\d)')
+VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_\d|kagune_\w+_\d)')
 def tem(n): return bool(ANIM.get('animation.njsakura.' + n, {'bones': 1})['bones'])   # animacao sem osso nenhum derruba o arquivo inteiro no jogo
 def geo(g):
     if VESTE.match(g.nome): espinha(g)
@@ -108,6 +108,10 @@ for k, (_, _, esc) in criaturas.DEUSES.items():
 g, a = deuses2.fogueira(pos); anim('deus_furia', a); anim('escala_furia', {"root": {"scale": deuses2.cresce(furia.ESCALA)}}); forma('deus_furia', '§cRaposa da Fúria'); attach('deus_furia', [(geo(g), AT)], ['deus_furia', 'escala_furia'], None, TODAS, deuses2.PRE, ini=deuses2.INI)
 for i in range(1, 10):
     g, a = cauda2.manto(pos, i); anim(f'furia_{i}', a); ANIM[f'animation.njsakura.furia_nasce_{i}'] = furia.nascer(i, 8); forma(f'furia_{i}', f'§cFúria {i}', 'head', ('njsakura:furia',)); attach(f'furia_{i}', [(geo(g), AT)], [f'furia_{i}', f'furia_nasce_{i}'], FORMA, CAMADAS['head'], cauda2.PRE)
+g, a = kakuja.dragao(pos); anim('deus_kagune', a); anim('escala_kagune', {"root": {"scale": deuses2.cresce(3.4)}}); forma('deus_kagune', '§4O Dragão'); attach('deus_kagune', [(geo(g), AT)], ['deus_kagune', 'escala_kagune'], None, TODAS, kakuja.PRE, ini=deuses2.INI)
+KAG = kagune.tudo(pos)
+for (t, i), (g, a) in KAG.items():
+    n = g.nome; anim(n, a); ANIM[f'animation.njsakura.{n}_nasce'] = kagune.nascer(g, i); forma(n, f'§4Kagune {t.capitalize()} {i}', 'head', ('njsakura:furia',)); attach(n, [(geo(g), AT)], [n, n + '_nasce'], FORMA, CAMADAS['head'], kagune.PRE, ini=kagune.INI)
 g, a = criaturas.avatar(pos); anim('avatar', a); forma('avatar', '§dAvatar da Cerejeira'); attach('avatar', [(geo(g), AT)], ['avatar'], None, TODAS)
 # ---------- entidades ----------
 def cliente(n, geos, anims, pre=None, escala='1', rc=None, mat=MAT, extra=None, tex=AT):
@@ -132,8 +136,8 @@ def visual(n, ga, extras=(), nome=None):
     g, a = ga; nome = nome or n; g.nome = nome; anim(nome, a); G = geo(g); VISUAIS.append(nome)
     entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
 anim('mira', {"raiz": {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}})
-MIRA = {*('corte' + c for c in criaturas.CORES), *('risco' + c for c in criaturas.CORES), 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante', 'borboleta', 'vespa', 'mao_gigante_ouro', 'meteoro_fogo', 'meteoro_azul'}
-EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
+MIRA = {*kakuja.MIRA, *('corte' + c for c in criaturas.CORES), *('risco' + c for c in criaturas.CORES), 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante', 'borboleta', 'vespa', 'mao_gigante_ouro', 'meteoro_fogo', 'meteoro_azul'}
+EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF.update(kakuja.visuais(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
 for n, ga in EF.items(): visual(n, ga, ('mira',) if n in MIRA else ())
 visual('espada_guardia', monstros2.guardia(pos), ('mira',))
 # o bloco vivo: tres modelos (lado, topo, fundo), cada um com a sua textura do jogo
@@ -194,7 +198,7 @@ servo('cervo', 'Cervo Sagrado', Q(pos, 'cervo', (7, 8, 15), 14, (11, -22), (5, 5
 servo('cavalo', 'Cavalo de Pétalas', Q(pos, 'cavalo', (10, 10, 22), 13, (14, -32), (6, 6.4, 10), ('petalas_brancas', 'petalas_claras', 'casca_flor'), (5, 3, 5), pata=3.2, crina=7, orelha=(2.6, 1.6), focinho=(5, 4.4)), 90, 12, (1.4, 1.7), .4, [(0, 1.45, .1)])
 servo('fenix', 'Fênix Sakura', criaturas.fenix(pos), 120, 16, (1.8, 1.8), .34, [(0, 1.3, 0)], True, 1.4); servo('dragao', 'Dragão de Pétalas', criaturas.dragao(pos), 420, 34, (3, 2.8), .4, [(0, 2.5, -1.2), (0, 2.4, .8)], True, 1.6)
 servo('serpente', 'Serpente Imperial da Sakura', monstros2.serpente(pos), 600, 30, (3, 3.2), .34, [(0, 3.4, -1.6)], escala=2.2, pre=fisica.corda(monstros2.NOS, 2 * monstros2.PASSO / 16)); [ANIM.__setitem__('animation.njsakura.serpente.' + k, v) for k, v in monstros2.golpes_serpente().items()]
-servo('besouro', 'Besouro Imperial', insetos.besouro(pos), 320, 32, (2, 1.9), .3, [(0, 1.5, 0)], escala=1.4); servo('louva', 'Louva-a-Deus Ceifador', insetos.louva(pos), 160, 40, (1.6, 2.8), .36, escala=1.5); servo('borboleta_imperial', 'Borboleta Imperial', insetos.imperial(pos), 180, 18, (2, 1.6), .36, [(0, 1.35, 0)], True, 1.2)
+servo('kagune_centopeia', 'Centopeia Kakuja', kakuja.centopeia(pos), 420, 36, (2.4, 2.2), .36, [(0, 1.45, .3)], escala=1.5, pre=kakuja.VIVO + fisica.corda(kakuja.NOS - 1, kakuja.PASSO / 16)); servo('kagune_coruja', 'Coruja de Um Olho', kakuja.coruja(pos), 380, 52, (1.8, 3.4), .32, escala=1.35, pre=kakuja.VIVO); servo('besouro', 'Besouro Imperial', insetos.besouro(pos), 320, 32, (2, 1.9), .3, [(0, 1.5, 0)], escala=1.4); servo('louva', 'Louva-a-Deus Ceifador', insetos.louva(pos), 160, 40, (1.6, 2.8), .36, escala=1.5); servo('borboleta_imperial', 'Borboleta Imperial', insetos.imperial(pos), 180, 18, (2, 1.6), .36, [(0, 1.35, 0)], True, 1.2)
 # chapeu que voa: ele deita em cima
 (g, a), (e, ae) = vestes.chapeu_voador(pos); anim('chapeu_voador', a); anim('chapeu_voador_enfeite', {k: v for k, v in ae.items() if k != 'raiz'}); anim('chapeu_cresce', {"raiz": {"scale": {"0.0": [.3, .3, .3], "0.35": [.42, .3, .42], "0.7": [1.18, .8, 1.18], "0.9": [.92, 1.12, .92], "1.1": [1.03, .97, 1.03], "1.3": [1, 1, 1]}, "rotation": {"0.0": [180, 0, 0], "0.35": [180, 360, 0], "0.7": [0, 900, 0], "1.1": [0, 1080, 0]}}}, 'hold_on_last_frame', animation_length=1.3); LANG[f'entity.{N}chapeu_voador.name'] = 'Chapéu Voador'
 MONTA_AR = {"minecraft:movement": {"value": .05}, "minecraft:flying_speed": {"value": .05}, "minecraft:movement.hover": {}, "minecraft:free_camera_controlled": {"strafe_speed_modifier": .9, "backwards_movement_modifier": .6}, "minecraft:vertical_movement_action": {"vertical_velocity": .5}, "minecraft:behavior.player_ride_tamed": {"priority": 0}, "minecraft:body_rotation_always_follows_head": {}}

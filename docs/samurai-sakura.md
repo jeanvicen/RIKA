@@ -1,4 +1,4 @@
-# Samurai Sakura: Mil Pétalas (v1.4.0)
+# Samurai Sakura: Mil Pétalas (v1.5.0)
 
 Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa de Beta APIs.
 
@@ -28,6 +28,7 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 | Serpente Imperial | Serpente colossal que luta sozinha, obedece e deixa montar |
 | Virar | 88 bichos do jogo, qualquer bloco, Lâmina Viva e 5 deuses |
 | Fúria | Níveis 1 a 10: uma cauda por nível; no 10, a raposa gigante |
+| Kagune | Ukaku, Koukaku, Rinkaku, Bikaku e Quimera, em seis ranks (C a SSS); no sétimo nível, o Dragão. Também chama a Centopeia Kakuja e a Coruja de Um Olho |
 | Maldição | O bichão que não deixa você morrer |
 | Servos | Samurais, arqueiros e esquadrão (homens e mulheres), golem, fênix, dragão para montar e animais |
 | Construir | De casa a castelo, formas livres e desfazer |
@@ -39,6 +40,7 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 
 - **Katana:** fica na bainha. Bater saca cortando, bater em sequência emenda os golpes e, parado, ela volta sozinha para a bainha.
 - **Respirações:** não precisa trocar, os combos misturam as dez. Para lutar com uma só, agache 2 vezes com a katana na mão e escolha. Usar solta a próxima técnica; agachado, sai a suprema.
+- **Kagune:** escolha o tipo e o rank no painel. Os fios nascem das costas, atacam sozinhos quem ameaça você (de 8 blocos no Rank C a 40 no SSS) e, de pé, seguram parte dos golpes. Agachado, eles se enrolam no corpo e nenhum golpe passa. O rosto nunca muda.
 - **Aura de Pétalas:** as pétalas em volta do corpo só aparecem com ela ligada no painel.
 - **Lâmina Viva:** você finca no chão em forma de katana e quem encostar pega você. Quem carrega, na mão ou na mochila, ganha todos os seus poderes e defesas, anda e decide quando bater. Você solta os poderes pelo corpo dessa pessoa: o cristal repete o último, e agachar 2 vezes abre o painel inteiro, as transformações e a mochila dela. No fim do pacto ela volta a ser como era.
 - **Baú:** abre e guarda itens de verdade. O que está dentro vai junto quando você anda ou é carregado, e cai no chão quando você volta ao normal.
@@ -47,6 +49,13 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 - **Voltar ao normal:** agache 2 vezes em qualquer corpo diferente.
 - **Habilidade do bicho ou sopro do dragão:** use o cristal.
 - **Desvio:** metade dos golpes nem encosta. Dá para desligar em Ajustes.
+
+## O que mudou na 1.5.0
+
+- Aba Kagune: cinco tipos, seis ranks e o Dragão, cada nível com mais fios, mais alcance e uma cena de nascer própria. Paradas, elas florescem, giram e abraçam o corpo; correndo, vão com o vento; agachado, viram casulo.
+- Técnica própria de cada tipo, agarrar e arremessar, salto puxado pelos fios, Floresta de Espinhos e Mar de Espinhos.
+- Dois monstros kakuja que lutam com você: a Centopeia (dá para montar) e a Coruja de Um Olho.
+- Kagune e fúria não ficam ligadas juntas, e qualquer transformação recolhe a kagune e devolve o que estava na sua cabeça.
 
 ## O que mudou na 1.4.0
 

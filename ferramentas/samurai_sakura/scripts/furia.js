@@ -1,6 +1,6 @@
 // Fúria de 1 a 10: caudas que agarram, batem e protegem. No 10, a raposa gigante.
 import { system } from "@minecraft/server";
-import { pet, N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, levar, apontar, inimigos, ameacas, ferir, area, paraLonge, puxar, curar, ef, defesa, FORCA, tremer, veste, vestir, item, guardarPeca, devolverPeca, aviso, repetir, naMira, roda, esfera, muralha } from "./nucleo.js";
+import { pet, N, est, tentar, desperto, cfg, jogadores, cada, depois, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, levar, apontar, inimigos, ameacas, ferir, area, paraLonge, puxar, curar, ef, defesa, FORCA, tremer, veste, vestir, item, guardarPeca, devolverPeca, aviso, repetir, naMira, roda, esfera, muralha, largar as soltaKagune } from "./nucleo.js";
 import { acao } from "./passos.js";
 import { atirar } from "./projeteis.js";
 import { poder } from "./registro.js";
@@ -10,7 +10,7 @@ const NOMES = ["", "Instinto", "Duas Caudas", "Três Caudas", "Quatro Caudas", "
 FORCA.push((p) => 1 + (est(p).furia ?? 0) * 0.14);
 export function furia(p, n) {
   const s = est(p), d = p.dimension, antes = s.furia ?? 0; n = Math.max(0, Math.min(10, n)); if (n === antes || s.fora) return; if (n && s.forma) return aviso(p, "§dVolte ao normal primeiro"); if (n === 10 && (s.gigante || s.avatar)) return aviso(p, "§dDesfaça a outra transformação antes");
-  s.furia = n; s.furiaAte = system.currentTick; if (antes === 10) voltarDoDeus(p, false);
+  if (n) soltaKagune.kagune(p); s.furia = n; s.furiaAte = system.currentTick; if (antes === 10) voltarDoDeus(p, false);
   if (n === 0) { devolverPeca(p, "Head"); fx(d, "estouro", acima(p.location, 1.6)); som(d, "mob.fox.sniff", p.location, 1, 1); for (const k of ["speed", "jump_boost"]) p.removeEffect(k); return aviso(p, "§dVocê se acalmou"); }
   fx(d, "onda", p.location); fx(d, "furia", acima(p.location, 1)); fx(d, "explosao", acima(p.location, 1)); tremer(p, 0.12 * n, 0.4); som(d, "mob.fox.screech", p.location, 1.2 - n * 0.05, 1.2); if (n > 2) som(d, "mob.wolf.growl", p.location, 0.7, 1.4);
   if (n > antes) acao(p, "rugido"); if (n > 1) area(p, p.location, 4 + n * 0.5, n * 2, { joga: 0.8 + n * 0.14 });
