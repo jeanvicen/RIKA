@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.njsakura.vespa":{"loop":true,"bones":{"xad":{"rotation":[0,"-1*-20","-1*(14+math.sin(q.life_time*2600+0)*44)"]},"xae":{"rotation":[0,"1*-20","1*(14+math.sin(q.life_time*2600+0)*44)"]},"xc":{"rotation":["-8+math.sin(q.life_time*170+0)*8",0,"math.sin(q.life_time*140+0)*12"]}}}}}

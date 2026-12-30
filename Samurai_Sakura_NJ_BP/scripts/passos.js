@@ -1,9 +1,10 @@
 // O corpo dele: postura, andar, correr, pular, cair, voar, segurar a espada e correr de quatro na fúria.
 import { world, system, InputButton, ButtonState } from "@minecraft/server";
-import { pet, N, est, tentar, desperto, cfg, mao, veste, jogadores, gesto, fx, som, acima, frente, soma, norm, sub, aviso, defesa, sorte, dist, cada, linha, paraLonge, empurrar, achaChao, bloco } from "./nucleo.js";
+import { corpoLuz, pet, N, est, tentar, desperto, cfg, mao, veste, jogadores, gesto, fx, som, acima, frente, soma, norm, sub, aviso, defesa, sorte, dist, cada, linha, paraLonge, empurrar, achaChao, bloco } from "./nucleo.js";
 import { GESTOS } from "./dados.js";
 import { nua, corDe, tinta, segura } from "./bainha.js";
 import { voando, velocidadeDoVoo, deixaVoar } from "./voo.js";
+import { mortal } from "./hashira.js";
 
 export const ehLamina = (id) => /^njsakura:espada_(sakura|viva)/.test(id ?? "");
 const J = "animation.njsakura.j.";
@@ -11,7 +12,7 @@ const toca = (p, nome, op) => tentar(() => p.playAnimation(J + nome, op), "anima
 /** quem está perto e ainda não recebeu os laços dele: recebe agora, sem reiniciar para os outros */
 function plateia(p, visto) { const novos = []; const aqui = new Set(); for (const q of p.dimension.getPlayers({ location: p.location, maxDistance: 72 })) { aqui.add(q.id); if (!visto.has(q.id)) novos.push(q); } visto.clear(); for (const q of aqui) visto.add(q); return novos; }
 /** postura contínua. uma sai aos poucos enquanto a outra entra: nunca há tranco na troca */
-function laco(p, nome) {
+export function laco(p, nome) {
   const s = est(p), t = system.currentTick;
   if (s.laco === nome) { if (t >= s.lacoAte) { s.lacoAte = t + 30; const l = plateia(p, s.laco1); if (l.length) toca(p, nome, { controller: "njsakura_passo" + s.lado, stopExpression: "0", players: l }); } return; }
   pararLaco(p); s.lado = s.lado === "a" ? "b" : "a"; s.laco = nome; s.lacoAte = t + 30; plateia(p, (s.laco1 = new Set())); toca(p, nome, { controller: "njsakura_passo" + s.lado, stopExpression: "0" });
@@ -35,6 +36,7 @@ export const pose = (p, nome) => { est(p).pose = nome; est(p).lacoAte = 0; };
 cada(2, () => {
   for (const p of jogadores()) {
     const s = est(p); const id = mao(p)?.typeId, lam = ehLamina(id), fora = lam && nua(id), cint = lam && !fora; semBalanco(p, lam && !s.forma && !s.fora && !s.gigante); if ((!desperto(p) && !lam) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
+    if (s.escala || (s.rasteja && p.isSneaking)) { s.noAr = 0; continue; }
     if (s.pose) { if (system.currentTick >= (s.acaoAte ?? 0)) laco(p, s.pose); continue; }
     if (system.currentTick < (s.acaoAte ?? 0) || s.guardando || p.isSwimming || p.isSleeping || p.isGliding || p.isClimbing || p.getComponent("minecraft:riding")) { if (s.laco) pararLaco(p); continue; }
     const v = p.getVelocity(), anda = Math.hypot(v.x, v.z), quatro = s.furia > 0 && s.furia < 10, chao = p.isOnGround;
@@ -42,7 +44,7 @@ cada(2, () => {
     if (!chao && !p.isInWater) {
       s.noAr = (s.noAr ?? 0) + 2; if (s.noAr > 9 && v.y < -0.4) { s.caiu = Math.min(s.caiu ?? 0, v.y); laco(p, "queda"); } continue;
     }
-    if (s.noAr > 9 && (s.caiu ?? 0) < -0.62) { s.noAr = 0; const c = s.caiu; s.caiu = 0; acao(p, "pouso"); pet(p, c < -1.1 ? "onda" : "petalas", acima(p.location, 0.15)); som(p.dimension, "land.cherry_leaves", p.location, 0.8, 1); continue; }
+    if (s.noAr > 9 && (s.caiu ?? 0) < -0.62) { s.noAr = 0; const c = s.caiu; s.caiu = 0; acao(p, p.isSprinting || c < -1.3 ? "rolar" : "pouso"); pet(p, c < -1.1 ? "onda" : "petalas", acima(p.location, 0.15)); som(p.dimension, "land.cherry_leaves", p.location, 0.8, 1); continue; }
     s.noAr = 0; s.caiu = 0;
     if (p.isSneaking) { if (s.laco) pararLaco(p); continue; }
     if (quatro) { laco(p, anda > 0.06 ? "quatro" : s.furia > 2 ? "quatro_parado" : fora ? "esp_parado" : cint ? "cint_parado" : "parado"); if (anda > 0.1) { fx(p.dimension, "corrida", acima(p.location, 0.1)); if (system.currentTick % 6 === 0) fx(p.dimension, "furia", acima(p.location, 0.6)); } continue; }
@@ -58,9 +60,10 @@ world.afterEvents.playerButtonInput.subscribe(({ player: p, button, newButtonSta
   if (button !== InputButton.Jump || newButtonState !== ButtonState.Pressed || !desperto(p)) return;
   const s = est(p); if (s.forma || s.fora || s.gigante || s.pose || p.getComponent("minecraft:riding") || p.isInWater || voando(p)) return;
   if (p.isOnGround) { s.duplo = false; s.puloEm = system.currentTick; if (!(s.furia > 0)) acao(p, "pulo"); return; }
+  if (s.escala || system.currentTick < (s.chutou ?? 0)) return;
   if (s.duplo || system.currentTick - (s.puloEm ?? -99) < 5 || deixaVoar(p) || ["Creative", "Spectator"].includes(String(p.getGameMode()))) return;
-  s.duplo = true; const f = frente(p), v = p.getVelocity(), k = Math.hypot(v.x, v.z) > 0.05 ? 1.1 : 0; p.applyKnockback({ x: f.x * k, z: f.z * k }, 0.78);
-  acao(p, "pulo_duplo"); fx(p.dimension, "sopro_rosa", p.location); pet(p, "petalas", p.location); som(p.dimension, "jump.cherry_leaves", p.location, 1.2, 1);
+  s.duplo = true; mortal(p);
+  fx(p.dimension, "sopro_rosa", p.location); pet(p, "petalas", p.location); som(p.dimension, "jump.cherry_leaves", p.location, 1.2, 1);
 }, "pulo"));
 
 // ---------- desvio: metade dos golpes nem encosta ----------
@@ -78,20 +81,26 @@ export function firme(p, v, ate = 5) {
   for (let k = 1; k <= ate; k++) { const q = soma(p.location, n, k), y = achaChao(d, q, 2, 4); if (y === undefined) return false; if (/lava|magma|cactus|fire/.test((bloco(d, { x: q.x, y: y - 1, z: q.z })?.typeId ?? "") + (bloco(d, { x: q.x, y, z: q.z })?.typeId ?? ""))) return false; }
   return true;
 }
-function desviar(p, onde, quem) {
+/** instinto: sempre desvia, com os passos mais calmos e o rastro de luz do corpo */
+export function desviar(p, onde, quem, instinto = false) {
   if (!p.isValid) return; const s = est(p), d = p.dimension, v = norm({ ...sub(p.location, onde), y: 0 }), lado = Math.random() < 0.5 ? 1 : -1, per = { x: -v.z * lado, y: 0, z: v.x * lado };
-  const lam = nua(mao(p)?.typeId) && (p.isOnGround || voando(p)), vira = (q) => ({ x: -q.x, y: 0, z: -q.z }); let tipo = lam && Math.random() < 0.34 ? 6 : 1 + ((s.ultimoDesvio ?? 0) + 1 + Math.floor(Math.random() * 3)) % 5; s.ultimoDesvio = tipo;
+  const lam = nua(mao(p)?.typeId) && (p.isOnGround || voando(p)), vira = (q) => ({ x: -q.x, y: 0, z: -q.z }); const LISTA = instinto ? [10, 11, 5, 9, 8, 6, 10, 11, 3, 7] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 10, 11]; let tipo = lam && Math.random() < (instinto ? 0.12 : 0.25) ? 0 : LISTA.filter((x) => x !== s.ultimoDesvio && x !== s.penultimo)[Math.floor(Math.random() * (LISTA.length - 3))] ?? 10; s.penultimo = s.ultimoDesvio; s.ultimoDesvio = tipo;
   pet(p, "petalas", acima(p.location, 1)); som(d, "item.trident.riptide_1", p.location, 1.9, 0.35);
-  if (tipo === 6) { acao(p, Math.random() < 0.5 ? "aparar1" : "aparar2"); segura(p); { const q = soma(acima(p.location, 1.3), v, -0.8), c = tinta(corDe(p)); fx(d, "clarao_" + c, q); fx(d, "fagulha_" + c, q); } som(d, "random.anvil_land", p.location, 1.8, 0.35); if (quem?.isValid && quem.typeId !== "minecraft:player") paraLonge(quem, p.location, 0.9, 0.2); if (p.isOnGround) s.chaoFirme = { ...p.location, dim: d.id }; return; }
+  if (tipo === 0) { acao(p, Math.random() < 0.5 ? "aparar1" : "aparar2"); segura(p); { const q = soma(acima(p.location, 1.3), v, -0.8), c = tinta(corDe(p)); fx(d, "clarao_" + c, q); fx(d, "fagulha_" + c, q); } som(d, "random.anvil_land", p.location, 1.8, 0.35); if (quem?.isValid && quem.typeId !== "minecraft:player") paraLonge(quem, p.location, 0.9, 0.2); if (p.isOnGround) s.chaoFirme = { ...p.location, dim: d.id }; return; }
   // de costas para o abismo ele vai para o outro lado; sem lado seguro, escapa sem sair do lugar
   // no ar o impulso se somaria ao do desvio anterior: esquiva no lugar, e sobre o abismo volta para o último chão firme
   const solto = !voando(p) && !p.isOnGround; if (p.isOnGround) s.chaoFirme = { ...p.location, dim: d.id };
   if (solto) { tipo = 3; const c = s.chaoFirme; if (c?.dim === d.id && dist(c, p.location) < 12 && achaChao(d, p.location, 1, 4) === undefined) { const de = acima(p.location, 1); p.clearVelocity(); if (p.tryTeleport(c, { checkForBlocks: true })) { linha(d, de, acima(c, 1), "rastro", 0.3); pet(p, "petalas", acima(c, 1)); } } }
-  const rumo = (t) => (t === 1 ? [v] : t === 2 ? [per, vira(per)] : t === 4 ? [soma(per, v, -0.5), soma(vira(per), v, -0.5)] : t === 5 ? [per, vira(per)] : []); let vai = rumo(tipo).find((q) => firme(p, q, tipo === 5 ? 3 : 5));
-  if (tipo !== 3 && !vai) tipo = 3; acao(p, "desvio" + tipo); const de = { ...p.location };
-  if (tipo === 1) p.applyKnockback({ x: v.x * 1.5, z: v.z * 1.5 }, 0.42);
+  const rumo = (t) => (t === 1 || t === 6 ? [v] : t === 2 || t === 7 || t === 9 ? [per, vira(per)] : t === 4 ? [soma(per, v, -0.5), soma(vira(per), v, -0.5)] : t === 5 ? [per, vira(per)] : []); let vai = rumo(tipo).find((q) => firme(p, q, tipo === 5 ? 3 : 5));
+  if (![3, 8, 10, 11, 12].includes(tipo) && !vai) tipo = [3, 8, 10, 11][Math.floor(Math.random() * 4)]; const de = { ...p.location }; corpoLuz(p, { qtd: instinto ? 40 : 26, tempo: 0.5, tam: 0.09, cor: instinto ? [1, 1, 1] : [1, 0.6, 0.82] }); acao(p, "desvio" + tipo);
+  if (tipo === 6) p.applyKnockback({ x: v.x * 1.7, z: v.z * 1.7 }, 0.5);
+  else if (tipo === 7) p.applyKnockback({ x: vai.x * 1.6, z: vai.z * 1.6 }, 0.3);
+  else if (tipo === 9) p.applyKnockback({ x: vai.x * 1.2, z: vai.z * 1.2 }, 0.4);
+  else if (tipo === 1) p.applyKnockback({ x: v.x * 1.5, z: v.z * 1.5 }, 0.42);
   else if (tipo === 2) p.applyKnockback({ x: vai.x * 1.3, z: vai.z * 1.3 }, 0.12);
   else if (tipo === 4) p.applyKnockback({ x: vai.x * 1.5, z: vai.z * 1.5 }, 0.05);
   else if (tipo === 5) { const q = soma(p.location, vai, 2.2); if (p.tryTeleport(q, { checkForBlocks: true })) linha(d, acima(de, 1), acima(q, 1), "rastro", 0.3); }
-  aviso(p, "§d✿ §fDesviou!");
+  // às vezes ele some do lugar e o golpe acerta só o reflexo
+  if (instinto && tipo === 5) corpoLuz(p, { qtd: 40, tempo: 0.7, tam: 0.1, em: de });
+  aviso(p, instinto ? "§f✧ Instinto" : "§d✿ §fDesviou!");
 }

@@ -1,19 +1,20 @@
-// Uma katana, cinco respirações: usar solta a próxima técnica, agachar e usar solta a suprema.
+// Uma katana, dez respirações: usar solta a próxima técnica, agachar e usar solta a suprema.
 import { world, system } from "@minecraft/server";
 import { rio, esfera, muralha, subida, N, est, setCfg, tentar, mao, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, inimigos, naMira, pontoMira, area, repetir, depois, empurrar, paraLonge, puxar, tremer, cabe, ef, aviso, sorte, curar, defesa, achaChao, roda, vazio, bloco, perto } from "./nucleo.js";
 import { acao, ehLamina, firme } from "./passos.js";
-import { sacar, segura, estilo, tinta, limpo } from "./bainha.js";
+import { sacar, segura, escolhida, tinta, limpo } from "./bainha.js";
+import { RESPIRA } from "./dados.js";
 import { risco, acertar, avancar } from "./espada.js";
 import { atirar } from "./projeteis.js";
 import { poder, lancar, PODERES } from "./registro.js";
 import { tornado } from "./ataque.js";
 
-export const ESTILO = { sakura: "Respiração da Sakura", noite: "Respiração da Noite", aurora: "Respiração da Aurora", carmesim: "Respiração Carmesim", vento: "Respiração do Vento" };
+export const ESTILO = RESPIRA;
 const FORMAS = {}, SUPREMA = {};
-const tecnica = (lam, id, nome, desc, f, cd) => { poder("Lâminas", id, nome, desc, "r_" + lam, (p) => { segura(p); esfera(p.dimension, acima(p.location, 1.1), 2.6, 0.2, { qtd: 26, tempo: 0.32, giro: 460, cor: "_" + lam }); f(p, p.dimension, "_" + lam); }, cd, { lamina: lam }); (FORMAS[lam] ??= []).push(id); };
-const suprema = (lam, id, nome, desc, f, cd) => { poder("Lâminas", id, "Suprema: " + nome, desc, "r_" + lam, (p) => { const c = "_" + lam, d = p.dimension; segura(p); muralha(d, p.location, 4.5, { qtd: 90, tempo: 1.7, giro: 420, alto: 6, cor: c }); subida(d, p.location, 4, { qtd: 60, tempo: 1.6, alto: 6, giro: 260, cor: c }); f(p, d, c); }, cd, { lamina: lam }); SUPREMA[lam] = id; };
+export const tecnica = (lam, id, nome, desc, f, cd) => { poder("Lâminas", id, nome, desc, "r_" + lam, (p) => { est(p).resp = lam; segura(p); esfera(p.dimension, acima(p.location, 1.1), 2.6, 0.2, { qtd: 26, tempo: 0.32, giro: 460, cor: "_" + lam }); f(p, p.dimension, "_" + lam); }, cd, { lamina: lam }); (FORMAS[lam] ??= []).push(id); };
+export const suprema = (lam, id, nome, desc, f, cd) => { poder("Lâminas", id, "Suprema: " + nome, desc, "r_" + lam, (p) => { const c = "_" + lam, d = p.dimension; est(p).resp = lam; segura(p); muralha(d, p.location, 4.5, { qtd: 90, tempo: 1.7, giro: 420, alto: 6, cor: c }); subida(d, p.location, 4, { qtd: 60, tempo: 1.6, alto: 6, giro: 260, cor: c }); f(p, d, c); }, cd, { lamina: lam }); SUPREMA[lam] = id; };
 /** f(ponto, i) a cada tique ao longo do chão, para a frente dele */
-function pelaTerra(p, passos, passo, f) { const v = frente(p), d = p.dimension; let c = soma(p.location, v, 1.5); repetir(p, passos, 1, (i) => { c = soma(c, v, passo); const y = achaChao(d, c, 3, 5); if (y === undefined) return false; c.y = y; f({ ...c }, i, v); }); }
+export function pelaTerra(p, passos, passo, f) { const v = frente(p), d = p.dimension; let c = soma(p.location, v, 1.5); repetir(p, passos, 1, (i) => { c = soma(c, v, passo); const y = achaChao(d, c, 3, 5); if (y === undefined) return false; c.y = y; f({ ...c }, i, v); }); }
 const PURO = { quieto: true };
 
 // ---------- Noite: velocidade e escuridão ----------
@@ -63,15 +64,20 @@ tecnica(L, "v3", "Salto da Garça", "Pula por cima do inimigo e desce girando a 
 suprema(L, "vs", "Tufão", "Um tornado cheio de lâminas de vento anda para onde você olha", (p, d, cor) => { acao(p, "danca"); const o = soma(p.location, frente(p), 5); tornado(p, o, 4, 150, 7); som(d, "mob.enderdragon.flap", p.location, 0.5, 2); repetir(p, 30, 4, (i) => { const c = pontoMira(p, 28); risco(p, acima(roda(c, sorte(1, 4), i), sorte(0.6, 5)), { x: Math.cos(i * 1.3), y: 0, z: Math.sin(i * 1.3) }, 2.2, { cor }); fx(d, "sopro_vento", c); if (i % 3 === 0) muralha(d, c, 4.5, { qtd: 60, tempo: 0.9, giro: 620, alto: 9, cor }); if (i % 3 === 0) acertar(p, inimigos(p, c, 6), 9, cor, 0, 0.35); }); }, 260);
 
 FORMAS.sakura = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"]; SUPREMA.sakura = "f10";
-/** troca de respiração na hora: a lâmina muda de cor, de golpes e de técnicas */
-export function respirar(p, k) { setCfg(p, "respira", k); const s = est(p), d = p.dimension, c = k === "sakura" ? "rosa" : k; s.combo = 0; s.ultimo = -2; s.comboAte = 0; if (ehLamina(mao(p)?.typeId)) acao(p, "respira"); som(d, "beacon.power", p.location, 1.8, 0.7); for (let i = 0; i < 10; i++) depois(i, () => { if (p.isValid) fx(d, "fagulha_" + c, acima(roda(p.location, 1.1, i * 1.26), 0.2 + i * 0.2)); }); fx(d, "sopro_" + c, p.location); fx(d, "clarao_" + c, acima(p.location, 1.2)); aviso(p, "§d✿ " + ESTILO[k]); }
+/** escolhe uma respiração só, ou "todas": aí os combos e as técnicas das dez vêm misturados, sem trocar nada */
+export function respirar(p, k) { setCfg(p, "respira2", k); const s = est(p), d = p.dimension, l = k === "todas" ? Object.keys(ESTILO) : [k]; s.jogada = undefined; s.saco = undefined; s.comboAte = 0; if (k !== "todas") s.resp = k; if (ehLamina(mao(p)?.typeId)) acao(p, "respira"); som(d, "beacon.power", p.location, 1.8, 0.7); for (let i = 0; i < 10; i++) depois(i, () => { if (p.isValid) fx(d, "fagulha_" + tinta(corDaResp(l[i % l.length])), acima(roda(p.location, 1.1, i * 1.26), 0.2 + i * 0.2)); }); fx(d, "clarao_" + tinta(corDaResp(l[0])), acima(p.location, 1.2)); aviso(p, "§d✿ " + (k === "todas" ? "Todas as respirações" : ESTILO[k])); }
+export const corDaResp = (k) => (k === "sakura" ? "" : "_" + k);
 /** todas as técnicas de uma respiração, a suprema por último */
 export const tecnicasDe = (lam) => [...FORMAS[lam], SUPREMA[lam]];
-/** saca (se preciso) e solta a técnica: a próxima da fila que já descansou, ou a suprema se ele estiver agachado */
-export function usarLamina(p) {
-  const s = est(p), t = system.currentTick, k = estilo(p); if (!ehLamina(mao(p)?.typeId) || !limpo(s) || (s.usou ?? 0) > t) return; s.usou = t + 9;
-  let qualVai; if (p.isSneaking) qualVai = SUPREMA[k]; else { const l = FORMAS[k], i = (s.fila_ ??= {})[k] ?? 0; for (let x = 0; x < l.length && !qualVai; x++) { const q = l[(i + x) % l.length]; if ((s.cd[q] ?? 0) <= t) { qualVai = q; s.fila_[k] = (i + x + 1) % l.length; } } qualVai ??= l[i]; }
-  if ((s.cd[qualVai] ?? 0) > t) return void lancar(p, qualVai, false); const espera = sacar(p), x = PODERES.get(qualVai), vai = () => { if (p.isValid && ehLamina(mao(p)?.typeId) && limpo(s) && lancar(p, qualVai, false)) aviso(p, `§d${ESTILO[k]} §7• §f${x.nome.replace("ª Forma", "ª")}`); }; if (espera) depois(espera + 3, vai); else vai();
+/** a fila de quem usa todas: uma técnica de cada respiração por vez */
+const mistura = () => { const l = [], n = Math.max(...Object.values(FORMAS).map((x) => x.length)); for (let i = 0; i < n; i++) for (const k of Object.keys(ESTILO)) if (FORMAS[k][i]) l.push(FORMAS[k][i]); return l; };
+/** saca (se preciso) e solta a próxima técnica que já descansou; agachado, a suprema. alma: quem manda na Lâmina Viva */
+export function usarLamina(p, sup = p.isSneaking, alma = undefined) {
+  const s = est(p), t = system.currentTick, k = escolhida(p); if (!ehLamina(mao(p)?.typeId) || !limpo(s) || (s.usou ?? 0) > t) return; s.usou = t + 9;
+  const l = sup ? (k === "todas" ? Object.keys(ESTILO).map((x) => SUPREMA[x]) : [SUPREMA[k]]) : k === "todas" ? mistura() : FORMAS[k], fila = k + (sup ? "!" : ""), i = (s.fila_ ??= {})[fila] ?? 0;
+  let x = 0; while (x < l.length && (s.cd[l[(i + x) % l.length]] ?? 0) > t) x++; const id = l[(i + (x < l.length ? x : 0)) % l.length], y = PODERES.get(id);
+  if (x === l.length) { lancar(p, id, false); if (alma) aviso(alma, `§7${y.nome} volta em §f${((s.cd[id] - t) / 20).toFixed(1)}s`); return; } s.fila_[fila] = (i + x + 1) % l.length;
+  const vai = () => { if (!p.isValid || !ehLamina(mao(p)?.typeId) || !limpo(s) || !lancar(p, id, false)) return; const m = `§d${ESTILO[y.op.lamina ?? "sakura"]} §7• §f${y.nome.replace("ª Forma", "ª")}`; aviso(p, m); if (alma?.isValid) aviso(alma, m); }, espera = sacar(p); if (espera) depois(espera + 3, vai); else vai();
 }
-world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar(() => { if (ehLamina(itemStack?.typeId)) usarLamina(p); }, "técnica da lâmina"));
+world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar(() => { if (ehLamina(itemStack?.typeId)) { if (est(p).alma) return aviso(p, "§dA alma da lâmina cuida das técnicas"); usarLamina(p); } }, "técnica da lâmina"));
 export { avancar, visual, naMira, N, tinta };

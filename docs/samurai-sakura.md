@@ -1,4 +1,4 @@
-# Samurai Sakura: Mil Pétalas (v1.2.0)
+# Samurai Sakura: Mil Pétalas (v1.3.0)
 
 Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa de Beta APIs.
 
@@ -16,11 +16,14 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 
 | Parte | O que faz |
 | --- | --- |
-| Katana Sakura | Uma katana só, com cinco respirações: Sakura, Noite, Aurora, Carmesim e Vento |
+| Katana Sakura | Uma katana curva, com dez respirações e 50 combos que se misturam sozinhos |
+| Supremos | Nove golpes gigantes com câmera de cinema |
+| Insetos | Borboletas roxas que caçam com você, vespas, vaga-lumes e três insetos gigantes |
+| Modo Instinto | Brilho branco colado no corpo: desvia de 100% dos golpes |
 | Corpo de Pétalas | Enxame, sumir, passo das pétalas, asas gigantes, véu de névoa, Transformação Sakura |
 | Proteção | Cúpula, casulo, folhas ao longe, Espada Guardiã, Chapéu Guardião |
 | Ataques | Tsunami, tornados, tentáculos, meteoro, flor devoradora |
-| Instinto da Sakura | Ligado, os poderes saem sozinhos em quem ameaça você |
+| Folhas Automáticas | Ligado, os poderes saem sozinhos em quem ameaça você |
 | Mil Pétalas | Rio de lâminas autônomo, prisão que implode, corredor de espadas, asas brancas, mar de flores |
 | Serpente Imperial | Serpente colossal que luta sozinha, obedece e deixa montar |
 | Virar | 88 bichos do jogo, qualquer bloco, Lâmina Viva e 5 deuses |
@@ -29,36 +32,38 @@ Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa
 | Servos | Samurais, arqueiros e esquadrão (homens e mulheres), golem, fênix, dragão para montar e animais |
 | Construir | De casa a castelo, formas livres e desfazer |
 | Vila e Acampamento | Vila com 14 construções e moradores com ofício; acampamento de sobreviventes que constroem a vida do zero |
-| Expansão de Domínio | O Jardim Eterno, com poderes que só existem lá dentro |
+| Expansão de Domínio | O Jardim Eterno, de 512 x 512 blocos: Árvore-Mãe, rio, pontes, serra nevada, ilhas no céu, castelo, pagode, templo e arena |
 | Natureza, Aparência e Ajustes | Amigos da Floresta, clima, colheita, roupas, chapéu, amigos e força dos poderes |
 
 ## Controles
 
 - **Katana:** fica na bainha. Bater saca cortando, bater em sequência emenda os golpes e, parado, ela volta sozinha para a bainha.
-- **Respirações:** com a katana na mão, agache 2 vezes e escolha. Usar solta a próxima técnica; agachado, sai a suprema.
+- **Respirações:** não precisa trocar, os combos misturam as dez. Para lutar com uma só, agache 2 vezes com a katana na mão e escolha. Usar solta a próxima técnica; agachado, sai a suprema.
 - **Aura de Pétalas:** as pétalas em volta do corpo só aparecem com ela ligada no painel.
-- **Lâmina Viva:** você finca no chão em forma de katana. Quem encostar pega você, e cada golpe dele solta pétalas junto.
+- **Lâmina Viva:** você finca no chão em forma de katana. Quem encostar pega você e continua dono do próprio corpo. Você comanda só os golpes, as respirações e a ajuda, e eles saem para onde essa pessoa está olhando.
 - **Voar:** com as asas, pule 2 vezes. Pular sobe, agachar desce, parar paira.
+- **Hashira:** correr contra a parede sobe, pular 2 vezes dá um mortal, agachar correndo dá rasteira e rasteja.
 - **Voltar ao normal:** agache 2 vezes em qualquer corpo diferente.
 - **Habilidade do bicho ou sopro do dragão:** use o cristal.
 - **Desvio:** metade dos golpes nem encosta. Dá para desligar em Ajustes.
 
-## O que mudou na 1.2.0
+## O que mudou na 1.3.0
 
-- Nenhum poder usa mais o modo espectador, e todo corpo diferente tem volta (painel, agachar 2 vezes ou `/njsakura:voltar`).
-- Animações religadas em tudo: katana no braço, asas, caudas, orelhas, maldição, deuses e braços retos do zumbi.
-- Virou monstro, os monstros do jogo ignoram você.
-- Lâmina Viva: quem pega você faz um pacto. Você anda com o corpo dele, mexe no inventário e usa os poderes.
-- Espada Guardiã menor, que luta sozinha e corta flechas. Proteções ficam ligadas até você desligar.
-- Povo novo: 28 pessoas, homens e mulheres, com cotovelo, joelho, cabelo e pano que balançam com o movimento. Soldados emendam golpes, desviam e aparam.
-- Acampamento de Sobreviventes: cortam árvore, mineram, erguem casa bloco por bloco, plantam, caçam, cozinham, trocam e dormem.
-- Serpente Imperial com corpo que segue o caminho da cabeça, gomo por gomo.
-- Amigos da Floresta: todo bicho em volta, até monstro, luta por você.
-- Dez poderes novos em Mil Pétalas e o modo automático Instinto da Sakura.
-- Roupas com as costas limpas.
+- Dez respirações (entraram Borboleta, Trovão, Maré, Lua e Neve) e 50 combos, sem precisar trocar.
+- Katana refeita: lâmina curva de verdade, com linha de têmpera.
+- Supremos, Insetos e Modo Instinto.
+- Desvio de 50% com 12 animações.
+- Lâmina Viva: quem segura a espada não perde mais o controle do corpo.
+- Jardim Eterno mais de sete vezes maior. O centro nasce primeiro e o resto cresce enquanto você já está lá.
+- Folhas de proteção não ficam mais grudadas depois de desligadas dentro do Jardim.
+- Raposa refeita, com transformação filmada: as caudas nascem uma a uma antes do corpo.
+- Deuses sem rosa: cada um tem a própria cor nos golpes, nos poderes e na transformação.
+- Níveis 1 a 9 da fúria: só caudas e orelhas, nenhum corpo de raposa.
+
+Mundo antigo: o Jardim é plantado de novo uma vez, em outro lugar da dimensão dele.
 
 ## O que foi testado
 
-No servidor oficial do Bedrock (1.26.71), com dois jogadores simulados: todos os poderes de ataque e proteção, os bichos, o disfarce contra 12 monstros, a fúria do 1 ao 10, o bloco, o pacto da Lâmina Viva, a Espada Guardiã, os Amigos da Floresta, a serpente, os soldados, a vila, o acampamento e a ida e volta do Jardim.
+No servidor oficial do Bedrock (1.26.71), com jogadores simulados: combos, técnicas, supremos, insetos, desvios, escalada, Lâmina Viva, os deuses, a raposa, as proteções dentro do Jardim e o plantio completo dele.
 
-O que o servidor não mostra é a **imagem**: modelos, animações e partículas foram conferidos só em desenho fora do jogo. Falta o teste no celular.
+O que o servidor não mostra é a **imagem**: modelos, animações e partículas foram conferidos só em desenho fora do jogo. Rastejar em vão de 1 bloco também só dá para conferir no celular.

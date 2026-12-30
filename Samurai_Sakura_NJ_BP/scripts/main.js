@@ -5,6 +5,10 @@ import "./protecao.js";
 import "./espada.js";
 import "./bainha.js";
 import "./laminas.js";
+import "./respiracoes.js";
+import "./hashira.js";
+import "./insetos.js";
+import "./supremos.js";
 import "./natureza.js";
 import "./aliados.js";
 import "./florada.js";
@@ -13,7 +17,7 @@ import "./maldicao.js";
 import { repetirUltimo } from "./registro.js";
 import { habilidade } from "./formas.js";
 import { prender } from "./bloco.js";
-import { golpear, armada, retomar } from "./viva.js";
+import { golpear, armada } from "./viva.js";
 import { poderDoDeus } from "./deuses.js";
 import { darOrbe } from "./chapeu.js";
 import { arrumar } from "./volta.js";
@@ -32,8 +36,8 @@ world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => tentar(() => {
 }, "usar o cristal"));
 // agachar 2 vezes, no botão do celular ou no teclado: com o cristal abre o painel; em outro corpo funciona com qualquer coisa na mão
 system.runInterval(() => { for (const p of jogadores()) tentar(() => {
-  const s = est(p), a = p.isSneaking || (!!(s.fora || s.alma) && apertando(p, InputButton.Sneak)), antes = s.agachado; s.agachado = a; if (!a || antes || !(s.alma || desperto(p))) return; const t = system.currentTick, dois = t - s.agacho <= 14; s.agacho = t;
-  if (!dois || (s.abriu ?? 0) > t) return; if (s.alma) { s.agacho = -99; s.abriu = t + 16; return retomar(p); }
+  const s = est(p), a = p.isSneaking || (!!s.fora && apertando(p, InputButton.Sneak)), antes = s.agachado; s.agachado = a; if (!a || antes || !desperto(p)) return; const t = system.currentTick, dois = t - s.agacho <= 14; s.agacho = t;
+  if (!dois || (s.abriu ?? 0) > t) return;
   const outro = s.fora || s.forma || s.gigante || s.avatar, kat = !outro && !comOrbe(p) && ehLamina(mao(p)?.typeId); if (!outro && !comOrbe(p) && !kat) return; s.agacho = -99; s.abriu = t + 16; if (s.fora) menuSemCorpo(p); else if (kat) espada(p); else painel(p);
 }, "agachar"); }, 1);
 // segurando ou batendo no ar sem corpo: a espada viva corta, o bloco para no lugar

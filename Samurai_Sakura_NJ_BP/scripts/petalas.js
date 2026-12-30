@@ -43,15 +43,15 @@ poder(C, "rajada_asa", "Vendaval das Asas", "Uma batida das asas joga todo mundo
 
 // ---------- avatar: a transformação Sakura ----------
 FORCA.push((p) => (est(p).avatar ? 1.6 : 1)); podeVoarSe((p) => !!est(p).avatar);
-export function avatar(p, quer = !est(p).avatar) {
-  const s = est(p), d = p.dimension; if (!!s.avatar === quer) return; if (quer && (s.forma || s.gigante || s.fora)) return aviso(p, "§dVolte ao normal primeiro");
-  if (!quer) { s.avatar = false; devolverPeca(p, "Chest"); fx(d, "explosao", acima(p.location, 1)); voar(p, false); return aviso(p, "§dVocê voltou ao normal"); }
+export function avatar(p, quer = !(est(p).avatar || est(p).florindo)) {
+  const s = est(p), d = p.dimension; if (!!(s.avatar || s.florindo) === quer) return; if (quer && (s.forma || s.gigante || s.fora)) return aviso(p, "§dVolte ao normal primeiro");
+  if (!quer) { if (s.florindo) { remover(s.florindo.e); s.florindo = undefined; s.intocavel = system.currentTick + 6; fx(d, "estouro", acima(p.location, 1)); return aviso(p, "§dVocê voltou ao normal"); } s.avatar = false; devolverPeca(p, "Chest"); fx(d, "explosao", acima(p.location, 1)); voar(p, false); return aviso(p, "§dVocê voltou ao normal"); }
   acao(p, "selo"); s.intocavel = system.currentTick + 44; const e = visual(d, "casulo", p.location, 34, { escala: 1.1 }); visual(d, "selo", acima(p.location, 0.05), 50, { escala: 5 }); som(d, "beacon.activate", p.location, 1.4, 1);
-  repetir(p, 15, 2, () => { levar(e, p.location, 0); fx(d, "junta", acima(p.location, 1)); });
-  depois(32, () => { if (!p.isValid || s.forma || s.gigante) return; guardarPeca(p, "Chest"); vestir(p, "Chest", item("avatar")); s.avatar = true; curar(p, 20); fx(d, "explosao", acima(p.location, 1.2)); fx(d, "onda", p.location); visual(d, "flor_gigante", p.location, 40, { escala: 2.4 }); som(d, "random.explode", p.location, 1.4, 0.7); tremer(p, 0.4, 0.4); area(p, p.location, 6, 14, { joga: 1.6 }); aviso(p, "§d✿ Avatar da Cerejeira ✿ §7mais força, cura e voo"); });
+  const vez = (s.florindo = { e }); repetir(p, 15, 2, () => { if (s.florindo !== vez) return false; levar(e, p.location, 0); fx(p.dimension, "junta", acima(p.location, 1)); });
+  depois(32, () => { if (s.florindo !== vez) return; s.florindo = undefined; if (!p.isValid || s.forma || s.gigante || s.fora) return; const d = p.dimension; guardarPeca(p, "Chest"); vestir(p, "Chest", item("avatar")); s.avatar = true; curar(p, 20); fx(d, "explosao", acima(p.location, 1.2)); fx(d, "onda", p.location); visual(d, "flor_gigante", p.location, 40, { escala: 2.4 }); som(d, "random.explode", p.location, 1.4, 0.7); tremer(p, 0.4, 0.4); area(p, p.location, 6, 14, { joga: 1.6 }); aviso(p, "§d✿ Avatar da Cerejeira ✿ §7mais força, cura e voo"); });
 }
 cada(20, () => { for (const p of jogadores()) if (est(p).avatar) { if (veste(p, "Chest")?.typeId !== N + "avatar") { est(p).avatar = false; continue; } curar(p, 1); ef(p, "speed", 2, 1); ef(p, "jump_boost", 2, 1); pet(p, "petalas", acima(p.location, 1)); } }, "avatar");
-poder(C, "avatar", "Transformação Sakura", "Você vira a própria cerejeira: mais força, cura e voo", "m_avatar", (p) => avatar(p), 50);
+poder(C, "avatar", "Transformação Sakura", "Você vira a própria cerejeira: mais força, cura e voo", "m_avatar", (p) => avatar(p), 12);
 
 // ---------- véu de névoa ----------
 const nevoa = (p, liga) => tentar(() => p.runCommand(liga ? "fog @s push njsakura:veu njs_veu" : "fog @s remove njs_veu"), "névoa");

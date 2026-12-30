@@ -5,10 +5,10 @@ import { acao } from "./passos.js";
 import { atirar, emVolta } from "./projeteis.js";
 import { poder } from "./registro.js";
 const C = "Ataques";
-export function tsunami(p, escala = 2.6, dano = 24) {
-  const d = p.dimension, v = frente(p); let c = soma(p.location, v, 4); const e = visual(d, "onda", c, 0, { escala, giro: giroDe(v) }), larg = 9 * escala, pegos = new Map(); som(d, "ambient.weather.thunder", c, 0.6, 1); tremer(p, 0.4, 3);
-  repetir(p, 70, 1, (i) => { c = soma(c, v, 0.75); const y = achaChao(d, c, 5, 9); if (y !== undefined) c.y += Math.max(-0.5, Math.min(0.5, y - c.y)); levar(e, c, giroDe(v)); const k = sorte(-larg, larg), q = { x: c.x - v.z * k, y: c.y + sorte(0, 5 * escala), z: c.z + v.x * k }; fx(d, "estouro", q); if (i % 2 === 0) fx(d, "chuva", acima(q, 2)); if (i % 12 === 0) som(d, "break.cherry_leaves", c, 0.5, 2);
-    if (i % 2 === 0) for (const x of inimigos(p, c, larg + 4)) { const w = sub(x.location, c), f = w.x * v.x + w.z * v.z; if (f < -4 || f > 3.5) continue; empurrar(x, v, 2.6, 0.45); if ((pegos.get(x.id) ?? 0) < 4) { pegos.set(x.id, (pegos.get(x.id) ?? 0) + 1); ferir(p, x, dano / 3); } } }, () => { fx(d, "explosao", acima(c, 2)); sumir(e, 4); });
+export function tsunami(p, escala = 2.6, dano = 24, modelo = "onda", cor = "rosa") {
+  const d = p.dimension, v = frente(p); let c = soma(p.location, v, 4); const e = visual(d, modelo, c, 0, { escala, giro: giroDe(v) }), larg = 9 * escala, pegos = new Map(); som(d, "ambient.weather.thunder", c, 0.6, 1); tremer(p, 0.4, 3);
+  repetir(p, 70, 1, (i) => { c = soma(c, v, 0.75); const y = achaChao(d, c, 5, 9); if (y !== undefined) c.y += Math.max(-0.5, Math.min(0.5, y - c.y)); levar(e, c, giroDe(v)); const k = sorte(-larg, larg), q = { x: c.x - v.z * k, y: c.y + sorte(0, 5 * escala), z: c.z + v.x * k }; if (cor === "rosa") { fx(d, "estouro", q); if (i % 2 === 0) fx(d, "chuva", acima(q, 2)); } else fx(d, "sopro_" + cor, q); if (i % 12 === 0) som(d, "break.cherry_leaves", c, 0.5, 2);
+    if (i % 2 === 0) for (const x of inimigos(p, c, larg + 4)) { const w = sub(x.location, c), f = w.x * v.x + w.z * v.z; if (f < -4 || f > 3.5) continue; empurrar(x, v, 2.6, 0.45); if ((pegos.get(x.id) ?? 0) < 4) { pegos.set(x.id, (pegos.get(x.id) ?? 0) + 1); ferir(p, x, dano / 3); } } }, () => { fx(d, cor === "rosa" ? "explosao" : "clarao_" + cor, acima(c, 2)); sumir(e, 4); });
 }
 poder(C, "tsunami", "Tsunami de Pétalas", "Uma onda gigantesca leva tudo pela frente", "m_tornado", (p) => { acao(p, "conjurar"); depois(8, () => p.isValid && tsunami(p)); }, 90);
 export function tornado(p, onde, escala = 3.4, ticks = 180, dano = 6) {

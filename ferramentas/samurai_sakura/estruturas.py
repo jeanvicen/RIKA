@@ -251,8 +251,11 @@ def muralha():
 def dominio():
     """o jardim eterno: 192x192, chao todo florido, bosque em volta e a arvore-mae ao norte"""
     N = 192; H = 142; o = Obra(N, H, N); R = random.Random(21); x, z = np.mgrid[0:N, 0:N].astype(float); cx, cz = 96, 72; d = np.hypot(x - cx, z - cz); b = np.hypot(x - 96, z - 96)
-    h = 7 + 1.6 * np.sin(x / 17) * np.cos(z / 21) + 1.1 * np.sin(x / 9 + 2) * np.sin(z / 11) ; k = np.clip((d - 26) / 14, 0, 1); h = h * k + 9 * (1 - k); cam = np.abs(x - 96 - np.sin(z / 14) * 5 * np.clip((z - 100) / 30, 0, 1) * np.clip((186 - z) / 14, 0, 1)); q = np.clip((cam - 4) / 8, 0, 1); q = np.where(z > 80, q, 1); h = h * q + (8 + np.clip((100 - z) / 20, 0, 1)) * (1 - q); w = np.clip((np.maximum(np.abs(x - 95.5), np.abs(z - 95.5)) - 72) / 22, 0, 1); w = w * w * (3 - 2 * w); h = h * (1 - w) + campo()[0][160:352, 160:352] * w; h = np.round(h).astype(int)
+    h = 7 + 1.6 * np.sin(x / 17) * np.cos(z / 21) + 1.1 * np.sin(x / 9 + 2) * np.sin(z / 11) ; k = np.clip((d - 26) / 14, 0, 1); h = h * k + 9 * (1 - k); cam = np.abs(x - 96 - np.sin(z / 14) * 5 * np.clip((z - 100) / 30, 0, 1) * np.clip((186 - z) / 14, 0, 1)); q = np.clip((cam - 4) / 8, 0, 1); q = np.where(z > 80, q, 1); h = h * q + (8 + np.clip((100 - z) / 20, 0, 1)) * (1 - q); w = np.clip((np.maximum(np.abs(x - 95.5), np.abs(z - 95.5)) - 72) / 22, 0, 1); w = w * w * (3 - 2 * w); rio = campo()[2][160:352, 160:352]; w = np.maximum(w, np.clip((20 - rio) / 8, 0, 1)); h = h * (1 - w) + campo()[0][160:352, 160:352] * w; h = np.round(h).astype(int)
     ys = np.arange(H)[None, :, None]; alt = h[:, None, :]; o.v[np.broadcast_to((ys < alt) & (ys > 0), o.v.shape)] = o.i('dirt'); o.v[:, 0, :] = o.i('bedrock'); m = np.broadcast_to(ys == alt, o.v.shape); o.v[m] = o.i(GRAMA)
+    # o rio de fora passa pelos quatro cantos
+    X, Z = np.nonzero(rio < 8.6); o.v[X, h[X, Z], Z] = np.where(rio[X, Z] < 7, o.i('smooth_sandstone'), o.i('mossy_cobblestone')); X, Z = np.nonzero(rio < 7)
+    for y in range(3, 7): q = h[X, Z] < y; o.v[X[q], y, Z[q]] = o.i('water')
     tr = (cam < 2.4) & (z > 92); sorte = np.random.default_rng(3).random((N, N))
     for a, c in np.argwhere(tr): o.v[a, h[a, c], c] = o.i('polished_andesite' if sorte[a, c] < .55 else 'stone_bricks' if sorte[a, c] < .8 else PETC)
     g = colossal(); o.cola(g, 32, 9, 8); y0 = 10      # centro em (95.5, 71.5)
@@ -267,6 +270,7 @@ def dominio():
     for i in range(400):
         a, c = R.uniform(8, 184), R.uniform(8, 184); q = math.hypot(a - 96, c - 96); s = math.hypot(a - cx, c - cz)
         if s < 40 or (abs(a - 96 - math.sin(c / 14) * 5 * min(1, max(0, (c - 100) / 30))) < 11 and c > 80) or any(math.hypot(a - A, c - C) < 15 for A, C in pos): continue
+        if rio[int(a), int(c)] < 11: continue
         pos.append((a, c)); t = arvore(R.choice([12, 14, 16, 19, 23]) + (6 if q > 72 else 0), 100 + i); W = t.t[0]; X, Z = int(a - W / 2), int(c - W / 2)
         if X >= 0 and Z >= 0: o.cola(t, X, int(h[int(a), int(c)]), Z)
     for zz, L, A, gr in ((172, 17, 15, 1), (148, 17, 15, 1), (124, 21, 18, 1)): t = torii(L, A, g=gr); X = int(96 + math.sin(zz / 14) * 5 * min(1, max(0, (zz - 100) / 30)) - t.t[0] / 2 + .5); o.cola(t, X, 8, zz)

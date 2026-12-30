@@ -89,6 +89,7 @@ cada(5, () => {
   const l = jogadores().filter(noJardim), donos = new Set(l.map((p) => String(p.getDynamicProperty(N + "jardim_de") ?? "")));
   for (const [id, l_] of ceus) if (!donos.has(id) || l_.some((e) => !e?.isValid)) { l_.forEach(remover); ceus.delete(id); }
   for (const id of donos) if (id && !ceus.has(id)) { const nasce = (n, x, y, z, escala) => visual(dim(), n, ponto(id, [x, y, z]), 0, escala ? { escala } : {}); ceus.set(id, [visual(dim(), "ceu", acima((l.find((p) => p.id === id) ?? l.find((p) => p.getDynamicProperty(N + "jardim_de") === id) ?? l[0]).location, 2), 0, { escala: alcance(l) }), nasce("coroa_celeste", 96, 8, 72, 16), ...[[88, 12, 156], [104, 12, 132], [84, 12, 108], [110, 12, 96]].map(([x, y, z]) => nasce("borboletas", x, y, z, 1.6))]); }
+  if (l.length) { const meus = new Set([...ceus.values()].map(([c]) => c?.id)); for (const e of dim().getEntities({ type: N + "ceu" })) if (!meus.has(e.id)) remover(e); }
   // o céu anda junto com ele: assim o jardim pode ser enorme e o horizonte nunca chega perto
   for (const [id, [ceu]] of ceus) { const p = l.find((q) => q.id === id) ?? l.find((q) => q.getDynamicProperty(N + "jardim_de") === id); if (!p || !ceu?.isValid) continue; if (dist(ceu.location, p.location) > 6) ceu.teleport(acima(p.location, 2)); const k = alcance(l); if (Math.abs(Number(ceu.getProperty("njsakura:escala")) - k) > 0.05) ceu.setProperty("njsakura:escala", k); }
   for (const p of l) { const id = String(p.getDynamicProperty(N + "jardim_de") ?? ""), dono = l.find((q) => q.id === id); if (!id || (!dono && id !== p.id)) { paraCasa(p); continue; } if (!pronto(id)) { if (plantando !== id) paraCasa(p); continue; } if (!inteiro(id) && !plantando) plantar(id);
@@ -128,4 +129,4 @@ la("lugar", "Onde Eu Quiser", "Aparece em qualquer canto do jardim que você olh
 export { sumir, sub, escolha, vazio, desperto };
 
 // afogado e náutilo nascem sozinhos na água do Jardim: aqui bicho ruim só entra se ele trouxer
-world.afterEvents.entitySpawn.subscribe(({ entity: e }) => tentar(() => { if (e.isValid && e.dimension.id === JARDIM && /^minecraft:(drowned|zombie_nautilus|nautilus)$/.test(e.typeId)) e.remove(); }, "jardim limpo"));
+world.afterEvents.entitySpawn.subscribe(({ entity: e }) => tentar(() => { if (!e.isValid || e.dimension.id !== JARDIM) return; if (/^minecraft:(drowned|zombie_nautilus|nautilus)$/.test(e.typeId)) return e.remove(); if (e.matches({ families: ["monster"] })) depois(10, () => { if (e.isValid && e.dimension.id === JARDIM && !e.getDynamicProperty(N + "jardim_de") && !e.nameTag && !e.hasTag("njs_corpo")) e.remove(); }); }, "jardim limpo"));
