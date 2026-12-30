@@ -107,15 +107,15 @@ var MODS = {
     frase: "O Rei das Maldições, com os 20 dedos e o Santuário Malevolente.",
     partes: [
       ["Roda de 10 técnicas", "Vista a Máscara do Sukuna e agache 2 vezes. Tem Dismantle, Cleave, Chama Divina, Corte Mundial, Black Flash, Kamutoke e mais."],
-      ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 10% de dano nas técnicas e libera poderes."],
-      ["Forma Verdadeira", "Quatro braços, quatro olhos, boca na barriga e a lança Hiten."],
-      ["Santuário Malevolente", "O domínio dele. O voo também já vem incluso."]
+      ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 15% de dano nas técnicas e libera poderes."],
+      ["Forma Verdadeira", "Quatro braços que lutam de verdade: os de baixo repetem o golpe. A boca da barriga abre, as técnicas carregam mais rápido e a lança Hiten faz sequência de 3 golpes."],
+      ["Santuário Malevolente", "O domínio dele, com pose e câmera de cinema."]
     ],
     credito: "Criado por TheDemonTuan, o mesmo autor do Mahoraga original.",
     idioma: "Inglês", beta: true,
-    versao: "7.0.0", tamanho: 16398942,
-    arquivo: "Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
-    baixar: "arquivos/Sukuna-20-Dedos-v7_0_mgx4.mcaddon"
+    versao: "8.0.0", tamanho: 16097752,
+    arquivo: "Sukuna-20-Dedos-v8.0.0.mcaddon",
+    baixar: "arquivos/Sukuna-20-Dedos-v8.0.0.mcaddon"
   },
   demonblood: {
     nome: "Demon Blood Race", largo: true,
