@@ -28,9 +28,9 @@ var MODS = {
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.3.0", tamanho: 4623806,
-    arquivo: "Samurai_Sakura_NJ_v1.3.0.mcaddon",
-    baixar: "arquivos/Samurai_Sakura_NJ_v1.3.0.mcaddon"
+    versao: "1.3.1", tamanho: 4625365,
+    arquivo: "Samurai_Sakura_NJ_v1.3.1.mcaddon",
+    baixar: "arquivos/Samurai_Sakura_NJ_v1.3.1.mcaddon"
   },
   arsenal: {
     nome: "Arsenal Infinito NJ", largo: true,
