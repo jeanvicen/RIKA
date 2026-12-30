@@ -1,39 +1,20 @@
-/* NJ Mods — service worker: app abre até sem internet depois da primeira visita.
-   Estratégia: navegação e versions.json sempre pela rede (pra atualização aparecer
-   na hora); imagens e ícones pelo cache. Nunca guarda resposta com erro. */
-const CACHE = "njmods-v58";
-const SHELL = [
-  "./",
-  "index.html",
-  "manifest.json",
-  "privacy.html",
-  "terms.html",
-  "settings.html",
-  "images/icon-192.png",
-  "images/icon-512.png",
-  "images/icon-maskable-512.png",
-  "images/chastiefol-nj.jpg",
-  "images/hacknd-curse.jpg",
-  "images/mahoraga-roda-da-adaptacao.png",
-  "images/manopla-do-infinito.png",
-  "images/demon-vamp.jpg",
-  "images/legendary-fight.jpg",
-  "images/void-scythe.jpg",
-  "images/heaven-spell.jpg",
-  "images/aot-titans.jpg",
-  "images/villager-news.jpg",
-  "images/pacto-celestial.jpg",
-  "images/demon-blood.jpg",
-  "images/god-caster.jpg",
-  "images/arsenal-infinito.jpg",
-  "images/kurokami.jpg",
-  "images/divine-aegis.jpg"
-];
+/* NJ Mods, service worker: o app abre até sem internet depois da primeira visita.
+   Páginas, js, css e versions.json: sempre a rede primeiro, então mod novo aparece na hora.
+   Imagens e fontes: cache primeiro. Trocou uma imagem mantendo o nome? Aumenta o número do CACHE. */
+const CACHE = "njmods-v59";
+const SHELL = ["./", "index.html", "settings.html", "privacy.html", "terms.html", "manifest.json", "css/site.css",
+  "js/mods.js", "js/voxel.js", "js/download.js", "js/app.js", "fontes/bungee.woff2", "fontes/rubik.woff2", "images/icon-192.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
-  );
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })));
+    /* as artes saem da lista de mods; se uma falhar, o app instala mesmo assim */
+    const txt = await (await c.match("js/mods.js")).text();
+    const ids = [...txt.matchAll(/^ {2}([a-z]+): \{/gm)].map((m) => m[1]);
+    await Promise.allSettled(ids.flatMap((id) => [`images/mods/${id}.webp`, `images/mods/${id}-q.webp`]).map((u) => c.add(u)));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (e) => {
@@ -53,10 +34,10 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  /* navegação e versions.json: rede primeiro, cache só se estiver offline */
-  if (e.request.mode === "navigate" || url.pathname.endsWith("versions.json")) {
+  /* páginas, código e versões: rede primeiro, cache só se estiver offline */
+  if (e.request.mode === "navigate" || /\.(js|css|json|html)$/.test(url.pathname)) {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: "no-cache" })
         .then((r) => {
           if (r.ok) {
             const copy = r.clone();
@@ -64,7 +45,7 @@ self.addEventListener("fetch", (e) => {
           }
           return r;
         })
-        .catch(() => caches.match(e.request).then((hit) => hit || caches.match("index.html")))
+        .catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || (e.request.mode === "navigate" ? caches.match("index.html") : Response.error())))
     );
     return;
   }

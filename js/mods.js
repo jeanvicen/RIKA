@@ -1,0 +1,256 @@
+/* Lista de mods do site. Pra adicionar um mod:
+   1. põe a arte larga em images/mods/<id>.webp e a quadrada em images/mods/<id>-q.webp
+   2. adiciona um bloco aqui embaixo (a ordem daqui é a ordem do site)
+   3. adiciona o mesmo <id> no versions.json
+   O <id> só pode ter letras minúsculas. Contador, bloco 3D, mural e página saem daqui sozinhos.
+
+   cores: fundo (cor da página), topo (chão da ilha e lateral dos blocos), luz (botão e destaques)
+   largo: true quando a arte é deitada e ocupa duas colunas no mural
+   partes: [título, texto] de cada bloco da descrição */
+var MODS = {
+  arsenal: {
+    nome: "Arsenal Infinito NJ", largo: true,
+    cores: { fundo: "#1d1a52", topo: "#6b3fd1", luz: "#ffd166" },
+    frase: "Cinquenta armas flutuam em volta de você e miram em quem você olhar.",
+    partes: [
+      ["Arsenal de 50 armas", "Agache 3 vezes pra abrir a roda e escolher. As armas acompanham o alvo, dão recuo no tiro e nunca ficam paradas."],
+      ["Chuva de mísseis", "48 mísseis caem do céu ao seu redor, com 50 de dano em cada impacto."],
+      ["Expansão de Domínio", "Você e quem estiver perto vão pra uma dimensão própria com 1.000 armas. Um disparo manda todas de uma vez, 10 de dano por tiro."],
+      ["Travesseiro Voador", "Coloque na mão do escudo e agache 2 vezes pra deitar e voar. Só existe no modo Criativo."],
+      ["10 roupas lendárias", "Capuzes, bandanas e tecidos que balançam enquanto você anda, corre e voa."]
+    ],
+    aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
+    credito: "Criado do zero por @0neajx.",
+    idioma: "Português", minecraft: "1.26.51 ou mais novo",
+    versao: "1.0.0", tamanho: 6050178,
+    arquivo: "Arsenal-Infinito-NJ-v1.0.0.mcaddon",
+    baixar: "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Arsenal-Infinito-NJ-v1.0.0.mcaddon"
+  },
+  kurokami: {
+    nome: "Kurokami: Deus do Vazio", largo: true,
+    cores: { fundo: "#2e0f66", topo: "#8f35ff", luz: "#d3b0ff" },
+    frase: "Uma katana que corta as dimensões, com 13 poderes.",
+    partes: [
+      ["Cortes e fendas", "Corte da Atmosfera, Mil Cortes do Vazio, Chuva de Fendas, Divisor de Realidades e o Núcleo da Antimatéria."],
+      ["Trono do Vazio Absoluto", "A Expansão de Domínio da katana, sem recarga e sem limite de tempo."],
+      ["Muralha do Vazio", "Uma muralha gigante sobe em volta de você, com portão que abre sozinho quando você chega."],
+      ["Disfarces", "Vire uma casa ou uma árvore no meio da luta."],
+      ["Do seu jeito", "Segure e solte pra carregar o poder. Agache e use pra abrir o menu, ou pegue os selos e deixe cada poder num botão da barra."],
+      ["Sua construção fica de pé", "No modo padrão os poderes desviam do que você construiu, e dá pra desfazer a última destruição no menu."]
+    ],
+    credito: "Criado por @0neajx.",
+    idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
+    versao: "1.0.0", tamanho: 1302256,
+    arquivo: "Kurokami-v1.0.0.mcaddon",
+    baixar: "https://raw.githubusercontent.com/jeanvicen/RIKA/main/Kurokami-v1.0.0.mcaddon"
+  },
+  mahoraga: {
+    nome: "Mahoraga PT-BR",
+    cores: { fundo: "#7a3350", topo: "#e08a4e", luz: "#ffe08a" },
+    frase: "Aguente os golpes, adapte-se e vire o General Divino.",
+    partes: [
+      ["Roda da Adaptação", "Vista a roda. Cada golpe que você aguenta aumenta a adaptação, e a proteção cresce junto até virar netherite."],
+      ["General Divino", "A transformação completa, sem limite de tempo."],
+      ["Boss com o dobro do tamanho", "Invoque o Mahoraga e ele luta sozinho. Você fica protegido enquanto isso e volta vivo se ele cair."]
+    ],
+    credito: "Baseado em \u201cMahoraga: Wheel of Adaptation\u201d, de TheDemonTuan. Tradução e adaptação de @0neajx.",
+    idioma: "Português",
+    versao: "1.3.13 PT-BR", tamanho: 2939916,
+    arquivo: "Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/mahoraga-bedrock-1.3.13-pt-br/Mahoraga-Bedrock-1.3.13-PT-BR-ESCALA-2X.mcaddon"
+  },
+  hacknd: {
+    nome: "Hacknd",
+    cores: { fundo: "#332552", topo: "#5c4391", luz: "#c9a4ff" },
+    frase: "Uma maldição de fumaça preta que obedece às suas ordens.",
+    partes: [
+      ["Invoque a maldição", "Ela surge do chão, gigante, e some quando você dispensa."],
+      ["É só mandar", "Ela luta corpo a corpo, constrói, vira helicóptero, titã e até exército."],
+      ["Katana amaldiçoada", "100 de dano e uma onda de combo."],
+      ["Vire fumaça", "Voe e atravesse tudo, como um espectador."]
+    ],
+    credito: "Criado do zero por @0neajx.",
+    versao: "3.4.0", tamanho: 3189730,
+    arquivo: "Hacknd-v3.4.0.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/hacknd-v3.4.0/Hacknd-v3.4.0.mcaddon"
+  },
+  sukuna: {
+    nome: "Sukuna", largo: true,
+    cores: { fundo: "#431a17", topo: "#a5342a", luz: "#ffb59e" },
+    frase: "O Rei das Maldições, com os 20 dedos e o Santuário Malevolente.",
+    partes: [
+      ["Roda de 10 técnicas", "Vista a Máscara do Sukuna e agache 2 vezes. Tem Dismantle, Cleave, Chama Divina, Corte Mundial, Black Flash, Kamutoke e mais."],
+      ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 10% de dano nas técnicas e libera poderes."],
+      ["Forma Verdadeira", "Quatro braços, quatro olhos, boca na barriga e a lança Hiten."],
+      ["Santuário Malevolente", "O domínio dele. O voo também já vem incluso."]
+    ],
+    credito: "Criado por TheDemonTuan, o mesmo autor do Mahoraga original.",
+    idioma: "Inglês", beta: true,
+    versao: "7.0.0", tamanho: 16398942,
+    arquivo: "Sukuna-20-Dedos-v7_0_mgx4.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/sukuna-20-dedos-v7.0.0/Sukuna-20-Dedos-v7_0_mgx4.mcaddon"
+  },
+  demonblood: {
+    nome: "Demon Blood Race", largo: true,
+    cores: { fundo: "#4d0716", topo: "#c4162c", luz: "#ff9a8f" },
+    frase: "Vista os Chifres de Sangue e vire um Oni.",
+    partes: [
+      ["Raça Sukuna", "O dom Carmesim dos cortes: 30 técnicas feitas à mão e um santuário sem paredes."],
+      ["Katanas dos Hashiras", "Cada uma com 6 formas da sua respiração, tudo na luta, sem abrir menu."],
+      ["Voo e missões", "Pule 2 vezes pra voar como no Criativo. O rei manda, o herdeiro cumpre e recebe doses do sangue."],
+      ["Mundos dos domínios", "Cada expansão tem chão, plantas, um monumento e um guardião gigante só dela."],
+      ["Poder do rei", "Modo Fúria, Marca do Hashira e tentáculos de sangue que batem em quem ameaça você."],
+      ["O Vazio", "O rank proibido, com 7 formas e 310 técnicas."],
+      ["E ainda tem", "Castelo Infinito, Celestiais, Raposa de Nove Caudas, Titã de Sangue, reino de NPCs e um catálogo com mais de 60 itens."]
+    ],
+    credito: "Criado por @0neajx.",
+    beta: true,
+    versao: "8.1.0", tamanho: 62808538,
+    arquivo: "Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/demon-blood-race-v8.1.0/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon"
+  },
+  chastiefol: {
+    nome: "Chastiefol NJ",
+    cores: { fundo: "#1f4d2e", topo: "#6fae3f", luz: "#ffe45c" },
+    frase: "A Lança Espiritual do King, com as 9 formas.",
+    partes: [
+      ["Urso guardião", "Um pet de musgo que fica livre por perto e só avança quando tem inimigo ou quando atacam você."],
+      ["Parar o Tempo", "Abra o domo do Jardim de Pólen: todo mundo congela lá dentro e só você se mexe. O dano fica guardado e cai de uma vez na volta, com a Flor do Tempo no meio."]
+    ],
+    credito: "Baseado no Chastiefol da Embermora Studio. Versão NJ de @0neajx, com autorização do criador.",
+    versao: "1.8.0", tamanho: 914993,
+    arquivo: "Chastiefol-NJ-v1.8.0.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/chastiefol-nj-v1.8.0/Chastiefol-NJ-v1.8.0.mcaddon"
+  },
+  gauntlet: {
+    nome: "Manopla do Infinito",
+    cores: { fundo: "#46205f", topo: "#c99a2b", luz: "#ffd84d" },
+    frase: "As seis joias na mão, sem limite e sem queimar.",
+    partes: [
+      ["Poder sem fim", "Use quando quiser, sem tempo e sem limite. Os poderes estão cerca de 2 vezes mais fortes que no original."],
+      ["Parar o Tempo", "Liga e desliga na hora que você decidir."],
+      ["Modo Deus", "Com as seis joias juntas: aura colorida, resistência, força, voo e quase imortalidade."]
+    ],
+    credito: "Baseado no Infinity Gauntlet v5.0.0. Tradução e adaptação de @0neajx.",
+    idioma: "Português",
+    versao: "3 PT-BR", tamanho: 10356323,
+    arquivo: "InfinityGauntlet-3-PT-BR.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/infinity-gauntlet-3-pt-br/InfinityGauntlet-3-PT-BR.mcaddon"
+  },
+  godcaster: {
+    nome: "God Caster", largo: true,
+    cores: { fundo: "#3f1752", topo: "#9a2f6b", luz: "#ffb070" },
+    frase: "Treze artes no estilo Jujutsu Kaisen, cada uma com vários jeitos de usar.",
+    partes: [
+      ["As grandes", "Hollow Purple, Crimson Shrine, Ice Domain, Fuga, I am Atomic e Supernova."],
+      ["As outras sete", "Silent Gate, Sword Rain, Singularity, Earth Drill, Stone Cannon, Block Dominion e Spatial Path."],
+      ["Quatro jeitos de soltar", "Toque, segure, agache ou agache e segure. Cada arte tem o próprio item."]
+    ],
+    idioma: "Inglês", beta: true,
+    versao: "1.0.17", tamanho: 50504582,
+    arquivo: "godcaster-addon-pvp-players_2_h4oi.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/god-caster-v1.0.17/godcaster-addon-pvp-players_2_h4oi.mcaddon"
+  },
+  pactocelestial: {
+    nome: "Pacto Celestial", largo: true,
+    cores: { fundo: "#2c2660", topo: "#b98a3a", luz: "#ffe3a1" },
+    frase: "O anjo e o Deus da Destruição num pacto só.",
+    partes: [
+      ["Firme o pacto", "Um veste a Auréola do Anjo, o outro veste o Traje do Deus da Destruição. A vida do anjo passa a depender do deus."],
+      ["50 transformações", "Do Super Saiyajin ao Instinto Superior, mais as abas Vegeta, Broly, Black, Fãs e Destruidor. O cabelo muda de verdade."],
+      ["96 sons próprios", "Grito em cada transformação e som em cada poder."],
+      ["Cajado Celestial", "Abre portais pra sala branca."]
+    ],
+    beta: true,
+    versao: "6.0.0", tamanho: 4310531,
+    arquivo: "Pacto_Celestial_v6_0_0_5q97.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/pacto-celestial-v6.0.0/Pacto_Celestial_v6_0_0_5q97.mcaddon"
+  },
+  heavenspell: {
+    nome: "HEAVEN Spell",
+    cores: { fundo: "#54290f", topo: "#b5651d", luz: "#ffcb5c" },
+    frase: "Toque o violino e o céu responde.",
+    partes: [
+      ["Música Padrão", "Destrói o terreno num raio de 90 blocos, com 1.000 de dano."],
+      ["Música Demons", "Encanta todos os bichos num raio de 50 blocos. Eles ficam de olho roxo e viram seus guarda-costas pra sempre."],
+      ["Trocar de música", "Segure o violino e agache 2 vezes. O Grito Sônico também fica no menu dele."],
+      ["Sino Celestial", "Faz o mundo flutuar."],
+      ["Santuário Celestial", "A Expansão de Domínio leva você e os mobs pra uma dimensão própria."]
+    ],
+    credito: "Criado por yogamerz, com edições de @0neajx. Músicas de Bach em domínio público.",
+    beta: true,
+    versao: "12.2", tamanho: 5630826,
+    arquivo: "Heaven-Spell-v12_2_9ytr.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/heaven-spell-v12.2/Heaven-Spell-v12_2_9ytr.mcaddon"
+  },
+  voidscythe: {
+    nome: "Void Scythe",
+    cores: { fundo: "#1b1650", topo: "#4c38b8", luz: "#b9a2ff" },
+    frase: "Uma foice do vazio que fica mais forte a cada abate.",
+    partes: [
+      ["Marcar e puxar", "Void Reap marca o inimigo e explode a marca. Abyssal Rift abre uma fenda que puxa tudo pra dentro."],
+      ["Colher e explodir", "Soul Harvest deixa você mais forte a cada abate. Void Collapse explode o vazio ao seu redor. Void Sever completa os 5 poderes."],
+      ["Na mão", "16 de dano, 3.667 de durabilidade e aceita encantamento. Segurar dá visão noturna e velocidade."],
+      ["Receita de fim de jogo", "Cristal do End, estrela do Nether, elytra e cabeça de dragão."]
+    ],
+    credito: "Criado por ytaun.",
+    versao: "0.0.1", tamanho: 67100,
+    arquivo: "Void-Scythe-v0.0.1.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/void-scythe-v0.0.1/Void-Scythe-v0.0.1.mcaddon"
+  },
+  villagernews: {
+    nome: "Villager News dublado", largo: true,
+    cores: { fundo: "#2b3a6b", topo: "#a3642f", luz: "#ffc06b" },
+    frase: "Os aldeões de Oreville falam de verdade, e em português.",
+    partes: [
+      ["A série no seu mundo", "Recria a Villager News dentro do Minecraft, com diálogos e animações."],
+      ["Mais de 2.200 áudios", "Tudo dublado em português."]
+    ],
+    credito: "Por GUIZZ MODS e GUIZZ DUBLAGEM (@Guihjzzz).",
+    idioma: "Português", beta: true,
+    versao: "1.0.9", tamanho: 73987049,
+    arquivo: "Villager_News_dublado_em_portugu_s_4_nj08.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/villager-news-v1.0.9/Villager_News_dublado_em_portugu_s_4_nj08.mcaddon"
+  },
+  aottitans: {
+    nome: "Titãs: Attack on Titan", largo: true,
+    cores: { fundo: "#22384d", topo: "#5f7486", luz: "#ffb27d" },
+    frase: "Vire um dos 9 Titãs, cada um com os poderes dele.",
+    partes: [
+      ["Os nove", "Ataque, Blindado, Bestial, Fêmea, Colossal, Berserk, Mandíbula, Martelo de Guerra e Carroça."],
+      ["Equipamento ODM", "Voe entre os prédios."],
+      ["Titãs Puros", "Eles vagam pelo mundo. Enfrente com as espadas, o revólver ou a sniper."]
+    ],
+    credito: "Criado por Cody.",
+    beta: true,
+    versao: "1.0.5", tamanho: 81084220,
+    arquivo: "Aot-Codys-Titans-v1.0.5.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/aot-codys-titans-v1.0.5/Aot-Codys-Titans-v1.0.5.mcaddon"
+  },
+  legendaryfight: {
+    nome: "Legendary Fight",
+    cores: { fundo: "#47290c", topo: "#a35312", luz: "#ffb14a" },
+    frase: "Quatro espadas lendárias e um combate com combo de verdade.",
+    partes: [
+      ["As quatro espadas", "Will of King, Rage of Flame, Darknight Pursuiters e Blood Blade."],
+      ["Lute com ritmo", "Combos, dash, esquiva e um parry que cura. Tem boneco de treino pra praticar."],
+      ["Cara de Minecraft", "Corações originais no lugar da barra verde, e cada um com a própria skin no multiplayer."]
+    ],
+    credito: "Baseado no EpicFightAwaken. Edição de @0neajx.",
+    versao: "1.0.0", tamanho: 998893,
+    arquivo: "LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon",
+    baixar: "https://github.com/jeanvicen/RIKA/releases/download/legendary-fight-v1.0.0/LegendaryFight-v1.0.0-Coracoes-Minecraft.mcaddon"
+  },
+  demonvamp: {
+    nome: "Demon Vamp",
+    cores: { fundo: "#4a1210", topo: "#8f1f18", luz: "#ff9d7a" },
+    frase: "Uma espada inquebrável que cresce devorando almas.",
+    partes: [
+      ["De 1 a 30 de dano", "Ela começa fraca, coleta a alma de tudo que você mata e desbloqueia poderes."],
+      ["Nível 100", "Libera o Cristal Demon e a Armadura Demoníaca completa."]
+    ],
+    credito: "Criado por @0neajx.",
+    versao: "1.0.0",
+    baixar: null
+  }
+};

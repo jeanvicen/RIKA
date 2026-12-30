@@ -142,6 +142,12 @@ Ative as opções de jogabilidade experimental nas configurações do mundo
 
 ## Site NJ Mods — atualização automática (desde v1.7.0)
 
+> **Site novo (v59 do cache):** os dados dos mods saíram do `index.html` e agora ficam em
+> `js/mods.js`. Pra adicionar um mod: arte em `images/mods/<id>.webp` e `<id>-q.webp`
+> (quadrada), um bloco no `js/mods.js` e o mesmo `<id>` no `versions.json`. O bloco 3D, o
+> mural, a página e o contador se montam sozinhos. No `versions.json` dá pra incluir
+> `size` (bytes) quando a versão muda. O que está abaixo sobre `versions.json` continua valendo.
+
 O card do Chastiefol NJ no site NJ Mods (artefato `nj-mods` + cópia do GitHub Pages
 em `index.html` na raiz do repo RIKA) se atualiza sozinho: toda vez que a página
 abre, o JavaScript busca `https://raw.githubusercontent.com/jeanvicen/RIKA/main/versions.json`

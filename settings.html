@@ -1,125 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configurações — NJ Mods</title>
+<title>Ajuda do NJ Mods</title>
+<meta name="theme-color" content="#1d1a52">
 <link rel="icon" href="images/icon-192.png">
-<style>
-  :root{
-    --bg:#060606;
-    --gold:#d4af37;
-    --gold-light:#f6e27a;
-    --gold-dark:#b8912a;
-    --dark-card:#141414;
-    --dark-line:#262626;
-    --gray-text:#bdbdbd;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg);
-    color:#fff;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-text-size-adjust:100%;
-  }
-  a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  main{padding:28px 0 40px}
-  .back{
-    display:inline-flex;align-items:center;gap:6px;background:#111;color:#fff;
-    border:1px solid var(--dark-line);border-radius:999px;padding:9px 16px;
-    font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;margin-bottom:22px;
-  }
-  .back:hover{border-color:var(--gold);color:var(--gold)}
-  h1{font-size:28px;font-weight:900;letter-spacing:.5px}
-  h1::after{content:"";display:block;width:44px;height:3px;border-radius:2px;margin-top:8px;
-    background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-dark))}
-  .lead{color:var(--gray-text);font-size:15px;line-height:1.55;margin:10px 0 18px}
-  section{margin-top:36px}
-  section h2{font-size:22px;font-weight:800;margin-bottom:6px}
-  section h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;margin-top:6px;
-    background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-dark))}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 0}
-  .step{background:var(--dark-card);border:1px solid var(--dark-line);border-radius:16px;padding:18px}
-  .step .n{
-    display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;
-    font-weight:900;font-size:14px;color:#0a0a0a;margin-bottom:12px;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold) 50%,var(--gold-dark));
-  }
-  .step h3{font-size:16.5px;margin-bottom:6px}
-  .step p{color:var(--gray-text);font-size:14.5px;line-height:1.55}
-  .linklist{display:flex;flex-direction:column;gap:12px;margin-top:18px}
-  .linkrow{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;
-    background:var(--dark-card);border:1px solid var(--dark-line);border-radius:14px;padding:16px 18px;
-  }
-  .linkrow:hover{border-color:var(--gold)}
-  .linkrow b{display:block;font-size:15.5px}
-  .linkrow .sub2{display:block;color:var(--gray-text);font-size:13.5px;margin-top:3px}
-  .linkrow .ok{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:13.5px}
-  .linkrow .arrow{color:var(--gold);font-size:20px;font-weight:700}
-  .set-link{color:#fff;text-decoration:none}
-  .set-link .set-arrow{color:var(--gold);font-size:22px;font-weight:900;flex:none}
-  .set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #222}
-  .set-row b{display:block;font-size:15px}
-  .set-sub{display:block;color:var(--gray-text);font-size:13px;margin-top:2px}
-  .foot-note{color:var(--gray-text);font-size:13px;text-align:center;margin-top:34px;line-height:1.6}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<main class="wrap">
-  <a class="back" href="index.html">← Voltar</a>
-  <h1>Configurações</h1>
-  <p class="lead">Tudo sobre o app, os mods e os teus direitos.</p>
+<main class="faixa texto">
+  <div class="barra"><a class="botao quieto pequeno" href="./">Voltar</a></div>
+  <h1 class="relevo">Como instalar um mod</h1>
+  <ol class="passos">
+    <li><div>Abra o mod e toque em <b>Baixar mod</b>. No primeiro download da visita, toque 3 vezes pra quebrar o bloco.</div></li>
+    <li><div>Toque no arquivo baixado e escolha <b>Minecraft</b>. Se ele sumir, procure na pasta Downloads do celular.</div></li>
+    <li><div>Espere o jogo dizer que a importação terminou.</div></li>
+    <li><div>Crie um mundo ou edite um que você já tem. Ative o mod em <b>Pacotes de Comportamento</b> e em <b>Pacotes de Recursos</b>.</div></li>
+    <li><div>Se a página do mod pedir, ligue <b>Beta APIs</b> em Experimentos, na mesma tela.</div></li>
+  </ol>
 
-  <section id="instalar">
-    <h2>Como instalar</h2>
-    <p class="lead">É rápido: baixa, abre com o Minecraft e ativa no mundo.</p>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><h3>Baixa o arquivo</h3><p>Toca no botão de download do mod, confirma a verificação de humano e acompanha o progresso na janelinha do próprio site. O arquivo tem alguns MB, então espera terminar sem fechar a página.</p></div>
-      <div class="step"><span class="n">02</span><h3>Abre com o Minecraft</h3><p>Quando o download terminar, toca no arquivo baixado. O celular vai perguntar com o que abrir: escolhe Minecraft. Se não aparecer a opção, abre o arquivo pela pasta Downloads do gerenciador de arquivos.</p></div>
-      <div class="step"><span class="n">03</span><h3>Espera importar</h3><p>O Minecraft abre sozinho e começa a importar o mod. Espera aparecer &ldquo;Importação concluída&rdquo; na tela — não fecha o jogo no meio.</p></div>
-      <div class="step"><span class="n">04</span><h3>Ativa no mundo</h3><p>Cria um mundo novo (ou edita um que tu já tem), vai em Pacotes de Comportamento e Pacotes de Recursos e ativa os dois pacotes do mod. Pronto, é só entrar e jogar.</p></div>
-    </div>
-  </section>
+  <h2>O mod não funcionou?</h2>
+  <ul>
+    <li>Confira se os dois pacotes estão ativos no mundo.</li>
+    <li>Veja se a versão do seu Minecraft é a que o mod pede.</li>
+    <li>Se apareceu erro de importação, apague o arquivo e baixe de novo.</li>
+  </ul>
 
-  <section id="links">
-    <h2>Links certos</h2>
-    <p class="lead">Código-fonte e projetos do @0neajx no GitHub.</p>
-    <div class="linklist">
-      <a class="linkrow" href="https://github.com/jeanvicen/RIKA" target="_blank" rel="noopener">
-        <span><b>Mods de Minecraft — repositório RIKA</b><span class="sub2">github.com/jeanvicen/RIKA · todos os mods de Minecraft</span></span>
-        <span><span class="ok">no ar ✓</span> <span class="arrow">›</span></span>
-      </a>
-      <a class="linkrow" href="https://github.com/jeanvicen" target="_blank" rel="noopener">
-        <span><b>GitHub do Jean</b><span class="sub2">github.com/jeanvicen · todos os projetos</span></span>
-        <span><span class="ok">no ar ✓</span> <span class="arrow">›</span></span>
-      </a>
-    </div>
-  </section>
+  <h2>Contato e código</h2>
+  <ul class="lista">
+    <li><a href="https://wa.me/5543996017028" target="_blank" rel="noopener"><b>WhatsApp do @0neajx</b><span>+55 (43) 99601-7028</span></a></li>
+    <li><a href="https://github.com/jeanvicen/RIKA" target="_blank" rel="noopener"><b>Código dos mods</b><span>github.com/jeanvicen/RIKA</span></a></li>
+    <li><a href="https://github.com/jeanvicen" target="_blank" rel="noopener"><b>Todos os projetos</b><span>github.com/jeanvicen</span></a></li>
+  </ul>
 
-  <section id="direitos">
-    <h2>Direitos</h2>
-    <p class="lead">As regras do app, em português claro.</p>
-    <a class="set-row set-link" href="terms.html">
-      <div><b>Direitos autorais</b><span class="set-sub">Os mods são dos seus criadores — não reposte como se fosse seu</span></div>
-      <span class="set-arrow">›</span>
-    </a>
-    <a class="set-row set-link" href="https://wa.me/5543996017028" target="_blank" rel="noopener">
-      <div><b>Direitos do criador</b><span class="set-sub">Criado por @0neajx — fala com ele no WhatsApp</span></div>
-      <span class="set-arrow">›</span>
-    </a>
-    <a class="set-row set-link" href="privacy.html">
-      <div><b>Política de Privacidade</b><span class="set-sub">O que o app coleta (nada) e como seus dados ficam</span></div>
-      <span class="set-arrow">›</span>
-    </a>
-    <a class="set-row set-link" href="terms.html">
-      <div><b>Termos de Uso</b><span class="set-sub">Como usar os mods e o que pode e não pode fazer</span></div>
-      <span class="set-arrow">›</span>
-    </a>
-  </section>
-
-  <p class="foot-note">NJ Mods · @0neajx · Ivaiporã–PR<br>Contato: +55 (43) 99601-7028</p>
+  <h2>Regras do app</h2>
+  <ul class="lista">
+    <li><a href="terms.html"><b>Termos de Uso e direitos autorais</b><span>Os mods são dos seus criadores. Não reposte como se fossem seus.</span></a></li>
+    <li><a href="privacy.html"><b>Política de Privacidade</b><span>O app não coleta nenhum dado seu.</span></a></li>
+  </ul>
+  <p class="foot">NJ Mods, por @0neajx. Ivaiporã, PR.</p>
 </main>
 </body>
 </html>
