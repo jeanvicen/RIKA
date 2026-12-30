@@ -75,13 +75,13 @@ export function anel(dim, c, r, nome = "petala", n = 14) { for (let i = 0; i < n
 // ---------- pétalas em massa: uma chamada só, e quem move cada folha é o jogo, quadro a quadro ----------
 function comando(dim, nome, v, o) { const m = new MolangVariableMap(); for (const [k, x] of Object.entries(o)) m.setFloat("variable." + k, x); try { dim.spawnParticle(N + nome, v, m); } catch (e) { /* longe demais */ } }
 /** um rio de pétalas de a até b */
-export const rio = (dim, a, b, { qtd = 26, tempo = 0.6, abre = 0.5, giro = 420 } = {}) => comando(dim, "rio", a, { dx: b.x - a.x, dy: b.y - a.y, dz: b.z - a.z, qtd, tempo, abre, giro });
+export const rio = (dim, a, b, { qtd = 26, tempo = 0.6, abre = 0.5, giro = 420, cor = "" } = {}) => comando(dim, "rio" + cor, a, { dx: b.x - a.x, dy: b.y - a.y, dz: b.z - a.z, qtd, tempo, abre, giro });
 /** uma esfera de pétalas que gira indo do raio r0 ao r1 */
-export const esfera = (dim, c, r0, r1, { qtd = 60, tempo = 1, giro = 200 } = {}) => comando(dim, "esfera", c, { r0, r1: r1 ?? r0, qtd, tempo, giro });
+export const esfera = (dim, c, r0, r1, { qtd = 60, tempo = 1, giro = 200, cor = "" } = {}) => comando(dim, "esfera" + cor, c, { r0, r1: r1 ?? r0, qtd, tempo, giro });
 /** um anel alto de pétalas girando */
-export const muralha = (dim, c, r0, { qtd = 70, tempo = 1.6, giro = 120, alto = 4 } = {}) => comando(dim, "muralha", c, { r0, qtd, tempo, giro, alto });
+export const muralha = (dim, c, r0, { qtd = 70, tempo = 1.6, giro = 120, alto = 4, cor = "" } = {}) => comando(dim, "muralha" + cor, c, { r0, qtd, tempo, giro, alto });
 /** pétalas (ou luzinhas) que brotam do chão e sobem */
-export const subida = (dim, c, r0, { qtd = 30, tempo = 1.6, giro = 90, alto = 3, luz = false } = {}) => comando(dim, luz ? "luzes" : "subida", c, { r0, qtd, tempo, giro, alto });
+export const subida = (dim, c, r0, { qtd = 30, tempo = 1.6, giro = 90, alto = 3, luz = false, cor = "" } = {}) => comando(dim, luz ? "luzes" : "subida" + cor, c, { r0, qtd, tempo, giro, alto });
 export const ef = (e, nome, s, amplifier = 0) => tentar(() => { e.isValid && e.addEffect(nome, Math.max(1, Math.round(s * 20)), { amplifier, showParticles: false }); }, nome);
 
 /** pétalas que aparecem sozinhas só existem com a Aura de Pétalas ligada; poder escolhido por ele não passa por aqui */

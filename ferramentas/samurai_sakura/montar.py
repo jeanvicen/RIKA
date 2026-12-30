@@ -261,7 +261,10 @@ for n, cor in dict(rosa=[1, .55, .78, 1], noite=[.62, .42, 1, 1], aurora=[.55, .
     particula('sopro_' + n, inst(34), ponto(), '0.9', "(0.12+v.particle_random_1*0.14)*math.sin(v.particle_age/v.particle_lifetime*180)", {"minecraft:particle_motion_parametric": {"relative_position": ["math.cos(v.particle_age*640+v.particle_random_1*360)*(0.5+v.particle_age*2.2)", "v.particle_random_2*1.9+v.particle_age*0.7", "math.sin(v.particle_age*640+v.particle_random_1*360)*(0.5+v.particle_age*2.2)"]}}, (6, 0), quadros=False, cor=cor, mat='particles_add')
     particula('clarao_' + n, inst(1), ponto(), '0.28', "1.5*(1-v.particle_age/v.particle_lifetime)", din('0', (0, 0, 0), 0, False), (5, 0), quadros=False, cor=cor, mat='particles_add')
 # as que o script comanda: rio de petalas (de um ponto a outro), esfera, muralha em anel, subida do chao e corte de luz
-def comando(n, vida, tam, pos_, giro="v.particle_random_4*360+v.particle_age*300", **k): particula(n, inst("v.qtd"), ponto(), vida, tam, {"minecraft:particle_motion_parametric": {"relative_position": pos_, "rotation": giro}}, **k)
+def comando(n, vida, tam, pos_, giro="v.particle_random_4*360+v.particle_age*300", **k):
+    if n != 'luzes':
+        for c_, cor in dict(noite=[.62, .42, 1, 1], aurora=[.55, .88, 1, 1], carmesim=[1, .28, .3, 1], vento=[.5, 1, .8, 1]).items(): particula(f'{n}_{c_}', inst("v.qtd"), ponto(), vida, f"1.5*{tam}", {"minecraft:particle_motion_parametric": {"relative_position": pos_}}, quad=(6, 0), quadros=False, cor=cor, mat='particles_add')
+    particula(n, inst("v.qtd"), ponto(), vida, tam, {"minecraft:particle_motion_parametric": {"relative_position": pos_, "rotation": giro}}, **k)
 u_ = "math.min(1,v.particle_age/v.particle_lifetime)"; some_ = f"math.min(1,math.sin({u_}*180)*2.2)"; r1, r2, r3 = (f"v.particle_random_{i}" for i in (1, 2, 3)); fase = f"({r1}*360+{u_}*v.giro)"
 comando('rio', "v.tempo*(0.75+v.particle_random_1*0.5)", f"(0.09+{r2}*0.1)*{some_}", [f"v.dx*{u_}+math.sin({fase})*v.abre*(0.3+{r3})*math.sin({u_}*180)", f"v.dy*{u_}+math.cos({fase})*v.abre*(0.3+{r3})*math.sin({u_}*180)", f"v.dz*{u_}+math.sin({fase}+90)*v.abre*(0.3+{r2})*math.sin({u_}*180)"])
 esp = f"(v.r0+(v.r1-v.r0)*{u_})"; al = f"math.asin({r2}*1.96-0.98)"
