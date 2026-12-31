@@ -1,0 +1,1 @@
+{"format_version":"1.21.120","minecraft:item":{"description":{"identifier":"njsakura:aco_petalas","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"njsakura_aco_petalas","minecraft:display_name":{"value":"§dAço das Mil Pétalas"},"minecraft:max_stack_size":16,"minecraft:rarity":"epic","minecraft:glint":true,"minecraft:fire_resistant":{"value":true}}}}

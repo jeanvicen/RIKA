@@ -35,6 +35,7 @@ def flor(d, x, y, t, giro=0., claro='#ffd3e4', escuro='#f08cb4', miolo='#ffe27a'
 
 class Atlas:
     def __init__(s): s.im = Image.new('RGBA', (T * N, T * N), (0, 0, 0, 0)); s.pos = {}; s.n = 0
+    def troca(s, velho, novo, im): p = s.pos.pop(velho); s.pos[novo] = p; s.im.paste(im, p)      # reaproveita a casa de um ladrilho que ninguem mais usa
     def por(s, nome, im):
         x, y = (s.n % N) * T, (s.n // N) * T; s.im.paste(im.resize((T, T), Image.NEAREST) if im.size != (T, T) else im, (x, y)); s.pos[nome] = (x, y); s.n += 1
 def base(cor, var=10, seed=1, escala=6):
@@ -191,7 +192,7 @@ def atlas():
     A.por('rosto_h', rosto('#f0c8a4', '#6b4a8a', '#a35f50', '#2a1a20')); A.por('rosto_m', rosto('#f6d4b8', '#c2406f', '#d0506f', '#5a3a40', None, '#f3a59c')); A.por('rosto_v', rosto('#e4b48e', '#5a6a7a', '#8a5040', '#e8e4ec', '#e8e4ec')); A.por('rosto_c', rosto('#f6d4b8', '#3f7a5c', '#d0506f', '#5a3a40', None, '#f3a59c'))
     A.por('corda', pano('#e8d6c0', 82, .3)); A.por('folha', coberto(['#7fae55', '#9cc76b', '#c3dd8f'], 83, '#547f3a')); A.por('carvao', base('#241c28', 8, 84)); A.por('verde_vivo', base('#8fd08a', 10, 85))
     im = base('#ffffff', 2, 86); A.por('branco', im); A.por('vermelho', base('#c4265f', 10, 87))
-    import arte2, insetos, kagune; arte2.junta(A); insetos.telas(A); kagune.telas(A)
+    import arte2, insetos, kagune, arte3; arte2.junta(A); insetos.telas(A); kagune.telas(A); arte3.telas(A); arte3.trocas(A)
     return A
 
 # ---------- chapeu ----------

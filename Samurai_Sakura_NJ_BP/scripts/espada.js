@@ -1,4 +1,4 @@
-// A Katana Sakura: cinquenta combos que se revezam sozinhos, e as dez formas da Respiração da Sakura.
+// A Katana Sakura: sessenta combos que se revezam sozinhos, e as dez formas da Respiração da Sakura.
 import { world, system, EntitySwingSource } from "@minecraft/server";
 import { rio, esfera, muralha, subida, N, pet, est, tentar, mao, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, apontar, inimigos, naMira, pontoMira, ferir, area, repetir, depois, empurrar, paraLonge, puxar, tremer, linha, cabe, ef, aviso, sorte, giroDe, levar, GOLPE, desperto, roda, vazio, bloco } from "./nucleo.js";
 import { acao, ehLamina, firme } from "./passos.js";
@@ -13,9 +13,9 @@ export function noArco(p, alcance, abertura = 0.1, v = p.getViewDirection()) { c
 export function risco(p, v, dir, escala = 1, { cor = "", inc = sorte(-40, 40), vira = false, ticks = 11 } = {}) { return visual(p.dimension, "risco" + cor, v, ticks, { dir, escala, tam: 32 + (inc + (vira ? 180 : 0)) / 6 }); }
 /** a batida de luz em quem levou o corte */
 export function talho(p, e, cor = "") { const v = peito(e), c = tinta(cor); fx(p.dimension, "clarao_" + c, v); fx(p.dimension, "fagulha_" + c, v); fx(p.dimension, "petalas", v); }
-export function acertar(p, l, dano, cor, joga = 0.3, cima = 0.16) { for (const e of l) { talho(p, e, cor); ferir(p, e, dano, { quieto: true }); if (e.isValid) empurrar(e, frente(p), joga, cima); } return l.length; }
+export function acertar(p, l, dano, cor, joga = 0.3, cima = 0.16) { for (const e of l) { talho(p, e, cor); ferir(p, e, dano * 1.3, { quieto: true }); if (e.isValid) empurrar(e, frente(p), joga, cima); } return l.length; }
 const VIRA = new Set(["volta", "ergue", "cruza", "reves", "passo"]), GIRA = new Set(["gira", "espiral", "rodopio", "passo", "roda"]), SALTA = new Set(["mortal", "martelo", "voa", "crava", "espiral"]), FURA = new Set(["fura", "lunge"]);
-// ---------- os cinquenta combos: eles se revezam sozinhos, cada um com a respiração dele ----------
+// ---------- os sessenta combos: eles se revezam sozinhos, cada um com a respiração dele ----------
 const ABRE = { corre: new Set(["fura", "lunge", "silencio", "voa", "passo"]), ar: new Set(["voa", "sobe", "recua", "crava", "espiral", "pancada"]), baixo: new Set(["rente", "ajoelha", "rodopio", "silencio", "desce"]) };
 const emendaCom = (nome, ant) => ant && GESTOS[`${nome}_${ant}`] !== undefined;
 /** tira do saco um combo que ainda não saiu, de preferência um que emende no golpe anterior e combine com o jeito que ele está */

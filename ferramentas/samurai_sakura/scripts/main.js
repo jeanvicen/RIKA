@@ -14,6 +14,8 @@ import "./aliados.js";
 import "./florada.js";
 import "./colonia.js";
 import "./kagune.js";
+import "./jigoku.js";
+import "./vazio.js";
 import "./maldicao.js";
 import { repetirUltimo } from "./registro.js";
 import { habilidade } from "./formas.js";
@@ -45,5 +47,5 @@ system.runInterval(() => { for (const p of jogadores()) tentar(() => {
 // segurando ou batendo no ar sem corpo: a espada viva corta, o bloco para no lugar
 world.afterEvents.playerSwingStart.subscribe(({ player: p }) => tentar(() => { const f = est(p).fora; if (f === "espada") aviso(p, "§7Quem bate é a pessoa que carrega você. §dUse o cristal §7para soltar o poder"); else if (f === "bloco") prender(p); }, "gesto sem corpo"));
 
-world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => tentar(() => { arrumar(p, !initialSpawn); if (desperto(p)) { depois(20, () => p.isValid && !initialSpawn && darOrbe(p)); depois(200, () => p.isValid && plantar(p.id)); } else if (initialSpawn) p.sendMessage("§d✿ Samurai Sakura ✿§7 Faça o §fchapéu de palha§7 (3 trigos e uma muda de cerejeira) e vista."); }, "entrar"));
+world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => tentar(() => { arrumar(p, !initialSpawn); if (desperto(p)) { depois(20, () => p.isValid && !initialSpawn && darOrbe(p)); depois(200, () => p.isValid && plantar(p.id)); } else if (initialSpawn) p.sendMessage("§d✿ Samurai Sakura ✿§7 Faça o §fchapéu de palha§7 §7e vista. A receita é longa: Palha Celestial, Coração da Cerejeira e Fio do Vazio."); }, "entrar"));
 cada(1200, () => { for (const p of jogadores()) if (proprio(p)) plantar(p.id); }, "cuidar do jardim");

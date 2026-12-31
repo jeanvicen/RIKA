@@ -22,7 +22,7 @@ export const NIVEL = ["", "Rank C: Broto", "Rank B: Caçador", "Rank A: Predador
 export const ALCANCE = [0, 8, 12, 17, 23, 30, 40, 46]; const JUNTAS = [0, 1, 2, 2, 3, 4, 5, 7];
 export const agora = (p) => { const s = est(p); return s.gigante?.k === "kagune" ? (s.gigante.pronto ? { t: "rinkaku", n: 7, pronto: true } : undefined) : s.kagune; };
 const peca = (k) => `kagune_${k.t}_${k.n}`, ultimo = (p) => ({ t: TIPOS[String(cfg(p, "kagune_t", "rinkaku"))] ? String(cfg(p, "kagune_t", "rinkaku")) : "rinkaku", n: Math.max(1, Math.min(7, Number(cfg(p, "kagune_n", 1)))) });
-const dano = (k) => (6 + k.n * 3) * TIPOS[k.t][6];
+const dano = (k) => (8 + k.n * 4) * TIPOS[k.t][6];
 FORCA.push((p) => 1 + (est(p).kagune?.n ?? 0) * 0.08);
 
 // ---------- nascer e recolher ----------
@@ -45,17 +45,37 @@ export function kagune(p, t, n) {
   });
 }
 export function recolher(p, quieto = false) {
-  const s = est(p), k = s.kagune; if (!k) { if (s.gigante?.k === "kagune") voltarDoDeus(p, false); return; } s.kagune = undefined; s.cenaAte = 0; soltarCamera(p); if (/^njsakura:kagune_/.test(veste(p, "Head")?.typeId ?? "") || k.pronto) devolverPeca(p, "Head"); for (const e of ["speed", "jump_boost", "resistance"]) p.removeEffect(e);
+  const s = est(p), k = s.kagune; if (!k) { if (s.gigante?.k === "kagune") voltarDoDeus(p, false); return; } s.kagune = undefined; s.cenaAte = 0; soltarCamera(p); if (/^njsakura:kagune_/.test(veste(p, "Head")?.typeId ?? "") || k.pronto) devolverPeca(p, "Head"); soltarFios(p); for (const e of ["speed", "jump_boost", "resistance"]) p.removeEffect(e);
   const c = costas(p), cor = "_" + TIPOS[k.t][2]; esfera(p.dimension, c, 2 + k.n * 0.5, 0.1, { qtd: 20 + k.n * 10, tempo: 0.6, giro: 300, cor }); som(p.dimension, "mob.enderdragon.flap", p.location, 1.3, 0.8); if (!quieto) aviso(p, "§cA kagune voltou para dentro de você");
 }
 largar.kagune = (p) => { if (est(p).kagune) recolher(p, true); };
 const costas = (p, k) => { const f = frente(p), g = k?.n === 7; return { x: p.location.x - f.x * (g ? 1 : 0.3), y: p.location.y + (g ? 7 : p.isSneaking ? 0.9 : 1.1), z: p.location.z - f.z * (g ? 1 : 0.3) }; };
 
 // ---------- os golpes ----------
-/** um fio sai das costas, faz a curva e crava; onde() diz o ponto a cada tique. ao() roda na hora em que encosta */
+// Os fios que ele veste é que vão até o alvo: a ficha do jogador guarda três alvos por vez, e o desenho estica o fio das costas até lá.
+let semFicha = false; const VAZIO = [0, 1, 2].map((j) => `${N}kg_d${j}`);
+/** aponta os fios do grupo j para v. Devolve falso quando outro mod trocou a ficha do jogador e ela não tem esses campos */
+function mirar(p, j, v) {
+  if (semFicha) return false; const o = costas(p), w = sub(v, o), c = tam(w) || 0.01;
+  try { p.setProperty(`${N}kg_y${j}`, Math.max(-180, Math.min(180, (Math.atan2(-w.x, w.z) * 180) / Math.PI))); p.setProperty(`${N}kg_p${j}`, Math.max(-90, Math.min(90, (Math.asin(w.y / c) * 180) / Math.PI))); p.setProperty(VAZIO[j], Math.max(0.2, Math.min(63, c))); return true; } catch { semFicha = true; return false; }
+}
+const soltarFio = (p, j) => { if (!semFicha && p.isValid) tentar(() => p.setProperty(VAZIO[j], 0), "soltar fio"); };
+const soltarFios = (p) => { for (const j of [0, 1, 2]) soltarFio(p, j); est(p).kagFios = undefined; };
+/** o fio das costas dá a volta no corpo, estica e crava; onde() diz o ponto a cada tique. ao() roda na hora em que encosta */
 export function estica(p, onde, i, cor, ao, dura = 13) {
-  const d = p.dimension; let e, ult;
+  const d = p.dimension, k0 = agora(p); if (k0 && k0.n < 7 && !semFicha) return esticaVestido(p, onde, i, cor, ao, dura); let e, ult;
   repetir(p, dura, 1, (q) => { const v0 = onde() ?? ult; if (!v0 || p.dimension.id !== d.id) return false; ult = v0; const o = costas(p, agora(p)), v = sub(v0, o), c = tam(v), u = q > dura - 5 ? (dura - q) / 5 : 1; e ??= visual(d, "kagune_golpe_" + cor, o, 0, { modo: i % 5, dir: v, tam: c }); if (!e) return false; apontar(e, o, v, Math.max(0.5, c * u)); if (q === 3) ao?.(v0); }, () => remover(e));
+}
+function esticaVestido(p, onde, i, cor, ao, dura) {
+  const d = p.dimension, s = est(p), j = ((i % 3) + 3) % 3; s.kagAtaca = system.currentTick + dura + 6; const fios = (s.kagFios ??= [0, 0, 0]), vez = ++fios[j], seu = () => s.kagFios === fios && fios[j] === vez; let ult, e;
+  dura = Math.max(dura, 12); som(d, "mob.enderdragon.flap", p.location, 1.6, 0.35);
+  repetir(p, dura, 1, (q) => {
+    const v0 = onde() ?? ult; if (!v0 || p.dimension.id !== d.id || !est(p).kagune) return false; ult = v0; const o = costas(p), v = sub(v0, o), c = tam(v), volta = q > dura - 5;
+    if (seu()) { if (volta) soltarFio(p, j); else if (!mirar(p, j, v0)) { soltarFios(p); estica(p, onde, i, cor, ao, dura); return false; } }
+    // em primeira pessoa o corpo não aparece: só ali entra um fio solto, saindo do mesmo lugar
+    e ??= visual(d, "kagune_golpe_" + cor, o, 0, { modo: 5 + (((i % 5) + 5) % 5), dir: v, tam: c }); if (e) apontar(e, o, v, Math.max(0.5, c * (volta ? (dura - q) / 5 : 1)));
+    if (q === 4) ao?.(v0);
+  }, () => { remover(e); if (seu()) soltarFio(p, j); });
 }
 const estala = (d, v, cor) => { fx(d, "fagulha_" + cor, v); fx(d, "sopro_" + cor, v); };
 /** uma batida da kagune no alvo, do jeito do tipo. forte: conta em dobro e joga longe */
@@ -78,8 +98,8 @@ cada(5, () => { for (const p of jogadores()) { const s = est(p), k = agora(p); i
   if (n < 7) { if (veste(p, "Head")?.typeId !== N + peca(k)) { s.kagune = undefined; devolverPeca(p, "Head"); aviso(p, "§7A kagune se desfez"); continue; }
     if (t % 10 === 0) { const [, , cor] = TIPOS[k.t]; ef(p, "speed", 1.5, Math.min(4, k.t === "ukaku" ? 1 + Math.floor(n / 2) : k.t === "koukaku" ? 0 : Math.floor(n / 2))); ef(p, "jump_boost", 1.5, k.t === "ukaku" ? 3 : Math.min(2, Math.floor(n / 2))); if (k.t === "koukaku" || n > 4) ef(p, "resistance", 1.5, n > 3 ? 1 : 0); curar(p, k.t === "rinkaku" || k.t === "quimera" ? n * 0.22 : n * 0.1); if (n > 3 && t % 40 === 0) fx(p.dimension, "fagulha_" + cor, costas(p)); } }
   if (s.pose || cfg(p, "contra", true) === false || t < (s.kagEm ?? 0) || t < (s.cenaAte ?? 0)) continue;
-  const R = ALCANCE[n], l = ameacas(p, p.location, R), foco = s.foco; if (foco?.isValid && t - (s.focoEm ?? -999) < 100 && ehAlvo(p, foco) && foco.dimension.id === p.dimension.id && dist(foco.location, p.location) < R && !l.some((e) => e.id === foco.id)) l.unshift(foco); const v = []; for (const e of l) { if (v.length >= JUNTAS[n] || s.kagVistos > 24) break; if (enxerga(p, e)) v.push(e); } if (!v.length) continue;
-  s.kagEm = t + Math.max(6, TIPOS[k.t][5] - n * 1.6); const vez = (s.kagVez = (s.kagVez ?? 0) + 1); mexer(p); if (vez % 6 === 0 && n > 2 && dist(v[0].location, p.location) < 14) { erguer(p, v[0]); continue; }
+  const louca = t < (s.kagLouca ?? 0), R = ALCANCE[n] * (louca ? 1.3 : 1), l = ameacas(p, p.location, R), foco = s.foco; if (foco?.isValid && t - (s.focoEm ?? -999) < 100 && ehAlvo(p, foco) && foco.dimension.id === p.dimension.id && dist(foco.location, p.location) < R && !l.some((e) => e.id === foco.id)) l.unshift(foco); const v = []; for (const e of l) { if (v.length >= JUNTAS[n] || s.kagVistos > 24) break; if (enxerga(p, e)) v.push(e); } if (!v.length) continue;
+  s.kagEm = t + Math.max(6, (TIPOS[k.t][5] - n * 1.6) * (louca ? 0.55 : 1)); const vez = (s.kagVez = (s.kagVez ?? 0) + 1); mexer(p); if (vez % 6 === 0 && n > 2 && dist(v[0].location, p.location) < 14) { erguer(p, v[0]); continue; }
   for (let i = 0; i < JUNTAS[n]; i++) depois(i * 2, () => { const x = v[i % v.length]; if (p.isValid && x.isValid) golpear(p, x, vez + i); }); } }, "kagunes");
 /** faz a kagune vestida chicotear junto com o golpe */
 const mexer = (p, t = 10) => tentar(() => p.startItemCooldown("njsakura_gesto", t), "gesto da kagune");
@@ -111,6 +131,10 @@ poder(C, "kag_agarra", "Agarrar e Arremessar", "Os fios prendem quem você olha,
 poder(C, "kag_salto", "Salto das Kagunes", "Elas cravam onde você olha e puxam você até lá", "k_salto", com(1, (p, k) => { const o = p.getHeadLocation(), v = p.getViewDirection(), R = ALCANCE[k.n] + 6, h = tentar(() => p.getBlockFromViewDirection({ maxDistance: R, includePassableBlocks: false }), "mira do salto"), z = h ? h.block.center() : soma(o, v, R * 0.6), u = TIPOS[k.t][4] === "u" ? "r" : TIPOS[k.t][4]; for (const i of [0, 3]) estica(p, () => z, i, u, i ? undefined : () => { if (!p.isValid) return; const w = sub(z, p.location), m = Math.hypot(w.x, w.z) || 1; empurrar(p, { x: w.x / m, z: w.z / m }, Math.min(6, 0.8 + m * 0.2), Math.min(1.7, Math.max(0.35, 0.42 + w.y * 0.075))); som(p.dimension, "mob.enderdragon.flap", p.location, 1.2, 1); fx(p.dimension, "sopro_" + TIPOS[k.t][2], p.location); }, 12); som(p.dimension, "item.trident.throw", o, 1, 1); }), 14);
 /** espinhos que nascem do chão em volta do ponto */
 function raizes(p, v, k, escala) { const d = p.dimension, c = { ...v, y: achaChao(d, v, 6, 10) ?? v.y }, r = 2.4 * escala; visual(d, "kagune_raizes", c, 46, { escala, giro: Math.random() * 360 }); som(d, "dig.gravel", c, 0.5, 1.6); som(d, "mob.evocation_fangs.attack", c, 0.6, 1.4); subida(d, c, r, { qtd: 30, tempo: 0.7, alto: 3 * escala, giro: 60, cor: "_carmesim" }); tremer(p, 0.25, 0.25); for (const e of inimigos(p, c, r + 0.6)) { ferir(p, e, dano(k) * 1.4, { quieto: true }); if (e.isValid) { empurrar(e, { x: 0, z: 0 }, 0, 0.85); ef(e, "slowness", 3, 4); } } }
+poder(C, "kag_empala", "Empalar", "Um fio para cada inimigo: atravessa, ergue no ar e bate todos no chão", "k_golpe", com(2, (p, k) => { const d = p.dimension, l = inimigos(p, p.location, ALCANCE[k.n]).filter((e) => enxerga(p, e)).slice(0, 2 + k.n), cor = TIPOS[k.t][2]; if (!l.length) return aviso(p, "§7Ninguém ao alcance"); acao(p, "rugido"); som(d, "mob.warden.heartbeat", p.location, 0.6, 2);
+  l.forEach((x, i) => depois(Math.floor(i / 3) * 2, () => { if (!p.isValid || !x.isValid) return; const y0 = x.location.y; estica(p, () => (x.isValid ? peito(x) : undefined), i, TIPOS[k.t][4] === "u" ? "r" : TIPOS[k.t][4], (v) => { estala(d, v, cor); som(d, "item.trident.hit", v, 0.7, 1); ferir(p, x, dano(k), { quieto: true }); }, 34);
+    repetir(p, 24, 1, (q) => { if (!x.isValid) return false; if (q < 4) return; ef(x, "slowness", 1, 9); puxar(x, { x: x.location.x, y: y0 + 5 + (i % 3), z: x.location.z }, 0.55, 0.4); if (q % 6 === 0) { ferir(p, x, dano(k) * 0.4, { quieto: true }); curar(p, 0.6); if (x.isValid) estala(d, peito(x), cor); } }, () => { if (!p.isValid || !x.isValid) return; empurrar(x, { x: 0, z: 0 }, 0, -2.6); depois(5, () => { if (!p.isValid || !x.isValid) return; const c = { ...x.location }; ferir(p, x, dano(k) * 1.8, { quieto: true }); fx(d, "clarao_" + cor, acima(c, 0.5)); muralha(d, c, 2.4, { qtd: 34, tempo: 0.6, giro: 90, alto: 2.6, cor: "_" + cor }); som(d, "random.explode", c, 1.1, 0.8); tremer(p, 0.4, 0.25); }); }); })); }), 70);
+poder(C, "kag_louca", "Fome de Ghoul", "Por 14 segundos elas batem quase no dobro da velocidade, pegam mais longe e curam você", "k_quimera", com(1, (p, k) => { const s = est(p), d = p.dimension; s.kagLouca = system.currentTick + 280; acao(p, "kag_brota"); som(d, "mob.warden.roar", p.location, 1.3, 2); tremer(p, 0.5, 0.6); esfera(d, costas(p), 0.3, 6, { qtd: 90, tempo: 0.8, giro: 160, cor: "_" + TIPOS[k.t][2] }); repetir(p, 28, 10, () => { if (!est(p).kagune) return false; curar(p, 0.6 + k.n * 0.25); ef(p, "strength", 1.5, 1); fx(p.dimension, "fagulha_carmesim", costas(p)); }); aviso(p, "§4Fome de Ghoul"); }), 420);
 poder(C, "kag_raizes", "Floresta de Espinhos", "Espinhos de kagune furam o chão até onde você olha", "k_raizes", com(2, (p, k) => { const f = frente(p), o = { ...p.location }, n = 3 + k.n; acao(p, "selo"); for (let i = 0; i < n; i++) depois(4 + i * 3, () => p.isValid && raizes(p, soma(o, f, 3.5 + i * 3), k, 0.8 + i * 0.12)); }), 70);
 poder(C, "kag_fim", "Mar de Espinhos", "Do Rank SS para cima: o chão inteiro em volta se abre em kagunes", "k_raizes", com(5, (p, k) => { const o = { ...p.location }, g = k.n === 7, d = p.dimension; acao(p, "rugido"); som(d, "mob.enderdragon.growl", o, 0.6, 3); tremer(p, 1, 1.4); for (let a = 0; a < (g ? 5 : 3); a++) for (let i = 0; i < 4 + a * 2; i++) depois(6 + a * 7 + (i % 3), () => p.isValid && raizes(p, roda(o, 5 + a * (g ? 5.5 : 4.5), (i / (4 + a * 2)) * 6.283 + a * 0.5), k, g ? 1.9 : 1.4)); repetir(p, g ? 24 : 14, 3, (i) => { const l = inimigos(p, p.location, ALCANCE[k.n]); if (l.length) golpear(p, l[i % l.length], i, i % 3 === 0); }); }), 160);
 poder(C, "kag_dragao", "O Dragão", "O último nível: uma centopeia colossal de kagunes com você dentro", "k_dragao", (p) => { const k = agora(p); if (k?.n === 7) return recolher(p); kagune(p, k?.t ?? ultimo(p).t, 7); }, 40);

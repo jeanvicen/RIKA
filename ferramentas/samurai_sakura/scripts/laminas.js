@@ -1,4 +1,4 @@
-// Uma katana, dez respirações: usar solta a próxima técnica, agachar e usar solta a suprema.
+// Uma katana, doze respirações: usar solta a próxima técnica, agachar e usar solta a suprema.
 import { world, system } from "@minecraft/server";
 import { rio, esfera, muralha, subida, N, est, setCfg, tentar, mao, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, inimigos, naMira, pontoMira, area, repetir, depois, empurrar, paraLonge, puxar, tremer, cabe, ef, aviso, sorte, curar, defesa, achaChao, roda, vazio, bloco, perto } from "./nucleo.js";
 import { acao, ehLamina, firme } from "./passos.js";
@@ -64,7 +64,7 @@ tecnica(L, "v3", "Salto da Garça", "Pula por cima do inimigo e desce girando a 
 suprema(L, "vs", "Tufão", "Um tornado cheio de lâminas de vento anda para onde você olha", (p, d, cor) => { acao(p, "danca"); const o = soma(p.location, frente(p), 5); tornado(p, o, 4, 150, 7); som(d, "mob.enderdragon.flap", p.location, 0.5, 2); repetir(p, 30, 4, (i) => { const c = pontoMira(p, 28); risco(p, acima(roda(c, sorte(1, 4), i), sorte(0.6, 5)), { x: Math.cos(i * 1.3), y: 0, z: Math.sin(i * 1.3) }, 2.2, { cor }); fx(d, "sopro_vento", c); if (i % 3 === 0) muralha(d, c, 4.5, { qtd: 60, tempo: 0.9, giro: 620, alto: 9, cor }); if (i % 3 === 0) acertar(p, inimigos(p, c, 6), 9, cor, 0, 0.35); }); }, 260);
 
 FORMAS.sakura = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"]; SUPREMA.sakura = "f10";
-/** escolhe uma respiração só, ou "todas": aí os combos e as técnicas das dez vêm misturados, sem trocar nada */
+/** escolhe uma respiração só, ou "todas": aí os combos e as técnicas das doze vêm misturados, sem trocar nada */
 export function respirar(p, k) { setCfg(mestre(p), "respira2", k); const s = est(p), d = p.dimension, l = k === "todas" ? Object.keys(ESTILO) : [k]; s.jogada = undefined; s.saco = undefined; s.comboAte = 0; if (k !== "todas") s.resp = k; if (ehLamina(mao(p)?.typeId)) acao(p, "respira"); som(d, "beacon.power", p.location, 1.8, 0.7); for (let i = 0; i < 10; i++) depois(i, () => { if (p.isValid) fx(d, "fagulha_" + tinta(corDaResp(l[i % l.length])), acima(roda(p.location, 1.1, i * 1.26), 0.2 + i * 0.2)); }); fx(d, "clarao_" + tinta(corDaResp(l[0])), acima(p.location, 1.2)); aviso(p, "§d✿ " + (k === "todas" ? "Todas as respirações" : ESTILO[k])); }
 export const corDaResp = (k) => (k === "sakura" ? "" : "_" + k);
 /** todas as técnicas de uma respiração, a suprema por último */

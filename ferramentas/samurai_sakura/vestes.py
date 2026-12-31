@@ -81,6 +81,7 @@ def capa(g, an, nome, t, topo, barra, comp, segs, cols, y=24.2, z=3.4, corre=11,
     for i in range(cols):
         k = i - (cols - 1) / 2; fita(g, an, f'{nome}{i}_', 'body', (meio + k * topo / cols, y, z + (i % 2) * .16), w, segs, comp / segs, t, 3.2, 74, fase + i * 16, 5, corre, 13, .5, .35, w2, k * (barra - topo) / cols / comp * 57)
 def roupa(pos, chave):
+    if 'f' in ESTILOS[chave]: import vestes2; return vestes2.roupa(pos, chave)
     E = ESTILOS[chave]; g = Geo(f'roupa_{chave}', pos, 7, 6, 1.4, E['t']); an = {}; corpo_jogador(g); g.o = [b for b in g.o if b['name'] in ('body', 'rightArm', 'leftArm')]
     c, t = E['capa'], E['capa_t']; lado = lambda s, n='pano': E['meio'] if E.get('meio') and s < 0 and n == 'pano' else n
     # quimono por baixo, gola cruzada em duas camadas e obi com cordao e pingente
@@ -142,6 +143,7 @@ def gola(g, fora, dentro):
     for a, w in ((-70, 3.6), (-35, 4), (0, 4.4), (35, 4), (70, 3.6)): o = g.osso(f'gola{a}', 'body', (0, 24.2, 0), (0, a, 0)); g.cubo(o, (-w / 2, 24.2, 4.5), (w, 3.4, .4), fora, rot=(12, 0, 0), piv=(0, 24.2, 4.6)); g.cubo(o, (-w / 2, 24.3, 4.3), (w, 3.1, .2), dentro, rot=(12, 0, 0), piv=(0, 24.2, 4.6))
 def so_asas(pos): g = Geo('so_asas', pos, 8, 6, 1.5); an = {}; g.osso('body', None, (0, 24, 0)); asas(g, an); return g, an
 def hakama(pos, chave):
+    if ESTILOS[chave].get('calca') == 'justa': import vestes2; return vestes2.calca(pos, chave)
     g = Geo(f'hakama_{chave}', pos, 4, 4, .8, ESTILOS[chave]['t']); an = {}; g.osso('body', None, (0, 24, 0)); g.cubo('body', (-4, 11.4, -2), (8, 1.6, 4), 'pano', inf=.32)
     for s, b in ((-1, 'rightLeg'), (1, 'leftLeg')):
         x = s * 1.95; g.osso(b, None, (s * 1.9, 12, 0)); g.cubo(b, (x - 2, 6.4, -2), (4, 5.6, 4), 'pano', inf=.32); g.cubo(b, (x - 2.1, 3.8, -2.2), (4.2, 4, 4.4), 'pano_petala', inf=.42); g.cubo(b, (x - 2.2, 2.3, -2.4), (4.4, 2, 4.8), 'barra', inf=.55); g.cubo(b, (x - 2.2, 4.1, -2.4), (4.4, .35, 4.8), 'ouro', inf=.5)
@@ -149,6 +151,7 @@ def hakama(pos, chave):
         o = g.osso(f'solta{s + 1}', b, (x, 7, 2.5)); g.cubo(o, (x - 2.1, 2.4, 2.5), (4.2, 4.8, .35), 'barra'); an[o] = {"rotation": [onda(2.5, 90, s * 50, 4, 10, 12), 0, 0]}
     return g, an
 def tabi(pos, chave):
+    if ESTILOS[chave].get('calca') == 'justa': import vestes2; return vestes2.bota(pos, chave)
     g = Geo(f'tabi_{chave}', pos, 4, 3, .5, ESTILOS[chave]['t'])
     for s, b in ((-1, 'rightLeg'), (1, 'leftLeg')):
         x = s * 1.95; g.osso(b, None, (s * 1.9, 12, 0)); g.cubo(b, (x - 2, .4, -2), (4, 3, 4), 'pano_branco', inf=.3); g.cubo(b, (x - 1.9, .5, -3.3), (3.8, 1.6, 1.4), 'pano_branco', inf=.25); g.cubo(b, (x - 2.3, -.3, -3.7), (4.6, .8, 6.2), 'palha', inf=.08); g.cubo(b, (x - 2, 3.2, -2), (4, 3.4, 4), 'laca', inf=.42)
@@ -312,3 +315,4 @@ def espada_guardia(pos):
         fita(g, an, f'fita{s + 1}', I, (s * .4, 3, 0), 1.8, 6, 3.2, ['obi', 'petalas_claras', 'petalas_claras', 'petalas', 'petalas', 'penugem'], 10, 120, s * 60, 8, 20, 8, 8, .15)
     o = g.osso('halo', I, (0, 16, 0)); g.centro(o, (0, 16, 0), (19, .02, 19), 'aro'); an[o] = {"rotation": [0, "q.life_time*110", 0]}; petalas_soltas(g, an, I, (0, 30, 0), 6.4, 12, tam=2.6, vel=170, alt=14)
     return g, an
+import vestes2; ESTILOS.update(vestes2.ESTILOS)

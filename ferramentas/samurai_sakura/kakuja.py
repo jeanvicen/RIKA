@@ -4,9 +4,10 @@ from geo import *
 import kagune as K, criaturas as C, deuses2 as D
 from raposa import loft
 L = 'q.life_time'; TAM = "q.property('njsakura:tam')"; MODO = "q.property('njsakura:modo')"
-def golpe(pos, cor):
+def golpe(pos, cor, nome=None, troca=None):
     """um fio que sai das costas, faz a curva no ar e crava no alvo. tam: ate onde vai (blocos); modo: por que lado ele chega"""
-    g = Geo('kagune_golpe_' + cor, pos, 96, 60, 0); an = {}; g.osso('raiz'); g.osso('mira', 'raiz', (0, 0, 0)); V = f"math.min(1,{L}*6.5)"; an['mira'] = {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}
+    g = Geo(nome or 'kagune_golpe_' + cor, pos, 96, 60, 0, troca); an = {}; g.osso('raiz'); an['raiz'] = {"scale": f"({MODO}<5||q.distance_from_camera<1.3)?1:0.001"}      # modo 5 em diante: so quem esta em primeira pessoa ve, porque de fora aparece o fio das costas
+    g.osso('mira', 'raiz', (0, 0, 0)); V = f"math.min(1,{L}*6.5)"; an['mira'] = {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}
     g.osso('estica', 'mira', (0, 0, 0)); an['estica'] = {"scale": [1, 1, f"{TAM}*{V}"]}; N = 20; W = {'r': 3.6, 'k': 5.4, 'b': 4.4, 'u': 3}[cor]; F = K.FEITIO.get(cor, K.FEITIO['r']); curva = f"(1.1-{V}*0.55)*math.min({TAM},11)"
     def desvio(u): s = math.sin(u * math.pi); return [f"(math.sin({MODO}*72+18)*{curva}*{r3(4.6 * s)}+math.sin({L}*420-{r3(u * 480)})*{r3(1.7 * s)})", f"(math.abs(math.cos({MODO}*72+18))*{curva}*{r3(3.6 * s)}+math.cos({L}*360-{r3(u * 420)})*{r3(1.4 * s)})"]
     for k in range(N):
@@ -24,9 +25,9 @@ def raizes(pos):
         for k in range(4): v = (k + 1) / 4; p = (x + (v ** 2) * 7, h * v, z); g.cano(o, ant, p, 2.6 * (1 - k / 4) + .3, 2.6 * (1 - v) + (.3 if k < 3 else .04), f'kag_r{k}', 6, v0=0, v1=1); ant = p
         K._espinho(g, o, (x + .4, h * .34, z), (-4.2, 4.6, 0), .9, 'kag_r2'); s = f"math.clamp(({L}-{r3(t)})*7,0.001,1)*math.clamp((2.3-{L}+{r3(t)})*4,0.001,1)"; an[o] = {"scale": [f"0.4+0.6*{s}", f"{s}*(1+{MODO}*0.6)*(1+math.sin(math.clamp(({L}-{r3(t)})*7,0,1)*180)*0.35)", f"0.4+0.6*{s}"], "rotation": [f"math.sin({L}*300+{i * 50})*2", 0, 0]}
     return g, an
-def casulo(pos, cor):
+def casulo(pos, cor, nome=None, troca=None):
     """os fios fechados em volta dele quando seguram o golpe"""
-    g = Geo('kagune_casulo_' + cor, pos, 6, 6, 1.2); an = {}; g.osso('raiz')
+    g = Geo(nome or 'kagune_casulo_' + cor, pos, 6, 6, 1.2, troca); an = {}; g.osso('raiz')
     for i in range(5):
         d = 1 if i % 2 else -1; y = 3 + i * 6.2; o = g.osso(f'volta{i}', 'raiz', (0, y, 0)); an[o] = {"rotation": [f"{d * 7}+math.sin({L}*160+{i * 80})*3", f"{d}*math.min({L}*1100,170)+{d}*{L}*30+{i * 90}", f"math.sin({L}*130+{i * 70})*4"], "scale": f"math.min(1,0.3+{L}*5)"}; ant = None
         for k in range(17):
@@ -35,7 +36,9 @@ def casulo(pos, cor):
             if ant and k % 3 == 1: K._espinho(g, o, p, (p[0] * .22, 1.6, p[2] * .22), .7, f'kag_{cor}3')
             ant = (p, r)
     return g, an
-def visuais(pos): return {'kagune_golpe_r': golpe(pos, 'r'), 'kagune_golpe_k': golpe(pos, 'k'), 'kagune_golpe_b': golpe(pos, 'b'), 'kagune_lasca': lasca(pos), 'kagune_raizes': raizes(pos), **{'kagune_casulo_' + c: casulo(pos, c) for c in 'rukb'}}
+def visuais(pos): return {'kagune_golpe_r': golpe(pos, 'r'), 'kagune_golpe_k': golpe(pos, 'k'), 'kagune_golpe_b': golpe(pos, 'b'), 'kagune_lasca': lasca(pos), 'kagune_raizes': raizes(pos), **{'kagune_casulo_' + c: casulo(pos, c) for c in 'rukb'}, 'golpe_serpe': golpe(pos, 'b', 'golpe_serpe', SERPE), 'guarda_serpe': casulo(pos, 'b', 'guarda_serpe', SERPE), 'golpe_oni': golpe(pos, 'k', 'golpe_oni', ONI), 'guarda_oni': casulo(pos, 'k', 'guarda_oni', ONI)}
+# as mesmas pecas na pele das outras furias
+SERPE = {'kag_b0': 'esc_noite', 'kag_b1': 'esc_dorso', 'kag_b2': 'esc_noite', 'kag_b3': 'ventre_rubro'}; ONI = {'kag_k0': 'pele_oni', 'kag_k1': 'pele_oni2', 'kag_k2': 'pele_oni', 'kag_k3': 'rocha_quente', 'kag_couraca': 'rocha_quente'}
 MIRA = {'kagune_lasca'}
 # ---------- os monstros ----------
 VIVO = ["v.kg_g=0;", "v.kg_a=0;", "v.kg_h=0;", "v.kg_e=0;", "v.kg_c=math.clamp(q.modified_move_speed,0,1)*0.45;", "v.kg_s=math.sin(math.clamp(v.attack_time,0,1)*180);", "v.kg_p=math.clamp(math.sin(q.life_time*24)*2.4-1.3,0,1)*(1-v.kg_s);"]

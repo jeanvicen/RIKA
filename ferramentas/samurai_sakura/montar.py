@@ -1,8 +1,8 @@
 """Monta o Samurai Sakura: python3 montar.py [pasta de saida]. Gera as duas pastas do mod e o .mcaddon."""
 import json, os, re, shutil, sys, zipfile
 from geo import Geo, espinha
-import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos
-VERSAO = [1, 5, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
+import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku
+VERSAO = [1, 6, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
 BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
 UUID = dict(rp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10001', rpm='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10002', bp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10003', bpd='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10004', bps='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10005')
@@ -24,7 +24,7 @@ imagem(RP + '/' + TEX + 'icones/cristal_sakura.png', blocos_arte.cristal_item())
 icp = blocos_arte.pacote(ceu, ICONES); imagem(RP + '/pack_icon.png', icp); imagem(BP + '/pack_icon.png', icp)
 ANIM, LANG, ITEX = {}, {}, {}
 def anim(n, ossos, loop=True, **k): ANIM['animation.njsakura.' + n] = {"loop": loop, **k, "bones": ossos}
-VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_\d|kagune_\w+_\d)')
+VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_[so]?\d|kagune_\w+_\d)')
 def tem(n): return bool(ANIM.get('animation.njsakura.' + n, {'bones': 1})['bones'])   # animacao sem osso nenhum derruba o arquivo inteiro no jogo
 def geo(g):
     if VESTE.match(g.nome): espinha(g)
@@ -37,6 +37,7 @@ def item(n, tela, icone, comp, cat='equipment', tags=None, escondido=False, vers
     if tags: c["minecraft:tags"] = {"tags": tags}
     grava(f'{BP}/items/{n}.json', {"format_version": versao, "minecraft:item": {"description": {"identifier": N + n, "menu_category": {"category": "none" if escondido else cat}}, "components": c}})
 FORMA = "q.equipped_item_any_tag('slot.armor.chest','njsakura:forma')"
+SEMPERNA = FORMA + " || q.equipped_item_any_tag('slot.armor.head','njsakura:semperna')"      # com corpo de serpente, calca e sapato somem
 def attach(n, geos, anims, esconde=None, setup='', pre=None, primeira=True, extra=None, ini=None):
     """geos: [(geometria, textura)]"""
     nomes = ['default', 'sobre']; G = {nomes[i]: g for i, (g, _) in enumerate(geos)}; T = {nomes[i]: t for i, (_, t) in enumerate(geos)}; T['enchanted'] = 'textures/misc/enchanted_item_glint'
@@ -67,10 +68,10 @@ def poe_asas(n):
 for c, e in vestes.ESTILOS.items():
     g, a = vestes.roupa(pos, c); G = geo(g); anim('roupa_' + c, a)
     for s, asa in (('', False), ('_asas', True)): item(f'roupa_{c}{s}', f"§d{e['nome']}{' com Asas' if asa else ''}", 'roupa_' + c, {**vestir('chest', 9), "minecraft:rarity": "rare"}, escondido=asa); attach(f'roupa_{c}{s}', [(G, AT)] + ([(GA, AT)] if asa else []), ['roupa_' + c], None, CAMADAS['chest'], extra={'sembainha': ('some_bainha', "q.equipped_item_any_tag('slot.weapon.mainhand','njsakura:lamina')")}); asa and poe_asas(f'roupa_{c}{s}')
-    for p, slot, prot, tela in (('hakama', 'legs', 7, 'Hakama'), ('tabi', 'feet', 4, 'Tabi')): g, a = getattr(vestes, p)(pos, c); anim(f'{p}_{c}', a); item(f'{p}_{c}', f"§d{tela}: {e['nome']}", f'{p}_{c}', {**vestir(slot, prot), "minecraft:rarity": "rare"}); attach(f'{p}_{c}', [(geo(g), AT)], [f'{p}_{c}'], FORMA, CAMADAS[slot])
+    for p, slot, prot, tela in (('hakama', 'legs', 7, 'Hakama'), ('tabi', 'feet', 4, 'Tabi')): g, a = getattr(vestes, p)(pos, c); anim(f'{p}_{c}', a); item(f'{p}_{c}', f"§d{tela}: {e['nome']}", f'{p}_{c}', {**vestir(slot, prot), "minecraft:rarity": "rare"}); attach(f'{p}_{c}', [(geo(g), AT)], [f'{p}_{c}'], SEMPERNA, CAMADAS[slot])
 item('asas', '§dAsas de Pétalas', 'asas', vestir('chest', 3), escondido=True); attach('asas', [(GA, AT)], [], None, ''); poe_asas('asas')
 for p, slot, prot, tela in (('elmo', 'head', 5, 'Kabuto'), ('peito', 'chest', 11, 'Peitoral'), ('calca', 'legs', 8, 'Saiote'), ('bota', 'feet', 5, 'Suneate')):
-    g, a = vestes.armadura(pos, p); anim('cristal_' + p, a); item('cristal_' + p, f'§d{tela} de Cristal Sakura', 'cristal_' + p, {**vestir(slot, prot), "minecraft:durability": {"max_durability": 1400}, "minecraft:enchantable": {"slot": f"armor_{dict(head='head', chest='torso', legs='legs', feet='feet')[slot]}", "value": 18}, "minecraft:repairable": {"repair_items": [{"items": [N + 'cristal_sakura'], "repair_amount": 400}]}}); attach('cristal_' + p, [(geo(g), AT)], ['cristal_' + p], FORMA if slot != 'chest' else None, CAMADAS[slot])
+    g, a = vestes.armadura(pos, p); anim('cristal_' + p, a); item('cristal_' + p, f'§d{tela} de Cristal Sakura', 'cristal_' + p, {**vestir(slot, prot), "minecraft:durability": {"max_durability": 1400}, "minecraft:enchantable": {"slot": f"armor_{dict(head='head', chest='torso', legs='legs', feet='feet')[slot]}", "value": 18}, "minecraft:repairable": {"repair_items": [{"items": [N + 'cristal_sakura'], "repair_amount": 400}]}}); attach('cristal_' + p, [(geo(g), AT)], ['cristal_' + p], None if slot == 'chest' else SEMPERNA if slot in ('legs', 'feet') else FORMA, CAMADAS[slot])
 # espadas e bola de cristal
 anim('some_mao', {"pose": {"scale": 0}}); anim('some_bainha', {"bainha": {"scale": 0}}); anim('pose.espada3', {"pose": {"rotation": [72, 0, 0]}}); anim('pose.espada1', {"pose": {"rotation": [67.44, 32.89, -118.15], "scale": .62}}); anim('pose.orbe3', {"pose": {"rotation": [20, -90, 0], "position": [0, -3.6, -2], "scale": .95}}); anim('pose.orbe1', {"pose": {"rotation": [33.61, 9.15, -116.55], "position": [2, -4.5, -1], "scale": .62}})
 ESPADAS = dict(espada_sakura=('Katana Sakura', 18), espada_viva=('Lâmina Viva', 45))
@@ -108,10 +109,15 @@ for k, (_, _, esc) in criaturas.DEUSES.items():
 g, a = deuses2.fogueira(pos); anim('deus_furia', a); anim('escala_furia', {"root": {"scale": deuses2.cresce(furia.ESCALA)}}); forma('deus_furia', '§cRaposa da Fúria'); attach('deus_furia', [(geo(g), AT)], ['deus_furia', 'escala_furia'], None, TODAS, deuses2.PRE, ini=deuses2.INI)
 for i in range(1, 10):
     g, a = cauda2.manto(pos, i); anim(f'furia_{i}', a); ANIM[f'animation.njsakura.furia_nasce_{i}'] = furia.nascer(i, 8); forma(f'furia_{i}', f'§cFúria {i}', 'head', ('njsakura:furia',)); attach(f'furia_{i}', [(geo(g), AT)], [f'furia_{i}', f'furia_nasce_{i}'], FORMA, CAMADAS['head'], cauda2.PRE)
+for k, (tela, _, esc, _) in corpos.CORPOS.items():
+    g, a = corpos.corpo(k, pos); anim('deus_' + k, a); anim('escala_' + k, {"root": {"scale": deuses2.cresce(esc)}}); forma('deus_' + k, '§d' + tela); attach('deus_' + k, [(geo(g), AT)], ['deus_' + k, 'escala_' + k], None, TODAS, deuses2.PRE, ini=deuses2.INI)
+g, a = corpos.serpente_furia(pos); g.nome = 'deus_serpe'; anim('deus_serpe', a); anim('escala_serpe', {"root": {"scale": deuses2.cresce(corpos.SERPE[1])}}); forma('deus_serpe', '§5' + corpos.SERPE[0]); attach('deus_serpe', [(geo(g), AT)], ['deus_serpe', 'escala_serpe'], None, TODAS, deuses2.PRE + corpos.corda_giro(monstros2.NOS), ini=deuses2.INI)
+for k, (g, a) in linhagens.tudo(pos).items():
+    n = 'furia_' + k; anim(n, a); ANIM[f'animation.njsakura.{n}_nasce'] = linhagens.nascer(g); forma(n, f"§{'5Serpente' if k[0] == 's' else 'cOni'} {k[1]}", 'head', ('njsakura:furia',) + (('njsakura:semperna',) if k[0] == 's' and int(k[1]) > 3 else ())); attach(n, [(geo(g), AT)], [n, n + '_nasce'], FORMA, CAMADAS['head'], linhagens.PRE_S if k[0] == 's' else cauda2.PRE)
 g, a = kakuja.dragao(pos); anim('deus_kagune', a); anim('escala_kagune', {"root": {"scale": deuses2.cresce(3.4)}}); forma('deus_kagune', '§4O Dragão'); attach('deus_kagune', [(geo(g), AT)], ['deus_kagune', 'escala_kagune'], None, TODAS, kakuja.PRE, ini=deuses2.INI)
 KAG = kagune.tudo(pos)
 for (t, i), (g, a) in KAG.items():
-    n = g.nome; anim(n, a); ANIM[f'animation.njsakura.{n}_nasce'] = kagune.nascer(g, i); forma(n, f'§4Kagune {t.capitalize()} {i}', 'head', ('njsakura:furia',)); attach(n, [(geo(g), AT)], [n, n + '_nasce'], FORMA, CAMADAS['head'], kagune.PRE, ini=kagune.INI)
+    n = g.nome; anim(n, a); ANIM[f'animation.njsakura.{n}_nasce'] = kagune.nascer(g, i); forma(n, f'§4Kagune {t.capitalize()} {i}', 'head', ('njsakura:furia',)); attach(n, [(geo(g), AT)], [n, n + '_nasce'], FORMA, CAMADAS['head'], kagune.PRE + g.conta, ini=kagune.INI)
 g, a = criaturas.avatar(pos); anim('avatar', a); forma('avatar', '§dAvatar da Cerejeira'); attach('avatar', [(geo(g), AT)], ['avatar'], None, TODAS)
 # ---------- entidades ----------
 def cliente(n, geos, anims, pre=None, escala='1', rc=None, mat=MAT, extra=None, tex=AT):
@@ -137,7 +143,7 @@ def visual(n, ga, extras=(), nome=None):
     entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
 anim('mira', {"raiz": {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}})
 MIRA = {*kakuja.MIRA, *('corte' + c for c in criaturas.CORES), *('risco' + c for c in criaturas.CORES), 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante', 'borboleta', 'vespa', 'mao_gigante_ouro', 'meteoro_fogo', 'meteoro_azul'}
-EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF.update(kakuja.visuais(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
+EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF.update(kakuja.visuais(pos)); EF.update(jigoku.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
 for n, ga in EF.items(): visual(n, ga, ('mira',) if n in MIRA else ())
 visual('espada_guardia', monstros2.guardia(pos), ('mira',))
 # o bloco vivo: tres modelos (lado, topo, fundo), cada um com a sua textura do jogo
@@ -151,10 +157,11 @@ cliente('bau_vivo', 'geometry.njsakura.bau_vivo', ['bau_vivo'], escala="q.proper
 JOGADOR = blocos_vivos._ler('../behavior_pack/entities/player.json'); _e = JOGADOR['minecraft:entity']; _fam = _e['components'].get('minecraft:type_family') or {"family": ["player"]}
 _e.setdefault('component_groups', {}).update({N + 'gente': {"minecraft:type_family": _fam}, N + 'disfarce': {"minecraft:type_family": {"family": ["njsakura_disfarce"]}}})
 _e.setdefault('events', {}).update({N + 'gente': {"remove": {"component_groups": [N + 'disfarce']}, "add": {"component_groups": [N + 'gente']}}, N + 'disfarce': {"remove": {"component_groups": [N + 'gente']}, "add": {"component_groups": [N + 'disfarce']}}})
+_e['description'].setdefault('properties', {}).update({k: {"type": "float", "range": list(v), "default": 0.0, "client_sync": True} for k, v in kagune.PROPS.items()})      # para onde cada fio da kagune estica
 grava(f'{BP}/entities/player.json', JOGADOR)
 # a maldicao: parada + golpes por cima
-g, a = monstros2.maldicao_viva(pos); anim('maldicao', a); G = geo(g); GM = criaturas.golpes_maldicao(); [ANIM.__setitem__('animation.njsakura.maldicao.' + k, v) for k, v in GM.items()]; VISUAIS.append('maldicao')
-entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
+g, a = maldicao2.modelo(pos); anim('maldicao', a); G = geo(g); GM = maldicao2.golpes(); [ANIM.__setitem__('animation.njsakura.maldicao.' + k, v) for k, v in GM.items()]; VISUAIS.append('maldicao')
+entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], maldicao2.PRE, escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
 # ceu do jardim
 c = json.load(open(AQUI + '/base/ceu.geo.json')); c['minecraft:geometry'][0]['description']['identifier'] = 'geometry.njsakura.ceu'; grava(RP + '/models/entity/ceu.geo.json', c); VISUAIS.append('ceu')
 anim('ceu_gira', {"ceu": {"rotation": [0, "q.life_time*0.25", 0]}}); entidade('ceu', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('ceu', 'geometry.njsakura.ceu', ['ceu_gira'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=["controller.render.njsakura.ceu"], tex=TEX + 'ceu')
@@ -324,10 +331,16 @@ for n, troca_, lo, hi, it in (('minerio', ['minecraft:stone', 'minecraft:andesit
 def receita(n, pad, chave, sai=None, q=1):
     ing = {k: {"item": v if ':' in v else N + v} for k, v in chave.items()}; grava(f'{BP}/recipes/{n}.json', {"format_version": "1.20.10", "minecraft:recipe_shaped": {"description": {"identifier": N + n}, "tags": ["crafting_table"], "pattern": pad, "key": ing, "unlock": [next(iter(ing.values()))], "result": {"item": N + (sai or n), "count": q}}})
 M = 'minecraft:'; X = 'cristal_sakura'
-receita('chapeu', [' F ', 'PPP'], {'P': M + 'wheat', 'F': M + 'cherry_sapling'}); receita('orbe', [' X ', 'XOX', ' X '], {'X': X, 'O': M + 'obsidian'})
-receita('espada_sakura', ['X', 'X', 'G'], {'X': X, 'G': M + 'stick'})
+# o chapeu e a katana sao obra de fim de jogo: estrela do Nether, ferrite, sopro do dragao, coracao do mar e estilhacos de eco
+for k, tela in (('palha_celestial', 'Palha Celestial'), ('coracao_cerejeira', 'Coração da Cerejeira'), ('aco_petalas', 'Aço das Mil Pétalas'), ('fio_vazio', 'Fio do Vazio')): item(k, '§d' + tela, k, {"minecraft:max_stack_size": 16, "minecraft:rarity": "epic", "minecraft:glint": k != 'palha_celestial', "minecraft:fire_resistant": {"value": True}})
+receita('palha_celestial', ['HHH', 'HGH', 'HHH'], {'H': M + 'hay_block', 'G': M + 'golden_apple'})
+receita('coracao_cerejeira', ['XLX', 'LNL', 'XLX'], {'X': X, 'L': M + 'cherry_log', 'N': M + 'nether_star'})
+receita('aco_petalas', ['NDN', 'DXD', 'NDN'], {'N': M + 'netherite_ingot', 'D': M + 'diamond_block', 'X': X})
+receita('fio_vazio', ['EBE', 'BCB', 'EBE'], {'E': M + 'echo_shard', 'B': M + 'dragon_breath', 'C': M + 'heart_of_the_sea'})
+receita('chapeu', ['PPP', 'PCP', 'FPF'], {'P': 'palha_celestial', 'C': 'coracao_cerejeira', 'F': 'fio_vazio'}); receita('orbe', [' X ', 'XOX', ' X '], {'X': X, 'O': M + 'obsidian'})
+receita('espada_sakura', [' A ', 'FAF', ' C '], {'A': 'aco_petalas', 'F': 'fio_vazio', 'C': 'coracao_cerejeira'})
 receita('cristal_elmo', ['XXX', 'X X'], {'X': X}); receita('cristal_peito', ['X X', 'XXX', 'XXX'], {'X': X}); receita('cristal_calca', ['XXX', 'X X', 'X X'], {'X': X}); receita('cristal_bota', ['X X', 'X X'], {'X': X})
-CORES = dict(noite='black', primavera='white', carmesim='red', jade='green', violeta='purple', imperador='yellow', kitsune='light_gray', aurora='blue')
+CORES = dict(noite='black', primavera='white', carmesim='red', jade='green', violeta='purple', imperador='yellow', kitsune='light_gray', aurora='blue', shinobi='gray', vazio='orange', celeste='lime', encapuzado='light_blue', andarilho='brown', sobretudo='magenta')
 for c, w in CORES.items(): L = f'{M}{w}_wool'; receita('roupa_' + c, ['L L', 'LXL', 'LLL'], {'L': L, 'X': X}); receita('hakama_' + c, ['LXL', 'L L', 'L L'], {'L': L, 'X': X}); receita('tabi_' + c, ['L L', 'X X'], {'L': L, 'X': X})
 receita('cristal', ['XXX', 'XXX', 'XXX'], {'X': X})
 # ---------- estruturas ----------
@@ -344,7 +357,7 @@ DOM = dict(partes=T, corte=32, vastidao=V, marcos=estruturas.MARCOS, **info)
 # ---------- dados para os scripts ----------
 def js(n, d): return f'export const {n} = {json.dumps(d, ensure_ascii=False)};\n'
 os.makedirs(BP + '/scripts', exist_ok=True)
-open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
+open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('CORPOS', {k: [v[0], v[3]] for k, v in corpos.CORPOS.items()}) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
 if os.path.isdir(AQUI + '/scripts'): [shutil.copy(f'{AQUI}/scripts/{f}', f'{BP}/scripts/{f}') for f in os.listdir(AQUI + '/scripts') if f.endswith('.js')]
 # ---------- fechamento ----------
 grava(RP + '/ui/server_form.json', json.load(open(AQUI + '/base/painel.json')))   # a lista de botoes original: outro mod que mexa na do jogo nao esvazia o nosso painel

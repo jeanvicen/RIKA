@@ -33,7 +33,7 @@ def todos(raiz, d): return [f'{r}/{f}' for r, _, fs in os.walk(f'{raiz}/{d}') fo
 OK_MATH = {'sin', 'cos', 'abs', 'min', 'max', 'mod', 'clamp', 'lerp', 'floor', 'ceil', 'pow', 'sqrt', 'exp', 'random', 'round', 'trunc', 'atan2', 'min_angle', 'hermite_blend', 'lerprotate', 'pi', 'ln', 'acos', 'asin', 'atan'}
 OK_Q = {'life_time', 'anim_time', 'delta_time', 'modified_move_speed', 'modified_distance_moved', 'is_on_ground', 'is_sneaking', 'vertical_speed', 'yaw_speed', 'property', 'target_x_rotation', 'target_y_rotation', 'equipped_item_any_tag', 'body_y_rotation', 'head_x_rotation', 'head_y_rotation'}
 def molang(e):
-    if e.count('(') != e.count(')') or re.search(r'--|\+-|\+\+|\*\*|\(\)|[-+*/]$|[-+*/]\)|\d\(|\)\d|\de[-+]?\d', e): return 'conta torta'
+    if e.count('(') != e.count(')') or re.search(r'--|\+-|\+\+|\*\*|\(\)|[-+*/]$|[-+*/]\)|(?<!atan)\d\(|\)\d|\de[-+]?\d', e): return 'conta torta'
     f = {m for m in re.findall(r'math\.([a-z_0-9]+)', e.lower())} - OK_MATH
     if f: return f'math.{f}'
 def textos(o):

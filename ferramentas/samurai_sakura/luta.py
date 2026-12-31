@@ -1,4 +1,4 @@
-"""Os golpes: uma katana, cinco respiracoes. Cada uma tem a sua sequencia de cortes; o saque e a volta para a bainha sao os mesmos."""
+"""Os golpes: uma katana, doze respiracoes. Cada uma tem a sua sequencia de cortes; o saque e a volta para a bainha sao os mesmos."""
 from animacoes import quadros, laco, T, L, M
 from bainhas import BAINHA, saque
 O = 'body head rightArm leftArm rightLeg leftLeg rightItem'.split()
@@ -31,13 +31,23 @@ G = {
  'passo': ({'root': (0, 30, 6), 'root@': (0, -2, 0), **poses(body=(12, 20, 0), rightArm=(-70, 70, 0), leftArm=(-40, 0, -24), rightLeg=(-20, 0, 10), leftLeg=(20, 0, -10))}, {'root': (0, 330, -8), 'root@': (0, 1, 0), **poses(body=(14, 0, 0), rightArm=(-96, 10, 60), leftArm=(-60, 0, -76), rightLeg=(-34, 0, 12), leftLeg=(28, 0, -14), rightItem=(0, 18, 0))}),
  'tesoura': (poses(body=(-6, 0, 0), head=(4, 0, 0), rightArm=(-150, 58, 0), leftArm=(-150, -58, 0), rightLeg=(16, 0, 8), leftLeg=(-16, 0, -8), rightItem=(-20, 0, 0)), poses(body=(30, 0, 0), head=(-22, 0, 0), rightArm=(-60, -46, 0), leftArm=(-60, 46, 0), rightLeg=(-48, 0, 8), leftLeg=(40, 0, -8), rightItem=(20, 0, 0))),
  'silencio': ({'root@': (0, -5, 0), **poses(body=(30, 62, 0), head=(-22, -56, 0), rightArm=(-34, 82, 0), leftArm=(-26, -10, 0), rightLeg=(-64, 0, 6), leftLeg=(42, 0, -6), rightItem=(10, 30, 0))}, {'root@': (0, -2, -6), **poses(body=(10, -72, 0), head=(-6, 66, 0), rightArm=(-92, -62, 40), leftArm=(40, 0, -46), rightLeg=(-52, 0, 4), leftLeg=(52, 0, -4), rightItem=(0, -30, 0))}),
+ # ---- os do Vazio (secos, colados no alvo) e os do Tao (redondos, um puxa o outro)
+ 'degola': ({'root@': (0, -2.6, 2), **poses(body=(16, 58, 0), head=(-10, -52, 0), rightArm=(-104, 74, 10), leftArm=(-96, -10, 0), rightLeg=(20, 0, 6), leftLeg=(-34, 0, -4), rightItem=(0, 40, 0))}, {'root@': (0, -3.4, -7), **poses(body=(20, -62, 0), head=(-14, 56, 0), rightArm=(-98, -76, 0), leftArm=(30, 0, -40), rightLeg=(-58, 0, 4), leftLeg=(44, 0, -4), rightItem=(0, -46, 0))}),
+ 'lamina_nua': ({'root@': (0, -4, 0), **poses(body=(34, 40, 0), head=(-26, -34, 0), rightArm=(30, 40, 24), leftArm=(-70, 20, 0), rightLeg=(-62, 0, 6), leftLeg=(40, 0, -6), rightItem=(44, 0, 0))}, {'root@': (0, 2, -5), **poses(body=(-16, -34, 0), head=(6, 30, 0), rightArm=(-170, -30, 0), leftArm=(34, 0, -50), rightLeg=(-30, 0, 4), leftLeg=(38, 0, -4), rightItem=(-30, 0, 0))}),
+ 'cotovelo': ({'root@': (0, -2, 0), **poses(body=(10, -50, 0), head=(-6, 46, 0), rightArm=(-70, -60, 0), leftArm=(-110, 30, 0), rightLeg=(-24, 0, 4), leftLeg=(22, 0, -4), rightItem=(0, -60, 0))}, {'root@': (0, -2.6, -6), **poses(body=(16, 56, 0), head=(-12, -50, 0), rightArm=(-88, 84, 0), leftArm=(10, 0, -34), rightLeg=(30, 0, 4), leftLeg=(-48, 0, -4), rightItem=(0, 60, 0))}),
+ 'machado': ({'root@': (0, 4, 2), **poses(body=(-34, 20, 0), head=(20, -18, 0), rightArm=(-214, 6, 0), leftArm=(-210, 34, 0), rightLeg=(-64, 0, 6), leftLeg=(24, 0, -6), rightItem=(-60, 0, 0))}, {'root@': (0, -6, -6), **poses(body=(56, -16, 0), head=(-44, 14, 0), rightArm=(-20, -26, 0), leftArm=(-20, 18, 0), rightLeg=(-86, 0, 8), leftLeg=(50, 0, -8), rightItem=(26, 0, 0))}),
+ 'saltada': ({'root': (0, 0, 0), 'root@': (0, -5, 0), **poses(body=(36, 40, 0), rightArm=(-30, 60, 20), leftArm=(-30, 0, -30), rightLeg=(-70, 0, 6), leftLeg=(30, 0, -6), rightItem=(20, 0, 0))}, {'root': (0, 360, 0), 'root@': (0, 13, -4), **poses(body=(-6, -20, 0), rightArm=(-120, -40, 50), leftArm=(-60, 0, -90), rightLeg=(-100, 0, 4), leftLeg=(26, 0, -10), rightItem=(0, -20, 0))}),
+ 'giro_baixo': ({'root': (0, -40, 0), 'root@': (0, -6, 0), **poses(body=(38, 0, 0), rightArm=(-60, -60, 0), leftArm=(-50, 0, -20), rightLeg=(-84, 0, 8), leftLeg=(34, 0, -8), rightItem=(0, -20, 0))}, {'root': (0, 320, 0), 'root@': (0, -7, 0), **poses(body=(42, 0, 0), rightArm=(-64, 20, 64), leftArm=(-20, 0, -90), rightLeg=(-92, 0, 6), leftLeg=(10, 0, -46), rightItem=(0, 30, 0))}),
+ 'yin': ({'root': (0, 30, 0), 'root@': (0, -3, 0), **poses(body=(18, 40, 0), rightArm=(-60, 80, 0), leftArm=(-130, 50, 0), rightLeg=(-36, 0, 10), leftLeg=(28, 0, -10), rightItem=(20, 20, 0))}, {'root': (0, -330, 10), 'root@': (0, 1, 0), **poses(body=(-4, -20, 0), rightArm=(-120, -10, 60), leftArm=(-40, 0, -100), rightLeg=(-40, 0, 14), leftLeg=(20, 0, -20), rightItem=(-10, 0, 0))}),
+ 'yang': ({'root': (0, -30, 0), 'root@': (0, 2, 0), **poses(body=(-10, -44, 0), rightArm=(-150, -60, 0), leftArm=(-50, 20, 0), rightLeg=(-20, 0, 10), leftLeg=(24, 0, -10), rightItem=(-20, -20, 0))}, {'root': (0, 330, -10), 'root@': (0, -4, 0), **poses(body=(26, 20, 0), rightArm=(-54, 40, 40), leftArm=(-110, 0, -70), rightLeg=(-62, 0, 12), leftLeg=(30, 0, -18), rightItem=(20, 20, 0))}),
 }
 TEMPO = dict(leve=(.07, .17, .5, .84), medio=(.1, .21, .54, .92), pesado=(.17, .3, .66, 1.08), giro=(.09, .32, .56, .92), salto=(.12, .4, .66, 1.05), roda=(.08, .4, .6, .95))
 TEMPO.update(fluxo=(.06, .15, .4, .74), iai=(.2, .27, .6, 1.02), voo=(.11, .26, .5, .86))
 #       golpe: (tempo de sempre, alcance, forca, inclinacao do rastro)
 FEITIO = dict(desce=('leve', 3.8, 1, -38), volta=('leve', 3.8, 1, 4), sobe=('leve', 3.9, 1.3, 78), ergue=('leve', 3.8, 1.2, 36), racha=('medio', 4.2, 1.5, -88), gira=('giro', 4.2, 1.5, 6), mortal=('salto', 4.9, 2.4, -90), rente=('medio', 4.4, 1.4, 0), fura=('leve', 5, 1.1, 90), martelo=('salto', 5.2, 3, -90), moinho=('roda', 4.8, 1.3, 88),
- cruza=('leve', 3.9, 1.1, 40), espiral=('giro', 4.4, 1.7, 70), rodopio=('giro', 4.6, 1.4, 0), recua=('salto', 4.4, 1.6, 88), roda=('giro', 4.4, 1.6, -80), crava=('salto', 4.2, 2.3, 90), lunge=('medio', 5.4, 1.5, 8), ajoelha=('medio', 4.4, 1.4, 4), arco=('medio', 4.5, 1.4, -8), reves=('leve', 4, 1.1, 14), pancada=('pesado', 4.6, 2.2, -70), voa=('voo', 4.4, 1.5, 60), passo=('giro', 4.2, 1.3, -6), tesoura=('medio', 4.4, 1.5, 45), silencio=('iai', 5.6, 2, 2))
-# dez respiracoes, cinco combos cada: cinquenta. (nome, golpes, fecho). '*' no golpe: mais rapido
+ cruza=('leve', 3.9, 1.1, 40), espiral=('giro', 4.4, 1.7, 70), rodopio=('giro', 4.6, 1.4, 0), recua=('salto', 4.4, 1.6, 88), roda=('giro', 4.4, 1.6, -80), crava=('salto', 4.2, 2.3, 90), lunge=('medio', 5.4, 1.5, 8), ajoelha=('medio', 4.4, 1.4, 4), arco=('medio', 4.5, 1.4, -8), reves=('leve', 4, 1.1, 14), pancada=('pesado', 4.6, 2.2, -70), voa=('voo', 4.4, 1.5, 60), passo=('giro', 4.2, 1.3, -6), tesoura=('medio', 4.4, 1.5, 45), silencio=('iai', 5.6, 2, 2),
+ degola=('leve', 4, 1.4, 12), lamina_nua=('medio', 4.8, 1.4, 86), cotovelo=('leve', 3.4, 1.1, 20), machado=('pesado', 4.8, 2.5, -86), saltada=('salto', 4.6, 1.8, 50), giro_baixo=('giro', 4.6, 1.5, -4), yin=('giro', 4.6, 1.5, 24), yang=('giro', 4.6, 1.6, -30))
+# doze respiracoes, cinco combos cada: sessenta. (nome, golpes, fecho). '*' no golpe: mais rapido
 COMBOS = dict(
  sakura=[('Chuva de Primavera', 'desce volta sobe ergue mortal', 'flor'), ('Galho que Dança', 'volta* cruza* passo racha', 'onda'), ('Primeiro Botão', 'fura* lunge ergue gira', 'corte'), ('Mil Pétalas', 'cruza* desce* volta* ergue* espiral', 'chuva'), ('Fim do Inverno', 'ajoelha sobe recua crava', 'pilar')],
  noite=[('Sem Estrelas', 'silencio volta* rente gira', 'vortice'), ('Corvo da Meia-Noite', 'voa crava rodopio', 'onda'), ('Sombra Dupla', 'cruza* desce* passo silencio', 'cruz'), ('Lua Escondida', 'ergue arco reves* espiral', 'corte'), ('Último Suspiro', 'rente ajoelha sobe pancada', 'pilar')],
@@ -48,13 +58,16 @@ COMBOS = dict(
  trovao=[('Um Só Clarão', 'silencio silencio', 'trovao'), ('Seis Trovões', 'lunge silencio lunge fura*', 'trovao'), ('Céu Partido', 'sobe voa martelo', 'trovao'), ('Rastro do Raio', 'fura* desce* fura* volta* lunge', 'raio'), ('Nuvem Pesada', 'pancada roda crava', 'trovao')],
  mare=[('Onda que Volta', 'arco reves arco gira', 'leque'), ('Cachoeira', 'sobe recua martelo', 'pilar'), ('Redemoinho Fundo', 'rodopio passo rodopio*', 'vortice'), ('Dragão do Rio', 'passo gira espiral mortal', 'corte'), ('Água Parada', 'ajoelha silencio rente', 'onda')],
  lua=[('Lua Nova', 'arco cruza silencio', 'cruz'), ('Quarto Crescente', 'ergue* desce* arco roda', 'leque'), ('Lua Cheia', 'gira rodopio espiral mortal', 'flor'), ('Maré Alta', 'rente voa crava', 'onda'), ('Eclipse Prateado', 'tesoura reves* tesoura silencio', 'cruz')],
+ fogo=[('Vazio de Iwagakure', 'degola* degola* silencio', 'pilar'), ('Brasa que Anda', 'lamina_nua giro_baixo pancada', 'onda'), ('Sem Coração', 'fura* cotovelo degola espiral', 'corte'), ('Aldeia em Chamas', 'machado rodopio machado', 'pilar'), ('Cinzas ao Vento', 'cruza* desce* saltada martelo', 'leque')],
+ tao=[('Yin e Yang', 'yin yang gira', 'vortice'), ('Cinco Ventos', 'cotovelo giro_baixo yin lunge', 'cruz'), ('Peônia que Abre', 'saltada roda crava', 'flor'), ('Fluxo sem Forma', 'yang* reves* yin* arco', 'corte'), ('Porta do Lótus', 'lamina_nua espiral degola silencio', 'onda')],
  neve=[('Primeiro Floco', 'volta* reves* ajoelha', 'chuva'), ('Nevasca', 'cruza* desce* gira passo rodopio', 'vortice'), ('Lago Congelado', 'rente ajoelha crava', 'pilar'), ('Garça Branca', 'voa recua lunge', 'flor'), ('Silêncio Branco', 'silencio arco roda', 'onda')])
-NOMES = dict(sakura='Respiração da Sakura', noite='Respiração da Noite', aurora='Respiração da Aurora', carmesim='Respiração Carmesim', vento='Respiração do Vento', borboleta='Respiração da Borboleta', trovao='Respiração do Trovão', mare='Respiração da Maré', lua='Respiração da Lua', neve='Respiração da Neve')
-TREINO = dict(noite=(1.12, 1.05), aurora=(1.15, .95), carmesim=(1.08, 1.4), vento=(1.2, .95), borboleta=(1.05, .95), trovao=(1.15, 1.2), mare=(1.15, 1.05), lua=(1.18, 1.1), neve=(1.08, 1.05))   # alcance e forca de cada respiracao
+NOMES = dict(sakura='Respiração da Sakura', noite='Respiração da Noite', aurora='Respiração da Aurora', carmesim='Respiração Carmesim', vento='Respiração do Vento', borboleta='Respiração da Borboleta', trovao='Respiração do Trovão', mare='Respiração da Maré', lua='Respiração da Lua', neve='Respiração da Neve', fogo='Respiração do Vazio', tao='Respiração do Tao')
+TREINO = dict(noite=(1.12, 1.05), aurora=(1.15, .95), carmesim=(1.08, 1.4), vento=(1.2, .95), borboleta=(1.05, .95), trovao=(1.15, 1.2), mare=(1.15, 1.05), lua=(1.18, 1.1), neve=(1.08, 1.05), fogo=(1.12, 1.35), tao=(1.2, 1.2))   # alcance e forca de cada respiracao
 def nome_golpe(g, tempo, ant=None): return f"k_{g}{'' if tempo == FEITIO[g][0] else 'x'}" + (f'_{ant}' if ant else '')
 def lista(txt): return [(q.rstrip('*'), 'fluxo' if q.endswith('*') else FEITIO[q][0]) for q in txt.split()]
 KATANA = 'espada_sakura'   # uma katana so: as cinco respiracoes sao estilos dela
 def ultima(g): return {o: v for o, v in G[g][1].items() if not (o == 'root' or o == 'rightItem' and abs(v[0]) > 300)}
+ATRASO = {'body': -.022, 'root@': -.022, 'rightLeg': -.02, 'leftLeg': -.02, 'leftArm': .012, 'rightItem': .018}      # quem sai antes e quem chega depois
 def golpe(g, tempo, ini=None):
     a, b, h, d = TEMPO[tempo]; arma, bate = G[g]; K = {}
     for o in {**arma, **bate, **(ini or {})}:
@@ -62,7 +75,9 @@ def golpe(g, tempo, ini=None):
         if o == 'root' and abs(q[0]) + abs(q[1]) >= 300: K[o] = [(a, p), (b, q), (min(h, b + .16), tuple(360 * (1 if v > 0 else -1) if abs(v) >= 300 else 0 for v in q)), (h, tuple(360 * (1 if v > 0 else -1) if abs(v) >= 300 else 0 for v in q))]
         elif o == 'root': continue
         elif o == 'rightItem' and abs(q[0]) > 300: K[o] = [(a, p), (b, tuple(v * .9 for v in q)), (h, q)]
-        else: K[o] = [(a, p), (b, q), (h, tuple(v * (1.05 if '@' not in o else 1) for v in q))]
+        else:
+            d_ = ATRASO.get(o, 0) * min(1, (b - a) / .1); passa = 1.1 if o in ('rightArm', 'rightItem', 'body') else 1.05 if '@' not in o else 1; ta, tb = max(.02, a + d_), b + d_
+            K[o] = [(ta * .55, tuple(v * .82 for v in p)), (ta, p), (tb, q), (min(tb + .07, h - .02), tuple(v * passa for v in q)), (h, tuple(v * (1.02 if '@' not in o else 1) for v in q))]
     fim = {o: ks[-1][1] for o, ks in K.items() if o in ('root', 'rightItem') and max(abs(v) for v in ks[-1][1]) >= 360}
     return quadros(K, d, ini=ini, fim=fim)
 REPOUSO = lambda w: (f"+{18 * w:.1f}+{T}*{.5 * w:.2f}", "", f"-{2.9 * w:.1f}")   # o jogo inclina o braco que segura algo; aqui isso e desfeito
@@ -122,4 +137,4 @@ def dados():
             l = []
             for i, (g, tempo) in enumerate(lista(txt)): a, b, h, d = TEMPO[tempo]; _, alc, forca, inc = FEITIO[g]; l.append([nome_golpe(g, tempo), max(1, round(b * 20) - 1), round(h * 20), round((b + .12) * 20), round(alc * ka, 2), round(forca * kf * (.85 if tempo == 'fluxo' and FEITIO[g][0] != 'fluxo' else 1), 2), inc, g])
             r[n].append([nome, fecho, l])
-    assert sum(map(len, r.values())) == 50; return r
+    assert sum(map(len, r.values())) == 60; return r

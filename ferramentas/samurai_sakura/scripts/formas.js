@@ -88,7 +88,7 @@ defesa(10, (p, ev) => {
   if ((s.semExplosao ?? 0) > system.currentTick && /xplosion/.test(c)) { ev.cancel = true; return true; } if (c === "fall" && o.queda) { ev.cancel = true; return true; } if ((s.casco ?? 0) > system.currentTick) ev.damage *= 0.1;
   ev.damage *= 20 / V; const h = vida(p)?.currentValue ?? 20;
   if (ev.damage >= h && c !== "void") {   // o bicho morre de verdade; ele, não
-    if (cfg(p, "maldicao", true) === false) return true; ev.cancel = true; const f = s.forma, l = { ...p.location }, g = p.getRotation().y, d = p.dimension; system.run(() => { voltarAoNormal(p); if (SONS[f]?.death) som(d, SONS[f].death, l); corpo(d, f, l, g); s.intocavel = system.currentTick + 40; curar(p, 12); aviso(p, "§dO bicho caiu. Você, não."); });
+    if (cfg(p, "nao_morre", false) !== true) return true; ev.cancel = true; const f = s.forma, l = { ...p.location }, g = p.getRotation().y, d = p.dimension; system.run(() => { voltarAoNormal(p); if (SONS[f]?.death) som(d, SONS[f].death, l); corpo(d, f, l, g); s.intocavel = system.currentTick + 40; curar(p, 12); aviso(p, "§dO bicho caiu. Você, não."); });
   } system.run(() => p.isValid && falar(p, "hurt")); return true;
 });
 function corpo(d, f, l, giro) { if (/wither$|ender_dragon|warden/.test(f)) return fx(d, "explosao", acima(l, 1)); tentar(() => { const e = d.spawnEntity(/** @type {any} */ ("minecraft:" + f), l); e.addTag("njs_corpo"); e.setRotation({ x: 0, y: giro }); system.runTimeout(() => e.isValid && e.kill(), 2); }, "corpo"); }

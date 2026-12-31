@@ -219,7 +219,8 @@ TROCAS = {   # os mesmos efeitos nas cores de cada deus
  'mar': {'petalas': 'crina_mar', 'petalas_claras': 'crina_mar', 'petalas_escuras': 'escama_mar', 'petalas_brancas': 'rabo_l2', 'petala': 'petala_mar', 'flor': 'flor_mar', 'aro': 'aro_jade', 'luz_rosa': 'luz_jade', 'penugem': 'petala_mar', 'espalhadas': 'petala_mar'},
  'azul': {'petalas': 'rabo_l2', 'petalas_claras': 'rabo_l0', 'petalas_escuras': 'rabo_l3', 'petalas_brancas': 'rabo_l0', 'petala': 'petala_azul', 'flor': 'flor_azul', 'aro': 'aro_azul', 'luz_rosa': 'olho_azul', 'penugem': 'petala_azul', 'espalhadas': 'petala_azul'},
  'raio': {'petalas': 'pano_roxo', 'petalas_claras': 'luz_roxa', 'petala': 'flor_roxa', 'flor': 'flor_roxa', 'aro': 'aro_roxo', 'luz_rosa': 'luz_roxa'}}
-COLORIDOS = {'ouro': ('selo', 'mao_gigante'), 'fogo': ('selo', 'meteoro', 'tornado'), 'mar': ('selo', 'onda'), 'azul': ('selo', 'meteoro'), 'raio': ('selo',)}
+TROCAS['osso'] = {'petalas': 'osso', 'petalas_claras': 'osso', 'petalas_escuras': 'kag_garra', 'petalas_brancas': 'osso', 'petala': 'osso', 'flor': 'osso', 'penugem': 'osso', 'espalhadas': 'osso'}
+COLORIDOS = {'ouro': ('selo', 'mao_gigante'), 'fogo': ('selo', 'meteoro', 'tornado', 'flor_gigante'), 'osso': ('mao_gigante',), 'mar': ('selo', 'onda'), 'azul': ('selo', 'meteoro'), 'raio': ('selo',)}
 def coloridos(pos):
     F = {}
     for cor, l in COLORIDOS.items():
@@ -238,8 +239,8 @@ def avatar(pos):
     o = g.osso('aureola', 'body', (0, 29, 5)); g.centro(o, (0, 29, 5.6), (24, 24, .02), 'aro'); [g.centro(g.osso(f'au{i}', o, (0, 29, 5.6), (0, 0, i * 45)), (0, 40, 5.6), (3.6, 3.6, .02), 'flor') for i in range(8)]; an[o] = {"rotation": [0, 0, "q.life_time*26"]}; petalas_soltas(g, an, 'body', (0, 16, 0), 13, 12, tam=2, vel=64, alt=9); return g, an
 
 # ---------- efeitos ----------
-CORES = {'': 'luz_rosa', '_noite': 'luz_roxa', '_aurora': 'luz_azul', '_carmesim': 'luz_rubra', '_vento': 'luz_jade', '_borboleta': 'luz_borboleta', '_trovao': 'luz_trovao', '_mare': 'luz_mare', '_lua': 'luz_lua', '_neve': 'luz_neve'}
-TINTAS = dict(noite=[.42, .3, 1, 1], aurora=[.55, .88, 1, 1], carmesim=[1, .28, .3, 1], vento=[.5, 1, .8, 1], borboleta=[.86, .4, 1, 1], trovao=[1, .86, .3, 1], mare=[.24, .52, 1, 1], lua=[.84, .82, 1, 1], neve=[.92, .98, 1, 1])   # a cor das particulas de cada respiracao
+CORES = {'': 'luz_rosa', '_noite': 'luz_roxa', '_aurora': 'luz_azul', '_carmesim': 'luz_rubra', '_vento': 'luz_jade', '_borboleta': 'luz_borboleta', '_trovao': 'luz_trovao', '_mare': 'luz_mare', '_lua': 'luz_lua', '_neve': 'luz_neve', '_fogo': 'luz_brasa', '_tao': 'luz_tao'}
+TINTAS = dict(noite=[.42, .3, 1, 1], aurora=[.55, .88, 1, 1], carmesim=[1, .28, .3, 1], vento=[.5, 1, .8, 1], borboleta=[.86, .4, 1, 1], trovao=[1, .86, .3, 1], mare=[.24, .52, 1, 1], lua=[.84, .82, 1, 1], neve=[.92, .98, 1, 1], fogo=[1, .5, .12, 1], tao=[.72, 1, .42, 1])   # a cor das particulas de cada respiracao
 def enxame_corpo(pos):
     """o corpo dele em petalas: parado e um redemoinho, andando estica como um cardume que ondula atras de quem guia"""
     g = Geo('forma_enxame', pos, 9, 6, 1.2); an = {}; R = random.Random(77); L = 'q.life_time'; V = 'math.min(q.modified_move_speed*1.2,1)'; g.osso('root'); g.osso('corpo', 'root', (0, 15, 0)); an['corpo'] = {"rotation": ["math.clamp(q.vertical_speed*-4,-42,42)", 0, "math.clamp(q.yaw_speed*-0.25,-24,24)"], "position": [0, f"math.sin({L}*70)*1.2", 0]}

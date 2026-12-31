@@ -1,7 +1,7 @@
 """Construtor de modelos do Bedrock: ossos, cubos com ladrilho por face e malhas redondas."""
 import math
 T, S = 32, 512
-INTEIROS = {'flor', 'petala', 'olho', 'mascara', 'mascara_oni', 'aro', 'pena', 'ouro', 'chama', 'cristal', 'xadrez', 'luz_rosa', 'olho_deus', 'boca', 'rosto_h', 'rosto_m', 'rosto_v', 'rosto_c', 'joia', 'pluma', 'pluma_curta', 'pluma_meia', 'pluma_noite', 'mascara_ouro', 'mascara_furia', 'mascara_trovao', 'petala_ouro', 'petala_fogo', 'petala_mar', 'petala_azul', 'folha_rubra', 'flor_ouro', 'flor_fogo', 'flor_mar', 'flor_azul', 'flor_roxa', 'aro_ouro', 'aro_azul', 'aro_fogo', 'aro_roxo', 'aro_jade', 'olho_azul', 'olho_serpente', 'fogo_a', 'fogo_azul2', 'mecha_a', 'mecha_b', 'mecha_c', 'mechap_a', 'mechap_b', 'mechap_c', 'mecha_l', 'mechap_l', 'mecha_treva'}
+INTEIROS = {'fita_celeste', 'pano_poncho', 'barra_fogo', 'fogo_vazio', 'flor', 'petala', 'olho', 'mascara', 'mascara_oni', 'aro', 'pena', 'ouro', 'chama', 'cristal', 'xadrez', 'luz_rosa', 'olho_deus', 'boca', 'rosto_h', 'rosto_m', 'rosto_v', 'rosto_c', 'joia', 'pluma', 'pluma_curta', 'pluma_meia', 'pluma_noite', 'mascara_ouro', 'mascara_furia', 'mascara_trovao', 'petala_ouro', 'petala_fogo', 'petala_mar', 'petala_azul', 'folha_rubra', 'flor_ouro', 'flor_fogo', 'flor_mar', 'flor_azul', 'flor_roxa', 'aro_ouro', 'aro_azul', 'aro_fogo', 'aro_roxo', 'aro_jade', 'olho_azul', 'olho_serpente', 'fogo_a', 'fogo_azul2', 'mecha_a', 'mecha_b', 'mecha_c', 'mechap_a', 'mechap_b', 'mechap_c', 'mecha_l', 'mechap_l', 'mecha_treva', 'juba_branca', 'juba_tigre', 'pena_rubra', 'pena_ouro', 'fogo_alma', 'teia', 'gengiva', 'rosto_dama', 'petala_peonia', 'folha_jade', 'petala_metal', 'petala_sol', 'petala_noite', 'rosto_tensen', 'mecha_sakura', 'mascara_flor', 'petala_grande'}
 class Geo:
     def __init__(s, nome, pos, larg=6, alt=6, off=1.5, troca=None):
         s.nome, s.pos, s.troca = nome, pos, troca or {}
@@ -39,11 +39,13 @@ class Geo:
         """quads: lista de [(x,y,z)*4]; uv vem do ladrilho inteiro, ou de uvs em pixels (y para baixo)"""
         P, N, U, L = [], [], [], []
         for i, q in enumerate(quads):
-            q = [q[k] for k in (0, 1, 2, 3)] if len(q) == 4 else [q[0], q[1], q[2], q[2]]
+            q = [q[k] for k in (0, 1, 2, 3)] if len(q) == 4 else [q[0], q[1], q[2], q[2]]; vira = 0
+            while vira < 3 and (q[0] == q[1] or q[1] == q[2]): q = q[1:] + q[:1]; vira += 1     # triangulo: o vertice repetido vai para o fim, senao a normal zera e a face fica preta
             a, b, c = q[0], q[1], q[2]; n = cruz([b[k] - a[k] for k in range(3)], [c[k] - a[k] for k in range(3)]); m = math.sqrt(sum(v * v for v in n)) or 1; N.append([r3(v / m) for v in n])
             if uvs: uv = uvs[i]
             else: x, y = s.pos[s.troca.get(t, t)]; uv = [(x + .5, y + 31.5), (x + 31.5, y + 31.5), (x + 31.5, y + .5), (x + .5, y + .5)]
             if len(uv) == 3: uv = list(uv) + [uv[2]]
+            uv = list(uv)[vira:] + list(uv)[:vira]
             F = []
             for k in range(4): P.append([r3(v) for v in q[k]]); U.append([r5(uv[k][0] / s.d["texture_width"]), r5(1 - uv[k][1] / s.d["texture_height"])]); F.append([len(P) - 1, len(N) - 1, len(U) - 1])
             L.append(F)

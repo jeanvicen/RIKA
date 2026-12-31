@@ -9,7 +9,7 @@ export const qual = (id) => (id ?? "").replace(N, "").replace(/_nua$/, "");
 export const nua = (id) => /^njsakura:.*_nua$|^njsakura:espada_viva$/.test(id ?? "");
 /** quem manda na lâmina: ele mesmo, ou a alma que mora nela */
 export const mestre = (p) => { const a = est(p).alma && world.getEntity(est(p).alma); return a?.isValid ? a : p; };
-/** "todas" (os cinquenta combos misturados, sem trocar nada) ou uma respiração só */
+/** "todas" (os sessenta combos misturados, sem trocar nada) ou uma respiração só */
 export const escolhida = (p) => { const k = String(cfg(mestre(p), "respira2", "todas")); return LUTA[k] ? k : "todas"; };
 /** a respiração do momento */
 export const estilo = (p) => { const k = escolhida(p); return k !== "todas" ? k : LUTA[est(p).resp] ? est(p).resp : "sakura"; };

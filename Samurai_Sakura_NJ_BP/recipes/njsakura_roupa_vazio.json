@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:roupa_vazio"},"tags":["crafting_table"],"pattern":["L L","LXL","LLL"],"key":{"L":{"item":"minecraft:orange_wool"},"X":{"item":"njsakura:cristal_sakura"}},"unlock":[{"item":"minecraft:orange_wool"}],"result":{"item":"njsakura:roupa_vazio","count":1}}}

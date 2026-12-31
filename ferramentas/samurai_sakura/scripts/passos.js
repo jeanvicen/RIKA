@@ -23,7 +23,12 @@ function semBalanco(p, quer) {
   const s = est(p), t = system.currentTick; if (!quer) { if (s.sem) { s.sem = undefined; toca(p, "nada", { controller: "njsakura_sem" }); } return; }
   if (s.sem && t < s.semAte) return; s.semAte = t + 30; const l = plateia(p, (s.sem ??= new Set())); if (l.length) toca(p, "sem_golpe", { controller: "njsakura_sem", stopExpression: "0", players: l });
 }
-const esquecer = (p) => { const s = est(p); s.laco = undefined; s.sem = undefined; };
+/** com corpo de serpente as pernas dele somem */
+function semPernas(p, quer) {
+  const s = est(p), t = system.currentTick; if (!quer) { if (s.pern) { s.pern = undefined; toca(p, "nada", { controller: "njsakura_pernas" }); } return; }
+  if (s.pern && t < s.pernAte) return; s.pernAte = t + 30; const l = plateia(p, (s.pern ??= new Set())); if (l.length) toca(p, "semperna", { controller: "njsakura_pernas", stopExpression: "0", players: l });
+}
+const esquecer = (p) => { const s = est(p); s.laco = undefined; s.sem = undefined; s.pern = undefined; };
 world.afterEvents.playerDimensionChange.subscribe(({ player }) => esquecer(player)); world.afterEvents.playerSpawn.subscribe(({ player }) => esquecer(player));
 /** toca um gesto do corpo inteiro; a postura dá licença enquanto ele dura e volta no finzinho */
 export function acao(p, nome, op) {
@@ -35,18 +40,21 @@ export const pose = (p, nome) => { est(p).pose = nome; est(p).lacoAte = 0; };
 
 cada(2, () => {
   for (const p of jogadores()) {
-    const s = est(p); const id = mao(p)?.typeId, lam = ehLamina(id), fora = lam && nua(id), cint = lam && !fora; semBalanco(p, lam && !s.forma && !s.fora && !s.gigante); if ((!desperto(p) && !lam) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
+    const s = est(p); const id = mao(p)?.typeId, lam = ehLamina(id), fora = lam && nua(id), cint = lam && !fora; semBalanco(p, lam && !s.forma && !s.fora && !s.gigante); const cobra = s.linha === "serpente" && s.furia > 3 && s.furia < 10; semPernas(p, cobra && !s.forma && !s.fora && !s.gigante); if ((!desperto(p) && !lam) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
     if (s.escala || (s.rasteja && p.isSneaking)) { s.noAr = 0; continue; }
     if (s.pose) { if (system.currentTick >= (s.acaoAte ?? 0)) laco(p, s.pose); continue; }
     if (system.currentTick < (s.acaoAte ?? 0) || s.guardando || p.isSwimming || p.isSleeping || p.isGliding || p.isClimbing || p.getComponent("minecraft:riding")) { if (s.laco) pararLaco(p); continue; }
-    const v = p.getVelocity(), anda = Math.hypot(v.x, v.z), quatro = s.furia > 0 && s.furia < 10, chao = p.isOnGround;
+    const v = p.getVelocity(), anda = Math.hypot(v.x, v.z), fera = s.furia > 0 && s.furia < 10 ? s.linha ?? "raposa" : "", quatro = fera === "raposa", chao = p.isOnGround;
     if (voando(p) || (p.isFlying && !chao)) { s.noAr = 0; const q = velocidadeDoVoo(p); laco(p, v.y < -0.55 && q > 0.2 ? "mergulho" : q > 0.32 ? "voar_rapido" : "pairar"); if (system.currentTick % 4 === 0 && q > 0.3) pet(p, "rastro", p.location); continue; }
     if (!chao && !p.isInWater) {
       s.noAr = (s.noAr ?? 0) + 2; if (s.noAr > 9 && v.y < -0.4) { s.caiu = Math.min(s.caiu ?? 0, v.y); laco(p, "queda"); } continue;
     }
     if (s.noAr > 9 && (s.caiu ?? 0) < -0.62) { s.noAr = 0; const c = s.caiu; s.caiu = 0; acao(p, p.isSprinting || c < -1.3 ? "rolar" : "pouso"); pet(p, c < -1.1 ? "onda" : "petalas", acima(p.location, 0.15)); som(p.dimension, "land.cherry_leaves", p.location, 0.8, 1); continue; }
     s.noAr = 0; s.caiu = 0;
+    if (cobra) { laco(p, "serpe" + s.furia + (anda > 0.06 && !p.isSneaking ? "_anda" : "")); if (anda > 0.1 && system.currentTick % 4 === 0) fx(p.dimension, "fagulha_borboleta", acima(p.location, 0.15)); continue; }
     if (p.isSneaking) { if (s.laco) pararLaco(p); continue; }
+    if (s.kagune?.pronto && system.currentTick < (s.kagAtaca ?? 0) && !fora) { laco(p, "kag_ataca"); continue; }
+    if (fera === "oni" && s.furia > 2 && !fora) { laco(p, anda > 0.06 ? "oni_anda" : "oni_parado"); if (anda > 0.1 && system.currentTick % 8 === 0) { fx(p.dimension, "corrida", acima(p.location, 0.1)); if (s.furia > 6) fx(p.dimension, "fagulha_fogo", acima(p.location, 0.8)); } continue; }
     if (quatro) { laco(p, anda > 0.06 ? "quatro" : s.furia > 2 ? "quatro_parado" : fora ? "esp_parado" : cint ? "cint_parado" : "parado"); if (anda > 0.1) { fx(p.dimension, "corrida", acima(p.location, 0.1)); if (system.currentTick % 6 === 0) fx(p.dimension, "furia", acima(p.location, 0.6)); } continue; }
     if (p.isSprinting && anda > 0.1) { laco(p, fora ? "esp_correr" : cint ? "cint_correr" : "correr"); if (cfg(p, "rastro", true) && system.currentTick % 4 === 0) pet(p, "corrida", acima(p.location, 0.1)); }
     else if (anda > 0.05) laco(p, fora ? "esp_andar" : cint ? "cint_andar" : "andar"); else laco(p, fora ? "esp_parado" : cint ? "cint_parado" : "parado");

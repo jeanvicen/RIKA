@@ -44,12 +44,29 @@ INTEIROS.update({'kag_olho', 'kag_boca'})
 # ---------- o estado do corpo, suavizado quadro a quadro: nada muda de pose num estalo ----------
 #  g guarda  c corrida  a no ar  s golpe  q ha quanto tempo esta parado  p floresce  h helice  e abraco
 VAR = ('g', 'c', 'a', 'q', 'd')
-INI = [f'v.kg_{k}=0;' for k in VAR]
+INI = [f'v.kg_{k}=0;' for k in VAR] + [f'v.kg_{k}{j}=0;' for j in range(3) for k in 'uryp']
+# ---------- o fio que ele veste vai ate o alvo ----------
+# o servidor diz tres alvos por vez (para que lado, que altura, a que distancia, em blocos; 0 = nenhum). Aqui o fio das costas sai da pose
+# de descanso, da a volta por fora do corpo e estica ate la; quando o alvo some, ele volta sozinho para o lugar
+def _alvo(j):
+    P = lambda k: f"q.property('njsakura:kg_{k}{j}')"; on = f"({P('d')}>0.1)"
+    return [f"v.kg_u{j}=v.kg_u{j}+(({on}?1:0)-v.kg_u{j})*math.min(1,v.kg_d*({on}?16:7));", f"v.kg_r{j}={on}?{P('d')}:v.kg_r{j};", f"v.kg_y{j}={on}?{P('y')}:v.kg_y{j};", f"v.kg_p{j}={on}?{P('p')}:v.kg_p{j};"]
+ALVOS = [x for j in range(3) for x in _alvo(j)]
+PROPS = {f'njsakura:kg_{k}{j}': (-180., 180.) if k == 'y' else (-90., 90.) if k == 'p' else (0., 64.) for j in range(3) for k in 'ypd'}
+def _mira(i, lado, segs, comp):
+    """contas de um fio no bote. Os tres primeiros gomos saem pelo lado do corpo e fazem a volta curta; os outros esticam retos ate o alvo.
+    Devolve: quanto ele ja foi (U), a direcao do alvo (Y), o giro de cada gomo e quanto os retos esticam (K)"""
+    j = i % 3; U = f'v.kg_u{j}'; m = lado * 90 - 180; n = segs - 3; a, b, x, z, k = (f'v.kg_{c}{i}' for c in 'abxzk'); c = r3(comp); E = 30; V = (16, -12, 26, -20)[i % 4]; d = math.radians(math.hypot(E, V) / (n - 1)) / 2; corda = math.sin(n * d) / math.sin(d)
+    conta = [f"{a}=math.mod(v.kg_y{j}-q.body_y_rotation+180-({m})+1080,360)+({m});", f"{b}=math.clamp({lado}*{a}-85,12,190);",
+             f"{x}={c}*(math.sin({b})+math.sin({b}*0.68)+math.sin({b}*0.32));", f"{z}=math.max(4,v.kg_r{j}*17.07-{r3(comp * 1.3)})-{c}*(math.cos({b})+math.cos({b}*0.68)+math.cos({b}*0.32));",      # 17.07: o corpo do jogador e desenhado a 15/16
+             f"{k}=math.clamp(math.sqrt({x}*{x}+{z}*{z})/{r3(comp * corda)},0.2,40);"]
+    giros = [(0, f"-{lado}*{b}"), (0, f"{lado}*{b}*0.32"), (0, f"{lado}*{b}*0.36"), (V / 2, f"{lado}*(0.0+math.atan2({x},{z})+{b}*0.32-{E // 2}.0)")] + [(-V / (n - 1), f"{r3(lado * E / (n - 1))}")] * (n - 1)
+    return U, a, giros, k, conta
 def _vai(k, alvo, vel): return f"v.kg_{k}=v.kg_{k}+({alvo}-v.kg_{k})*math.min(1,v.kg_d*{vel});"
 PRE = ["v.kg_d=math.min(q.delta_time,0.12);", _vai('g', "(q.is_sneaking?1:0)", 9), _vai('c', "math.clamp(q.modified_move_speed*1.15,0,1)*(1-v.kg_g)", 6), _vai('a', "(q.is_on_ground?0:1)", 6),
        "v.kg_s=math.max(math.sin(math.clamp(c.owning_entity->v.attack_time,0,1)*180),math.sin(math.clamp(q.cooldown_time_remaining('slot.weapon.mainhand')*1.4,0,1)*180));",
        "v.kg_q=(v.kg_c>0.15||v.kg_g>0.3||v.kg_a>0.4)?0:v.kg_q+v.kg_d;", "v.kg_l=(1-v.kg_g)*(1-v.kg_c)*(1-v.kg_s);", "v.kg_m=math.mod(v.kg_q,19);",
-       "v.kg_p=v.kg_l*math.clamp(math.sin(math.clamp(v.kg_m-0.8,0,5.2)*34.6)*1.5,0,1);", "v.kg_h=(0.5-math.cos(math.clamp(v.kg_m-7.4,0,3.4)*105.9)*0.5)*v.kg_l;", "v.kg_e=v.kg_l*math.clamp(math.sin(math.clamp(v.kg_m-12,0,5.4)*33.3)*1.5,0,1);"]
+       "v.kg_p=v.kg_l*math.clamp(math.sin(math.clamp(v.kg_m-0.8,0,5.2)*34.6)*1.5,0,1);", "v.kg_h=(0.5-math.cos(math.clamp(v.kg_m-7.4,0,3.4)*105.9)*0.5)*v.kg_l;", "v.kg_e=v.kg_l*math.clamp(math.sin(math.clamp(v.kg_m-12,0,5.4)*33.3)*1.5,0,1);"] + ALVOS
 G, C, A_, S_, P_, H, E = ['v.kg_' + k for k in 'gcasphe']
 def _perfil(tab, u): i = min(len(tab) - 1.001, max(0, u * (len(tab) - 1))); k = int(i); return tab[k] + (tab[k + 1] - tab[k]) * (i - k)
 FEITIO = {  # grossura ao longo do fio, achatamento, lados do tubo, forca e pressa da onda
@@ -59,14 +76,18 @@ def _anda(an, o, r): an[o] = {"rotation": r}
 def fio(g, an, nome, base, giro, segs, comp, larg, cor, i, lado, tot, ponta='lanca', pai='body', esc=1., raio=11.5, alto=0., sobe=0.):
     """tot: (quanto ele curva para cima, quanto curva para o lado) no comprimento todo, em descanso"""
     F = FEITIO[cor]; x, y, z = base; ab = giro[1]; ant = g.osso(nome, pai, base, giro); vel, amp = F['vel'], F['amp']; volta = min(58, math.degrees(2 * math.asin(min(.95, comp / (2 * raio)))))
-    g.fios.append((nome, segs)); fo = r3(i * 47 % 360)
+    g.fios.append((nome, segs)); fo = r3(i * 47 % 360); eu = len(g.fios) - 1; U, Ya, giros, Yk, conta = _mira(eu, lado, segs, comp); solto = hasattr(g, 'conta'); mix = lambda a, b: f"({a})*(1-{U})+({b})*{U}" if solto else a      # so o fio vestido vai ate o alvo; o do Dragao fica como e
+    if solto: g.conta += conta
+    P_j = f'v.kg_p{eu % 3}'
     # na guarda a raiz deita de lado e o resto da a volta no corpo; na corrida o fio alisa para tras
-    an[nome] = {"rotation": [f"math.sin({L}*{r3(vel * .41)}+{fo})*{r3(amp * .7)}*(1-{G})-{C}*{r3(giro[0] * .55 + tot[0] * .16)}+{A_}*(1-{C})*14+{P_}*10-{G}*{r3(giro[0] - alto)}", f"math.sin({L}*{r3(vel * .29)}+{r3(fo * 1.7)})*{r3(amp * .9)}*(1-{G})-{C}*{r3(ab * .55)}-{S_}*{r3(ab * .5)}+{G}*{r3(lado * 74 - ab)}", 0], "position": [0, f"{G}*{r3(sobe)}", 0]}
+    an[nome] = {"rotation": [mix(f"math.sin({L}*{r3(vel * .41)}+{fo})*{r3(amp * .7)}*(1-{G})-{C}*{r3(giro[0] * .55 + tot[0] * .16)}+{A_}*(1-{C})*14+{P_}*10-{G}*{r3(giro[0] - alto)}", f"{P_j}{r3(-giro[0]):+}"), mix(f"math.sin({L}*{r3(vel * .29)}+{r3(fo * 1.7)})*{r3(amp * .9)}*(1-{G})-{C}*{r3(ab * .55)}-{S_}*{r3(ab * .5)}+{G}*{r3(lado * 74 - ab)}", f"{Ya}{r3(-ab):+}"), 0], "position": [0, f"{G}*{r3(sobe)}", 0]}
     pesos = [math.sin((k + .8) / segs * math.pi * .8) for k in range(segs)]; soma_ = sum(pesos)
     for k in range(segs):
         u, v = k / segs, (k + 1) / segs; cx, cy = tot[0] * pesos[k] / soma_, tot[1] * pesos[k] / soma_
         if u > .7: cx -= tot[0] * .16        # a pontinha volta: fica um S, nao um gancho
-        o = g.osso(f'{nome}_{k}', ant, (x, y, z), (cx, cy, 0)); r0, r1 = larg * .5 * _perfil(F['perfil'], u), larg * .5 * _perfil(F['perfil'], v); t = f'kag_{cor}{min(3, int(u * 4))}'; q = (u * 4) % 1
+        j_ = g.osso(f'{nome}_{k}', ant, (x, y, z), (cx, cy, 0)); o = g.osso(f'{nome}_{k}p', j_, (x, y, z)); 
+        if solto and k > 2: an[o] = {"scale": [1, 1, f"1+({Yk}-1)*{U}"]}
+        r0, r1 = larg * .5 * _perfil(F['perfil'], u), larg * .5 * _perfil(F['perfil'], v); t = f'kag_{cor}{min(3, int(u * 4))}'; q = (u * 4) % 1
         g.cano(o, (x, y, z - r0 * .28), (x, y, z + comp + r1 * .1), r0, r1, t, F['lados'], ex=F['ex'], ey=F['ey'], v0=q, v1=min(1, q + 4 / segs))
         if cor == 'r' and k: _espinho(g, o, (x, y + r0 * .82, z + comp * .3), (0, r0 * .7 + .5, comp * .62), r0 * .34, 'kag_r3' if u > .45 else 'kag_r2')
         if cor == 'k':     # telhas sobrepostas, uma saindo de baixo da outra
@@ -75,8 +96,14 @@ def fio(g, an, nome, base, giro, segs, comp, larg, cor, i, lado, tot, ponta='lan
         w = r3(amp * (.55 + 1.05 * u)); f1, f2 = r3((-k * 40 + fo) % 360), r3((-k * 34 + fo * 2.3) % 360); fecha = f"(1-{G}*0.86-{P_}*0.35)"
         rx = f"(math.sin({L}*{vel}+{f1})*{w}+math.sin({L}*{r3(vel * .37)}+{f2})*{r3(w * .8)})*{fecha}-{C}*({r3(cx * .72)}-math.sin({L}*430+{r3((fo - k * 50) % 360)})*{r3(2.4 + 4 * u)})+{S_}*{r3(-10 if u < .3 else 15 + 12 * u)}+{P_}*{r3(6 if u < .45 else -13)}+{E}*{r3(9 if u < .8 else -12)}-{G}*{r3(cx)}"
         ry = f"(math.sin({L}*{r3(vel * .71)}+{f2})*{r3(w * 1.15)}+math.sin({L}*{r3(vel * .31)}+{f1})*{r3(w * .7)})*{fecha}-{C}*{r3(cy * .6)}+{E}*{r3(lado * (5 if u < .5 else 13))}+{G}*{r3(lado * volta - cy)}"
-        _anda(an, o, [rx, ry, f"{H}*{r3(lado * 360 / segs)}"]); z += comp; ant = o
-    _ponta(g, ant, (x, y, z), r1, cor, ponta, comp * esc); return ant
+        # no bote, a corrente vira um arco que sai pelo lado do corpo e fecha no alvo; uma onda corre por ele
+        bx, by = giros[k]
+        _anda(an, j_, [mix(rx, f"math.sin({L}*520-{k * 55})*{r3(2 if 3 < k < segs - 1 else 0)}{r3(bx - cx):+}"), mix(ry, f"{by}{r3(-cy):+}"), f"{H}*{r3(lado * 360 / segs)}*(1-{U})" if solto else f"{H}*{r3(lado * 360 / segs)}"])
+        if k > 3 and solto: an[j_]["position"] = [0, 0, f"{r3(comp)}*({Yk}-1)*{U}"]
+        z += comp; ant = j_
+    o = g.osso(f'{nome}_ponta', ant, (x, y, z))
+    if solto: an[o] = {"position": [0, 0, f"{r3(comp)}*({Yk}-1)*{U}"], "rotation": [0, 0, f"{U}*{L}*900" if cor == 'r' else f"{U}*{lado * 90}"]}
+    _ponta(g, o, (x, y, z), r1, cor, ponta, comp * esc); return o
 def _espinho(g, o, a, d, r, t): b = tuple(a[i] + d[i] for i in range(3)); g.cano(o, a, b, r, .04, t, 4, v0=.1, v1=.95, gira=0)
 def _ponta(g, o, c, r, cor, tipo, k):
     x, y, z = c; t3, t2 = f'kag_{cor}3', f'kag_{cor}2'
@@ -147,7 +174,7 @@ TIPOS = {  # nome, e a receita de cada nivel
  'quimera': lambda g, an, n, e: (_uka(g, an, (0, 1, 2, 2, 2, 4, 4)[n], e * .84), _rin(g, an, (0, 1, 2, 3, 4, 4, 5)[n], e * .9), _kou(g, an, (0, 0, 0, 0, 1, 2, 2)[n], e * .74), _bik(g, an, (0, 0, 0, 0, 1, 1, 1)[n], e * .9))}
 NIVEIS = 6
 def vestida(pos, tipo, n):
-    g = Geo(f'kagune_{tipo}_{n}', pos, 16, 13, 2.2); g.fios = []; an = {}; corpo_jogador(g); g.o = [b for b in g.o if b['name'] in (('body', 'rightArm', 'leftArm', 'rightLeg', 'leftLeg') if n >= 5 else ('body',))]; g.idx = {b['name']: b for b in g.o}
+    g = Geo(f'kagune_{tipo}_{n}', pos, 16, 13, 2.2); g.fios = []; g.conta = []; an = {}; corpo_jogador(g); g.o = [b for b in g.o if b['name'] in (('body', 'rightArm', 'leftArm', 'rightLeg', 'leftLeg') if n >= 5 else ('body',))]; g.idx = {b['name']: b for b in g.o}
     TIPOS[tipo](g, an, n, ESC[n])
     if n >= 5: couraca(g, an, n)
     return g, an
