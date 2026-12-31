@@ -4,11 +4,11 @@
     "description": {
       "identifier": "njking:spear_dagger",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/spear_dagger",
-        "evolved": "textures/entity/spear_dagger_evolved"
+        "default": "textures/nj7p/king",
+        "evolved": "textures/nj7p/king_evo"
       },
       "geometry": {
         "default": "geometry.spear_dagger"

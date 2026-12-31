@@ -14,28 +14,28 @@
         },
         "njking:pitch": {
           "type": "float",
-          "default": 0,
+          "default": 0.0,
           "range": [
-            -90,
-            90
+            -90.0,
+            90.0
           ],
           "client_sync": true
         },
         "njking:len": {
           "type": "float",
-          "default": 40,
+          "default": 40.0,
           "range": [
-            1,
-            100
+            1.0,
+            100.0
           ],
           "client_sync": true
         },
         "njking:wide": {
           "type": "float",
-          "default": 1,
+          "default": 1.0,
           "range": [
             0.5,
-            3
+            3.0
           ],
           "client_sync": true
         }

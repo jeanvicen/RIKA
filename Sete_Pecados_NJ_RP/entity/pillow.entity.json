@@ -4,11 +4,11 @@
     "description": {
       "identifier": "njking:pillow",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/njking_pillow",
-        "evolved": "textures/entity/njking_pillow_evolved"
+        "default": "textures/nj7p/king",
+        "evolved": "textures/nj7p/king_evo"
       },
       "geometry": {
         "default": "geometry.njking_pillow"
@@ -16,13 +16,15 @@
       "animations": {
         "pop": "animation.njking.pop",
         "bob": "animation.njking.pillow.bob",
-        "spawn": "animation.njking.pillow.spawn"
+        "spawn": "animation.njking.pillow.spawn",
+        "deita": "animation.nj7p.travesseiro_deita"
       },
       "scripts": {
         "animate": [
           "pop",
           "spawn",
-          "bob"
+          "bob",
+          "deita"
         ]
       },
       "render_controllers": [

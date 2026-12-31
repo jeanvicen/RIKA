@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "nj7p:esfera",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/nj7p/magia_roxo",
+        "t0": "textures/nj7p/magia_roxo",
+        "t1": "textures/nj7p/magia_fogo",
+        "t2": "textures/nj7p/magia_gelo",
+        "t3": "textures/nj7p/magia_raio",
+        "t4": "textures/nj7p/magia_veneno",
+        "t5": "textures/nj7p/magia_sangue"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.esfera"
+      },
+      "animations": {
+        "a": "animation.nj7p.fx.esfera"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ],
+        "scale": "q.property('nj7p:escala')"
+      },
+      "render_controllers": [
+        "controller.render.nj7p.cor6"
+      ]
+    }
+  }
+}

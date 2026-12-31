@@ -5,37 +5,278 @@
       "loop": true,
       "bones": {
         "root": {
+          "scale": [
+            "temp.t=math.min(1,q.life_time*0.9)-1; return 1+2.70158*math.pow(temp.t,3)+1.70158*math.pow(temp.t,2);",
+            "temp.t=math.min(1,q.life_time*0.9)-1; return 1+2.70158*math.pow(temp.t,3)+1.70158*math.pow(temp.t,2);",
+            "temp.t=math.min(1,q.life_time*0.9)-1; return 1+2.70158*math.pow(temp.t,3)+1.70158*math.pow(temp.t,2);"
+          ]
+        },
+        "haste": {
           "rotation": [
+            "math.sin(q.life_time*40+0)*1",
             0,
-            "query.anim_time * 2",
-            0
+            "math.sin(q.life_time*33+0)*1"
           ]
         },
         "cabeca": {
           "rotation": [
-            "-35 + math.sin(query.anim_time * 0.8) * 4",
-            0,
+            "6+math.sin(q.life_time*40+0)*3",
+            "math.sin(q.life_time*30+0)*5",
             0
           ],
-          "scale": [
-            "1 + math.sin(query.anim_time * 1.2) * 0.03",
-            "1 + math.sin(query.anim_time * 1.2) * 0.03",
-            "1 + math.sin(query.anim_time * 1.2) * 0.03"
-          ]
+          "scale": "1+math.sin(q.life_time*90+0)*0.02"
         },
         "ponteiro_min": {
           "rotation": [
             0,
-            "-query.anim_time * 6",
-            0
+            0,
+            "q.life_time*90"
           ]
         },
         "ponteiro_hora": {
           "rotation": [
             0,
-            "-query.anim_time * 0.5",
-            0
+            0,
+            "q.life_time*18"
           ]
+        },
+        "folha_dir": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time*60+0)*5"
+          ]
+        },
+        "folha_esq": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time*60+90)*5"
+          ]
+        },
+        "petala_0_0": {
+          "rotation": [
+            "math.sin(q.life_time*80+0)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.35)*3,0.001,1)"
+        },
+        "petala_0_1": {
+          "rotation": [
+            "math.sin(q.life_time*80+26)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.39)*3,0.001,1)"
+        },
+        "petala_0_2": {
+          "rotation": [
+            "math.sin(q.life_time*80+52)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.44)*3,0.001,1)"
+        },
+        "petala_0_3": {
+          "rotation": [
+            "math.sin(q.life_time*80+78)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.48)*3,0.001,1)"
+        },
+        "petala_0_4": {
+          "rotation": [
+            "math.sin(q.life_time*80+104)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.53)*3,0.001,1)"
+        },
+        "petala_0_5": {
+          "rotation": [
+            "math.sin(q.life_time*80+130)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.57)*3,0.001,1)"
+        },
+        "petala_0_6": {
+          "rotation": [
+            "math.sin(q.life_time*80+156)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.62)*3,0.001,1)"
+        },
+        "petala_0_7": {
+          "rotation": [
+            "math.sin(q.life_time*80+182)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.67)*3,0.001,1)"
+        },
+        "petala_0_8": {
+          "rotation": [
+            "math.sin(q.life_time*80+208)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.71)*3,0.001,1)"
+        },
+        "petala_0_9": {
+          "rotation": [
+            "math.sin(q.life_time*80+234)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.75)*3,0.001,1)"
+        },
+        "petala_0_10": {
+          "rotation": [
+            "math.sin(q.life_time*80+260)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.80)*3,0.001,1)"
+        },
+        "petala_0_11": {
+          "rotation": [
+            "math.sin(q.life_time*80+286)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.84)*3,0.001,1)"
+        },
+        "petala_0_12": {
+          "rotation": [
+            "math.sin(q.life_time*80+312)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.89)*3,0.001,1)"
+        },
+        "petala_0_13": {
+          "rotation": [
+            "math.sin(q.life_time*80+338)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.93)*3,0.001,1)"
+        },
+        "petala_1_0": {
+          "rotation": [
+            "math.sin(q.life_time*80+90)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.47)*3,0.001,1)"
+        },
+        "petala_1_1": {
+          "rotation": [
+            "math.sin(q.life_time*80+116)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.51)*3,0.001,1)"
+        },
+        "petala_1_2": {
+          "rotation": [
+            "math.sin(q.life_time*80+142)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.56)*3,0.001,1)"
+        },
+        "petala_1_3": {
+          "rotation": [
+            "math.sin(q.life_time*80+168)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.60)*3,0.001,1)"
+        },
+        "petala_1_4": {
+          "rotation": [
+            "math.sin(q.life_time*80+194)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.65)*3,0.001,1)"
+        },
+        "petala_1_5": {
+          "rotation": [
+            "math.sin(q.life_time*80+220)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.69)*3,0.001,1)"
+        },
+        "petala_1_6": {
+          "rotation": [
+            "math.sin(q.life_time*80+246)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.74)*3,0.001,1)"
+        },
+        "petala_1_7": {
+          "rotation": [
+            "math.sin(q.life_time*80+272)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.79)*3,0.001,1)"
+        },
+        "petala_1_8": {
+          "rotation": [
+            "math.sin(q.life_time*80+298)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.83)*3,0.001,1)"
+        },
+        "petala_1_9": {
+          "rotation": [
+            "math.sin(q.life_time*80+324)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.87)*3,0.001,1)"
+        },
+        "petala_1_10": {
+          "rotation": [
+            "math.sin(q.life_time*80+350)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.92)*3,0.001,1)"
+        },
+        "petala_1_11": {
+          "rotation": [
+            "math.sin(q.life_time*80+376)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-0.96)*3,0.001,1)"
+        },
+        "petala_1_12": {
+          "rotation": [
+            "math.sin(q.life_time*80+402)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-1.01)*3,0.001,1)"
+        },
+        "petala_1_13": {
+          "rotation": [
+            "math.sin(q.life_time*80+428)*3",
+            0,
+            0
+          ],
+          "scale": "math.clamp((q.life_time-1.05)*3,0.001,1)"
         }
       }
     }

@@ -1,9 +1,13 @@
 import { world, system, ItemStack, ItemLockMode, BlockPermutation, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
+import { solido, impede, podeAgir } from "../../nucleo/base.js";
+import { portao, empurra, certeiro } from "../../nucleo/combate.js";
+import { daVoo } from "../../nucleo/voo.js";
+import { part, peca, gesto, CIRCULO } from "../../nucleo/efeitos.js";
 
-const CONTROL_ITEM = "njking:lanca_do_rei";
+export const CONTROL_ITEM = "njking:lanca_do_rei";
 const DOMAIN_ITEM = "njking:poderes_dominio";   // v1.4.0 — item dos Poderes do Domínio
-const T = {
+export const T = {
   spear: "njking:spear_guardian",
   bear: "njking:moss_bear",
   fossil: "njking:fossil_spear",
@@ -48,7 +52,7 @@ function findDome(player) {
   catch (err) { return undefined; }
 }
 function domainOf(player) {
-  if (player.getDynamicProperty("njking:form") !== "pollen") return null;
+  if (!temForma(player, "pollen")) return null;
   const dome = findDome(player);
   if (!dome) return null;
   const r = domeRadius(dome);   // 25 normal, 50 com True Spirit Spear
@@ -59,7 +63,7 @@ function domainOf(player) {
   return { dome, r };
 }
 
-const FORMS = [
+export const FORMS = [
   { key: "spear",     n: 1, name: "Lança",                 desc: "Lança voadora que ataca sozinha" },
   { key: "guardian",  n: 2, name: "Guardian (Guardião)",   desc: "Urso de musgo gigante" },
   { key: "fossil",    n: 3, name: "Fossilization",         desc: "Pinça dupla que petrifica" },
@@ -72,15 +76,24 @@ const FORMS = [
 ];
 const FORM_KEYS = FORMS.map((f) => f.key);
 
+// Asas do Rei: mais de uma forma ao mesmo tempo. "njking:form" é a principal e "nj7p:extra" guarda as outras ("orb,pillow").
+const FORM_TYPE = { spear: T.spear, guardian: T.bear, fossil: T.fossil, sunflower: T.sunflower, daggers: T.dagger, luminosity: T.orb, pollen: T.dome, pillow: T.pillow };
+let juntas = () => 1;                                   // king.js diz quantas formas o jogador aguenta
+export const defineJuntas = (f) => { juntas = f; };
+const extras = (player) => String(player.getDynamicProperty("nj7p:extra") ?? "").split(",").filter(Boolean);
+export const formas = (player) => [player.getDynamicProperty("njking:form"), ...extras(player)].filter(Boolean);
+export const temForma = (player, key) => player.getDynamicProperty("njking:form") === key || extras(player).includes(key);
+const salvaExtras = (player, l) => player.setDynamicProperty("nj7p:extra", l.length ? l.join(",") : undefined);
+
 const BASE_SCALE = { [T.sunflower]: 2.2 };   // tamanho normal (igual ao BP)
 function evoScale(e) {
   return e.getProperty("njking:evolved") === true ? (EVO_SCALE[e.typeId] ?? 1) : (BASE_SCALE[e.typeId] ?? 1);
 }
-function isEvolved(player) {
+export function isEvolved(player) {
   return player.getDynamicProperty("njking:true") === true;
 }
 
-function findMine(player, types, except) {
+export function findMine(player, types, except) {
   const tag = "owner_" + player.id;
   const found = [];
   for (const d of DIMS) {
@@ -106,25 +119,21 @@ function summon(dim, type, loc, player) {
   return e;
 }
 
-function hasControlItem(player) {
+export function hasControlItem(player) {
   const inv = player.getComponent("minecraft:inventory").container;
   for (let i = 0; i < inv.size; i++) if (inv.getItem(i)?.typeId === CONTROL_ITEM) return true;
   return false;
 }
 
+export const LANCA_LORE = ["§7Usar: abre o menu de formas", "§7Agachar + usar: sobe na lança"];
 function giveControlItem(player) {
   if (hasControlItem(player)) return;
   const item = new ItemStack(CONTROL_ITEM, 1);
   item.keepOnDeath = true;                  // não perde ao morrer
   item.lockMode = ItemLockMode.inventory;   // não dá para jogar fora
   item.nameTag = "§6Lança do King";
-  item.setLore(["§7Usar: abre o menu de formas", "§7Agachar + usar: sobe na lança"]);
+  item.setLore(LANCA_LORE);
   player.getComponent("minecraft:inventory").container.addItem(item);
-}
-
-function removeControlItem(player) {
-  const inv = player.getComponent("minecraft:inventory").container;
-  for (let i = 0; i < inv.size; i++) if (inv.getItem(i)?.typeId === CONTROL_ITEM) inv.setItem(i, undefined);
 }
 
 function cushion(player, ticks) {
@@ -205,88 +214,14 @@ function unequipCloth(player) {
   if (isClothItem(eq.getEquipment(EquipmentSlot.Chest))) eq.setEquipment(EquipmentSlot.Chest, undefined);
 }
 
-// ------------------------------------------------------------------ voo da Yggdra Cloth (modo sobrevivência)
-// Pulo duplo liga/desliga o voo. Espaço (segurado) sobe, agachar desce, sem nada fica parado no ar.
-// Em criativo/espectador não faz nada (eles já voam). Sem dano de queda ao parar de voar.
-const flyState = new Map();   // id do jogador -> { flying, lastJump, wasJumping }
-const FLY_WINDOW = 10;        // ticks entre os dois toques do pulo
-const FLY_UP = 0.30;          // blocos/tick subindo
-const FLY_DOWN = -0.30;       // blocos/tick descendo
-
-function isCreativeLike(player) {
-  try {
-    const gm = String(player.getGameMode()).toLowerCase();
-    return gm === "creative" || gm === "spectator";
-  } catch (err) { return false; }
-}
-
+// ------------------------------------------------------------------ voo da Yggdra Cloth e do Domínio do Jardim
+// Quem voa é o núcleo (nucleo/voo.js): aqui só se diz quem pode e a que velocidade.
 function wearingCloth(player) {
   try { return isClothItem(player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Chest)); }
   catch (err) { return false; }
 }
-
-function stopFlying(player, st, msg) {
-  if (st.flying) {
-    st.flying = false;
-    try { player.removeEffect("levitation"); } catch (err) { /* ignora */ }
-    cushion(player, 100);   // queda suave
-    if (msg) player.onScreenDisplay.setActionBar(msg);
-  }
-}
-
-system.runInterval(() => {
-  const tick = system.currentTick;
-  const online = new Set();
-  for (const player of world.getAllPlayers()) {
-    try {
-      online.add(player.id);
-      let st = flyState.get(player.id);
-      if (!st) { st = { flying: false, lastJump: -100, wasJumping: false }; flyState.set(player.id, st); }
-      const jumping = player.isJumping;
-
-      // v1.4.0 — o voo também vale dentro do Domínio do Jardim (domo normal E
-      // evoluído): pulo duplo liga/desliga, espaço sobe, agachar desce — igual ao da Yggdra Cloth
-      const inDomain = domainOf(player) !== null;
-      const canFly = wearingCloth(player) || inDomain;
-      if (!canFly || isCreativeLike(player) || player.getComponent("minecraft:riding")) {
-        stopFlying(player, st, "§7Voo desativado");
-        st.wasJumping = jumping;
-        continue;
-      }
-
-      // toque duplo no pulo
-      if (jumping && !st.wasJumping && !player.isOnGround) {
-        if (tick - st.lastJump <= FLY_WINDOW) {
-          st.lastJump = -100;
-          if (st.flying) stopFlying(player, st, "§7Voo desativado");
-          else { st.flying = true; player.onScreenDisplay.setActionBar("§aVoo ativado §7(espaço sobe, agachar desce, pulo duplo desliga)"); }
-        } else st.lastJump = tick;
-      } else if (jumping && !st.wasJumping) {
-        st.lastJump = tick;   // primeiro toque, ainda no chão
-      }
-      st.wasJumping = jumping;
-
-      // proteção contra queda: com a armadura, qualquer queda rápida ganha queda lenta (sem dano ao pousar)
-      if (!player.isOnGround && player.getVelocity().y < -0.5) player.addEffect("slow_falling", 60, { amplifier: 0, showParticles: false });
-
-      if (!st.flying) continue;
-      if (player.isOnGround) { stopFlying(player, st); continue; }   // pousou
-
-      // controle vertical: persegue a velocidade desejada alternando levitação / queda lenta
-      const target = jumping ? FLY_UP : (player.isSneaking ? FLY_DOWN : 0);
-      const vy = player.getVelocity().y;
-      if (vy < target - 0.03) {
-        player.addEffect("levitation", 3, { amplifier: jumping ? 5 : 0, showParticles: false });
-      } else {
-        try { player.removeEffect("levitation"); } catch (err) { /* ignora */ }
-      }
-      player.addEffect("slow_falling", 10, { amplifier: 0, showParticles: false });   // sempre ativo: zera o dano de queda
-      // partículas leves de folhas ao voar
-      if (tick % 6 === 0) { const p = player.location; vfx(player.dimension, "minecraft:villager_happy", { x: p.x, y: p.y + 0.2, z: p.z }); }
-    } catch (err) { /* jogador saiu */ }
-  }
-  for (const id of [...flyState.keys()]) if (!online.has(id)) flyState.delete(id);
-}, 1);
+daVoo((player) => (wearingCloth(player) || domainOf(player) ? { k: 0.7, corre: 1.3, cor: "ouro" } : undefined));
+portao(({ vitima, causa }) => vitima.typeId === "minecraft:player" && causa === "fall" && (wearingCloth(vitima) || domainOf(vitima) !== null), 1);
 
 // ------------------------------------------------------------------ efeitos visuais (anime)
 function vfx(dim, name, loc) { try { dim.spawnParticle(name, loc); } catch (err) { /* partícula inexistente */ } }
@@ -295,12 +230,10 @@ function snd(dim, id, loc, volume, pitch) { try { dim.playSound(id, loc, { volum
 // explosão de brilho + anel de pétalas na troca de forma
 function transformBurst(player, evo) {
   const dim = player.dimension, p = player.location;
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2;
-    vfx(dim, "minecraft:totem_particle", { x: p.x + Math.cos(a) * 1.4, y: p.y + 0.2, z: p.z + Math.sin(a) * 1.4 });
-    vfx(dim, "minecraft:end_rod", { x: p.x + Math.cos(a) * 0.8, y: p.y + 0.4 + (i % 4) * 0.45, z: p.z + Math.sin(a) * 0.8 });
-  }
-  for (let i = 0; i < 10; i++) vfx(dim, "minecraft:villager_happy", { x: p.x + (Math.random() - 0.5) * 2, y: p.y + Math.random() * 2.2, z: p.z + (Math.random() - 0.5) * 2 });
+  const cor = evo ? "ouro" : "fada";
+  peca(dim, "circulo", p, { escala: 0.8, vida: 1.6, cor: CIRCULO.flor });
+  part(dim, "anel", p, cor, 1, 2.6); part(dim, "sobe", p, cor, 26, 1.3); part(dim, "folha", { x: p.x, y: p.y + 1, z: p.z }, "fada", 18, 0.9);
+  part(dim, "clarao", { x: p.x, y: p.y + 1, z: p.z }, cor, 1, 1.5); gesto(player, "ergue");
   snd(dim, "random.levelup", p, 0.7, evo ? 1.5 : 1.2);
   snd(dim, "beacon.power", p, 0.6, 1.9);
 }
@@ -309,7 +242,7 @@ function transformBurst(player, evo) {
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
-      const form = player.getDynamicProperty("njking:form");
+      if (!player.getDynamicProperty("njking:form")) continue;   // sem Chastiefol não há o que enfeitar
       const dim = player.dimension, p = player.location;
       const mine = dim.getEntities({ tags: ["owner_" + player.id] });
       for (const e of mine) {
@@ -324,12 +257,12 @@ system.runInterval(() => {
           vfx(dim, "minecraft:end_rod", { x: l.x + (Math.random() - 0.5) * 0.9, y: l.y + 0.3 + (Math.random() - 0.5) * 0.9, z: l.z + (Math.random() - 0.5) * 0.9 });
         } else if (e.typeId === T.spear || e.typeId === T.fossil || e.typeId === DAGGER) {
           const v = e.getVelocity();
-          if (Math.hypot(v.x, v.y, v.z) > 0.12) vfx(dim, "minecraft:end_rod", { x: l.x, y: l.y + 0.4, z: l.z });
+          if (Math.hypot(v.x, v.y, v.z) > 0.12) part(dim, "rastro", { x: l.x, y: l.y + 0.4, z: l.z }, e.typeId === T.fossil ? "gelo" : "fada", 3, 0.28);
         } else if (e.typeId === T.bear && Math.random() < 0.25) {
           vfx(dim, "minecraft:villager_happy", { x: l.x + (Math.random() - 0.5) * 2, y: l.y + 0.3 + Math.random() * 2.2, z: l.z + (Math.random() - 0.5) * 2 });
         }
       }
-      if (form === "cloth") {      // folhas de Yggdra girando em volta do corpo
+      if (temForma(player, "cloth")) {      // folhas de Yggdra girando em volta do corpo
         const t = system.currentTick * 0.18;
         vfx(dim, "minecraft:totem_particle", { x: p.x + Math.cos(t) * 0.9, y: p.y + 0.3 + ((system.currentTick * 0.03) % 1.6), z: p.z + Math.sin(t) * 0.9 });
         if (Math.random() < 0.3) vfx(dim, "minecraft:villager_happy", { x: p.x + (Math.random() - 0.5) * 1.2, y: p.y + 1 + Math.random(), z: p.z + (Math.random() - 0.5) * 1.2 });
@@ -342,9 +275,8 @@ system.runInterval(() => {
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
-      const form = player.getDynamicProperty("njking:form");
-      if (form === "cloth" && hasControlItem(player)) equipCloth(player, isEvolved(player));
-      else if (form !== "cloth") unequipCloth(player);
+      if (!temForma(player, "cloth")) unequipCloth(player);
+      else if (hasControlItem(player)) equipCloth(player, isEvolved(player));
     } catch (err) { /* jogador saiu */ }
   }
 }, 40);
@@ -356,7 +288,7 @@ function safeFront(player, dist) {
   const loc = { x: p.x - Math.sin(yaw) * dist, y: p.y, z: p.z + Math.cos(yaw) * dist };
   const b = player.dimension.getBlock(loc);
   const b2 = player.dimension.getBlock({ x: loc.x, y: loc.y + 1, z: loc.z });
-  return (b && !b.isSolid && b2 && !b2.isSolid) ? loc : { x: p.x, y: p.y, z: p.z };
+  return (b && !solido(b) && b2 && !solido(b2)) ? loc : { x: p.x, y: p.y, z: p.z };
 }
 
 function groundBelow(dim, loc) {
@@ -384,16 +316,52 @@ const FORM_MSG = {
   pillow: "§dForma 9: Travesseiro",
 };
 
-function setMode(player, mode) {
+export function setMode(player, mode) {
   if (player.getComponent("minecraft:riding")) cushion(player, 200);   // evita queda se estiver montado
   cleanupTimeStop(player);   // v1.7.0 — trocar de forma volta o tempo (o dano guardado é aplicado)
   const old = findMine(player, TYPES);
   if (mode !== "cloth") { try { unequipCloth(player); } catch (err) { /* ignora */ } }
   old.forEach((e) => { if (e.typeId === T.orb) clearLight(e.id); });
   old.forEach((e) => e.remove());                                       // some a forma anterior
-  if (player.getDynamicProperty("njking:form") === "luminosity" && mode !== "luminosity") {
+  if (temForma(player, "luminosity") && mode !== "luminosity") {
     try { player.removeEffect("night_vision"); } catch (err) { /* ignora */ }
   }
+  salvaExtras(player, []);
+  if (!invoca(player, mode)) return;
+  player.setDynamicProperty("njking:form", mode);
+  mostra(player, mode);
+}
+
+/** soma uma forma às que já estão em campo (ou recolhe, se ela já estiver) */
+export function somaForma(player, mode) {
+  const l = formas(player);
+  if (!l.length) return setMode(player, mode);
+  if (l.includes(mode)) {
+    if (l.length === 1) return undefined;
+    if (mode === "pollen") cleanupTimeStop(player);
+    if (mode === "cloth") unequipCloth(player);
+    if (mode === "luminosity") { try { player.removeEffect("night_vision"); } catch (err) { /* ignora */ } }
+    if (FORM_TYPE[mode]) findMine(player, [FORM_TYPE[mode]]).forEach((e) => { if (e.typeId === T.orb) clearLight(e.id); e.remove(); });
+    const resto = l.filter((k) => k !== mode);
+    player.setDynamicProperty("njking:form", resto[0]); salvaExtras(player, resto.slice(1));
+    player.onScreenDisplay.setActionBar("§7Forma recolhida"); return undefined;
+  }
+  const max = juntas(player);
+  if (max <= 1) return setMode(player, mode);
+  if (l.length >= max) { player.onScreenDisplay.setActionBar(`§eLimite de ${max} formas juntas — recolha uma antes`); return undefined; }
+  if (invoca(player, mode)) { salvaExtras(player, [...l.slice(1), mode]); mostra(player, mode); }
+  return undefined;
+}
+/** acabou o poder das asas: fica só a forma principal */
+export function soUma(player) { for (const k of extras(player)) somaForma(player, k); }
+
+function mostra(player, mode) {
+  const evo = isEvolved(player);
+  transformBurst(player, evo);
+  player.onScreenDisplay.setActionBar((FORM_MSG[mode] ?? "") + (evo ? " §6✦ Verdadeira" : ""));
+}
+
+function invoca(player, mode) {
   const evo = isEvolved(player);
   const dim = player.dimension;
   const p = player.location;
@@ -437,7 +405,7 @@ function setMode(player, mode) {
         // component groups. Com True ligado o evento njking:evolve (disparado logo
         // abaixo) aplica a escala 6,1; sem True, aplica a escala 3,05 aqui.
         if (!evo) { try { dome.triggerEvent("njking:dome_normal"); } catch (err) { /* ignora */ } }
-        player.sendMessage("§6[Chastiefol NJ] §fDomo selado: ninguém entra nem sai até você trocar de forma.");
+        player.sendMessage("§6[Chastiefol] §fDomo selado: ninguém entra nem sai até você trocar de forma.");
         // v1.4.0 — Domínio do Jardim nos DOIS modos (normal 25 e evoluído 50):
         // dentro do domo tu voa com pulo duplo, fica muito mais forte, o chão é
         // indestrutível para quem está fora, os mobs não surgem lá dentro — e o
@@ -449,24 +417,27 @@ function setMode(player, mode) {
       mk(T.pillow, { x: p.x, y: p.y + 0.7, z: p.z });
       break;
     default:
-      return;
+      return false;
   }
   if (evo) spawned.forEach((e) => { try { e.triggerEvent("njking:evolve"); } catch (err) { /* ignora */ } });
-  player.setDynamicProperty("njking:form", mode);
-  transformBurst(player, evo);
-  player.onScreenDisplay.setActionBar((FORM_MSG[mode] ?? "") + (evo ? " §6✦ Verdadeira" : ""));
+  return true;
 }
 
 // ------------------------------------------------------------------ menu de formas
 const menuOpen = new Set();
 
+export function abreMenu(player) {
+  if (menuOpen.has(player.id)) return;
+  menuOpen.add(player.id);
+  showMenu(player).catch((err) => console.warn(err)).finally(() => menuOpen.delete(player.id));
+}
 async function showMenu(player, tries = 0) {
-  const cur = player.getDynamicProperty("njking:form");
+  const cur = formas(player), max = juntas(player);
   const evo = isEvolved(player);
   const form = new ActionFormData()
-    .title("§6Chastiefol NJ")
-    .body("Escolha a forma da lança." + (evo ? "\n§6✦ Verdadeira Lança Espiritual ativa" : ""));
-  for (const f of FORMS) form.button(`§l${f.n}ª — ${f.name}${cur === f.key ? " §2(ativa)" : ""}§r\n§8${f.desc}`);
+    .title("§6Chastiefol")
+    .body((max > 1 ? `Asas do Rei: até ${max} formas juntas. Toque para chamar ou recolher.` : "Escolha a forma da lança.") + (evo ? "\n§6✦ Verdadeira Lança Espiritual ativa" : ""));
+  for (const f of FORMS) form.button(`§l${f.n}ª — ${f.name}${cur.includes(f.key) ? " §2(ativa)" : ""}§r\n§8${f.desc}`);
   form.button(evo ? "§l10ª — True Spirit Spear\n§aATIVADA §8(toque para desativar)" : "§l10ª — True Spirit Spear\n§8Liberar o Tesouro Sagrado");
   const res = await form.show(player);
   if (res.canceled) {
@@ -477,13 +448,13 @@ async function showMenu(player, tries = 0) {
     return;
   }
   if (res.selection < FORMS.length) {
-    setMode(player, FORMS[res.selection].key);
+    if (max > 1) somaForma(player, FORMS[res.selection].key); else setMode(player, FORMS[res.selection].key);
   } else {
     const now = !isEvolved(player);
     player.setDynamicProperty("njking:true", now);
     player.sendMessage(now
-      ? "§6[Chastiefol NJ] §eTesouro Sagrado liberado! §fAs formas agora são evoluídas."
-      : "§6[Chastiefol NJ] §fVerdadeira Lança Espiritual desativada.");
+      ? "§6[Chastiefol] §eTesouro Sagrado liberado! §fAs formas agora são evoluídas."
+      : "§6[Chastiefol] §fVerdadeira Lança Espiritual desativada.");
     const f = player.getDynamicProperty("njking:form");
     if (FORM_KEYS.includes(f)) setMode(player, f);
   }
@@ -514,7 +485,7 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
   const player = ev.player;
   system.runTimeout(() => {
     try {
-      sendPoem(player);
+      if (hasControlItem(player)) sendPoem(player);
       const f = player.getDynamicProperty("njking:form");
       if (hasControlItem(player) && FORM_KEYS.includes(f)) setMode(player, f);
     } catch (err) { /* jogador saiu */ }
@@ -600,7 +571,7 @@ const TIME_STOP_FX = ["slowness", "weakness", "mining_fatigue"];   // parar, nã
 // id do jogador -> { ownerId, dim, domeId, center, r, endTick, frozen: Map(id -> {e, x, y, z}), banked: Map(id -> {e, total}) }
 const timeState = new Map();
 // ids de vítimas recebendo o dano guardado agora (o escudo do domo não pode curar esse dano de volta)
-const timePaying = new Set();
+const timePaying = certeiro;
 
 // este jogador está congelado no tempo parado de alguém? (para travar quebra/colocação de blocos)
 function frozenTimeStateOf(player) {
@@ -619,7 +590,7 @@ function frozenTimeStateOf(player) {
 
 function timeStart(player) {
   if (timeState.has(player.id)) { player.sendMessage("§6⏱ [Parar o Tempo] §fO tempo já está parado!"); return; }
-  if (player.getDynamicProperty("njking:form") !== "pollen") {
+  if (!temForma(player, "pollen")) {
     player.sendMessage("§6[Domínio do Jardim] §fAtiva o Jardim de Pólen primeiro para usar o Parar o Tempo.");
     return;
   }
@@ -655,7 +626,7 @@ function timeStart(player) {
 // trava uma entidade no lugar: efeitos no máximo + volta para o ponto congelado se tentar se mexer
 function freezeEntity(st, e) {
   try {
-    if (!e || !e.isValid()) return;
+    if (!e || !e.isValid) return;
     for (const fxId of TIME_STOP_FX) {
       try { e.addEffect(fxId, 40, { amplifier: 255, showParticles: false }); } catch (err) { /* ignora */ }
     }
@@ -680,7 +651,7 @@ function timeResume(player, silent) {
   for (const [id, rec] of [...st.banked.entries()]) {
     try {
       const e = rec.e;
-      if (!e || !e.isValid()) continue;
+      if (!e || !e.isValid) continue;
       if (e.dimension.id !== st.dim.id) continue;
       totalBanked += rec.total; hits++;
       timePaying.add(id);
@@ -698,7 +669,7 @@ function timeResume(player, silent) {
   for (const [id, rec] of [...st.frozen.entries()]) {
     try {
       const e = rec.e;
-      if (e && e.isValid()) for (const fxId of TIME_STOP_FX) { try { e.removeEffect(fxId); } catch (err) { /* ignora */ } }
+      if (e && e.isValid) for (const fxId of TIME_STOP_FX) { try { e.removeEffect(fxId); } catch (err) { /* ignora */ } }
     } catch (err) { /* ignora */ }
   }
   if (!silent) {
@@ -708,6 +679,18 @@ function timeResume(player, silent) {
     snd(player.dimension, "random.orb", player.location, 1.0, 1.3);
   }
 }
+/** Absolute Cancel da Merlin: desfaz o tempo parado e os domos que alcançam o ponto */
+export function anulaDominios(dim, loc, raio, menosDe) {
+  let n = 0;
+  for (const dome of dim.getEntities({ type: T.dome, location: loc, maxDistance: raio + DOME_RADIUS_EVO })) {
+    const dono = world.getAllPlayers().find((pl) => dome.hasTag("owner_" + pl.id));
+    if (!dono || dono.id === menosDe) continue;
+    if (Math.hypot(loc.x - dome.location.x, loc.z - dome.location.z) > domeRadius(dome) + raio) continue;
+    setMode(dono, "spear"); dono.sendMessage("§d[Absolute Cancel] §fTeu domínio foi anulado!"); n++;
+  }
+  return n;
+}
+impede((p) => timeState.size > 0 && !!frozenTimeStateOf(p));
 function cleanupTimeStop(player) { timeResume(player, true); }
 function cleanupTimeStopById(playerId) {
   // dono morreu ou saiu: o tempo volta sem aplicar o dano guardado e sem mensagem
@@ -726,7 +709,7 @@ system.runInterval(() => {
   for (const [playerId, st] of [...timeState.entries()]) {
     const player = world.getAllPlayers().find((p) => p.id === playerId);
     const dome = player ? findDome(player) : undefined;
-    if (!player || player.getDynamicProperty("njking:form") !== "pollen" || !dome || dome.id !== st.domeId) {
+    if (!player || !temForma(player, "pollen") || !dome || dome.id !== st.domeId) {
       if (player) timeResume(player, true);   // domo sumiu / trocou de forma
       else cleanupTimeStopById(playerId);   // jogador saiu — sem dano guardado, sem mensagem
       continue;
@@ -762,29 +745,19 @@ system.runInterval(() => {
 }, 2);
 
 // v1.7.0 — DANO GUARDADO do Parar o Tempo: o que o dono bater durante a pausa
-// não machuca na hora — a vida do alvo volta na hora e o dano é somado por
+// não machuca na hora — o golpe é cancelado antes de ferir e somado por
 // alvo, para cair tudo de uma vez quando o tempo voltar. Só vale para dano
 // do DONO (quem parou o tempo) em alvos DENTRO do domo.
-world.afterEvents.entityHurt.subscribe((ev) => {
-  try {
-    const victim = ev.hurtEntity;
-    const src = ev.damageSource?.damagingEntity;
-    if (!victim || !src || src.typeId !== "minecraft:player") return;
-    const st = timeState.get(src.id);
-    if (!st) return;   // quem bateu não parou o tempo
-    const vl = victim.location;
-    const h = Math.hypot(vl.x - st.center.x, vl.z - st.center.z);
-    const dy = Math.max(0, vl.y - st.center.y);
-    if (Math.hypot(h, dy) >= st.r) return;   // alvo fora do domo: dano normal, não guarda
-    const hc = victim.getComponent("minecraft:health");
-    if (hc) hc.setCurrentValue(Math.min(hc.effectiveMax, hc.currentValue + ev.damage));   // vida volta na hora
-    const rec = st.banked.get(victim.id) ?? { e: victim, total: 0 };
-    rec.e = victim;
-    rec.total += ev.damage;
-    st.banked.set(victim.id, rec);
-    try { victim.onScreenDisplay.setActionBar("§6⏱ Tempo parado §7— esse dano vai cair quando o tempo voltar..."); } catch (err) { /* só jogador vê */ }
-  } catch (err) { /* ignora */ }
-});
+portao(({ vitima, agressor, dano }) => {
+  const st = agressor && timeState.get(agressor.id);
+  if (!st || vitima.id === agressor.id || vitima.dimension.id !== st.dim.id) return false;
+  const vl = vitima.location, dy = Math.max(0, vl.y - st.center.y);
+  if (Math.hypot(Math.hypot(vl.x - st.center.x, vl.z - st.center.z), dy) >= st.r) return false;   // alvo fora do domo: dano normal
+  const rec = st.banked.get(vitima.id) ?? { e: vitima, total: 0 };
+  rec.e = vitima; rec.total += dano; st.banked.set(vitima.id, rec);
+  system.run(() => { try { vitima.onScreenDisplay?.setActionBar("§6⏱ Tempo parado §7— esse dano vai cair quando o tempo voltar..."); } catch (err) { /* só jogador vê */ } });
+  return true;
+}, 2);
 
 async function showDomainMenu(player) {
   const active = timeState.has(player.id);
@@ -809,7 +782,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
   if (ev.itemStack?.typeId === DOMAIN_ITEM) {
     const player = ev.source;
     try {
-      if (player.getDynamicProperty("njking:form") !== "pollen" || !findDome(player)) {
+      if (!temForma(player, "pollen") || !findDome(player)) {
         player.sendMessage("§6[Domínio do Jardim] §fAtiva o Jardim de Pólen primeiro para usar os Poderes do Domínio.");
         return;
       }
@@ -819,6 +792,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
   }
   if (ev.itemStack?.typeId !== CONTROL_ITEM) return;
   const player = ev.source;
+  if (!podeAgir(player)) return;
   try {
     if (player.isSneaking) {                 // agachado + usar: sobe na lança
       if (player.getComponent("minecraft:riding")) return;
@@ -835,9 +809,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
       }, 2);
       return;
     }
-    if (menuOpen.has(player.id)) return;
-    menuOpen.add(player.id);
-    showMenu(player).catch((err) => console.warn(err)).finally(() => menuOpen.delete(player.id));
+    abreMenu(player);
   } catch (err) { console.warn(err); }
 });
 
@@ -913,7 +885,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
     if (dead.typeId !== T.bear) return;
     const tag = dead.getTags().find((t) => t.startsWith("owner_"));
     const owner = tag ? world.getAllPlayers().find((pl) => "owner_" + pl.id === tag) : undefined;
-    if (!owner || owner.getDynamicProperty("njking:form") !== "guardian") return;
+    if (!owner || !temForma(owner, "guardian")) return;
     if (system.currentTick < (bearRespawnCool.get(owner.id) ?? 0)) return;
     bearRespawnCool.set(owner.id, system.currentTick + 20);
     let loc, dim;
@@ -1103,7 +1075,7 @@ function fireSunRay(sf, player, aim, target, evo) {
           t.applyDamage((dmg + mx * pct) * k, { cause: "magic", damagingEntity: sf });
           const tl = t.location;
           const dx = tl.x - base.x, dz = tl.z - base.z, d = Math.hypot(dx, dz) || 1;
-          try { t.applyKnockback(dx / d, dz / d, 1.6 * k * (1 - Math.min(1, d / R) * 0.6), 0.9); } catch (e2) { /* ignora */ }
+          empurra(t, dx, dz, 1.6 * k * (1 - Math.min(1, d / R) * 0.6), 0.9);
           for (let i = 0; i < 10; i++) beamParticle(dim, { x: tl.x + (Math.random() - 0.5), y: tl.y + Math.random() * 2, z: tl.z + (Math.random() - 0.5) });
         } catch (err) { /* ignora */ }
       }
@@ -1176,7 +1148,7 @@ system.runInterval(() => {
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
-      if (player.getDynamicProperty("njking:form") !== "sunflower") continue;
+      if (!temForma(player, "sunflower")) continue;
       const left = sunCooldownLeft(player);
       for (const sf of player.dimension.getEntities({ type: T.sunflower, tags: ["owner_" + player.id] })) {
         if (sunBusy.has(sf.id)) continue;
@@ -1255,19 +1227,23 @@ system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
       const form = player.getDynamicProperty("njking:form");
+      if (!form) continue;
       const evo = isEvolved(player);
-      if (form !== "pollen") removeDomainItem(player);   // v1.4.0 — item dos Poderes do Domínio só existe com o domo ativo
-      if (form === "cloth") {
+      if (!temForma(player, "pollen")) removeDomainItem(player);   // v1.4.0 — item dos Poderes do Domínio só existe com o domo ativo
+      if (temForma(player, "cloth")) {
         fx(player, "speed", 60, evo ? 4 : 2);
         fx(player, "strength", 60, evo ? 4 : 2);
         fx(player, "jump_boost", 60, evo ? 2 : 1);
         fx(player, "resistance", 60, evo ? 1 : 0);
-      } else if (form === "luminosity") {
+      }
+      if (temForma(player, "luminosity")) {
         fx(player, "night_vision", 400, 0);
-      } else if (form === "pillow") {
+      }
+      if (temForma(player, "pillow")) {
         fx(player, "regeneration", 60, evo ? 1 : 0);
         if (evo) fx(player, "saturation", 60, 0);
-      } else if (form === "pollen") {
+      }
+      if (temForma(player, "pollen")) {
         const dome = player.dimension.getEntities({ type: T.dome, tags: ["owner_" + player.id] })[0];
         if (!dome) { domainOn.delete(player.id); removeDomainItem(player); continue; }   // domo sumiu — sem domínio
         const r = domeRadius(dome);   // 25 normal, 50 com True Spirit Spear
@@ -1316,7 +1292,7 @@ system.runInterval(() => {
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
-      if (player.getDynamicProperty("njking:form") !== "pollen") continue;
+      if (!temForma(player, "pollen")) continue;
       const dome = player.dimension.getEntities({ type: T.dome, tags: ["owner_" + player.id] })[0];
       if (!dome) continue;
       const r = domeRadius(dome) * 0.92;
@@ -1394,13 +1370,14 @@ function freeSpot(dim, p) {
   try {
     const a = dim.getBlock({ x: p.x, y: p.y, z: p.z });
     const b = dim.getBlock({ x: p.x, y: p.y + 1, z: p.z });
-    return !!a && !!b && !a.isSolid && !b.isSolid;
+    return !!a && !!b && !solido(a) && !solido(b);
   } catch (err) { return false; }
 }
 
 system.runInterval(() => {
   const live = new Set();
   const players = world.getAllPlayers();
+  if (system.currentTick % 20 && !players.some((p) => temForma(p, "pollen"))) return;   // sem domo em jogo, quase não custa nada
   for (const dimId of DIMS) {
     const dim = world.getDimension(dimId);
     let domes = [];
@@ -1409,7 +1386,7 @@ system.runInterval(() => {
       try {
         const ownerTag = dome.getTags().find((t) => t.startsWith("owner_"));
         const owner = ownerTag ? players.find((pl) => "owner_" + pl.id === ownerTag) : undefined;
-        if (!owner || owner.getDynamicProperty("njking:form") !== "pollen") { domeState.delete(dome.id); dome.remove(); continue; }
+        if (!owner || !temForma(owner, "pollen")) { domeState.delete(dome.id); dome.remove(); continue; }
         live.add(dome.id);
         const c = dome.location;
         const r = domeRadius(dome);   // 25 normal, 50 com True Spirit Spear
@@ -1478,7 +1455,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
     const dim = dead.dimension;
     domeState.delete(dead.id);
     const owner = tag ? world.getAllPlayers().find((pl) => "owner_" + pl.id === tag) : undefined;
-    if (!owner || owner.getDynamicProperty("njking:form") !== "pollen") return;
+    if (!owner || !temForma(owner, "pollen")) return;
     if (system.currentTick < (domeRespawnCool.get(owner.id) ?? 0)) return;
     domeRespawnCool.set(owner.id, system.currentTick + 20);
     system.run(() => {
@@ -1496,11 +1473,9 @@ world.afterEvents.entityDie.subscribe((ev) => {
 // pode quebrar (ou colocar) blocos lá dentro; quem está fora não quebra nada lá
 // dentro — nem com a mão, nem com explosão — e não consegue ferir o Jean lá
 // dentro. A API estável do Bedrock 26.70 permite cancelar a quebra/colocação
-// (world.beforeEvents.playerBreakBlock / playerPlaceBlock) e filtrar os blocos
-// atingidos por explosões (explosion.setImpactedBlocks). Não existe
-// beforeEvents.entityHurt na API estável, então o dano ao Jean é devolvido na
-// hora (a vida volta) — o número pode piscar e o empurrão ainda acontece, mas
-// a vida não baixa. Limites: explosões de outros mods que não passam pelo
+// (world.beforeEvents.playerBreakBlock / playerInteractWithBlock), filtrar os
+// blocos atingidos por explosões (explosion.setImpactedBlocks) e cancelar o
+// golpe antes de ele ferir (beforeEvents.entityHurt, no portão do núcleo). Limites: explosões de outros mods que não passam pelo
 // evento, e enderman pegando bloco lá dentro (raro) não são cobertos.
 function domeAt(dim, loc) {
   // devolve o domo ativo cuja área contém loc (qualquer dono), ou undefined
@@ -1532,7 +1507,7 @@ function domeBreakBlocked(player, blockLoc) {
   const now = system.currentTick;
   if (now >= (breakWarnCool.get(player.id) ?? 0)) {
     breakWarnCool.set(player.id, now + 40);
-    player.sendMessage("§6[Domínio do Jardim] §fEsse chão está selado — só quem está dentro do domo pode quebrá-lo.");
+    system.run(() => player.sendMessage("§6[Domínio do Jardim] §fEsse chão está selado — só quem está dentro do domo pode quebrá-lo."));
   }
   return true;
 }
@@ -1542,8 +1517,12 @@ try {
   });
 } catch (err) { /* beforeEvents indisponível nesta versão */ }
 try {
-  world.beforeEvents.playerPlaceBlock.subscribe((ev) => {
-    try { if (frozenTimeStateOf(ev.player) || domeBreakBlocked(ev.player, ev.block.location)) ev.cancel = true; } catch (err) { /* ignora */ }
+  // não existe "antes de colocar bloco" na API estável: tocar no bloco com um item na mão é o que coloca
+  world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
+    try {
+      if (frozenTimeStateOf(ev.player)) { ev.cancel = true; return; }
+      if (ev.itemStack && domeBreakBlocked(ev.player, ev.block.location)) ev.cancel = true;
+    } catch (err) { /* ignora */ }
   });
 } catch (err) { /* ignora */ }
 try {
@@ -1560,23 +1539,11 @@ try {
   }
 } catch (err) { /* ignora */ }
 
-// escudo do domo: dentro do próprio domo ativo, o dono não toma dano de
-// nenhuma entidade (mob, jogador ou projétil) — a vida volta na hora
-world.afterEvents.entityHurt.subscribe((ev) => {
-  try {
-    const victim = ev.hurtEntity;
-    if (!victim || victim.typeId !== "minecraft:player") return;
-    const src = ev.damageSource.damagingEntity;
-    if (!src || src.id === victim.id) return;   // sem atacante (queda, efeito...) ou dano próprio: não é "de fora"
-    if (src.typeId.startsWith("njking:")) return;   // formas do próprio Jean não contam
-    if (timePaying.has(victim.id)) return;   // v1.7.0 — é o dano guardado do Parar o Tempo sendo aplicado: não cura de volta
-    if (victim.getDynamicProperty("njking:form") !== "pollen") return;
-    const dome = findDome(victim);
-    if (!dome || !insideDome(dome, victim.location)) return;
-    const h = victim.getComponent("minecraft:health");
-    if (h) h.setCurrentValue(Math.min(h.effectiveMax, h.currentValue + ev.damage));
-  } catch (err) { /* ignora */ }
-});
+// escudo do domo: dentro do próprio domo ativo, golpe de entidade nenhuma chega ao dono
+portao(({ vitima, agressor }) => {
+  if (vitima.typeId !== "minecraft:player" || !agressor || agressor.id === vitima.id || agressor.typeId.startsWith("njking:") || timePaying.has(vitima.id)) return false;
+  return temForma(vitima, "pollen") && domainOf(vitima) !== null;
+}, 3);
 
 // domo some se o dono morrer ou sair do mundo (senão ficaria selado para sempre)
 world.afterEvents.entityDie.subscribe((ev) => {
@@ -1593,7 +1560,7 @@ world.afterEvents.playerLeave.subscribe((ev) => { removeDomesOf(ev.playerId); cl
 const lastRiders = new Map();
 system.runInterval(() => {
   for (const d of DIMS) {
-    for (const e of world.getDimension(d).getEntities({ type: SPEAR })) {
+    for (const e of [SPEAR, T.pillow].flatMap((type) => world.getDimension(d).getEntities({ type }))) {
       try {
         const riders = e.getComponent("minecraft:rideable")?.getRiders() ?? [];
         const tagged = e.hasTag("njking_ridden");
@@ -1666,6 +1633,7 @@ const FREE_TYPES = new Set([T.bear, T.sunflower, T.dome, T.flower]);   // formas
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     try {
+      if (!player.getDynamicProperty("njking:form")) continue;
       const pl = player.location;
       const rotY = player.getRotation().y;
       const yaw = rotY * Math.PI / 180;
@@ -1723,6 +1691,7 @@ system.runInterval(() => {
 // também fica plantada — a coleira não puxa ela para perto do dono.
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
+    if (!player.getDynamicProperty("njking:form")) continue;
     const pl = player.location;
     const mine = findMine(player, TYPES);
     mine.forEach((e, i) => {
@@ -1739,7 +1708,7 @@ system.runInterval(() => {
         let target = { x: pl.x + Math.cos(a) * 1.5, y: pl.y + (ground ? 0 : 1.8), z: pl.z + Math.sin(a) * 1.5 };
         // se o ponto estiver dentro de um bloco sólido, usa a posição do jogador
         const blk = player.dimension.getBlock(target);
-        if (!blk || blk.isSolid) target = { x: pl.x, y: pl.y + (ground ? 0 : 1.8), z: pl.z };
+        if (!blk || solido(blk)) target = { x: pl.x, y: pl.y + (ground ? 0 : 1.8), z: pl.z };
         e.teleport(target, { dimension: player.dimension });
       } catch (err) { /* chunk descarregado */ }
     });

@@ -4,11 +4,11 @@
     "description": {
       "identifier": "njking:fossil_spear",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/njking_fossil_spear",
-        "evolved": "textures/entity/njking_fossil_spear_evolved"
+        "default": "textures/nj7p/king",
+        "evolved": "textures/nj7p/king_evo"
       },
       "geometry": {
         "default": "geometry.njking_fossil_spear"
@@ -16,13 +16,15 @@
       "animations": {
         "pop": "animation.njking.pop",
         "float": "animation.njking.fossil.float",
-        "attack": "animation.njking.fossil.attack"
+        "attack": "animation.njking.fossil.attack",
+        "nucleo": "animation.nj7p.fossil_nucleo"
       },
       "scripts": {
         "animate": [
           "pop",
           "float",
-          "attack"
+          "attack",
+          "nucleo"
         ]
       },
       "render_controllers": [

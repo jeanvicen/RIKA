@@ -116,7 +116,7 @@
       "minecraft:behavior.nearest_attackable_target": {
         "priority": 3,
         "must_see": false,
-        "scan_interval": 2,
+        "scan_interval": 10,
         "reselect_targets": true,
         "attack_interval": 0,
         "entity_types": [

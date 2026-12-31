@@ -4,10 +4,10 @@
     "description": {
       "identifier": "njking:flor_tempo",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/njking_flor_tempo"
+        "default": "textures/nj7p/king"
       },
       "geometry": {
         "default": "geometry.njking_flor_tempo"

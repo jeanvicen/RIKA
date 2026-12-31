@@ -1,9 +1,9 @@
 {
-  "resource_pack_name": "njking_lanca",
+  "resource_pack_name": "nj7p",
   "texture_name": "atlas.items",
   "texture_data": {
     "njking_lanca": {
-      "textures": "textures/items/njking_lanca"
+      "textures": "textures/nj7p/itens/lanca"
     },
     "njking_yggdra_cloth": {
       "textures": "textures/items/yggdra_cloth"
@@ -12,7 +12,25 @@
       "textures": "textures/items/yggdra_cloth_true"
     },
     "njking_dominio": {
-      "textures": "textures/items/nether_star"
+      "textures": "textures/nj7p/itens/dominio"
+    },
+    "nj7p_cachecol": {
+      "textures": "textures/nj7p/itens/cachecol"
+    },
+    "nj7p_cachecol_asas": {
+      "textures": "textures/nj7p/itens/cachecol_asas"
+    },
+    "nj7p_cachecol_rei": {
+      "textures": "textures/nj7p/itens/cachecol_rei"
+    },
+    "nj7p_chapeu": {
+      "textures": "textures/nj7p/itens/chapeu"
+    },
+    "nj7p_chapeu_infinity": {
+      "textures": "textures/nj7p/itens/chapeu_infinity"
+    },
+    "nj7p_aldan": {
+      "textures": "textures/nj7p/itens/aldan"
     }
   }
 }

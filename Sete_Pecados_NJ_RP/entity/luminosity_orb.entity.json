@@ -4,23 +4,25 @@
     "description": {
       "identifier": "njking:luminosity_orb",
       "materials": {
-        "default": "entity_alphablend"
+        "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/njking_luminosity_orb",
-        "evolved": "textures/entity/njking_luminosity_orb_evolved"
+        "default": "textures/nj7p/king",
+        "evolved": "textures/nj7p/king_evo"
       },
       "geometry": {
         "default": "geometry.njking_luminosity_orb"
       },
       "animations": {
         "pop": "animation.njking.pop",
-        "spin": "animation.njking.orb.spin"
+        "spin": "animation.njking.orb.spin",
+        "aro2": "animation.nj7p.orbe_aro"
       },
       "scripts": {
         "animate": [
           "pop",
-          "spin"
+          "spin",
+          "aro2"
         ]
       },
       "render_controllers": [

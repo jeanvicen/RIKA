@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "nj7p:aldan",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/nj7p/aldan"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.aldan"
+      },
+      "animations": {
+        "a": "animation.nj7p.aldan"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.f=0;variable.g=0;"
+        ],
+        "pre_animation": [
+          "variable.f=variable.f+((q.property('nj7p:fervor')?1:0)-variable.f)*math.min(1,q.delta_time*7);variable.g=variable.g+(80+variable.f*760)*q.delta_time;"
+        ],
+        "animate": [
+          "a"
+        ],
+        "scale": "q.property('nj7p:some')?0.001:0.95"
+      },
+      "render_controllers": [
+        "controller.render.nj7p.simples"
+      ]
+    }
+  }
+}

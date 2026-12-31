@@ -4,11 +4,11 @@
     "description": {
       "identifier": "njking:spear_guardian",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/spear_guardian",
-        "evolved": "textures/entity/spear_guardian_evolved"
+        "default": "textures/nj7p/king",
+        "evolved": "textures/nj7p/king_evo"
       },
       "geometry": {
         "default": "geometry.spear_guardian"
@@ -19,7 +19,8 @@
         "bob": "animation.njking.spear_guardian.bob",
         "move_lean": "animation.njking.spear_guardian.move_lean",
         "attack": "animation.njking.spear_guardian.attack",
-        "ride_hum": "animation.njking.spear_guardian.ride_hum"
+        "ride_hum": "animation.njking.spear_guardian.ride_hum",
+        "fitas": "animation.nj7p.lanca_fitas"
       },
       "scripts": {
         "animate": [
@@ -28,7 +29,8 @@
           "bob",
           "move_lean",
           "attack",
-          "ride_hum"
+          "ride_hum",
+          "fitas"
         ]
       },
       "spawn_egg": {
