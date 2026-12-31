@@ -107,18 +107,16 @@ var MODS = {
     cores: { fundo: "#431a17", topo: "#a5342a", luz: "#ffb59e" },
     frase: "O Rei das Maldições, com os 20 dedos e o Santuário Malevolente.",
     partes: [
-      ["Roda de 10 técnicas", "Vista a Máscara do Sukuna e agache 2 vezes. Tem Dismantle, Cleave, Chama Divina, Corte Mundial, Black Flash, Kamutoke e mais."],
-      ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 15% de dano e libera poderes. Quem comeu um dedo também ganha outro jeito de andar, correr, pular e pousar."],
-      ["Forte, mas não imortal", "Sem defesa extra: a vida volta 1% por vez, mais rápido com mais dedos. A Técnica Reversa acelera isso por 5 segundos."],
-      ["Sukuna no controle", "Quase morrendo, há uma chance pequena de ele tomar seu corpo por 20 minutos e atacar tudo em volta. Você ainda anda e usa os poderes."],
-      ["Forma Verdadeira", "Quatro braços que lutam junto, a boca da barriga, a lança Hiten e uma tempestade de cortes em volta (agache e use a lança)."],
-      ["Santuário Malevolente", "O céu vira uma noite vermelha com lua de sangue, portais e montes de caveiras, e o santuário sobe do chão."]
+      ["20 dedos no lugar da máscara", "Os dedos substituem a máscara e liberam os poderes. Energia infinita."],
+      ["Roda de 10 técnicas", "Dismantle, Cleave, Chama Divina, Corte Mundial, Black Flash, Kamutoke e mais."],
+      ["Forma Verdadeira", "Quatro braços, quatro olhos, boca na barriga e a lança Hiten."],
+      ["Domínio com visual novo", "O Santuário Malevolente e os poderes refeitos, com visual novo. O voo também já vem incluso."]
     ],
     credito: "Criado por TheDemonTuan, o mesmo autor do Mahoraga original.",
     idioma: "Inglês", beta: true,
-    versao: "9.0.0", tamanho: 17995177,
-    arquivo: "Sukuna-20-Dedos-v9.0.0.mcaddon",
-    baixar: "arquivos/Sukuna-20-Dedos-v9.0.0.mcaddon"
+    versao: "10.0.0", tamanho: 18100485,
+    arquivo: "Sukuna-20-Dedos-v10.0.0_0_huv0.mcaddon",
+    baixar: "arquivos/Sukuna-20-Dedos-v10.0.0_0_huv0.mcaddon"
   },
   demonblood: {
     nome: "Demon Blood Race", largo: true,
