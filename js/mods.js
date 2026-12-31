@@ -138,17 +138,22 @@ var MODS = {
     baixar: "arquivos/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon"
   },
   chastiefol: {
-    nome: "Chastiefol NJ",
+    nome: "7 Pecados NJ",
     cores: { fundo: "#1f4d2e", topo: "#6fae3f", luz: "#ffe45c" },
-    frase: "A Lança Espiritual do King, com as 9 formas.",
+    frase: "O King com a lança Chastiefol e a Merlin com o Aldan, no mesmo mod.",
     partes: [
-      ["Urso guardião", "Um pet de musgo que fica livre por perto e só avança quando tem inimigo ou quando atacam você."],
-      ["Parar o Tempo", "Abra o domo do Jardim de Pólen: todo mundo congela lá dentro e só você se mexe. O dano fica guardado e cai de uma vez na volta, com a Flor do Tempo no meio."]
+      ["King", "Crie o cachecol verde e a Lança do King chega junto. São as 9 formas da Chastiefol, com o urso guardião e o Parar o Tempo."],
+      ["Asas do King", "Agache 2 vezes sem a lança na mão e abra as transformações. As asas voam de verdade, e com as Asas do Rei você usa 3 formas ao mesmo tempo."],
+      ["Merlin", "Crie o chapéu e o Aldan flutua do seu lado. São 16 magias: agache 2 vezes com ele na mão, escolha uma e é só tocar pra usar."],
+      ["Infinity", "Mantém suas magias ativas enquanto durar a mana. A Forma Infinity ainda deixa a Merlin voar."],
+      ["Nada se perde", "Os itens ficam com você mesmo quando você morre."]
     ],
-    credito: "Baseado no Chastiefol da Embermora Studio. Versão NJ de @0neajx, com autorização do criador.",
-    versao: "1.8.0", tamanho: 914993,
-    arquivo: "Chastiefol-NJ-v1.8.0.mcaddon",
-    baixar: "arquivos/Chastiefol-NJ-v1.8.0.mcaddon"
+    aviso: "Versão recém-lançada, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
+    credito: "Chastiefol baseada no mod da Embermora Studio, com autorização do criador. Versão NJ de @0neajx.",
+    idioma: "Português", minecraft: "1.26.51 ou mais novo",
+    versao: "2.0.0", tamanho: 3819414,
+    arquivo: "Sete-Pecados-NJ-v2.0.0.mcaddon",
+    baixar: "arquivos/Sete-Pecados-NJ-v2.0.0.mcaddon"
   },
   gauntlet: {
     nome: "Manopla do Infinito",
