@@ -108,19 +108,20 @@ var MODS = {
     frase: "O Rei das Maldições, com os 20 dedos e o Santuário Malevolente.",
     partes: [
       ["Roda de 10 técnicas", "Vista a Máscara do Sukuna e agache 2 vezes. Todos os golpes pegam em área, com dano menor em volta. Agachado, Dismantle, Cleave, Black Flash e Rising Kick viram outra versão."],
-      ["Fuga devastador", "A técnica mais forte do mod: abre uma cratera de mais de 1.000 blocos, com cogumelo de fogo e onda de choque."],
-      ["Luta de mão vazia", "Cinco golpes em sequência: direto, gancho, joelhada, chute giratório e palma dupla, que joga todo mundo longe."],
+      ["Fuga devastador", "A técnica mais forte do mod. Na carga máxima abre uma cratera de até 100 blocos de largura, com cena própria, coluna de fogo e tudo queimando no caminho."],
+      ["Luta de mão vazia", "Cinco golpes em sequência: direto, gancho, joelhada, chute giratório e palma dupla. De 3 a 5 socos no mesmo alvo, Fatiar ou Desmantelar saem sozinhos."],
       ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 15% de dano e libera poderes. Quem comeu um dedo também ganha outro jeito de andar, correr, pular e pousar."],
-      ["Forte, mas não imortal", "Sem defesa extra: a vida volta 1% por vez, mais rápido com mais dedos. A Técnica Reversa acelera isso por 5 segundos."],
-      ["Sukuna no controle", "Quase morrendo, ele pode despertar: cura seu corpo inteiro e destrói tudo por 20 a 50 minutos, depois volta a dormir. Você ainda anda e usa os poderes."],
+      ["Uniforme do Yuji", "Jaqueta escura, capuz vermelho, botão dourado e tênis vermelho, vestidos no primeiro dedo. Com os 20, as marcas aparecem por cima."],
+      ["Forte, mas não imortal", "A vida volta 2% por vez e 5% de cada dano retorna na hora. Há 5% de chance de desviar e 5% de o golpe virar cura. Fogo não machuca."],
+      ["Sukuna no controle", "Quase morrendo, ele desperta, cura seu corpo e assume por 50 segundos. Você não controla nada, não leva dano e assiste ele destruir tudo. Depois ele dorme por 3 minutos."],
       ["Forma Verdadeira", "Corpo novo, com cabelo, máscara, quimono e garras. Quatro braços que lutam junto, a boca da barriga, a lança Hiten e uma tempestade de cortes em volta (agache e use a lança)."],
       ["Santuário Malevolente", "O céu vira uma noite vermelha com lua de sangue, portais e montes de caveiras, e o santuário sobe do chão."]
     ],
     credito: "Criado por TheDemonTuan, o mesmo autor do Mahoraga original.",
     idioma: "Inglês", beta: true,
-    versao: "10.0.0", tamanho: 18100485,
-    arquivo: "Sukuna-20-Dedos-v10.0.0.mcaddon",
-    baixar: "arquivos/Sukuna-20-Dedos-v10.0.0.mcaddon"
+    versao: "11.0.0", tamanho: 18322358,
+    arquivo: "Sukuna-20-Dedos-v11.0.0.mcaddon",
+    baixar: "arquivos/Sukuna-20-Dedos-v11.0.0.mcaddon"
   },
   demonblood: {
     nome: "Demon Blood Race", largo: true,
