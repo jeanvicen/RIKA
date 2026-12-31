@@ -2,7 +2,7 @@
 import json, os, re, shutil, sys, zipfile
 from geo import Geo, espinha
 import molang
-import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku, arte4, colossos, furias2, efeitos_furia, fauna
+import espaco, armas, luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku, arte4, colossos, furias2, efeitos_furia, fauna
 VERSAO = [1, 7, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
 BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
@@ -92,6 +92,13 @@ for n, (g, a) in vestes.espadas(pos).items():
         if nua: ex.update(saca3=('saca3', '!c.is_first_person'), saca1=('saca1', 'c.is_first_person'))
         else: ex.update(guarda=('some_mao', '!c.is_first_person'), baixa=('mao1', 'c.is_first_person'))
         attach(k, [(geo(G_), AT)], [k], None, '', None, False, ex)
+# as cinco armas novas
+anim('some_corpo', {"bainha": {"scale": 0}, "bainha2": {"scale": 0}})
+for n, (tela, dano) in armas.NOMES.items():
+    g, a = armas.mao(n, pos2); anim(n, a); poe = {'martelo_colosso': ([66, 0, 0], [0, 0, 0]), 'foice_lua': ([58, 0, 0], [0, 0, 0]), 'cajado_estrelas': ([62, 0, 0], [0, 0, 0])}.get(n, ([72, 0, 0], [0, 0, 0])); tam1 = {'martelo_colosso': .4, 'foice_lua': .42, 'cajado_estrelas': .4}.get(n, .62)
+    anim(f'pose.{n}3', {"pose": {"rotation": poe[0]}}); anim(f'pose.{n}1', {"pose": {"rotation": [67.44, 32.89, -118.15], "scale": tam1}})
+    item(n, '§d' + tela, n, {"minecraft:hand_equipped": True, "minecraft:damage": dano, "minecraft:can_destroy_in_creative": False, "minecraft:rarity": "epic", "minecraft:enchantable": {"slot": "sword", "value": 20}, "minecraft:fire_resistant": {"value": True}, "minecraft:use_modifiers": {"use_duration": 30, "movement_modifier": 1.0}, "minecraft:interact_button": "Poder da arma"}, tags=['minecraft:is_sword', 'njsakura:arma'])
+    attach(n, [(geo(g), AT2)], [n], None, '', armas.PRE, False, {'mao': (f'pose.{n}3', '!c.is_first_person'), 'olho': (f'pose.{n}1', 'c.is_first_person'), 'sumiu': ('some_mao', f'!c.is_first_person && {FORMA}'), **({'semb': ('some_corpo', f'c.is_first_person || {FORMA}')} if n in ('lamina_inversa', 'adagas_gemeas') else {})})
 for f in os.listdir(BP + '/items'):   # tira campos vazios
     d = json.load(open(f'{BP}/items/{f}', encoding='utf8')); c = d['minecraft:item']['components']; [c.pop(k) for k in list(c) if c[k] is None]; grava(f'{BP}/items/{f}', d)
 item('cristal_sakura', 'Cristal de Sakura', 'cristal_sakura', {"minecraft:max_stack_size": 64, "minecraft:glint": True, "minecraft:rarity": "rare"}, 'items'); item('petala', 'Pétala Encantada', 'petala', {"minecraft:max_stack_size": 64}, 'items', escondido=True)
@@ -161,6 +168,7 @@ visual('espada_guardia', monstros2.guardia(pos), ('mira',))
 # insetos de enxame e a cobra solta
 for n, ga in fauna.visuais(pos2).items(): visual(n, ga, tex=AT2)
 for c in fauna.CORES: visual('cobra_' + c, fauna.cobra(pos2, c), tex=AT2, pre=fauna.PRE_COBRA)
+for n, ga in armas.visuais(pos2).items(): visual(n, ga, ('mira',) if n in armas.MIRA else (), tex=AT2)
 # o bloco vivo: tres modelos (lado, topo, fundo), cada um com a sua textura do jogo
 TBL, BLOCOS = blocos_vivos.tudo(); anim('bloco_vivo', blocos_vivos.VIVO); VISUAIS.append('bloco_vivo'); [grava(f'{RP}/models/entity/bloco_{k}.geo.json', v) for k, v in blocos_vivos.GEO.items()]
 entidade('bloco_vivo', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, {**PV, **{k: I(0, len(TBL) - 1) for k in blocos_vivos.GEO}})
@@ -177,9 +185,13 @@ grava(f'{BP}/entities/player.json', JOGADOR)
 # a maldicao: parada + golpes por cima
 g, a = maldicao2.modelo(pos); anim('maldicao', a); G = geo(g); GM = maldicao2.golpes(); [ANIM.__setitem__('animation.njsakura.maldicao.' + k, v) for k, v in GM.items()]; VISUAIS.append('maldicao')
 entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], maldicao2.PRE, escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
+# o espaco: o mesmo cubo do ceu com outra pintura, e os astros girando dentro
+imagem(RP + '/' + TEX + 'ceu_espaco.png', espaco.ceu()); imagem(RP + '/' + TEX + 'espaco.png', espaco.folha())
+for n, ga in espaco.tudo().items(): visual(n, ga, tex=TEX + 'espaco')
 # ceu do jardim
 c = json.load(open(AQUI + '/base/ceu.geo.json')); c['minecraft:geometry'][0]['description']['identifier'] = 'geometry.njsakura.ceu'; grava(RP + '/models/entity/ceu.geo.json', c); VISUAIS.append('ceu')
 anim('ceu_gira', {"ceu": {"rotation": [0, "q.life_time*0.25", 0]}}); entidade('ceu', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('ceu', 'geometry.njsakura.ceu', ['ceu_gira'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=["controller.render.njsakura.ceu"], tex=TEX + 'ceu')
+entidade('ceu_espaco', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); VISUAIS.append('ceu_espaco'); cliente('ceu_espaco', 'geometry.njsakura.ceu', ['ceu_gira'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=["controller.render.njsakura.ceu"], tex=TEX + 'ceu_espaco')
 # tiros iguais aos do jogo: os originais nao podem nascer por script, entao vai uma copia fiel de cada um
 for n, (be, ce) in json.load(open(AQUI + '/base/tiros.json')).items():
     be['description'].update(identifier=N + n, is_summonable=True); ce['identifier'] = N + n; cs = be['components']
@@ -336,7 +348,7 @@ comando('subida', "v.tempo*(0.7+v.particle_random_3*0.6)", f"(0.08+{r3}*0.1)*{so
 comando('luzes', "v.tempo*(0.7+v.particle_random_3*0.6)", f"(0.07+{r3}*0.1)*{some_}", [f"math.cos({fase})*v.r0*math.sqrt({r2})", f"{u_}*v.alto*(0.6+{r3}*0.8)", f"math.sin({fase})*v.r0*math.sqrt({r2})"], giro="0", quad=(6, 0), quadros=False, cor=[1, .8, .9, 1], mat='particles_add')
 # ---------- neblinas ----------
 def nevoa(n, a, b, cor): grava(f'{RP}/fogs/{n}.json', {"format_version": "1.16.100", "minecraft:fog_settings": {"description": {"identifier": N + n}, "distance": {m: {"fog_start": a if m != 'water' else 0, "fog_end": b if m != 'water' else 50, "fog_color": cor, "render_distance_type": "fixed"} for m in ('air', 'weather', 'water')}}})
-nevoa('jardim', 150, 520, '#fbdfea'); nevoa('veu', 2, 26, '#f6e6ee'); nevoa('furia', 26, 120, '#a8325c')
+nevoa('jardim', 150, 520, '#fbdfea'); nevoa('espaco', 300, 900, '#07040f'); nevoa('veu', 2, 26, '#f6e6ee'); nevoa('furia', 26, 120, '#a8325c')
 # ---------- blocos ----------
 TERR, FLIP, SOM = {}, [], {"format_version": "1.21.40"}
 def tb(n, im, quadros=1):
@@ -376,6 +388,7 @@ receita('aco_petalas', ['NDN', 'DXD', 'NDN'], {'N': M + 'netherite_ingot', 'D': 
 receita('fio_vazio', ['EBE', 'BCB', 'EBE'], {'E': M + 'echo_shard', 'B': M + 'dragon_breath', 'C': M + 'heart_of_the_sea'})
 receita('chapeu', ['PPP', 'PCP', 'FPF'], {'P': 'palha_celestial', 'C': 'coracao_cerejeira', 'F': 'fio_vazio'}); receita('orbe', [' X ', 'XOX', ' X '], {'X': X, 'O': M + 'obsidian'})
 receita('espada_sakura', [' A ', 'FAF', ' C '], {'A': 'aco_petalas', 'F': 'fio_vazio', 'C': 'coracao_cerejeira'})
+for n, (pad, ch) in armas.RECEITAS.items(): receita(n, pad, ch)
 receita('cristal_elmo', ['XXX', 'X X'], {'X': X}); receita('cristal_peito', ['X X', 'XXX', 'XXX'], {'X': X}); receita('cristal_calca', ['XXX', 'X X', 'X X'], {'X': X}); receita('cristal_bota', ['X X', 'X X'], {'X': X})
 CORES = dict(noite='black', primavera='white', carmesim='red', jade='green', violeta='purple', imperador='yellow', kitsune='light_gray', aurora='blue', shinobi='gray', vazio='orange', celeste='lime', encapuzado='light_blue', andarilho='brown', sobretudo='magenta')
 for c, w in CORES.items(): L = f'{M}{w}_wool'; receita('roupa_' + c, ['L L', 'LXL', 'LLL'], {'L': L, 'X': X}); receita('hakama_' + c, ['LXL', 'L L', 'L L'], {'L': L, 'X': X}); receita('tabi_' + c, ['L L', 'X X'], {'L': L, 'X': X})
@@ -395,7 +408,7 @@ DOM = dict(partes=T, corte=32, vastidao=V, marcos=estruturas.MARCOS, **info)
 def js(n, d): return f'export const {n} = {json.dumps(d, ensure_ascii=False)};\n'
 os.makedirs(BP + '/scripts', exist_ok=True)
 assert A2.n <= 256, 'a folha das furias encheu'; imagem(RP + '/' + AT2 + '.png', A2.im)
-open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('CORPOS', {**{k: [v[0], v[3]] for k, v in corpos.CORPOS.items()}, **{k: [v[0], 'furia'] for k, v in colossos.COLOSSOS.items()}}) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
+open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('CORPOS', {**{k: [v[0], v[3]] for k, v in corpos.CORPOS.items()}, **{k: [v[0], 'furia'] for k, v in colossos.COLOSSOS.items()}}) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('ARMAS', armas.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
 if os.path.isdir(AQUI + '/scripts'): [shutil.copy(f'{AQUI}/scripts/{f}', f'{BP}/scripts/{f}') for f in os.listdir(AQUI + '/scripts') if f.endswith('.js')]
 # ---------- fechamento ----------
 grava(RP + '/ui/server_form.json', json.load(open(AQUI + '/base/painel.json')))   # a lista de botoes original: outro mod que mexa na do jogo nao esvazia o nosso painel

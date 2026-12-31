@@ -1,6 +1,6 @@
 // As folhas viram casa, castelo, ponte, muralha: sobem em camadas e dá para desfazer.
 import { world, system, StructureRotation, StructureAnimationMode, StructureSaveMode, BlockVolume } from "@minecraft/server";
-import { N, JARDIM, est, tentar, registrar, fx, som, soma, acima, chao, frente, bloco, vazio, achaChao, aviso, mao, visual, depois, pontoMira, repetir, cfg, setCfg, tremer } from "./nucleo.js";
+import { N, JARDIM, ESPACO, est, tentar, registrar, fx, som, soma, acima, chao, frente, bloco, vazio, achaChao, aviso, mao, visual, depois, pontoMira, repetir, cfg, setCfg, tremer } from "./nucleo.js";
 import { OBRAS } from "./dados.js";
 import { acao } from "./passos.js";
 import { poder } from "./registro.js";
@@ -43,7 +43,7 @@ export function erguer(p, k, op = {}) {
     repetir(p, Math.ceil(s * 5), 4, (i) => { const yy = a.y + (i / (s * 5)) * h; for (let q = 0; q < 5; q++) { const e = Math.floor(Math.random() * 4), u = Math.random(); fx(d, q ? "petalas" : "redemoinho", { x: a.x + (e < 2 ? u * gw : e === 2 ? 0 : gw), y: yy, z: a.z + (e < 2 ? (e ? gz : 0) : u * gz) }); } if (i % 5 === 0) som(d, "place.cherry_wood", { x: c.x, y: yy, z: c.z }, 0.8 + Math.random() * 0.5, 2); }, () => !op.calado && p.isValid && aviso(p, `§d✿ ${o.nome} pronto ✿`));
   }, s * 20 + 80);
 }
-const naoCava = (d) => d.id === JARDIM;
+const naoCava = (d) => d.id === JARDIM || d.id === ESPACO;
 for (const [k, o] of Object.entries(OBRAS)) poder("Construir", "obra_" + k, o.nome, `${o.tam[0]} x ${o.tam[2]} de base, ${o.tam[1]} de altura`, "m_flor_gigante", (p) => { acao(p, "conjurar"); erguer(p, k); }, 30, { grupo: o.grupo });
 
 // ---------- formas livres ----------

@@ -176,5 +176,5 @@ def tudo():
     A['lancar_chapeu'] = quadros(dict(body=[(.14, (4, 58, 0)), (.26, (10, -50, 0)), (.42, (10, -52, 0))], head=[(.14, (0, -50, 0)), (.26, (-6, 46, 0)), (.42, (-6, 46, 0))], rightArm=[(.14, (-150, 60, 0)), (.26, (-88, -60, 0)), (.42, (-70, -66, 0))], leftArm=[(.14, (-30, 0, -30)), (.26, (24, 0, -50)), (.42, (24, 0, -50))], rightLeg=[(.26, (-30, 0, 0)), (.42, (-30, 0, 0))], leftLeg=[(.26, (30, 0, 0)), (.42, (30, 0, 0))]), .6)
     A['ajeitar_chapeu'] = quadros(dict(head=[(.3, (16, 0, 0)), (.9, (18, 0, 0)), (1.15, (-6, 0, 0))], rightArm=[(.3, (-152, -34, 0)), (.6, (-150, -36, 4)), (.9, (-154, -32, -2))], leftArm=[(.3, (6, 0, -8)), (.9, (6, 0, -8))]), 1.4)
     A['encostar'] = laco(root=dict(r=(-20, 0, 0), p=(0, f"-1.4", 3)), head=dict(r=(f"16+{s}50)*2", 0, f"4+{s}30)*2")), rightArm=dict(r=("36+14", 0, 20)), leftArm=dict(r=("36-64", 26, 0)), rightLeg=dict(r=(18, 0, 0)), leftLeg=dict(r=("-14", 0, 0)))
-    from luta import luta; A.update(luta()); return {P + k: v for k, v in abre_lacos(A).items()}
+    from luta import luta; A.update(luta()); import armas; A.update(armas.animacoes_()); return {P + k: v for k, v in abre_lacos(A).items()}
 if __name__ == '__main__': print(len(tudo()))

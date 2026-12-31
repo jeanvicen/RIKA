@@ -76,11 +76,11 @@ const provocado = (p, e) => (est(p).provocados?.[e.id] ?? 0) > system.currentTic
 /** quem já vinha atrás dele perde o rastro; quem apanhou dele continua */
 const despistar = (p) => { for (const e of perto(p.dimension, p.location, 48)) if (ehMonstro(e) && !provocado(p, e)) esquecer(p, e); };
 // em outro corpo o jogo para de contar ele como jogador: nenhum monstro o escolhe como alvo
-cada(4, () => { for (const p of jogadores()) { const s = est(p), quer = !!(s.forma || s.fora);
+cada(4, () => { for (const p of jogadores()) { const s = est(p), quer = !!(s.forma || s.fora || s.oculto);
   if (s.disfarce !== quer) { s.disfarce = quer; try { p.triggerEvent(N + (quer ? "disfarce" : "gente")); } catch (e) { /* outro mod trocou a ficha do jogador: fica só o despiste */ } if (quer) for (const t of [2, 34]) depois(t, () => p.isValid && s.disfarce && despistar(p)); } } }, "disfarce");
 world.afterEvents.playerSpawn.subscribe(({ player: p }) => { est(p).disfarce = undefined; });
-defesa(8, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity; if (!s.forma || !o?.isValid || o.typeId === "minecraft:player" || provocado(p, o)) return; ev.cancel = true; system.run(() => { if (p.isValid && o.isValid && s.forma) esquecer(p, o); }); return true; });
-world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource: q }) => { const p = q.damagingEntity; if (p?.typeId === "minecraft:player" && e?.isValid && est(p).forma) provocou(p, e); });
+defesa(8, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity; if (!(s.forma || s.oculto) || !o?.isValid || o.typeId === "minecraft:player" || provocado(p, o)) return; ev.cancel = true; system.run(() => { if (p.isValid && o.isValid && (s.forma || s.oculto)) esquecer(p, o); }); return true; });
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource: q }) => { const p = q.damagingEntity; if (p?.typeId === "minecraft:player" && e?.isValid && (est(p).forma || est(p).oculto)) provocou(p, e); });
 
 // ---------- dano: a vida dele vira a vida do bicho ----------
 defesa(10, (p, ev) => {

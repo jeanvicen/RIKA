@@ -4,7 +4,8 @@ import { VISUAIS } from "./dados.js";
 
 export const N = "njsakura:";
 export const JARDIM = "njsakura:jardim";
-export const DIMENSOES = ["overworld", "nether", "the_end", JARDIM];
+export const ESPACO = "njsakura:espaco";
+export const DIMENSOES = ["overworld", "nether", "the_end", JARDIM, ESPACO];
 
 // ---------- estado e registro ----------
 /** @type {Map<string, any>} */

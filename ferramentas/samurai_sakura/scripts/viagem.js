@@ -1,11 +1,11 @@
 // Mudar alguém de mundo. Jogador vai direto; bicho viaja dentro de uma estrutura guardada,
 // porque em parte das versões do jogo ele some ao ser teleportado para uma dimensão de mod.
 import { world, system, StructureSaveMode } from "@minecraft/server";
-import { N, JARDIM, tentar, bloco, registrar } from "./nucleo.js";
+import { N, JARDIM, ESPACO, tentar, bloco, registrar } from "./nucleo.js";
 const CHAVE = N + "malas"; let malas, conta = 0; const chegou = new Map();
 const ler = () => (malas ??= tentar(() => JSON.parse(String(world.getDynamicProperty(CHAVE) ?? "[]")), "malas") ?? []);
 const gravar = () => tentar(() => world.setDynamicProperty(CHAVE, malas.length ? JSON.stringify(malas) : undefined), "malas");
-const direto = (a, b) => a.id === b.id || (a.id !== JARDIM && b.id !== JARDIM);
+const direto = (a, b) => a.id === b.id || [JARDIM, ESPACO].every((k) => a.id !== k && b.id !== k);
 export function mudar(e, v, dim, giro = 0, ao = undefined) {
   if (!e?.isValid) return; const m = e.getComponent("minecraft:riding")?.entityRidingOn, op = { dimension: dim, rotation: { x: 0, y: giro } }; if (m?.isValid) tentar(() => m.getComponent("minecraft:rideable")?.ejectRider(e), "descer");
   if (e.typeId === "minecraft:player") { const vai = () => { if (e.isValid) { e.teleport(v, op); ao?.(e); } }; if (m) system.runTimeout(() => tentar(vai, "mudar de mundo"), 2); else vai(); return; }

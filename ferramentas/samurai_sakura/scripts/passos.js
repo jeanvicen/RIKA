@@ -1,12 +1,14 @@
 // O corpo dele: postura, andar, correr, pular, cair, voar, segurar a espada e correr de quatro na fúria.
 import { world, system, InputButton, ButtonState } from "@minecraft/server";
 import { corpoLuz, pet, N, est, tentar, desperto, cfg, mao, veste, jogadores, gesto, fx, som, acima, frente, soma, norm, sub, aviso, defesa, sorte, dist, cada, linha, paraLonge, empurrar, achaChao, bloco } from "./nucleo.js";
-import { GESTOS } from "./dados.js";
+import { GESTOS, ARMAS } from "./dados.js";
 import { nua, corDe, tinta, segura } from "./bainha.js";
 import { voando, velocidadeDoVoo, deixaVoar } from "./voo.js";
 import { mortal } from "./hashira.js";
 
 export const ehLamina = (id) => /^njsakura:espada_(sakura|viva)/.test(id ?? "");
+/** qual das outras armas é esta (lâmina inversa, adagas, martelo, foice ou cajado) */
+export const armaDe = (id) => { const k = (id ?? "").replace(N, ""); return ARMAS[k] ? k : undefined; };
 const J = "animation.njsakura.j.";
 const toca = (p, nome, op) => tentar(() => p.playAnimation(J + nome, op), "animação " + nome);
 /** quem está perto e ainda não recebeu os laços dele: recebe agora, sem reiniciar para os outros */
@@ -43,7 +45,7 @@ export const pose = (p, nome) => { est(p).pose = nome; est(p).lacoAte = 0; };
 
 cada(2, () => {
   for (const p of jogadores()) {
-    const s = est(p); const id = mao(p)?.typeId, lam = ehLamina(id), fora = lam && nua(id), cint = lam && !fora; semBalanco(p, lam && !s.forma && !s.fora && !s.gigante); const cobra = s.linha === "serpente" && s.furia > 3 && s.furia < 10; semPernas(p, cobra && !s.forma && !s.fora && !s.gigante); if ((!desperto(p) && !lam) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
+    const s = est(p); const id = mao(p)?.typeId, lam = ehLamina(id), fora = lam && nua(id), cint = lam && !fora; const arma = armaDe(id), jeitoArma = arma ? ARMAS[arma].jeito + "_" : ""; semBalanco(p, (lam || !!arma) && !s.forma && !s.fora && !s.gigante); const cobra = s.linha === "serpente" && s.furia > 3 && s.furia < 10; semPernas(p, cobra && !s.forma && !s.fora && !s.gigante); if ((!desperto(p) && !lam && !arma) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
     if (s.escala || (s.rasteja && p.isSneaking)) { s.noAr = 0; continue; }
     if (s.pose) { if (system.currentTick >= (s.acaoAte ?? 0)) laco(p, s.pose); continue; }
     if (system.currentTick < (s.acaoAte ?? 0) || s.guardando || p.isSwimming || p.isSleeping || p.isGliding || p.isClimbing || p.getComponent("minecraft:riding")) { if (s.laco) pararLaco(p); continue; }
@@ -59,6 +61,7 @@ cada(2, () => {
     if (s.kagune?.pronto && system.currentTick < (s.kagAtaca ?? 0) && !fora) { laco(p, "kag_ataca"); continue; }
     const jeito = JEITO[fera]; if (jeito && s.furia > 2 && !fora) { laco(p, jeito + (anda > 0.06 ? "_anda" : "_parado")); if (anda > 0.1 && system.currentTick % 6 === 0) fx(p.dimension, "fagulha_" + RASTRO[fera], acima(p.location, 0.2)); continue; }
     if (fera === "oni" && s.furia > 2 && !fora) { laco(p, anda > 0.06 ? "oni_anda" : "oni_parado"); if (anda > 0.1 && system.currentTick % 8 === 0) { fx(p.dimension, "corrida", acima(p.location, 0.1)); if (s.furia > 6) fx(p.dimension, "fagulha_fogo", acima(p.location, 0.8)); } continue; }
+    if (jeitoArma && !(quatro && anda > 0.06)) { laco(p, jeitoArma + (p.isSprinting && anda > 0.1 ? "correr" : anda > 0.05 ? "andar" : "parado")); if (p.isSprinting && anda > 0.1 && system.currentTick % 4 === 0) pet(p, "corrida", acima(p.location, 0.1)); continue; }
     if (quatro) { laco(p, anda > 0.06 ? "quatro" : s.furia > 2 ? "quatro_parado" : fora ? "esp_parado" : cint ? "cint_parado" : "parado"); if (anda > 0.1) { fx(p.dimension, "corrida", acima(p.location, 0.1)); if (system.currentTick % 6 === 0) fx(p.dimension, "furia", acima(p.location, 0.6)); } continue; }
     if (p.isSprinting && anda > 0.1) { laco(p, fora ? "esp_correr" : cint ? "cint_correr" : "correr"); if (cfg(p, "rastro", true) && system.currentTick % 4 === 0) pet(p, "corrida", acima(p.location, 0.1)); }
     else if (anda > 0.05) laco(p, fora ? "esp_andar" : cint ? "cint_andar" : "andar"); else laco(p, fora ? "esp_parado" : cint ? "cint_parado" : "parado");
