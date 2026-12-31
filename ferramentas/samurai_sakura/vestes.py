@@ -225,6 +225,7 @@ def espadas(pos):
     g = Geo('espada_viva', pos, 6, 6, 1); an = {}; de_mao(g); viva(g, an, 'q.life_time', 18)
     for s in (-1, 1): g.centro('item', (-6 + s * .62, 15.4, 0), (.1, 1.5, 1.5), 'olho'); fita(g, an, f'fita{s + 1}', 'item', (-6 + s * .3, 7.3, .9), 1.1, 6, 1.9, ['petalas', 'petalas_claras', 'petalas', 'petalas_claras', 'penugem', 'espalhadas'], 10, 120, s * 40, 8, 18, 10, 9, .1)
     out['espada_viva'] = (g, an)
+    import samurai, sys; g = Geo('espada_samurai', pos, 5, 5, 1); an = {}; de_mao(g); samurai.espada(g, an, sys.modules[__name__]); out['espada_samurai'] = (g, an)
     g = Geo('orbe', pos, 4, 4, 1); an = {}; de_mao(g); c = (-6, 13, 0); g.osso('bola', 'item', c); P = lambda a, b, R=2.6: (c[0] + math.sin(b) * math.sin(a) * R, c[1] + math.cos(a) * R, c[2] + math.cos(b) * math.sin(a) * R); q = []; U = []; x, yy = pos['cristal']
     for i in range(8):
         for k in range(12): a0, a1, b0, b1 = i * math.pi / 8, (i + 1) * math.pi / 8, k * math.tau / 12, (k + 1) * math.tau / 12; q.append([P(a1, b0), P(a1, b1), P(a0, b1), P(a0, b0)]); fu = lambda b: x + .5 + b / math.tau * 31; fv = lambda a: yy + .5 + a / math.pi * 31; U.append([(fu(b0), fv(a1)), (fu(b1), fv(a1)), (fu(b1), fv(a0)), (fu(b0), fv(a0))])

@@ -2,7 +2,7 @@
 import json, os, re, shutil, sys, zipfile
 from geo import Geo, espinha
 import molang
-import espaco, armas, luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku, arte4, colossos, furias2, efeitos_furia, fauna
+import samurai, espaco, armas, luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku, arte4, colossos, furias2, efeitos_furia, fauna
 VERSAO = [1, 7, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
 BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
@@ -60,23 +60,24 @@ for n, costas, tela in (('chapeu', False, 'Chapéu do Samurai Sakura'), ('chapeu
     g, a = vestes.chapeu(pos, costas); g.nome = n; e, ae = vestes.chapeu_enfeites(pos, costas); e.nome = n + '_enfeite'; anim(n, a); anim(n + '_enfeite', ae)
     item(n, '§d' + tela, 'chapeu', {**vestir('head', 4), "minecraft:rarity": "epic", "minecraft:fire_resistant": {"value": True}}, escondido=costas); attach(n, [(geo(g), CH), (geo(e), AT)], [n, n + '_enfeite'], FORMA, CAMADAS['head'])
 # roupas
-def asas(n): return {'asa_d': [0, 24 * n, 22 * n]}
-bate = "(q.is_on_ground?0:1)"
-ga, Ea = penas.gigantes(pos); GA = geo(ga); [anim('asas_' + k, v) for k, v in Ea.items()]; ANIM['animation.njsakura.asas_abrem'] = {"loop": "hold_on_last_frame", "animation_length": .8, "bones": penas.ABRIR}
-VOO_ = "math.min(q.modified_move_speed,1)"; est_ = lambda a, tr: {"animations": [a], "transitions": tr, "blend_transition": .4}
-grava(RP + '/animation_controllers/njsakura.animation_controllers.json', {"format_version": "1.10.0", "animation_controllers": {"controller.animation.njsakura.asas": {"initial_state": "chao", "states": {"chao": est_('w_chao', [{"mergulho": "!q.is_on_ground && q.vertical_speed<-9"}, {"plana": f"!q.is_on_ground && {VOO_}>0.55"}, {"paira": "!q.is_on_ground"}]), "paira": est_('w_paira', [{"chao": "q.is_on_ground"}, {"mergulho": "q.vertical_speed<-9"}, {"plana": f"{VOO_}>0.55"}]), "plana": est_('w_plana', [{"chao": "q.is_on_ground"}, {"mergulho": "q.vertical_speed<-9"}, {"paira": f"{VOO_}<0.35"}]), "mergulho": est_('w_mergulho', [{"chao": "q.is_on_ground"}, {"paira": "q.vertical_speed>-6"}])}}}})
-def poe_asas(n):
-    p = f'{RP}/attachables/{n}.json'; d = json.load(open(p)); D = d['minecraft:attachable']['description']; D['animations'].update({**{'w_' + k: 'animation.njsakura.asas_' + k for k in Ea}, 'w': 'controller.animation.njsakura.asas', 'w_abre': 'animation.njsakura.asas_abrem'}); D['scripts']['animate'] += ['w', 'w_abre']; grava(p, d)
+ga, an_asas = penas.gigantes(pos2); GA = geo(ga); anim('asas', an_asas); ANIM['animation.njsakura.asas_abrem'] = {"loop": "hold_on_last_frame", "animation_length": .8, "bones": penas.ABRIR}
+def com_asas(n, geos, anims, setup, extra=None): attach(n, geos + [(GA, AT2)], anims + ['asas', 'asas_abrem'], None, setup, penas.PRE, extra=extra, ini=penas.INI)
+def costas_livres(g):
+    """a capa guarda-se enquanto as asas estao abertas: as duas moram no mesmo lugar"""
+    b = {o['name']: o.get('parent') for o in g.o}; return [o for o in b if o.startswith('capa') and not str(b[o]).startswith('capa')]
+SEM_B = {'sembainha': ('some_bainha', "q.equipped_item_any_tag('slot.weapon.mainhand','njsakura:lamina')")}
 for c, e in vestes.ESTILOS.items():
     g, a = vestes.roupa(pos, c); G = geo(g); anim('roupa_' + c, a)
-    for s, asa in (('', False), ('_asas', True)): item(f'roupa_{c}{s}', f"§d{e['nome']}{' com Asas' if asa else ''}", 'roupa_' + c, {**vestir('chest', 9), "minecraft:rarity": "rare"}, escondido=asa); attach(f'roupa_{c}{s}', [(G, AT)] + ([(GA, AT)] if asa else []), ['roupa_' + c], None, CAMADAS['chest'], extra={'sembainha': ('some_bainha', "q.equipped_item_any_tag('slot.weapon.mainhand','njsakura:lamina')")}); asa and poe_asas(f'roupa_{c}{s}')
+    for s, asa in (('', False), ('_asas', True)): item(f'roupa_{c}{s}', f"§d{e['nome']}{' com Asas' if asa else ''}", 'roupa_' + c, {**vestir('chest', 9), "minecraft:rarity": "rare"}, escondido=asa); attach(f'roupa_{c}', [(G, AT)], ['roupa_' + c], None, CAMADAS['chest'], extra=SEM_B)
+    if (cp := costas_livres(g)): anim('semcapa_' + c, {o: {"scale": 0} for o in cp})
+    com_asas(f'roupa_{c}_asas', [(G, AT)], ['roupa_' + c], CAMADAS['chest'], {**SEM_B, **({'semcapa': ('semcapa_' + c, '1')} if cp else {})})
     for p, slot, prot, tela in (('hakama', 'legs', 7, 'Hakama'), ('tabi', 'feet', 4, 'Tabi')): g, a = getattr(vestes, p)(pos, c); anim(f'{p}_{c}', a); item(f'{p}_{c}', f"§d{tela}: {e['nome']}", f'{p}_{c}', {**vestir(slot, prot), "minecraft:rarity": "rare"}); attach(f'{p}_{c}', [(geo(g), AT)], [f'{p}_{c}'], SEMPERNA, CAMADAS[slot])
-item('asas', '§dAsas de Pétalas', 'asas', vestir('chest', 3), escondido=True); attach('asas', [(GA, AT)], [], None, ''); poe_asas('asas')
+item('asas', '§dAsas de Pétalas', 'asas', vestir('chest', 3), escondido=True); com_asas('asas', [], [], '')
 for p, slot, prot, tela in (('elmo', 'head', 5, 'Kabuto'), ('peito', 'chest', 11, 'Peitoral'), ('calca', 'legs', 8, 'Saiote'), ('bota', 'feet', 5, 'Suneate')):
     g, a = vestes.armadura(pos, p); anim('cristal_' + p, a); item('cristal_' + p, f'§d{tela} de Cristal Sakura', 'cristal_' + p, {**vestir(slot, prot), "minecraft:durability": {"max_durability": 1400}, "minecraft:enchantable": {"slot": f"armor_{dict(head='head', chest='torso', legs='legs', feet='feet')[slot]}", "value": 18}, "minecraft:repairable": {"repair_items": [{"items": [N + 'cristal_sakura'], "repair_amount": 400}]}}); attach('cristal_' + p, [(geo(g), AT)], ['cristal_' + p], None if slot == 'chest' else SEMPERNA if slot in ('legs', 'feet') else FORMA, CAMADAS[slot])
 # espadas e bola de cristal
 anim('some_mao', {"pose": {"scale": 0}}); anim('some_bainha', {"bainha": {"scale": 0}}); anim('pose.espada3', {"pose": {"rotation": [72, 0, 0]}}); anim('pose.espada1', {"pose": {"rotation": [67.44, 32.89, -118.15], "scale": .62}}); anim('pose.orbe3', {"pose": {"rotation": [20, -90, 0], "position": [0, -3.6, -2], "scale": .95}}); anim('pose.orbe1', {"pose": {"rotation": [33.61, 9.15, -116.55], "position": [2, -4.5, -1], "scale": .62}})
-ESPADAS = dict(espada_sakura=('Katana Sakura', 18), espada_viva=('Lâmina Viva', 45))
+ESPADAS = dict(espada_sakura=('Katana Sakura', 18), espada_viva=('Lâmina Viva', 45), espada_samurai=('Espada do Samurai', 24))
 # cada lamina sao dois itens: o normal, que fica na bainha, e o "_nua", na mao. O script troca um pelo outro ao sacar e guardar
 ANIM['animation.njsakura.saca3'] = {"loop": "hold_on_last_frame", "animation_length": .2, "bones": {"pose": {"scale": {"0.0": [.001] * 3, "0.11": [.001] * 3, "0.12": [1, 1, 1]}}, "g_item": {"scale": {"0.0": [1, 1, 1], "0.11": [1, 1, 1], "0.12": [.001] * 3}}}}
 ANIM['animation.njsakura.saca1'] = {"loop": "hold_on_last_frame", "animation_length": .62, "bones": {"pose": {"position": {"0.0": [9, -15, 5], "0.12": [6, -7, 3], "0.24": [-7, 2, -4], "0.36": [-4, 1, -2], "0.62": [0, 0, 0]}, "rotation": {"0.0": [-70, 0, 60], "0.12": [-50, 0, 40], "0.24": [38, 0, -46], "0.36": [22, 0, -24], "0.62": [0, 0, 0]}}}}
@@ -87,7 +88,7 @@ for n, (g, a) in vestes.espadas(pos).items():
     viva = n == 'espada_viva'; g2, a2 = vestes.espadas(pos)[n]
     for nua in ((True,) if viva else (True, False)):
         G_, A_ = bainhas.vestir_bainha(g, a, n) if nua else bainhas.guardada(g2, a2, n); k = n if viva or not nua else n + '_nua'; G_.nome = k; anim(k, A_)
-        item(k, '§d' + ESPADAS[n][0], n, {"minecraft:hand_equipped": True, "minecraft:damage": ESPADAS[n][1], "minecraft:can_destroy_in_creative": False, "minecraft:rarity": "epic", "minecraft:enchantable": {"slot": "sword", "value": 20}, "minecraft:use_modifiers": {"use_duration": 30, "movement_modifier": 1.0}, "minecraft:interact_button": "Técnica da respiração"}, escondido=viva or nua, tags=['minecraft:is_sword', 'njsakura:lamina'] + (['njsakura:nua'] if nua else []))
+        item(k, '§d' + ESPADAS[n][0], n, {"minecraft:hand_equipped": True, "minecraft:damage": ESPADAS[n][1], "minecraft:can_destroy_in_creative": False, "minecraft:rarity": "epic", "minecraft:enchantable": {"slot": "sword", "value": 20}, "minecraft:use_modifiers": {"use_duration": 30, "movement_modifier": 1.0}, "minecraft:interact_button": "Técnica do iai" if n == 'espada_samurai' else "Técnica da respiração"}, escondido=viva or nua, tags=['minecraft:is_sword', 'njsakura:lamina'] + (['njsakura:nua'] if nua else []))
         ex = {'mao': ('pose.espada3', '!c.is_first_person'), 'olho': ('pose.espada1', 'c.is_first_person'), 'sumiu': ('some_mao', f'!c.is_first_person && {FORMA}'), 'semb': ('some_bainha', f'c.is_first_person || {FORMA}')}
         if nua: ex.update(saca3=('saca3', '!c.is_first_person'), saca1=('saca1', 'c.is_first_person'))
         else: ex.update(guarda=('some_mao', '!c.is_first_person'), baixa=('mao1', 'c.is_first_person'))
@@ -164,6 +165,7 @@ MIRA = {*kakuja.MIRA, *('corte' + c for c in criaturas.CORES), *('risco' + c for
 EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF.update(kakuja.visuais(pos)); EF.update(jigoku.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
 for n, ga in EF.items(): visual(n, ga, ('mira',) if n in MIRA else ())
 for n, ga in efeitos_furia.tudo(pos2).items(): visual(n, ga, ('mira',) if n in efeitos_furia.MIRA else (), tex=AT2)
+visual('fenda', samurai.fenda(pos), ('mira',))
 visual('espada_guardia', monstros2.guardia(pos), ('mira',))
 # insetos de enxame e a cobra solta
 for n, ga in fauna.visuais(pos2).items(): visual(n, ga, tex=AT2)
@@ -173,6 +175,9 @@ for n, ga in armas.visuais(pos2).items(): visual(n, ga, ('mira',) if n in armas.
 TBL, BLOCOS = blocos_vivos.tudo(); anim('bloco_vivo', blocos_vivos.VIVO); VISUAIS.append('bloco_vivo'); [grava(f'{RP}/models/entity/bloco_{k}.geo.json', v) for k, v in blocos_vivos.GEO.items()]
 entidade('bloco_vivo', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, {**PV, **{k: I(0, len(TBL) - 1) for k in blocos_vivos.GEO}})
 cliente('bloco_vivo', {k: f'geometry.njsakura.bloco_{k}' for k in blocos_vivos.GEO}, ['bloco_vivo'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=[f'controller.render.njsakura.bloco_{k}' for k in blocos_vivos.GEO], mat='entity_alphatest', tex={f't{i}': t for i, t in enumerate(TBL)})
+_mad = [(BLOCOS[f'{m}_stem' if m in samurai.COPAS else f'{m}_log'][0], BLOCOS[samurai.COPAS.get(m, f'{m}_leaves')][0]) for m in samurai.MADEIRAS]; _g = samurai.geos(); anim('tomba', samurai.TOMBA); VISUAIS.append('arvore_cai'); [grava(f'{RP}/models/entity/tomba_{k}.geo.json', v) for k, v in _g.items()]
+entidade('arvore_cai', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, {**PV, 'madeira': I(0, len(_mad) - 1)})
+cliente('arvore_cai', {k: f'geometry.njsakura.tomba_{k}' for k in _g}, ['tomba'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=[f'controller.render.njsakura.tomba_{k}' for k in _g], mat='entity_alphatest', tex={f'{k}{i}': TBL[p[j]] for i, p in enumerate(_mad) for j, k in enumerate(_g)})
 anim('bau_vivo', blocos_vivos.VIVO_BAU); VISUAIS.append('bau_vivo'); grava(f'{RP}/models/entity/bau_vivo.geo.json', blocos_vivos.GEO_BAU)
 entidade('bau_vivo', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, {**PV, 'modelo': I(0, len(blocos_vivos.BAUS) - 1)})
 cliente('bau_vivo', 'geometry.njsakura.bau_vivo', ['bau_vivo'], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", rc=['controller.render.njsakura.bau_vivo'], mat='entity_alphatest', tex={f't{i}': f'textures/entity/chest/{t}' for i, t in enumerate(blocos_vivos.BAUS.values())})
@@ -259,6 +264,7 @@ grava(RP + '/entity/aldeao.entity.json', d)
 grava(RP + '/render_controllers/njsakura.render_controllers.json', {"format_version": "1.10.0", "render_controllers": {
     "controller.render.njsakura.simples": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}, "controller.render.njsakura.sobre": {"geometry": "Geometry.sobre", "materials": [{"*": "Material.default"}], "textures": ["Texture.sobre"]}, "controller.render.njsakura.ceu": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"], "ignore_lighting": True},
     "controller.render.njsakura.povo": {"arrays": {"geometries": {"Array.g": [f'Geometry.g{i}' for i in range(NG)]}, "textures": {"Array.t": [f'Texture.g{i}' for i in range(NG)]}}, "geometry": "Array.g[q.property('njsakura:pele')]", "materials": [{"*": "Material.default"}], "textures": ["Array.t[q.property('njsakura:pele')]"]},
+    **{f'controller.render.njsakura.tomba_{k}': {"arrays": {"textures": {"Array.t": [f'Texture.{k}{i}' for i in range(len(_mad))]}}, "geometry": f'Geometry.{k}', "materials": [{"*": "Material.default"}], "textures": ["Array.t[q.property('njsakura:madeira')]"]} for k in _g},
     'controller.render.njsakura.bau_vivo': {"arrays": {"textures": {"Array.t": [f'Texture.t{i}' for i in range(len(blocos_vivos.BAUS))]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.t[q.property('njsakura:modelo')]"]},
     **{f'controller.render.njsakura.bloco_{k}': {"arrays": {"textures": {"Array.t": [f'Texture.t{i}' for i in range(len(TBL))]}}, "geometry": f'Geometry.{k}', "materials": [{"*": "Material.default"}], "textures": [f"Array.t[q.property('njsakura:{k}')]"]} for k in blocos_vivos.GEO},
     "controller.render.njsakura.povo_arma": {"geometry": "Geometry.arma", "materials": [{"*": "Material.default"}], "textures": ["Texture.arma"]}}})
@@ -348,7 +354,7 @@ comando('subida', "v.tempo*(0.7+v.particle_random_3*0.6)", f"(0.08+{r3}*0.1)*{so
 comando('luzes', "v.tempo*(0.7+v.particle_random_3*0.6)", f"(0.07+{r3}*0.1)*{some_}", [f"math.cos({fase})*v.r0*math.sqrt({r2})", f"{u_}*v.alto*(0.6+{r3}*0.8)", f"math.sin({fase})*v.r0*math.sqrt({r2})"], giro="0", quad=(6, 0), quadros=False, cor=[1, .8, .9, 1], mat='particles_add')
 # ---------- neblinas ----------
 def nevoa(n, a, b, cor): grava(f'{RP}/fogs/{n}.json', {"format_version": "1.16.100", "minecraft:fog_settings": {"description": {"identifier": N + n}, "distance": {m: {"fog_start": a if m != 'water' else 0, "fog_end": b if m != 'water' else 50, "fog_color": cor, "render_distance_type": "fixed"} for m in ('air', 'weather', 'water')}}})
-nevoa('jardim', 150, 520, '#fbdfea'); nevoa('espaco', 300, 900, '#07040f'); nevoa('veu', 2, 26, '#f6e6ee'); nevoa('furia', 26, 120, '#a8325c')
+nevoa('jardim', 150, 520, '#fbdfea'); nevoa('espaco', 300, 900, '#07040f'); nevoa('silencio', 6, 60, '#0b0d18'); nevoa('veu', 2, 26, '#f6e6ee'); nevoa('furia', 26, 120, '#a8325c')
 # ---------- blocos ----------
 TERR, FLIP, SOM = {}, [], {"format_version": "1.21.40"}
 def tb(n, im, quadros=1):
@@ -388,6 +394,7 @@ receita('aco_petalas', ['NDN', 'DXD', 'NDN'], {'N': M + 'netherite_ingot', 'D': 
 receita('fio_vazio', ['EBE', 'BCB', 'EBE'], {'E': M + 'echo_shard', 'B': M + 'dragon_breath', 'C': M + 'heart_of_the_sea'})
 receita('chapeu', ['PPP', 'PCP', 'FPF'], {'P': 'palha_celestial', 'C': 'coracao_cerejeira', 'F': 'fio_vazio'}); receita('orbe', [' X ', 'XOX', ' X '], {'X': X, 'O': M + 'obsidian'})
 receita('espada_sakura', [' A ', 'FAF', ' C '], {'A': 'aco_petalas', 'F': 'fio_vazio', 'C': 'coracao_cerejeira'})
+receita('espada_samurai', *samurai.RECEITA)
 for n, (pad, ch) in armas.RECEITAS.items(): receita(n, pad, ch)
 receita('cristal_elmo', ['XXX', 'X X'], {'X': X}); receita('cristal_peito', ['X X', 'XXX', 'XXX'], {'X': X}); receita('cristal_calca', ['XXX', 'X X', 'X X'], {'X': X}); receita('cristal_bota', ['X X', 'X X'], {'X': X})
 CORES = dict(noite='black', primavera='white', carmesim='red', jade='green', violeta='purple', imperador='yellow', kitsune='light_gray', aurora='blue', shinobi='gray', vazio='orange', celeste='lime', encapuzado='light_blue', andarilho='brown', sobretudo='magenta')
@@ -408,7 +415,7 @@ DOM = dict(partes=T, corte=32, vastidao=V, marcos=estruturas.MARCOS, **info)
 def js(n, d): return f'export const {n} = {json.dumps(d, ensure_ascii=False)};\n'
 os.makedirs(BP + '/scripts', exist_ok=True)
 assert A2.n <= 256, 'a folha das furias encheu'; imagem(RP + '/' + AT2 + '.png', A2.im)
-open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('CORPOS', {**{k: [v[0], v[3]] for k, v in corpos.CORPOS.items()}, **{k: [v[0], 'furia'] for k, v in colossos.COLOSSOS.items()}}) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('ARMAS', armas.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
+open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('MADEIRAS', samurai.MADEIRAS) + js('CORPOS', {**{k: [v[0], v[3]] for k, v in corpos.CORPOS.items()}, **{k: [v[0], 'furia'] for k, v in colossos.COLOSSOS.items()}}) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('ARMAS', armas.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
 if os.path.isdir(AQUI + '/scripts'): [shutil.copy(f'{AQUI}/scripts/{f}', f'{BP}/scripts/{f}') for f in os.listdir(AQUI + '/scripts') if f.endswith('.js')]
 # ---------- fechamento ----------
 grava(RP + '/ui/server_form.json', json.load(open(AQUI + '/base/painel.json')))   # a lista de botoes original: outro mod que mexa na do jogo nao esvazia o nosso painel

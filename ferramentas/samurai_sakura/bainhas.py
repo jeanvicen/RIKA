@@ -5,7 +5,7 @@ from geo import r3
 # lugar: boca da bainha no corpo e giro do osso; y0: altura da peca onde a lamina comeca
 LUGAR = dict(cintura=((5.3, 14.6, -4.2), (-116, 6, 0)), costas=((-5.2, 27.2, 4.9), (0, 90, 148)))
 #            lugar      y0    comp larg laca            detalhe
-BAINHA = dict(espada_sakura=('cintura', 15.6, 28, 1.7, 'laca', 'petalas_claras'), espada_viva=('cintura', 15.6, 28, 2.4, 'casca_flor', 'petalas'))
+BAINHA = dict(espada_sakura=('cintura', 15.6, 28, 1.7, 'laca', 'petalas_claras'), espada_viva=('cintura', 15.6, 28, 2.4, 'casca_flor', 'petalas'), espada_samurai=('cintura', 15.6, 30, 1.6, 'laca', 'petala_ouro'))
 def _tubo(g, o, x, y, z, comp, larg, laca, det):
     """a bainha faz a mesma curva da lamina, oval e lisa, com aneis de metal, o cordao e flores pintadas"""
     from vestes import SORI, curva_da_lamina as cv; n = 14; P = lambda u: cv(comp * 1.03, SORI, u, y, z, x)[0]; r = larg / 2 + .42; k = dict(ex=.56, ey=1.)

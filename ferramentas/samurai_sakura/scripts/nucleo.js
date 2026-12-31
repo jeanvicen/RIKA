@@ -212,7 +212,8 @@ export function ferir(p, alvo, dano, op = {}) {
 cada(60, () => { const t = system.currentTick - JANELA; for (const [k, v] of golpes) if (v.t < t) golpes.delete(k); }, "golpes");
 /** quem precisa sair do corpo antes de uma transformação se inscreve aqui (evita import em círculo) */
 /** @type {{ kagune: (p: any) => void, cobras: (p: any) => void }} */
-export const largar = { kagune: () => {}, cobras: () => {} };
+/** @type {Record<string, (p: any) => void>} */
+export const largar = { kagune: () => {}, cobras: () => {}, espaco: () => {} };
 export const FORCA = []; // quem aumenta a força: fúria, jardim, avatar
 export const forca = (p) => (p.typeId === "minecraft:player" ? FORCA.reduce((n, f) => n * (tentar(() => f(p), "força") ?? 1), Number(cfg(p, "potencia", 1))) : 1);
 export const empurrar = (e, d, f, cima = 0.3) => tentar(() => { if (!e.isValid) return; if (e.typeId === "minecraft:player" || e.getComponent("minecraft:health")) e.applyKnockback({ x: d.x * f, z: d.z * f }, cima); }, "empurrar");

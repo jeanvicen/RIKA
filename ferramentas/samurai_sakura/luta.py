@@ -1,6 +1,6 @@
 """Os golpes: uma katana, doze respiracoes. Cada uma tem a sua sequencia de cortes; o saque e a volta para a bainha sao os mesmos."""
 from animacoes import quadros, laco, T, L, M
-from bainhas import BAINHA, saque
+from bainhas import BAINHA, saque, braco
 O = 'body head rightArm leftArm rightLeg leftLeg rightItem'.split()
 def poses(**k): return k
 # cada golpe: (como arma, como bate). A mao gira junto: a lamina atrasa ao armar e estala ao bater
@@ -93,7 +93,7 @@ def sacar(n):
     FIM_SAQUE[n] = {o: tuple(v + (11 if o == 'rightArm' and i == 0 else 0) for i, v in enumerate(ks[-1][1])) for o, ks in {**S, **K}.items() if any(ks[-1][1]) and o not in ('rightItem', 'rightItem@')}
     fim = {'rightItem': S['rightItem'][-1][1]} if any(S['rightItem'][-1][1]) else None
     return quadros({**S, **K}, d, fim=fim, mais=lambda o, t: REPOUSO(rampa(t, a, b, c, d)) if o == 'rightArm' else None)
-def guardar(n):
+def guardar(n, sam=False):
     """sacode a lamina, deita ela na boca da bainha e empurra ate o fim. A espada so troca de lugar quando ja esta la dentro"""
     lugar, y0 = BAINHA[n][:2]; cint = lugar == 'cintura'; S = saque(lugar, y0, 15 if cint else 17 if y0 < 20 else 12, (0, 0, 0)); t0, t1 = .16, .38; ini, entra, fim, d = .62, .92, .3, 1.7; out = {}
     for o, ks in S.items():
@@ -102,12 +102,19 @@ def guardar(n):
         elif o == 'rightItem': out[o] = [(.16, (-30, 0, 0)), (.3, (20, 0, 0)), (.44, (12, 0, 0))] + out[o] + [(1.46, dentro)]
         else: out[o] = [(.44, (0, 0, 0))] + out[o] + [(1.46, dentro)]
     K = {'body': [(.16, (2, -24, 0)), (.3, (4, 18, 0)), (entra, (10, 20, 0)), (1.34, (12, 14, 0)), (1.46, (10, 10, 0))], 'head': [(.16, (0, 20, 0)), (.44, (2, -14, 0)), (entra, (18, -24, 0)), (1.34, (22, -18, 0)), (1.46, (10, -6, 0))], 'leftArm': [(.3, (6, 0, -18)), (entra, (-30, 6, 4) if cint else (-10, 0, -10)), (1.46, (-30, 6, 4) if cint else (-8, 0, -8))], 'rightLeg': [(entra, (-10, 0, 4)), (1.46, (-10, 0, 4))], 'leftLeg': [(entra, (12, 0, -4)), (1.46, (12, 0, -4))]}
+    if sam: K = {'root@': [(.3, (0, -.6, 0)), (entra, (0, -4.6, 0)), (1.46, (0, -4.8, 0))], 'body': [(.16, (2, -30, 0)), (.3, (4, 26, 0)), (entra, (16, 26, 0)), (1.34, (20, 20, 0)), (1.46, (24, 14, 0))], 'head': [(.16, (0, 26, 0)), (.44, (2, -20, 0)), (entra, (10, -30, 0)), (1.34, (26, -22, 0)), (1.46, (34, -12, 0))], 'leftArm': K['leftArm'], 'rightLeg': [(entra, (-82, 0, 7)), (1.46, (-84, 0, 7))], 'leftLeg': [(entra, (30, 0, -5)), (1.46, (32, 0, -5))]}
     # na bainha a espada muda de item: a mao volta ao normal sem levar a lamina junto
     e = out['rightItem'][-1][1]; return quadros({**out, **K}, d, mais=lambda o, t: REPOUSO(rampa(t, entra, 1.46, d, d)) if o == 'rightArm' else None), e
+def iai_sam():
+    """o golpe supremo do samurai: agacha com a mao no cabo, some o som, e um unico corte de lado a lado"""
+    a0 = tuple(braco('cintura', 15.6, 0)); K = {'root@': [(.28, (0, -4.4, 0)), (1.02, (0, -5, 0)), (1.16, (0, -3, -5)), (2.3, (0, -3.2, -5))], 'body': [(.28, (30, 46, 0)), (1.02, (36, 54, 0)), (1.16, (10, -66, 0)), (2.3, (10, -72, 0))], 'head': [(.28, (-24, -42, 0)), (1.02, (-28, -48, 0)), (1.16, (-8, 58, 0)), (2.3, (4, 60, 0))],
+        'rightItem': [(1.02, (0, 0, 0)), (1.16, (58, 0, 0)), (2.3, (64, 0, 0))],
+        'rightArm': [(.28, a0), (1.02, tuple(v * 1.04 for v in a0)), (1.16, (-92, -58, 62)), (2.3, (-94, -64, 66))], 'leftArm': [(.28, (-34, 8, 6)), (1.02, (-36, 8, 8)), (1.16, (34, 0, -52)), (2.3, (38, 0, -56))], 'rightLeg': [(.28, (-66, 0, 8)), (1.02, (-70, 0, 8)), (1.16, (-78, 0, 8)), (2.3, (-78, 0, 8))], 'leftLeg': [(.28, (46, 0, -8)), (1.02, (50, 0, -8)), (1.16, (58, 0, -8)), (2.3, (58, 0, -8))]}
+    return quadros(K, 2.75)
 NA_BAINHA = 27   # tique em que a lamina ja entrou toda
 def luta():
     A = {}; s = f"math.sin({L}*"; bob = f"math.cos({M}*76)"; pas = f"math.sin({M}*38.17)"
-    A['saca_es'] = sacar(KATANA); A['guarda_es'] = guardar(KATANA)[0]
+    A['saca_es'] = sacar(KATANA); A['guarda_es'] = guardar(KATANA)[0]; A['guarda_sam'] = guardar('espada_samurai', True)[0]; A['iai_sam'] = iai_sam()
     A.update({'es2': golpe('sobe', 'leve'), 'es3': golpe('ergue', 'leve'), 'es5': golpe('gira', 'giro'), 'es6': golpe('mortal', 'salto'), 'nn2': golpe('rente', 'medio'), 'nn3': golpe('gira', 'giro'), 'ta0': golpe('fura', 'leve'), 'ta0c': golpe('fura', 'leve', ultima('gira')), 'ta5': golpe('fura', 'medio'), 'oc0': golpe('desce', 'pesado'), 'oc1c': golpe('ergue', 'pesado', ultima('desce')), 'oc2': golpe('racha', 'pesado'), 'oc2c': golpe('racha', 'pesado', ultima('ergue')), 'oc3': golpe('martelo', 'salto'), 'np0': golpe('moinho', 'roda'), 'np1': golpe('volta', 'medio'), 'np4': golpe('mortal', 'salto')})   # as que as tecnicas pedem pelo nome
     for combos in COMBOS.values():
         for _, txt, _ in combos:

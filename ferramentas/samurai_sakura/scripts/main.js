@@ -22,6 +22,7 @@ import "./vazio.js";
 import "./maldicao.js";
 import "./armas.js";
 import "./espaco.js";
+import "./samurai.js";
 import { repetirUltimo } from "./registro.js";
 import { habilidade } from "./formas.js";
 import { prender } from "./bloco.js";
@@ -32,8 +33,8 @@ import { arrumar, diferente, voltarCorpo } from "./volta.js";
 import { sopro } from "./servos.js";
 import { poderDaSerpente } from "./serpente.js";
 import { plantar } from "./dominio.js";
-import { painel, menuSemCorpo, espada, paginaArma } from "./menu.js";
-import { ehLamina, armaDe } from "./passos.js";
+import { painel, menuSemCorpo, espada, paginaArma, paginaSamurai } from "./menu.js";
+import { ehLamina, ehSamurai, armaDe } from "./passos.js";
 import { apertando } from "./voo.js";
 system.beforeEvents.startup.subscribe((ev) => { for (const k of [JARDIM, ESPACO]) try { ev.dimensionRegistry.registerCustomDimension(k); } catch (e) { registrar("registrar " + k, e); } });
 const comOrbe = (p) => mao(p)?.typeId === N + "orbe" || veste(p, "Offhand")?.typeId === N + "orbe";
@@ -47,7 +48,7 @@ system.runInterval(() => { for (const p of jogadores()) tentar(() => {
   const s = est(p), a = p.isSneaking || (!!s.fora && apertando(p, InputButton.Sneak)), antes = s.agachado; s.agachado = a; if (!a || antes || !desperto(p)) return; const t = system.currentTick, dois = t - s.agacho <= 14; s.agacho = t;
   if (!dois || (s.abriu ?? 0) > t) return;
   if (emprestado(p)) { if (diferente(p)) { s.agacho = -99; s.abriu = t + 16; voltarCorpo(p); } return; }
-  const outro = s.fora || s.forma || s.gigante || s.avatar, kat = !outro && !comOrbe(p) && ehLamina(mao(p)?.typeId), arma = !outro && !comOrbe(p) && armaDe(mao(p)?.typeId); if (!outro && !comOrbe(p) && !kat && !arma) return; s.agacho = -99; s.abriu = t + 16; if (s.fora) menuSemCorpo(p); else if (kat) espada(p); else if (arma) paginaArma(p); else painel(p);
+  const outro = s.fora || s.forma || s.gigante || s.avatar, kat = !outro && !comOrbe(p) && ehLamina(mao(p)?.typeId), arma = !outro && !comOrbe(p) && armaDe(mao(p)?.typeId), sam = !outro && !comOrbe(p) && ehSamurai(mao(p)?.typeId); if (!outro && !comOrbe(p) && !kat && !arma && !sam) return; s.agacho = -99; s.abriu = t + 16; if (s.fora) menuSemCorpo(p); else if (kat) espada(p); else if (sam) paginaSamurai(p); else if (arma) paginaArma(p); else painel(p);
 }, "agachar"); }, 1);
 // segurando ou batendo no ar sem corpo: a espada viva corta, o bloco para no lugar
 world.afterEvents.playerSwingStart.subscribe(({ player: p }) => tentar(() => { const f = est(p).fora; if (f === "espada") aviso(p, "§7Quem bate é a pessoa que carrega você. §dUse o cristal §7para soltar o poder"); else if (f === "bloco") prender(p); }, "gesto sem corpo"));

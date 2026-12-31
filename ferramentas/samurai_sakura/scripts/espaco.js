@@ -1,6 +1,6 @@
 // O Cajado das Estrelas: leva todos para o espaço, e abre um portal para qualquer lugar que ele escrever.
 import { world, system, BlockVolume } from "@minecraft/server";
-import { N, ESPACO, est, cfg, setCfg, tentar, registrar, jogadores, cada, depois, repetir, bloco, vazio, fx, som, soma, sub, norm, dist, acima, chao, peito, frente, roda, sorte, visual, remover, levar, inimigos, perto, naMira, pontoMira, ferir, paraLonge, puxar, empurrar, vida, tremer, aviso, ef, achaChao, cabe, rio, esfera, muralha, subida, linha, desperto } from "./nucleo.js";
+import { N, ESPACO, est, cfg, setCfg, tentar, registrar, jogadores, cada, depois, repetir, bloco, vazio, fx, som, soma, sub, norm, dist, acima, chao, peito, frente, roda, sorte, visual, remover, levar, inimigos, perto, naMira, pontoMira, ferir, paraLonge, puxar, empurrar, vida, tremer, aviso, ef, achaChao, cabe, rio, esfera, muralha, subida, linha, desperto, largar } from "./nucleo.js";
 import { acao, firme } from "./passos.js";
 import { atirar } from "./projeteis.js";
 import { lancar } from "./registro.js";
@@ -50,6 +50,7 @@ const guarda = (e, dono) => { if (!e.getDynamicProperty(N + "volta_espaco")) e.s
 const lerVolta = (e) => tentar(() => JSON.parse(String(e.getDynamicProperty(N + "volta_espaco") ?? "null")), "volta do espaço");
 const saiu = (e) => { if (!e.isValid) return; e.setDynamicProperty(N + "volta_espaco", undefined); e.setDynamicProperty(N + "espaco_de", undefined); if (e.typeId === "minecraft:player") { nevoa(e, false); ef(e, "slow_falling", 5); ef(e, "resistance", 3, 4); } };
 export function voltarDoEspaco(e) { if (!noEspaco(e)) return; const v = lerVolta(e), s = e.typeId === "minecraft:player" ? e.getSpawnPoint() ?? world.getDefaultSpawnLocation() : undefined; saiu(e); if (v) mudar(e, v, world.getDimension(v.d), v.g); else if (s) mudar(e, { x: s.x + 0.5, y: s.y > 320 ? 100 : s.y, z: s.z + 0.5 }, s.dimension ?? world.getDimension("overworld")); else e.remove(); }
+largar.espaco = voltarDoEspaco;
 const VAI = (p, e) => e.id !== p.id && !e.matches({ families: ["njsakura_visual"] }) && !/^minecraft:(item|xp_orb|arrow|painting|leash_knot|fireworks_rocket|ender_dragon|ender_crystal)$/.test(e.typeId) && e.typeId !== N + "aldeao" && e.typeId !== N + "chapeu_voador" && (vida(e) || e.typeId === "minecraft:player");
 export function subir(p) {
   if (noEspaco(p)) return portalDeVolta(p); if (noJardim(p)) return aviso(p, "§bFeche o Jardim primeiro"); const s = est(p); if (s.subindo) return; if (s.cama) return aviso(p, "§bLevante do chapéu primeiro"); s.subindo = true;

@@ -7,6 +7,7 @@ import { voando, velocidadeDoVoo, deixaVoar } from "./voo.js";
 import { mortal } from "./hashira.js";
 
 export const ehLamina = (id) => /^njsakura:espada_(sakura|viva)/.test(id ?? "");
+export const ehSamurai = (id) => /^njsakura:espada_samurai/.test(id ?? "");
 /** qual das outras armas é esta (lâmina inversa, adagas, martelo, foice ou cajado) */
 export const armaDe = (id) => { const k = (id ?? "").replace(N, ""); return ARMAS[k] ? k : undefined; };
 const J = "animation.njsakura.j.";
@@ -45,7 +46,7 @@ export const pose = (p, nome) => { est(p).pose = nome; est(p).lacoAte = 0; };
 
 cada(2, () => {
   for (const p of jogadores()) {
-    const s = est(p); const id = mao(p)?.typeId, lam = ehLamina(id), fora = lam && nua(id), cint = lam && !fora; const arma = armaDe(id), jeitoArma = arma ? ARMAS[arma].jeito + "_" : ""; semBalanco(p, (lam || !!arma) && !s.forma && !s.fora && !s.gigante); const cobra = s.linha === "serpente" && s.furia > 3 && s.furia < 10; semPernas(p, cobra && !s.forma && !s.fora && !s.gigante); if ((!desperto(p) && !lam && !arma) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
+    const s = est(p); const id = mao(p)?.typeId, lam = ehLamina(id) || ehSamurai(id), fora = lam && nua(id), cint = lam && !fora; const arma = armaDe(id), jeitoArma = arma ? ARMAS[arma].jeito + "_" : ""; semBalanco(p, (lam || !!arma) && !s.forma && !s.fora && !s.gigante); const cobra = s.linha === "serpente" && s.furia > 3 && s.furia < 10; semPernas(p, cobra && !s.forma && !s.fora && !s.gigante); if ((!desperto(p) && !lam && !arma) || s.forma || s.fora || s.gigante || cfg(p, "poses", true) === false) { if (s.laco) pararLaco(p); continue; }
     if (s.escala || (s.rasteja && p.isSneaking)) { s.noAr = 0; continue; }
     if (s.pose) { if (system.currentTick >= (s.acaoAte ?? 0)) laco(p, s.pose); continue; }
     if (system.currentTick < (s.acaoAte ?? 0) || s.guardando || p.isSwimming || p.isSleeping || p.isGliding || p.isClimbing || p.getComponent("minecraft:riding")) { if (s.laco) pararLaco(p); continue; }
