@@ -108,15 +108,17 @@ var MODS = {
     frase: "O Rei das Maldições, com os 20 dedos e o Santuário Malevolente.",
     partes: [
       ["Roda de 10 técnicas", "Vista a Máscara do Sukuna e agache 2 vezes. Tem Dismantle, Cleave, Chama Divina, Corte Mundial, Black Flash, Kamutoke e mais."],
-      ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 15% de dano nas técnicas e libera poderes."],
-      ["Forma Verdadeira", "Quatro braços que lutam de verdade: os de baixo repetem o golpe. A boca da barriga abre, as técnicas carregam mais rápido e a lança Hiten faz sequência de 3 golpes."],
-      ["Santuário Malevolente", "O domínio dele, com pose e câmera de cinema."]
+      ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 15% de dano e libera poderes. Quem comeu um dedo também ganha outro jeito de andar, correr, pular e pousar."],
+      ["Forte, mas não imortal", "Sem defesa extra: a vida volta 1% por vez, mais rápido com mais dedos. A Técnica Reversa acelera isso por 5 segundos."],
+      ["Sukuna no controle", "Quase morrendo, há uma chance pequena de ele tomar seu corpo por 20 minutos e atacar tudo em volta. Você ainda anda e usa os poderes."],
+      ["Forma Verdadeira", "Quatro braços que lutam junto, a boca da barriga, a lança Hiten e uma tempestade de cortes em volta (agache e use a lança)."],
+      ["Santuário Malevolente", "O céu vira uma noite vermelha com lua de sangue, portais e montes de caveiras, e o santuário sobe do chão."]
     ],
     credito: "Criado por TheDemonTuan, o mesmo autor do Mahoraga original.",
     idioma: "Inglês", beta: true,
-    versao: "8.0.0", tamanho: 16097752,
-    arquivo: "Sukuna-20-Dedos-v8.0.0.mcaddon",
-    baixar: "arquivos/Sukuna-20-Dedos-v8.0.0.mcaddon"
+    versao: "9.0.0", tamanho: 17995177,
+    arquivo: "Sukuna-20-Dedos-v9.0.0.mcaddon",
+    baixar: "arquivos/Sukuna-20-Dedos-v9.0.0.mcaddon"
   },
   demonblood: {
     nome: "Demon Blood Race", largo: true,
