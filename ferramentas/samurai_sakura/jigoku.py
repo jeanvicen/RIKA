@@ -1,4 +1,4 @@
-"""O que o Vazio e os Tensen poem no mundo: rocha em brasa, arvore de espinhos em chamas, o manto de fogo que nao queima nada, a roda do Tao e a peonia que devora."""
+"""O que o Vazio e o Tao poem no mundo: rocha em brasa, arvore de espinhos em chamas, o manto de fogo que nao queima nada, a roda do Tao e a peonia que devora."""
 import math, random
 from geo import *
 from corpos import bola, fogo, corno

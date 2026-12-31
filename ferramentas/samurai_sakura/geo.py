@@ -1,7 +1,8 @@
 """Construtor de modelos do Bedrock: ossos, cubos com ladrilho por face e malhas redondas."""
 import math
 T, S = 32, 512
-INTEIROS = {'fita_celeste', 'pano_poncho', 'barra_fogo', 'fogo_vazio', 'flor', 'petala', 'olho', 'mascara', 'mascara_oni', 'aro', 'pena', 'ouro', 'chama', 'cristal', 'xadrez', 'luz_rosa', 'olho_deus', 'boca', 'rosto_h', 'rosto_m', 'rosto_v', 'rosto_c', 'joia', 'pluma', 'pluma_curta', 'pluma_meia', 'pluma_noite', 'mascara_ouro', 'mascara_furia', 'mascara_trovao', 'petala_ouro', 'petala_fogo', 'petala_mar', 'petala_azul', 'folha_rubra', 'flor_ouro', 'flor_fogo', 'flor_mar', 'flor_azul', 'flor_roxa', 'aro_ouro', 'aro_azul', 'aro_fogo', 'aro_roxo', 'aro_jade', 'olho_azul', 'olho_serpente', 'fogo_a', 'fogo_azul2', 'mecha_a', 'mecha_b', 'mecha_c', 'mechap_a', 'mechap_b', 'mechap_c', 'mecha_l', 'mechap_l', 'mecha_treva', 'juba_branca', 'juba_tigre', 'pena_rubra', 'pena_ouro', 'fogo_alma', 'teia', 'gengiva', 'rosto_dama', 'petala_peonia', 'folha_jade', 'petala_metal', 'petala_sol', 'petala_noite', 'rosto_tensen', 'mecha_sakura', 'mascara_flor', 'petala_grande'}
+INTEIROS = {'pena_sangue', 'gota', 'pena_anjo', 'pena_anjo2', 'anel_olhos', 'raio_anjo', 'coroa_sol', 'hid_crista', 'abi_nad', 'antena', 'manto', 'trapo', 'pano_teatro', 'fogo_noite', 'juba_wen', 'juba_mar', 'mecha_sangue', 'mecha_mut', 'mecha_boneca', 'mecha_astro', 'fita_celeste', 'pano_poncho', 'barra_fogo', 'fogo_vazio', 'flor', 'petala', 'olho', 'mascara', 'mascara_oni', 'aro', 'pena', 'ouro', 'chama', 'cristal', 'xadrez', 'luz_rosa', 'olho_deus', 'boca', 'rosto_h', 'rosto_m', 'rosto_v', 'rosto_c', 'joia', 'pluma', 'pluma_curta', 'pluma_meia', 'pluma_noite', 'mascara_ouro', 'mascara_furia', 'mascara_trovao', 'petala_ouro', 'petala_fogo', 'petala_mar', 'petala_azul', 'folha_rubra', 'flor_ouro', 'flor_fogo', 'flor_mar', 'flor_azul', 'flor_roxa', 'aro_ouro', 'aro_azul', 'aro_fogo', 'aro_roxo', 'aro_jade', 'olho_azul', 'olho_serpente', 'fogo_a', 'fogo_azul2', 'mecha_a', 'mecha_b', 'mecha_c', 'mechap_a', 'mechap_b', 'mechap_c', 'mecha_l', 'mechap_l', 'mecha_treva', 'juba_branca', 'juba_tigre', 'pena_rubra', 'pena_ouro', 'fogo_alma', 'teia', 'gengiva', 'rosto_dama', 'petala_peonia', 'folha_jade', 'petala_metal', 'petala_sol', 'petala_noite', 'rosto_tensen', 'mecha_sakura', 'mascara_flor', 'petala_grande'}
+GRANDES = set()      # desenhos de 64 pixels (2 x 2 casas), sempre usados inteiros
 class Geo:
     def __init__(s, nome, pos, larg=6, alt=6, off=1.5, troca=None):
         s.nome, s.pos, s.troca = nome, pos, troca or {}
@@ -14,7 +15,8 @@ class Geo:
         s.o.append(b); s.idx[n] = b; return n
     def _uv(s, t, w, h, vira=False):
         t = s.troca.get(t, t); x, y = s.pos[t]; W, H = max(1, min(T, round(w * 2))), max(1, min(T, round(h * 2)))
-        if t in INTEIROS: W, H = T, T
+        if t in GRANDES: W, H = 2 * T, 2 * T
+        elif t in INTEIROS: W, H = T, T
         elif t.startswith(('lamina', 'punho', 'laca', 'obi')): W = T
         elif t.startswith('barra') or t == 'chama': y += T - H          # o desenho fica na ponta de baixo
         elif t.startswith(('petalas', 'pano', 'casca', 'pelo', 'penugem', 'espalhadas', 'folha', 'escama', 'gola')): s.vez = (s.vez * 73 + 41) % 1009; x += s.vez % (T - W + 1); y += (s.vez // 7) % (T - H + 1)

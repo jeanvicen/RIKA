@@ -43,7 +43,7 @@ INTEIROS.update({'kag_olho', 'kag_boca'})
 
 # ---------- o estado do corpo, suavizado quadro a quadro: nada muda de pose num estalo ----------
 #  g guarda  c corrida  a no ar  s golpe  q ha quanto tempo esta parado  p floresce  h helice  e abraco
-VAR = ('g', 'c', 'a', 'q', 'd')
+VAR = ('g', 'c', 'a', 'q', 'd', 'w')
 INI = [f'v.kg_{k}=0;' for k in VAR] + [f'v.kg_{k}{j}=0;' for j in range(3) for k in 'uryp']
 # ---------- o fio que ele veste vai ate o alvo ----------
 # o servidor diz tres alvos por vez (para que lado, que altura, a que distancia, em blocos; 0 = nenhum). Aqui o fio das costas sai da pose
@@ -63,15 +63,15 @@ def _mira(i, lado, segs, comp):
     giros = [(0, f"-{lado}*{b}"), (0, f"{lado}*{b}*0.32"), (0, f"{lado}*{b}*0.36"), (V / 2, f"{lado}*(0.0+math.atan2({x},{z})+{b}*0.32-{E // 2}.0)")] + [(-V / (n - 1), f"{r3(lado * E / (n - 1))}")] * (n - 1)
     return U, a, giros, k, conta
 def _vai(k, alvo, vel): return f"v.kg_{k}=v.kg_{k}+({alvo}-v.kg_{k})*math.min(1,v.kg_d*{vel});"
-PRE = ["v.kg_d=math.min(q.delta_time,0.12);", _vai('g', "(q.is_sneaking?1:0)", 9), _vai('c', "math.clamp(q.modified_move_speed*1.15,0,1)*(1-v.kg_g)", 6), _vai('a', "(q.is_on_ground?0:1)", 6),
+PRE = ["v.kg_d=math.clamp(q.life_time-v.kg_w,0,0.12);", "v.kg_w=q.life_time;", _vai('g', "(q.is_sneaking?1:0)", 9), _vai('c', "math.clamp(q.modified_move_speed*1.15,0,1)*(1-v.kg_g)", 6), _vai('a', "(q.is_on_ground?0:1)", 6),
        "v.kg_s=math.max(math.sin(math.clamp(c.owning_entity->v.attack_time,0,1)*180),math.sin(math.clamp(q.cooldown_time_remaining('slot.weapon.mainhand')*1.4,0,1)*180));",
        "v.kg_q=(v.kg_c>0.15||v.kg_g>0.3||v.kg_a>0.4)?0:v.kg_q+v.kg_d;", "v.kg_l=(1-v.kg_g)*(1-v.kg_c)*(1-v.kg_s);", "v.kg_m=math.mod(v.kg_q,19);",
        "v.kg_p=v.kg_l*math.clamp(math.sin(math.clamp(v.kg_m-0.8,0,5.2)*34.6)*1.5,0,1);", "v.kg_h=(0.5-math.cos(math.clamp(v.kg_m-7.4,0,3.4)*105.9)*0.5)*v.kg_l;", "v.kg_e=v.kg_l*math.clamp(math.sin(math.clamp(v.kg_m-12,0,5.4)*33.3)*1.5,0,1);"] + ALVOS
 G, C, A_, S_, P_, H, E = ['v.kg_' + k for k in 'gcasphe']
 def _perfil(tab, u): i = min(len(tab) - 1.001, max(0, u * (len(tab) - 1))); k = int(i); return tab[k] + (tab[k + 1] - tab[k]) * (i - k)
 FEITIO = {  # grossura ao longo do fio, achatamento, lados do tubo, forca e pressa da onda
- 'r': dict(perfil=(.95, .8, .92, 1.1, 1.16, 1.08, .92, .7, .42), ex=1., ey=1., lados=8, amp=8., vel=92), 'b': dict(perfil=(1., 1.12, 1.16, 1.1, 1., .92, .8, .66, .5), ex=1., ey=.86, lados=8, amp=9., vel=78),
- 'k': dict(perfil=(.6, .82, 1., 1.16, 1.26, 1.3, 1.24, 1.1, .9), ex=1.35, ey=.52, lados=6, amp=3.6, vel=52)}
+ 'r': dict(perfil=(.95, .8, .92, 1.1, 1.16, 1.08, .92, .7, .42), ex=1., ey=1., lados=8, amp=10., vel=118), 'b': dict(perfil=(1., 1.12, 1.16, 1.1, 1., .92, .8, .66, .5), ex=1., ey=.86, lados=8, amp=11., vel=104),
+ 'k': dict(perfil=(.6, .82, 1., 1.16, 1.26, 1.3, 1.24, 1.1, .9), ex=1.35, ey=.52, lados=6, amp=6.5, vel=84)}
 def _anda(an, o, r): an[o] = {"rotation": r}
 def fio(g, an, nome, base, giro, segs, comp, larg, cor, i, lado, tot, ponta='lanca', pai='body', esc=1., raio=11.5, alto=0., sobe=0.):
     """tot: (quanto ele curva para cima, quanto curva para o lado) no comprimento todo, em descanso"""

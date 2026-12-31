@@ -15,6 +15,7 @@ import "./florada.js";
 import "./colonia.js";
 import "./kagune.js";
 import "./jigoku.js";
+import "./furias.js";
 import "./vazio.js";
 import "./maldicao.js";
 import { repetirUltimo } from "./registro.js";

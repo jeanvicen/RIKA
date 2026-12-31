@@ -23,6 +23,9 @@ function semBalanco(p, quer) {
   const s = est(p), t = system.currentTick; if (!quer) { if (s.sem) { s.sem = undefined; toca(p, "nada", { controller: "njsakura_sem" }); } return; }
   if (s.sem && t < s.semAte) return; s.semAte = t + 30; const l = plateia(p, (s.sem ??= new Set())); if (l.length) toca(p, "sem_golpe", { controller: "njsakura_sem", stopExpression: "0", players: l });
 }
+/** como cada fúria nova fica e anda, e a cor que ela larga no chão */
+const JEITO = { sangue: "f_flutua", serafim: "f_flutua", mariposa: "f_flutua", ceifador: "f_flutua", eclipse: "f_flutua", abissal: "f_flutua", mutante: "f_bruto", wendigo: "f_curvo", boneco: "f_boneco", hidra: "oni" };
+const RASTRO = { sangue: "carmesim", serafim: "trovao", mariposa: "borboleta", ceifador: "noite", eclipse: "fogo", abissal: "mare", mutante: "tao", wendigo: "neve", boneco: "lua", hidra: "vento" };
 /** com corpo de serpente as pernas dele somem */
 function semPernas(p, quer) {
   const s = est(p), t = system.currentTick; if (!quer) { if (s.pern) { s.pern = undefined; toca(p, "nada", { controller: "njsakura_pernas" }); } return; }
@@ -54,6 +57,7 @@ cada(2, () => {
     if (cobra) { laco(p, "serpe" + s.furia + (anda > 0.06 && !p.isSneaking ? "_anda" : "")); if (anda > 0.1 && system.currentTick % 4 === 0) fx(p.dimension, "fagulha_borboleta", acima(p.location, 0.15)); continue; }
     if (p.isSneaking) { if (s.laco) pararLaco(p); continue; }
     if (s.kagune?.pronto && system.currentTick < (s.kagAtaca ?? 0) && !fora) { laco(p, "kag_ataca"); continue; }
+    const jeito = JEITO[fera]; if (jeito && s.furia > 2 && !fora) { laco(p, jeito + (anda > 0.06 ? "_anda" : "_parado")); if (anda > 0.1 && system.currentTick % 6 === 0) fx(p.dimension, "fagulha_" + RASTRO[fera], acima(p.location, 0.2)); continue; }
     if (fera === "oni" && s.furia > 2 && !fora) { laco(p, anda > 0.06 ? "oni_anda" : "oni_parado"); if (anda > 0.1 && system.currentTick % 8 === 0) { fx(p.dimension, "corrida", acima(p.location, 0.1)); if (s.furia > 6) fx(p.dimension, "fagulha_fogo", acima(p.location, 0.8)); } continue; }
     if (quatro) { laco(p, anda > 0.06 ? "quatro" : s.furia > 2 ? "quatro_parado" : fora ? "esp_parado" : cint ? "cint_parado" : "parado"); if (anda > 0.1) { fx(p.dimension, "corrida", acima(p.location, 0.1)); if (system.currentTick % 6 === 0) fx(p.dimension, "furia", acima(p.location, 0.6)); } continue; }
     if (p.isSprinting && anda > 0.1) { laco(p, fora ? "esp_correr" : cint ? "cint_correr" : "correr"); if (cfg(p, "rastro", true) && system.currentTick % 4 === 0) pet(p, "corrida", acima(p.location, 0.1)); }

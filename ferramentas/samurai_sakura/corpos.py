@@ -1,4 +1,4 @@
-"""Os corpos gigantes do v1.6: a serpente e o oni da furia, deuses-fera, o terror e os Tensen. Carne em malha redonda, nada de caixote."""
+"""Os corpos gigantes do v1.6: a serpente e o oni da furia, deuses-fera e o terror. Carne em malha redonda, nada de caixote."""
 import math
 from geo import *
 import criaturas as C, deuses2 as D, monstros2 as M
@@ -68,10 +68,11 @@ def boca(g, an, c, p, larg, fundo, abre, t='carne_viva', nome='boca', solta=0):
 TROCA_SERPE = {'escama_serpente': 'esc_noite', 'escama_dorso': 'esc_dorso', 'ventre_perola': 'ventre_rubro', 'crina_serpente': 'mecha_sakura', 'pluma': 'petala_noite', 'pluma_meia': 'petala_noite', 'petalas_claras': 'esc_dorso', 'mecha_a': 'mecha_sakura', 'ouro': 'osso', 'petala': 'petala_noite', 'olho_serpente': 'luz_ouro', 'gema_luz': 'luz_rubra'}
 def corda_giro(nos, base=2.4):
     """o corpo vestido nao sabe onde esta no mundo; ele lembra para onde cada gomo apontava. Ao virar, a curva desce do pescoco ate a cauda"""
-    l = ["v.dt=math.clamp(q.life_time-(v.lt??q.life_time),0,0.1);", "v.lt=q.life_time;", "v.b=q.body_y_rotation;", "v.sp=v.nj_c;", f"v.rt=math.min(1,v.dt*({base}+v.sp*7));"]
+    l = ["v.dt=v.on>0?math.clamp(q.life_time-v.lt,0,0.1):0;", "v.lt=q.life_time;", "v.b=q.body_y_rotation;", "v.sp=v.nj_c;", f"v.rt=math.min(1,v.dt*({base}+v.sp*7));"]
     ant = 'v.b'
-    for k in range(1, nos + 1): l += [f"v.h{k}=v.h{k}??v.b;", f"v.g={ant}-v.h{k};", "v.g=v.g-360*math.floor((v.g+180)/360);", f"v.g=math.clamp(v.g,-46,46)*(1-v.rt);", f"v.h{k}={ant}-v.g;", f"v.cg{k}=0-v.g;", f"v.ci{k}=0;"]; ant = f'v.h{k}'
-    return l + ["v.cb=v.cb??v.b;", "v.g=v.b-v.cb;", "v.g=v.g-360*math.floor((v.g+180)/360);", "v.cb=v.cb+v.g*math.min(1,v.dt*3.2);", "v.cvira=(v.cvira??0)+(math.clamp(v.g,-60,60)-(v.cvira??0))*math.min(1,v.dt*8);", "v.cbate=(v.cbate??0)+(math.clamp(q.vertical_speed*1.4,-8,8)-(v.cbate??0))*math.min(1,v.dt*5);"]
+    for k in range(1, nos + 1): l += [f"v.h{k}=v.on>0?v.h{k}:v.b;", f"v.g={ant}-v.h{k};", "v.g=v.g-360*math.floor((v.g+180)/360);", f"v.g=math.clamp(v.g,-46,46)*(1-v.rt);", f"v.h{k}={ant}-v.g;", f"v.cg{k}=0-v.g;", f"v.ci{k}=0;"]; ant = f'v.h{k}'
+    return l + ["v.cb=v.on>0?v.cb:v.b;", "v.g=v.b-v.cb;", "v.g=v.g-360*math.floor((v.g+180)/360);", "v.cb=v.cb+v.g*math.min(1,v.dt*3.2);", "v.cvira=v.cvira+(math.clamp(v.g,-60,60)-v.cvira)*math.min(1,v.dt*8);", "v.cbate=v.cbate+(math.clamp(q.vertical_speed*1.4,-8,8)-v.cbate)*math.min(1,v.dt*5);", "v.on=1;"]
+def corda_ini(nos): return [f"v.{k}=0;" for k in ("on", "dt", "lt", "b", "sp", "rt", "g", "cb", "cvira", "cbate", *(f"h{i}" for i in range(1, nos + 1)))]
 def serpente_furia(pos):
     velho = M.Geo     # o mesmo esqueleto da Imperial, com pele, capuz e crista proprios
     M.Geo = lambda n, p, *a: velho(n, p, *a[:3], TROCA_SERPE)
@@ -198,51 +199,7 @@ def devorador(g, an):
         for bi in range(3): n = 'd' if s < 0 else 'e'; h = f'mao_{n}{bi}'; p = g.idx[h]['pivot']; g.centro(h, (p[0], p[1] - 1.4, p[2] - 2.8), (2.4, 2.4, .6), 'kag_olho', rot=(0, 0, 45))
     for i in range(8): M.tentaculo(g, an, f'tent{i}_', 'tronco', ((i % 4 - 1.5) * 4, 40 - (i // 4) * 8, 6), ((34 - (i // 4) * 40), (i % 4 - 1.5) * 34, 0), 9, 6.4, 4.4, 'c', i * 47, 90, 12, 14, .1, f"{S}*-1")
     D.guerreiro_vivo(an, 3)
-# ---------- Tensen ----------
-def tensen(g, an, pele='pele_tensen', bracos=((0, 8),), petala='petala_peonia', m=.92, garra='ouro', pernas=False, cor='ouro', cab='juba_branca', rosto_t='rosto_tensen', saias=3, comp=1.06, joia_='luz_ouro', veste=None):
-    """base comum: corpo de porcelana que nasce de uma flor"""
-    c = titan(g, an, pele, m, bracos, pernas=pernas, garra=garra, comp=comp, cintura=.82); bola(g, c, (0, 50.4, 0), (4.7, 5.9, 4.8), pele, 14); face(g, c, (0, 50.4, 0), (4.82, 6, 4.95), rosto_t); bola(g, c, (0, 52.4, 1.2), (5.5, 5.5, 5.1), cab if cab.startswith('cabelo') else 'pelo_lunar', 12, (-10, 90)); an['quadril'] = {"position": [0, f"3+{onda(66, 0, 2.4)}", 0]}
-    for k in range(saias): coroa(g, an, 'quadril', f'calice{k}_', (0, 24 - k * .6, 0), 9 + k, 9 + k * 2, 17 + k * 4, petala, 180 - (24 + k * 24), 58, 5, k * 18)
-    loft(g, 'quadril', [(24, 0, 4.4, 3.6, cor), (26, 0, 4.8, 3.9, cor)], 14, tampa=(0, 0)); g.centro('tronco', (0, 37, -8 if veste else -5), (3, 3, 1), joia_, rot=(0, 0, 45))
-    if veste:      # tunica celestial: corpo, gola cruzada e mangas que abrem no cotovelo
-        p, b = veste; loft(g, 'tronco', [(24, 0, 5, 4.3, b), (28, -.2, 5.8, 5.6, p), (32, -.3, 7 * m, 6.4 * m, p), (36, -.6, 8.6 * m, 7.2 * m, p), (39, 0, 8.7 * m, 6.5 * m, p), (41.8, .8, 7 * m, 5 * m, p), (43.6, .7, 4.1 * m, 3.8 * m, b)], 16, tampa=(0, 0))
-        for s in (-1, 1): g.cano('tronco', (s * 3.6 * m, 43.4, -3), (s * .9 * m, 37.6, -7.4 * m), .8, .8, b, 6); g.cano('tronco', (s * .9 * m, 37.6, -7.4 * m), (s * -2.6 * m, 30, -6.2 * m), .8, .7, b, 6)
-        for q in [q for q in list(g.idx) if q.startswith('braco_')]: P = g.idx[q]['pivot']; X = P[0] * 8.2 / 7; loft(g, q, [(P[1] + 2.4, P[2], 3.4 * m, 3.5 * m, p, X), (P[1] - 2, P[2], 4.1 * m, 4.1 * m, p, X), (P[1] - 7, P[2], 4.3 * m, 4.4 * m, p, X), (P[1] - 10.5, P[2], 5.4 * m, 5.4 * m, b, X)], 12, tampa=(1, 0))
-    return c
-def mudan(g, an):
-    c = tensen(g, an, 'raiz_viva', ((0, 10), (7, 30)), 'petala_peonia', 1.12, 'osso', cab='cabelo_preto', saias=4, comp=1.2); coroa(g, an, c, 'peonia', (0, 51, 3), 9, 12, 16, 'petala_peonia', 26, 62, 5); coroa(g, an, c, 'peoniab', (0, 50, 4), 11, 15, 23, 'petala_peonia', 48, 50, 5, 16); [petalona(g, g.osso(f'manto{i}', c, (0, 47, 4)), (0, 47, 4), 14, 29, 'petala_peonia', 74, 84 + i * 32) for i in range(7)]; [petalona(g, g.osso(f'folhas{i}', c, (0, 46, 4)), (0, 46, 4), 11, 30, 'folha_jade', 84, 78 + i * 34) for i in range(7)]
-    boca(g, an, 'tronco', (0, 33.6, -5.2), 8, 4.4, 44, 'raiz_viva', 'boca_flor')
-    for i in range(10): M.tentaculo(g, an, f'raiz{i}_', 'quadril', (sen(i * 36) * 4, 20, cos(i * 36) * 4), (-26, i * 36, 0), 7, 5.6, 3.2, 'a', i * 51, 70, 9, 12, .1)
-    for i in range(6): a = i * 60; o = g.osso(f'semente{i}', 'f_raiz', (0, 34, 0), (0, a, 0)); g.centro(o, (0, 34 + (i % 2) * 8, -26), (5, 5, 5), 'raiz_viva', rot=(20, 30, 0)); petalona(g, o, (0, 36 + (i % 2) * 8, -26), 6, 8, 'folha_jade', 20, 40); an[o] = {"rotation": [0, f"{L}*26", 0], "position": [0, onda(60, i * 70, 5), 0]}
-    D.guerreiro_vivo(an, 2)
-def jufa(g, an):
-    c = tensen(g, an, 'pele_tensen', ((0, 8), (5, 24), (10, 40)), 'petala_sol', 1.04, 'ouro', cab='cabelo_noite', saias=3, veste=('pano_nuvem', 'barra_nuvem')); g.idx[c]['rotation'] = [0, 14, 12]; g.idx[c]['pivot'] = [2.4, 44, 0]
-    c2 = g.osso('cabeca2', 'tronco', (-2.4, 44, 0), (0, -14, -14)); an[c2] = {"rotation": ["q.target_x_rotation*0.8", "q.target_y_rotation*0.7", onda(36, 60, 5)]}; bola(g, c2, (0, 50.4, 0), (4.5, 5.7, 4.6), 'pele_tensen', 14); face(g, c2, (0, 50.4, 0), (4.62, 5.8, 4.75), 'rosto_dama'); bola(g, c2, (0, 52.4, 1.2), (5.3, 5.3, 5), 'cabelo_rosa', 12, (-10, 90))
-    for k, (q, t, v) in enumerate(((c, 'petala_sol', 0), (c2, 'folha_jade', 1))): coroa(g, an, q, f'halo{k}_', (0, 50, 4.6), 8, 7, 13, t, 0, 60, 4); [g.idx[f'halo{k}_{i}'].update(rotation=[0, 0, i * 45]) for i in range(8)]
-    cabelo(g, an, c, (0, 55, 1.6), 4.6, 6, 26, 'cabelo_noite', 100, 260, -36, 4.8)
-    for i in range(12): a = i * 30; o = g.osso(f'chama{i}', 'tronco', (0, 36, 6), (0, 0, a)); f = i % 2; g.cubo(o, (-3.6, 48, 6 + f * .4), (7, 13 + f * 4, 0), 'fogo_a' if f else 'folha_jade', rot=(0, 0, 180), piv=(0, 55, 6)); an[o] = {"rotation": [onda(66, i * 30, 5), 0, f"{L}*{16 if f else -12}"], "scale": f"1+{onda(180, i * 60, .12)}+{S}*.35"}
-    for s, n in ((-1, 'd'), (1, 'e')):
-        for bi in range(3): h = f'mao_{n}{bi}'; p = g.idx[h]['pivot']; o = g.osso(f'orbe{n}{bi}', h, (p[0], p[1] - 6, p[2] - 2)); g.centro(o, (p[0], p[1] - 6, p[2] - 2), (2.6,) * 3, 'luz_fogo' if s < 0 else 'luz_jade', rot=(45, 45, 0)); fogo(g, an, o, f'orbf{n}{bi}', (p[0], p[1] - 7, p[2] - 2), 3.6, 6.4, 'fogo_a', 4) if s < 0 else [petalona(g, o, (p[0], p[1] - 6, p[2] - 2), 3, 5, 'folha_jade', 50, a) for a in range(0, 360, 90)]; an[o] = {"rotation": [0, f"{L}*160", 0], "scale": f"1+{onda(200, bi * 70, .2)}"}
-    D.guerreiro_vivo(an, 3)
-def guifa(g, an):
-    c = tensen(g, an, 'aco_azul', ((0, 8), (6, 28)), 'petala_metal', 1.16, 'aco', pernas=True, cor='ferro', cab='pelo_lunar', saias=2, comp=1.1, joia_='olho_azul'); coroa(g, an, c, 'elmo', (0, 52, 2), 7, 5, 16, 'petala_metal', 34, 50, 3, 26)
-    for s, n in ((-1, 'd'), (1, 'e')):
-        for k in range(6): o = g.osso(f'asa{n}{k}', 'tronco', (s * 4, 38, 5), (-10, 0, s * (-(24 + k * 24)))); g.cubo(o, (s * 4 - 4.6, 40, 5 + k * .3), (9.2, 34 - k * 2.6, 0), 'petala_metal', rot=(0, 0, 0)); an[o] = {"rotation": [f"{onda(70, k * 30, 5)}+{S}*{16 + k * 5}", f"{s}*({onda(58, k * 26, 6)}-{S}*40)", f"{s}*({onda(64, k * 24, 4)}+{AND}*-10)"]}
-        for bi in (0, 1): h = f'ante_{n}{bi}'; p = g.idx[h]['pivot']; o = g.osso(f'gume{n}{bi}', h, (p[0], p[1] - 8, p[2])); [g.cubo(o, (p[0] + s * 1.6 - .4 * j, p[1] - 27, p[2] - 2.4), (.5, 27, 5), 'aco', f={'east': 'fio_guardia', 'west': 'fio_guardia'}) for j in (0,)]; g.cano(o, (p[0], p[1] - 1, p[2]), (p[0], p[1] - 9, p[2]), 3.4, 2.7, 'laca_trovao', 10); an[o] = {"rotation": [f"-20-{S}*30", 0, 0]}
-        for k in range(3): bola(g, 'tronco', (s * (9 + k * 1.6), 43 - k * 2.2, .8), (4.4 - k * .5, 1.5, 5 - k * .5), 'laca_trovao', 9)
-    for i in range(8): a = i * 45; o = g.osso(f'lamina{i}', 'f_raiz', (0, 30, 0), (0, a, 0)); petalona(g, o, (0, 24 + (i % 3) * 8, -24), 5, 15, 'petala_metal', 12, 0); an[o] = {"rotation": [0, f"{L}*{70 if i % 2 else 56}", 0], "position": [0, onda(74, i * 60, 5), 0]}
-    D.guerreiro_vivo(an, 2)
-def rien(g, an):
-    c = tensen(g, an, 'pele_tensen', ((0, 8), (5, 26), (10, 42), (14, 58)), 'petala_noite', 1.0, 'luz_roxa', joia_='luz_roxa', cab='pelo_branco', saias=4, veste=('pano_lunar', 'barra_lunar')); g.centro(c, (0, 54.4, -4.4), (2.2, 3.2, .8), 'luz_roxa', rot=(-20, 0, 45)); cabelo(g, an, c, (0, 55, 1.6), 4.8, 9, 34, 'juba_branca', 78, 282, -36, 5)
-    for k, (n, r0, w, h, t, v) in enumerate(((12, 11, 8, 15, 'petala_noite', 14), (16, 22, 7, 13, 'petala_metal', -10))):
-        for i in range(n): o = g.osso(f'roda{k}_{i}', 'tronco', (0, 44, 8 + k), (0, 0, i * 360 / n)); g.cubo(o, (-w / 2, 44 + r0, 8 + k), (w, h, 0), t); an[o] = {"rotation": [onda(60, i * 40, 4), 0, f"{L}*{v}"], "scale": f"1+{onda(90, i * 360 / n * 2, .06)}+{S}*.25"}
-    for i in range(8): a = i * 45; o = g.osso(f'olho{i}', 'tronco', (0, 44, 7), (0, 0, a)); g.centro(o, (0, 63, 7.2), (5, 5, .6), 'kag_olho', rot=(0, 0, 45)); an[o] = {"rotation": [0, 0, f"{L}*22"]}
-    for s, n in ((-1, 'd'), (1, 'e')):      # asas de borboleta da noite
-        for k, (w, h, r, y) in enumerate(((26, 34, 58, 38), (20, 25, 112, 32))): o = g.osso(f'asa{n}{k}', 'tronco', (s * 2, y, 6)); g.cubo(o, (s * 2 - w / 2, y, 6.2 + k * .3), (w, h, 0), 'petala_noite', rot=(0, 0, s * -r), piv=(s * 2, y, 6)); an[o] = {"rotation": [0, f"{s}*({onda(150, k * 40, 24)}-14-{S}*30)", 0]}
-    D.guerreiro_vivo(an, 3)
-    for s, n in ((-1, 'd'), (1, 'e')): mais(an, f'braco_{n}3', (onda(48, 40 * s, 10), 0, onda(40, 70 * s, 8)))
 # ---------- quem e quem: nome, modelo, escala, familia ----------
-CORPOS = dict(oni=('Oni da Fúria', oni, 3.7, 'furia'), suzaku=('Suzaku, a Fênix do Sul', suzaku, 2.7, 'deus'), byakko=('Byakko, o Tigre Branco', byakko, 3.0, 'deus'), gasha=('Gashadokuro, a Fome dos Mortos', gasha, 4.3, 'terror'), jorogumo=('Jorōgumo, a Tecelã', jorogumo, 3.0, 'terror'), devorador=('O Devorador de Mil Bocas', devorador, 3.5, 'terror'), mudan=('Mu Dan, a Peônia da Terra', mudan, 3.1, 'tensen'), jufa=('Ju Fa e Tao Fa, os Fundidos', jufa, 3.3, 'tensen'), guifa=('Gui Fa, a Flor de Aço', guifa, 3.4, 'tensen'), rien=('Rien, o Primeiro Tensen', rien, 3.4, 'tensen'))
+CORPOS = dict(oni=('Oni da Fúria', oni, 3.7, 'furia'), suzaku=('Suzaku, a Fênix do Sul', suzaku, 2.7, 'deus'), byakko=('Byakko, o Tigre Branco', byakko, 3.0, 'deus'), gasha=('Gashadokuro, a Fome dos Mortos', gasha, 4.3, 'terror'), jorogumo=('Jorōgumo, a Tecelã', jorogumo, 3.0, 'terror'), devorador=('O Devorador de Mil Bocas', devorador, 3.5, 'terror'))
 SERPE = ('Serpente da Fúria', 2.3)
-TROCAS = dict(mudan={**{f'rabo_a{i}': 'raiz_viva' for i in range(4)}, 'mecha_a': 'folha_jade', 'mechap_a': 'folha_jade'})
-def corpo(k, pos): g, an = C.deus(k, pos, CORPOS[k][1], 40, 34, 10, TROCAS.get(k)); return g, D.troca_soco(an)
+def corpo(k, pos): g, an = C.deus(k, pos, CORPOS[k][1], 40, 34, 10); return g, D.troca_soco(an)

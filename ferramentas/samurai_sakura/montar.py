@@ -1,14 +1,16 @@
 """Monta o Samurai Sakura: python3 montar.py [pasta de saida]. Gera as duas pastas do mod e o .mcaddon."""
 import json, os, re, shutil, sys, zipfile
 from geo import Geo, espinha
-import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku
-VERSAO = [1, 6, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
+import molang
+import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku, arte4, colossos, furias2, efeitos_furia
+VERSAO = [1, 7, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
 BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
 UUID = dict(rp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10001', rpm='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10002', bp='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10003', bpd='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10004', bps='4d6f1c1e-7a35-4c0b-9a5e-5a6b72a10005')
 def limpa(o):
     """a conta nunca leva dois sinais seguidos: o jogo le '--' errado"""
-    if isinstance(o, str) and ('--' in o or '+-' in o): return re.sub(r'\+\s*-', '-', re.sub(r'--', '+', o)) if 'q.' in o or 'v.' in o or 'math.' in o else o
+    if isinstance(o, str) and ('--' in o or '+-' in o): o = re.sub(r'\+\s*-', '-', re.sub(r'--', '+', o)) if 'q.' in o or 'v.' in o or 'math.' in o else o
+    if isinstance(o, str) and re.search(r'\b(q|v|math)\.\w', o): return molang.zeros(o)      # '(--1*x)' virava '(+1*x)', que o jogo recusa junto com o arquivo inteiro: foi o que endureceu a Kagune
     if isinstance(o, dict): return {k: limpa(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)): return [limpa(v) for v in o]
     return o
@@ -17,14 +19,14 @@ def grava(p, d):
     with open(p, 'w', encoding='utf8') as f: json.dump(limpa(d), f, ensure_ascii=False, separators=(',', ':'))
 def imagem(p, im): os.makedirs(os.path.dirname(p), exist_ok=True); im.save(p, optimize=True)
 for d in (BP, RP): shutil.rmtree(d, ignore_errors=True) if d == RP else [shutil.rmtree(f'{BP}/{x}', ignore_errors=True) for x in ('items', 'entities', 'blocks', 'features', 'feature_rules', 'recipes', 'loot_tables', 'structures', 'texts')]
-A = arte.atlas(); pos = A.pos; TEX = 'textures/njsakura/'
+A = arte.atlas(); pos = A.pos; A2 = arte4.tudo(A); pos2 = A2.pos; TEX = 'textures/njsakura/'
 imagem(RP + '/' + TEX + 'atlas.png', A.im); imagem(RP + '/' + TEX + 'chapeu.png', arte.chapeu()); ceu = arte.ceu(); imagem(RP + '/' + TEX + 'ceu.png', ceu.convert('RGBA')); folha, neve = arte.particulas(); imagem(RP + '/' + TEX + 'p_petalas.png', folha); imagem(RP + '/' + TEX + 'p_nevoa.png', neve)
 ICONES = AQUI + '/base/icones'; os.makedirs(RP + '/' + TEX + 'icones', exist_ok=True); [shutil.copy(f'{ICONES}/{f}', RP + '/' + TEX + 'icones/' + f) for f in os.listdir(ICONES)]
 imagem(RP + '/' + TEX + 'icones/cristal_sakura.png', blocos_arte.cristal_item()); imagem(RP + '/' + TEX + 'icones/petala.png', blocos_arte.petala_item())
 icp = blocos_arte.pacote(ceu, ICONES); imagem(RP + '/pack_icon.png', icp); imagem(BP + '/pack_icon.png', icp)
 ANIM, LANG, ITEX = {}, {}, {}
 def anim(n, ossos, loop=True, **k): ANIM['animation.njsakura.' + n] = {"loop": loop, **k, "bones": ossos}
-VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_[so]?\d|kagune_\w+_\d)')
+VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_[so]?\d|furia_[a-z]{5,}$|kagune_\w+_\d)')
 def tem(n): return bool(ANIM.get('animation.njsakura.' + n, {'bones': 1})['bones'])   # animacao sem osso nenhum derruba o arquivo inteiro no jogo
 def geo(g):
     if VESTE.match(g.nome): espinha(g)
@@ -50,7 +52,7 @@ def attach(n, geos, anims, esconde=None, setup='', pre=None, primeira=True, extr
     if ini: S["initialize"] = ini
     grava(f'{RP}/attachables/{n}.json', {"format_version": "1.10.0", "minecraft:attachable": {"description": {"identifier": N + n, "materials": {"default": MAT, **GLI}, "textures": T, "geometry": G, "animations": An, "scripts": S, "render_controllers": ["controller.render.njsakura.simples"] + (["controller.render.njsakura.sobre"] if len(geos) > 1 else [])}}})
 anim('some', {b: {"scale": 0} for b in ('root', 'body', 'head', 'rightArm', 'leftArm', 'rightLeg', 'leftLeg')})
-AT, CH = TEX + 'atlas', TEX + 'chapeu'
+AT, AT2, CH = TEX + 'atlas', TEX + 'atlas_furias', TEX + 'chapeu'
 CAMADAS = {'head': 'v.helmet_layer_visible=0.0;', 'chest': 'v.chest_layer_visible=0.0;', 'legs': 'v.leg_layer_visible=0.0;', 'feet': 'v.boot_layer_visible=0.0;'}; TODAS = ''.join(CAMADAS.values())
 def vestir(slot, prot=0, **k): return {"minecraft:wearable": {"slot": f'slot.armor.{slot}', "protection": prot, **k}}
 # chapeu
@@ -111,9 +113,14 @@ for i in range(1, 10):
     g, a = cauda2.manto(pos, i); anim(f'furia_{i}', a); ANIM[f'animation.njsakura.furia_nasce_{i}'] = furia.nascer(i, 8); forma(f'furia_{i}', f'§cFúria {i}', 'head', ('njsakura:furia',)); attach(f'furia_{i}', [(geo(g), AT)], [f'furia_{i}', f'furia_nasce_{i}'], FORMA, CAMADAS['head'], cauda2.PRE)
 for k, (tela, _, esc, _) in corpos.CORPOS.items():
     g, a = corpos.corpo(k, pos); anim('deus_' + k, a); anim('escala_' + k, {"root": {"scale": deuses2.cresce(esc)}}); forma('deus_' + k, '§d' + tela); attach('deus_' + k, [(geo(g), AT)], ['deus_' + k, 'escala_' + k], None, TODAS, deuses2.PRE, ini=deuses2.INI)
-g, a = corpos.serpente_furia(pos); g.nome = 'deus_serpe'; anim('deus_serpe', a); anim('escala_serpe', {"root": {"scale": deuses2.cresce(corpos.SERPE[1])}}); forma('deus_serpe', '§5' + corpos.SERPE[0]); attach('deus_serpe', [(geo(g), AT)], ['deus_serpe', 'escala_serpe'], None, TODAS, deuses2.PRE + corpos.corda_giro(monstros2.NOS), ini=deuses2.INI)
+for k, (tela, _, esc, _) in colossos.COLOSSOS.items():
+    g, a = colossos.colosso(k, pos2); anim('deus_' + k, a); anim('escala_' + k, {"root": {"scale": deuses2.cresce(esc)}}); forma('deus_' + k, '§c' + tela); attach('deus_' + k, [(geo(g), AT2)], ['deus_' + k, 'escala_' + k], None, TODAS, deuses2.PRE, ini=deuses2.INI)
+g, a = corpos.serpente_furia(pos); g.nome = 'deus_serpe'; anim('deus_serpe', a); anim('escala_serpe', {"root": {"scale": deuses2.cresce(corpos.SERPE[1])}}); forma('deus_serpe', '§5' + corpos.SERPE[0]); attach('deus_serpe', [(geo(g), AT)], ['deus_serpe', 'escala_serpe'], None, TODAS, deuses2.PRE + corpos.corda_giro(monstros2.NOS), ini=deuses2.INI + corpos.corda_ini(monstros2.NOS))
 for k, (g, a) in linhagens.tudo(pos).items():
-    n = 'furia_' + k; anim(n, a); ANIM[f'animation.njsakura.{n}_nasce'] = linhagens.nascer(g); forma(n, f"§{'5Serpente' if k[0] == 's' else 'cOni'} {k[1]}", 'head', ('njsakura:furia',) + (('njsakura:semperna',) if k[0] == 's' and int(k[1]) > 3 else ())); attach(n, [(geo(g), AT)], [n, n + '_nasce'], FORMA, CAMADAS['head'], linhagens.PRE_S if k[0] == 's' else cauda2.PRE)
+    n = 'furia_' + k; anim(n, a); ANIM[f'animation.njsakura.{n}_nasce'] = linhagens.nascer(g); forma(n, f"§{'5Serpente' if k[0] == 's' else 'cOni'} {k[1]}", 'head', ('njsakura:furia',) + (('njsakura:semperna',) if k[0] == 's' and int(k[1]) > 3 else ())); attach(n, [(geo(g), AT)], [n, n + '_nasce'], FORMA, CAMADAS['head'], linhagens.PRE_S if k[0] == 's' else cauda2.PRE, ini=corpos.corda_ini(linhagens.NOS) if k[0] == 's' else None)
+for k, tela in furias2.NOMES.items():      # um modelo so para os nove niveis; quem muda e a variavel do item
+    g, a = furias2.peca(k, pos2); G = geo(g); anim('furia_' + k, a)
+    for i in range(1, 10): forma(f'furia_{k}{i}', f'§c{tela} {i}', 'head', ('njsakura:furia',)); attach(f'furia_{k}{i}', [(G, AT2)], ['furia_' + k], FORMA, CAMADAS['head'], furias2.pre(i), ini=furias2.INI)
 g, a = kakuja.dragao(pos); anim('deus_kagune', a); anim('escala_kagune', {"root": {"scale": deuses2.cresce(3.4)}}); forma('deus_kagune', '§4O Dragão'); attach('deus_kagune', [(geo(g), AT)], ['deus_kagune', 'escala_kagune'], None, TODAS, kakuja.PRE, ini=deuses2.INI)
 KAG = kagune.tudo(pos)
 for (t, i), (g, a) in KAG.items():
@@ -138,13 +145,14 @@ def entidade(n, comp, props=None, grupos=None, eventos=None, versao='1.26.30', i
 PARADO = {"minecraft:health": {"value": 1, "max": 1}, "minecraft:collision_box": {"width": .05, "height": .05}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]}, "minecraft:knockback_resistance": {"value": 1}, "minecraft:fire_immune": {}, "minecraft:persistent": {}}
 PV = dict(some=B(), modo=I(0, 9), inclina=F(-90, 90), tam=F(0, 64, 1), escala=F(.05, 16, 1))
 VISUAIS = []
-def visual(n, ga, extras=(), nome=None):
+def visual(n, ga, extras=(), nome=None, tex=AT):
     g, a = ga; nome = nome or n; g.nome = nome; anim(nome, a); G = geo(g); VISUAIS.append(nome)
-    entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
+    entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", tex=tex)
 anim('mira', {"raiz": {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}})
 MIRA = {*kakuja.MIRA, *('corte' + c for c in criaturas.CORES), *('risco' + c for c in criaturas.CORES), 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante', 'borboleta', 'vespa', 'mao_gigante_ouro', 'meteoro_fogo', 'meteoro_azul'}
 EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF.update(kakuja.visuais(pos)); EF.update(jigoku.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
 for n, ga in EF.items(): visual(n, ga, ('mira',) if n in MIRA else ())
+for n, ga in efeitos_furia.tudo(pos2).items(): visual(n, ga, ('mira',) if n in efeitos_furia.MIRA else (), tex=AT2)
 visual('espada_guardia', monstros2.guardia(pos), ('mira',))
 # o bloco vivo: tres modelos (lado, topo, fundo), cada um com a sua textura do jogo
 TBL, BLOCOS = blocos_vivos.tudo(); anim('bloco_vivo', blocos_vivos.VIVO); VISUAIS.append('bloco_vivo'); [grava(f'{RP}/models/entity/bloco_{k}.geo.json', v) for k, v in blocos_vivos.GEO.items()]
@@ -245,6 +253,27 @@ usa = lambda pasta, chave: {a for p in glob.glob(f'{RP}/{pasta}/**/*.json', recu
 VESTIDAS, SOLTAS = usa('attachables', 'minecraft:attachable'), usa('entity', 'minecraft:client_entity')
 for a in VESTIDAS:   # peca vestida nao enxerga a variavel do jogador; ela e publica e se le assim, como faz a lanca do proprio jogo
     if a in ANIM and 'attack_time' in json.dumps(ANIM[a]): assert a not in SOLTAS, a; ANIM[a] = json.loads(re.sub(r'(?<!->)\bv(ariable)?\.attack_time', 'c.owning_entity->v.attack_time', json.dumps(ANIM[a])))
+# as contas com a letra que o jogo aceita, e cada peca vestida em camadas: a onda pura nunca depende das reacoes nem da fisica
+for a in ANIM: ANIM[a]['bones'] = limpa(ANIM[a]['bones'])
+PARTIDAS = {}
+for p in glob.glob(f'{RP}/attachables/**/*.json', recursive=True):
+    J = json.load(open(p, encoding='utf8')); D = J['minecraft:attachable']['description']; s = D.get('scripts', {}); pre = s.get('pre_animation')
+    if not pre or not D['identifier'].startswith(N): continue
+    s['pre_animation'] = pre = limpa(pre); an = []
+    for x in s['animate']:
+        an.append(x); a = D['animations'].get(x if isinstance(x, str) else '')
+        if a is None or a not in ANIM or 'v.' not in json.dumps(ANIM[a]['bones']) or a in SOLTAS: continue
+        if a not in PARTIDAS: PARTIDAS[a] = molang.camadas(ANIM[a]['bones'], pre, s.get('initialize', ()))
+        for q, c in (('r', PARTIDAS[a][1]), ('f', PARTIDAS[a][2])):
+            if c: D['animations'][x + q] = f'{a}_{q}'; an.append(x + q)
+        if not PARTIDAS[a][0]: an.remove(x); del D['animations'][x]
+    s['animate'] = an; json.dump(J, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+for a, C in PARTIDAS.items():
+    b = ANIM.pop(a)
+    for q, c in (('', C[0]), ('_r', C[1]), ('_f', C[2])):
+        if c: ANIM[a + q] = {**b, "bones": c}
+for p in glob.glob(f'{RP}/entity/*.json'):
+    J = json.load(open(p, encoding='utf8')); s = J['minecraft:client_entity']['description'].get('scripts', {}); s.update(limpa({k: s[k] for k in ('pre_animation', 'initialize') if k in s})); json.dump(J, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 for k, v in ANIM.items():
     if v['bones']: porarq.setdefault(fiscal.arquivo(k), {})[k] = v
 for k, v in porarq.items(): grava(f'{RP}/animations/{k}.animation.json', {"format_version": "1.8.0", "animations": v})
@@ -357,7 +386,8 @@ DOM = dict(partes=T, corte=32, vastidao=V, marcos=estruturas.MARCOS, **info)
 # ---------- dados para os scripts ----------
 def js(n, d): return f'export const {n} = {json.dumps(d, ensure_ascii=False)};\n'
 os.makedirs(BP + '/scripts', exist_ok=True)
-open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('CORPOS', {k: [v[0], v[3]] for k, v in corpos.CORPOS.items()}) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
+assert A2.n <= 256, 'a folha das furias encheu'; imagem(RP + '/' + AT2 + '.png', A2.im)
+open(BP + '/scripts/dados.js', 'w', encoding='utf8').write('// gerado por ferramentas/samurai_sakura/montar.py\n' + js('OBRAS', CAT) + js('SONS', json.load(open(AQUI + '/base/sons.json'))) + js('DOMINIO', DOM) + js('VISUAIS', VISUAIS) + js('CORPOS', {**{k: [v[0], v[3]] for k, v in corpos.CORPOS.items()}, **{k: [v[0], 'furia'] for k, v in colossos.COLOSSOS.items()}}) + js('BLOCOS', BLOCOS) + js('ESTILOS', {k: v['nome'] for k, v in vestes.ESTILOS.items()}) + js('PELES', {k: [v, [x + len(gente.ELES) for x in v]] for k, v in gente.GRUPO.items()}) + js('OFICIOS', [[x[0], x[1]] for x in povo.OFICIOS]) + js('FORMAS', FORMAS) + js('GESTOS', {k.split('.j.')[1]: v['animation_length'] for k, v in animacoes.tudo().items() if v['loop'] is False and not k.endswith('_sai')}) + js('RESPIRA', golpes.NOMES) + js('LUTA', golpes.dados()) + js('NA_BAINHA', golpes.NA_BAINHA) + js('DEUSES', {k: [v[0], v[2]] for k, v in criaturas.DEUSES.items()}) + js('ESPADAS', {k: v[0] for k, v in ESPADAS.items()}))
 if os.path.isdir(AQUI + '/scripts'): [shutil.copy(f'{AQUI}/scripts/{f}', f'{BP}/scripts/{f}') for f in os.listdir(AQUI + '/scripts') if f.endswith('.js')]
 # ---------- fechamento ----------
 grava(RP + '/ui/server_form.json', json.load(open(AQUI + '/base/painel.json')))   # a lista de botoes original: outro mod que mexa na do jogo nao esvazia o nosso painel

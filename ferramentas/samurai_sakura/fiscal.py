@@ -3,6 +3,7 @@
 Motivo: na 1.1.0 doze animacoes sem osso nenhum ("bones": {}) estavam no mesmo arquivo de todas as outras. O jogo recusava o
 arquivo inteiro e nada se mexia: asas, caudas, maldicao, deuses, a pose da katana. O servidor nao avisa, porque nao le esse arquivo."""
 import json, os, re
+import molang as M
 def arquivo(nome):
     p = nome.split('.')[2:]   # animation.njsakura.X.Y
     return 'j_' + '_'.join(p[1].split('_')[:2 if p[1].startswith('k_') else 1]) if p[0] == 'j' else ('forma_' + '_'.join(p[1:]) if p[0] == 'forma' else p[0])
@@ -36,6 +37,8 @@ def molang(e):
     if e.count('(') != e.count(')') or re.search(r'--|\+-|\+\+|\*\*|\(\)|[-+*/]$|[-+*/]\)|(?<!atan)\d\(|\)\d|\de[-+]?\d', e): return 'conta torta'
     f = {m for m in re.findall(r'math\.([a-z_0-9]+)', e.lower())} - OK_MATH
     if f: return f'math.{f}'
+    try: M.ler(e)
+    except M.Torta as x: return str(x)
 def textos(o):
     if isinstance(o, str): yield o
     elif isinstance(o, dict):
@@ -79,6 +82,22 @@ def conferir(BP, RP):
                 if a not in A: erros.append(f'{p}: falta {a}'); continue
                 quem = {b.lower() for b in A[a]['bones']}
                 if ossos and not quem & ossos: erros.append(f'{p}: {a} nao mexe em osso nenhum do modelo')
+            S = D.get('scripts', {}); tem = set(); meu = D['identifier'].startswith('njsakura')
+            for e in (S.get('initialize', []) + S.get('pre_animation', []) if meu else []):
+                for c in [c for c in e.split(';') if c.strip()]:
+                    try: n, a = M.contas(c); tem.add(n)
+                    except (M.Torta, AttributeError) as x: erros.append(f'{p}: {x}: {c[:90]}')
+            if d == 'attachables' and meu:
+                L = [D['animations'][x] for x in S.get('animate', []) if isinstance(x, str) and D['animations'].get(x) in A]
+                for a in L:
+                    f = {v for e in textos(A[a]['bones']) if e not in ('catmullrom', 'linear', 'entity') for v in M.variaveis(M.ler(e))} - tem
+                    if f: erros.append(f'{p}: {a} le {sorted(f)[:4]} que ninguem escreveu')
+                # com tudo o que e arriscado falhando, a peca viva ainda tem de se mexer
+                if re.search(r'kagune_|furia_|deus_', D['identifier']):
+                    b = {}
+                    for a in L:
+                        if not a.endswith(('_r', '_f')): b.update(M.balanco(A[a]['bones']))
+                    if max(b.values(), default=0) < 4: erros.append(f'{p}: parada quando as reacoes falham ({b})')
             usados = {next(iter(x)) if isinstance(x, dict) else x for x in D.get('scripts', {}).get('animate', [])}
             if usados - set(D.get('animations', {})): erros.append(f'{p}: animate sem dono {usados - set(D["animations"])}')
     if erros: raise SystemExit('FISCAL barrou:\n' + '\n'.join(erros[:40]) + f'\n({len(erros)} no total)')

@@ -24,7 +24,7 @@ def serpe(pos, n):
             ant = 'body'; y, z = 12.6, 2.; sg = 4 + n * 2
             for k in range(sg): u = k / sg; r = lambda t: (1.5 + n * .3) * (1 - t ** 1.4) + .1; o = g.osso(f'rabicho{k}', ant, (0, y, z), (28 if k == 0 else -5, 0, 0)); g.cano(o, (0, y, z), (0, y, z + 3.4), r(u), r(u + 1 / sg), e, 9, barriga=v); g.cubo(o, (0, y + r(u) * .7, z), (0, 2, 3.4), 'petala_noite'); an[o] = {"rotation": [onda(110, -k * 42, 5), f"{onda(84, -k * 44, 9)}+{Co}*math.sin({L}*420-{k * 50})*7", 0]}; z += 3.2; ant = o
     else:           # da cintura para baixo ele e serpente
-        h, N_ = ALTO[n], SEGS[n]; R = 4.3 + n * .16; g.osso('cobra', 'root', (0, 12, 0)); an['cobra'] = {"rotation": [f"{Co}*-7+{G}*6", 0, onda(50, 0, 1.6)]}
+        h, N_ = ALTO[n], SEGS[n]; R = 4.3 + n * .16; g.osso('cobra', 'root', (0, 12, 0)); an['cobra'] = {"rotation": [f"math.sin({L}*74)*2.4+{Co}*-7+{G}*6", f"math.sin({L}*92+40)*5+{Co}*math.sin({L}*430+40)*7", f"math.sin({L}*92+90)*3.2+{Co}*math.sin({L}*430+90)*5"]}
         # o tronco dela sobe do chao ate o quadril dele
         loft(g, 'cobra', [(13.4, .1, 4.5, 2.7, e), (11.6, .2, 4.4, 3.1, e), (8, 1, 4.2, 3.8, e), (3 - h * .4, 2, R * .98, R * .96, e), (-h * .8, 2.4, R * 1.04, R * 1.02, e), (R * .55 - h, 3.4, R * 1.06, R * .98, e)], 14, tampa=(0, 1))
         for k in range(5): y = 10.8 - k * (9 + h) / 5; g.cubo('cobra', (-2.5, y - 1.8, -3.2 + k * .9 - (.5 if k else 0)), (5, (9 + h) / 5 + .1, .7), v)
@@ -32,8 +32,9 @@ def serpe(pos, n):
         ant = 'cobra'; y, z = R * .92 - h, 3.; P = 4.6 + n * .1; rr = lambda t: R * 1.05 * (1 - max(0, t - .12) ** 1.5 * 1.18) + .12
         for k in range(N_):
             u, w = k / N_, (k + 1) / N_; o = g.osso(f'gomo{k}', ant, (0, y, z)); y1 = y - (rr(u) - rr(w)) * .9; g.cano(o, (0, y, z), (0, y1, z + P * 1.14), rr(u), max(.1, rr(w)), e, 12, ey=.94, barriga=v); g.cubo(o, (-rr(u) * .34, y + rr(u) * .86, z), (rr(u) * .68, .4, P), d); g.cubo(o, (0, y + rr(u) * .7, z), (0, 2.4 + n * .22 - u * 1.6, P * 1.2), 'petala_noite', rot=(-14, 0, 0), piv=(0, y + rr(u), z))
-            no = k * NOS // N_ + 1; par = sum(1 for q in range(N_) if q * NOS // N_ + 1 == no); onda_ = f"math.sin({L}*46-{k * 43})*{r3(5 + 6 * u)}*(1-{Co}*0.4)+math.sin({L}*(150+{Co}*230)-{k * 52})*{r3(6 + 9 * u)}*{Co}"
-            an[o] = {"rotation": [f"{P_}*{r3(-7 * u)}", f"v.cg{no}/{par}+{onda_}+(1-{Co})*{r3(math.sin(k * .7) * 17)}+{G}*{r3(16 + 10 * u) if k > 1 else 0}", 0]}; y = y1; z += P; ant = o
+            no = k * NOS // N_ + 1; par = sum(1 for q in range(N_) if q * NOS // N_ + 1 == no); fz = r3(k * 360 / 8.5); amp = r3(14 + 9 * u if k else 6)
+            lado_ = f"math.sin({L}*92-{fz})*{amp}+math.sin({L}*37-{r3(k * 21)})*{r3(3 + 4 * u)}"; corre = f"{Co}*math.sin({L}*430-{fz})*{r3(12 + 8 * u if k else 5)}-{Co}*math.sin({L}*92-{fz})*{r3(amp * .8)}"
+            an[o] = {"rotation": [f"math.sin({L}*74-{r3(k * 33)})*{r3(1.6 + 3.4 * u)}+{P_}*{r3(-7 * u)}+{Co}*math.sin({L}*430-{r3(fz + 90)})*{r3(1 + 2 * u)}", f"v.cg{no}/{par}+{lado_}+{corre}+{G}*{r3(16 + 10 * u) if k > 1 else 0}", f"math.sin({L}*92-{r3(fz + 60)})*{r3(3 + 5 * u)}+{Co}*math.sin({L}*430-{r3(fz + 60)})*5"]}; y = y1; z += P; ant = o
         for i in range(5): a = i * 72; q = g.osso(f'leque{i}', ant, (0, y, z), (0, 0, a)); g.cubo(q, (-1.6, y, z), (3.2, 0, 6 + n * .4), 'petala_noite', rot=(-30, 0, 0), piv=(0, y, z)); an[q] = {"rotation": [onda(120, i * 70, 10), 0, 0]}
     if n >= 5:      # escamas nos antebracos
         for s, b in ((-1, 'rightArm'), (1, 'leftArm')): x = s * 6; top = 17 if n < 7 else 21; loft(g, b, [(top, 0, 2.7, 2.7, e, x), (15, 0, 2.95, 2.95, e, x), (12.4, 0, 2.7, 2.7, e, x)], 10, tampa=(0, 0)); [corno(g, b, (x + i * 1.2, 12.4, -1.6), [(i * .3, -1.6, -.6), (0, -1.4, -.8)], .55, 'osso', 5) for i in (-1, 0, 1)]; _crista(g, an, b, (x + s * 2.6, 13.4, .6), 3, 6, 'petala_noite', 0, s * 70, f'nadadeira{s + 1}'); g.idx[f'nadadeira{s + 1}']['rotation'] = [10, s * 70, s * -18]
@@ -48,6 +49,7 @@ def oni(pos, n):
     g, an = _base(f'furia_o{n}', pos, 10, 8); _ossos(g, 'body', 'head', 'rightArm', 'leftArm', 'rightLeg', 'leftLeg'); q, f_ = 'pele_oni', 'pele_oni2'; k_ = .5 + n * .075
     for s, b in ((-1, 'rightArm'), (1, 'leftArm')):
         x = s * 6; topo = min(24.6, 13.6 + n * 1.5); loft(g, b, [(topo, 0, 2.6 + n * .05, 2.6 + n * .05, q, x), ((topo + 12.4) / 2, 0, 2.9 + n * .1, 2.9 + n * .1, q, x), (12.4, 0, 2.7 + n * .07, 2.7 + n * .07, q, x)], 10, tampa=(1 if n > 6 else 0, 1))
+        for i in range(2 + n // 4): _crista(g, an, b, (x + s * 2.4, 13.6 + i * 2.2, .6 - i * .5), 3.4, 5 + n * .35, 'petala_fogo', 24, i * 80 + s * 50, f'chama{s + 1}{i}'); g.idx[f'chama{s + 1}{i}']['rotation'] = [0, s * 90, s * (18 + i * 14)]; an[f'chama{s + 1}{i}'] = {"rotation": [f"{onda(210, i * 90 + s * 40, 13)}-{Co}*26", 0, onda(150, i * 70, 12)]}
         for i in range(4): t = (i - 1.5) * 1.35; corno(g, b, (x + t, 12.6, -1.2 + abs(i - 1.5) * .4), [(t * .12, -1.6 - n * .16, -.5), (t * .06, -1.4 - n * .2, -1.1)], .62 + n * .035, 'osso', 6)
         if n >= 3: g.cano(b, (x, 17.4, 0), (x, 15, 0), 3.5 + n * .06, 3.3 + n * .06, 'ouro', 10)
         if n >= 4: [corno(g, b, (x + s * (.6 + k * .6), 23.6 - k * 1.7, 0), [(s * (1.2 + k * .5), 1.6 + n * .16, .4), (s * (.6 + k * .5), 1.8 + n * .2, .6)], 1.05 - k * .12, 'osso', 6) for k in range(1 + (n > 5) + (n > 7))]
