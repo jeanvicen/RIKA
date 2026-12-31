@@ -28,7 +28,7 @@ def telas(A):
     A.por('casco_roxo', liso((58, 22, 92), (206, 130, 255), 1)); A.por('casco_escuro', liso((24, 14, 38), (110, 78, 150), 2)); A.por('listra_vespa', liso((250, 190, 40), (255, 244, 170), 3, (34, 22, 30))); A.por('casco_verde', liso((70, 150, 74), (206, 255, 170), 4)); A.por('casco_claro', liso((150, 208, 112), (240, 255, 200), 5)); A.por('veludo', liso((44, 26, 64), (124, 86, 160), 6))
 def _asa(g, o, c, lado, larg, comp, tile, dz=0., dy=0.):
     """folha deitada: raiz no corpo, ponta para fora"""
-    x, y, z = c; X, Y = g.pos[tile]; q = [(x, y + dy, z + dz - comp / 2), (x + lado * larg, y + dy, z + dz - comp / 2), (x + lado * larg, y + dy, z + dz + comp / 2), (x, y + dy, z + dz + comp / 2)]; uv = [(X + .3, Y + .3), (X + 31.7, Y + .3), (X + 31.7, Y + 31.7), (X + .3, Y + 31.7)]; Q, U = g.canos.setdefault(o, ([], [])); Q += [q, q[::-1]]; U += [uv, uv[::-1]]
+    x, y, z = c; X, Y = g.pos[g.troca.get(tile, tile)]; q = [(x, y + dy, z + dz - comp / 2), (x + lado * larg, y + dy, z + dz - comp / 2), (x + lado * larg, y + dy, z + dz + comp / 2), (x, y + dy, z + dz + comp / 2)]; uv = [(X + .3, Y + .3), (X + 31.7, Y + .3), (X + 31.7, Y + 31.7), (X + .3, Y + 31.7)]; Q, U = g.canos.setdefault(o, ([], [])); Q += [q, q[::-1]]; U += [uv, uv[::-1]]
 def borboleta(g, an, pre, pai, c, k, vel=1000, fase=0, brilho=True, fina=8):
     """corpo peludo, antenas e quatro asas que batem com atraso entre a de cima e a de baixo"""
     x, y, z = c; o = g.osso(pre + 'c', pai, c); P = lambda dx, dy, dz: (x + dx * k, y + dy * k, z + dz * k); S = f"math.sin({L}*{vel}+{fase})"; S2 = f"math.sin({L}*{vel}+{fase - 40})"

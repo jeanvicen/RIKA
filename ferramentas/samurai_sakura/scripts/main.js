@@ -8,6 +8,8 @@ import "./laminas.js";
 import "./respiracoes.js";
 import "./hashira.js";
 import "./insetos.js";
+import "./enxames.js";
+import "./cobras.js";
 import "./supremos.js";
 import "./natureza.js";
 import "./aliados.js";

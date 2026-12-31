@@ -2,7 +2,7 @@
 import json, os, re, shutil, sys, zipfile
 from geo import Geo, espinha
 import molang
-import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku, arte4, colossos, furias2, efeitos_furia
+import luta as golpes, kagune, kakuja, asas as penas, cauda2, deuses2, monstros2, gente, arte, bainhas, vestes, criaturas, povo, furia, guarda, formas, estruturas, animacoes, blocos_arte, blocos_vivos, fisica, insetos, corpos, linhagens, maldicao2, jigoku, arte4, colossos, furias2, efeitos_furia, fauna
 VERSAO = [1, 7, 0]; NOME = 'Samurai Sakura: Mil Pétalas'; N = 'njsakura:'
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else AQUI + '/../..')
 BP, RP = RAIZ + '/Samurai_Sakura_NJ_BP', RAIZ + '/Samurai_Sakura_NJ_RP'
@@ -26,7 +26,7 @@ imagem(RP + '/' + TEX + 'icones/cristal_sakura.png', blocos_arte.cristal_item())
 icp = blocos_arte.pacote(ceu, ICONES); imagem(RP + '/pack_icon.png', icp); imagem(BP + '/pack_icon.png', icp)
 ANIM, LANG, ITEX = {}, {}, {}
 def anim(n, ossos, loop=True, **k): ANIM['animation.njsakura.' + n] = {"loop": loop, **k, "bones": ossos}
-VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_[so]?\d|furia_[a-z]{5,}$|kagune_\w+_\d)')
+VESTE = re.compile(r'(roupa_|hakama_|tabi_|chapeu(_|$)|so_asas$|asas_gigantes$|cristal_(?!sakura)|avatar$|furia_[so]?\d|furia_[a-z]{5,}$|kagune_\w+_\d|cobras_\d)')
 def tem(n): return bool(ANIM.get('animation.njsakura.' + n, {'bones': 1})['bones'])   # animacao sem osso nenhum derruba o arquivo inteiro no jogo
 def geo(g):
     if VESTE.match(g.nome): espinha(g)
@@ -125,6 +125,10 @@ g, a = kakuja.dragao(pos); anim('deus_kagune', a); anim('escala_kagune', {"root"
 KAG = kagune.tudo(pos)
 for (t, i), (g, a) in KAG.items():
     n = g.nome; anim(n, a); ANIM[f'animation.njsakura.{n}_nasce'] = kagune.nascer(g, i); forma(n, f'§4Kagune {t.capitalize()} {i}', 'head', ('njsakura:furia',)); attach(n, [(geo(g), AT)], [n, n + '_nasce'], FORMA, CAMADAS['head'], kagune.PRE + g.conta, ini=kagune.INI)
+# as cobras enroladas nele; com chapeu, o chapeu continua aparecendo
+for m, (g, a) in fauna.corpos(pos2).items():
+    n = f'cobras_{m}'; anim(n, a); G = geo(g)
+    for suf, com in (('', False), ('_chapeu', True)): forma(n + suf, '§aCobras Guardiãs', 'head', ('njsakura:cobras',)); attach(n + suf, [(G, AT2)] + ([('geometry.njsakura.chapeu', CH)] if com else []), [n] + (['chapeu'] if com else []), FORMA, CAMADAS['head'], fauna.PRE_CORPO)
 g, a = criaturas.avatar(pos); anim('avatar', a); forma('avatar', '§dAvatar da Cerejeira'); attach('avatar', [(geo(g), AT)], ['avatar'], None, TODAS)
 # ---------- entidades ----------
 def cliente(n, geos, anims, pre=None, escala='1', rc=None, mat=MAT, extra=None, tex=AT):
@@ -145,15 +149,18 @@ def entidade(n, comp, props=None, grupos=None, eventos=None, versao='1.26.30', i
 PARADO = {"minecraft:health": {"value": 1, "max": 1}, "minecraft:collision_box": {"width": .05, "height": .05}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]}, "minecraft:knockback_resistance": {"value": 1}, "minecraft:fire_immune": {}, "minecraft:persistent": {}}
 PV = dict(some=B(), modo=I(0, 9), inclina=F(-90, 90), tam=F(0, 64, 1), escala=F(.05, 16, 1))
 VISUAIS = []
-def visual(n, ga, extras=(), nome=None, tex=AT):
+def visual(n, ga, extras=(), nome=None, tex=AT, pre=None):
     g, a = ga; nome = nome or n; g.nome = nome; anim(nome, a); G = geo(g); VISUAIS.append(nome)
-    entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", tex=tex)
+    entidade(nome, {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente(nome, G, [nome, *extras], pre, escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')", tex=tex)
 anim('mira', {"raiz": {"rotation": ["-q.property('njsakura:inclina')", 0, 0]}})
 MIRA = {*kakuja.MIRA, *('corte' + c for c in criaturas.CORES), *('risco' + c for c in criaturas.CORES), 'petala_lamina', 'flor_escudo', 'meteoro', 'mao_gigante', 'borboleta', 'vespa', 'mao_gigante_ouro', 'meteoro_fogo', 'meteoro_azul'}
 EF = criaturas.efeitos(pos); EF.update(guarda.tudo(pos)); EF.update(insetos.tudo(pos)); EF.update(kakuja.visuais(pos)); EF.update(jigoku.tudo(pos)); EF['caudas_guarda'] = furia.enroladas(pos); EF['cauda_golpe'] = furia.golpe(pos); EF['cauda_fogo'] = furia.golpe(pos, 'c', 'cauda_fogo'); EF['cauda_lua'] = furia.golpe(pos, 'l', 'cauda_lua'); EF.update(criaturas.coloridos(pos))
 for n, ga in EF.items(): visual(n, ga, ('mira',) if n in MIRA else ())
 for n, ga in efeitos_furia.tudo(pos2).items(): visual(n, ga, ('mira',) if n in efeitos_furia.MIRA else (), tex=AT2)
 visual('espada_guardia', monstros2.guardia(pos), ('mira',))
+# insetos de enxame e a cobra solta
+for n, ga in fauna.visuais(pos2).items(): visual(n, ga, tex=AT2)
+for c in fauna.CORES: visual('cobra_' + c, fauna.cobra(pos2, c), tex=AT2, pre=fauna.PRE_COBRA)
 # o bloco vivo: tres modelos (lado, topo, fundo), cada um com a sua textura do jogo
 TBL, BLOCOS = blocos_vivos.tudo(); anim('bloco_vivo', blocos_vivos.VIVO); VISUAIS.append('bloco_vivo'); [grava(f'{RP}/models/entity/bloco_{k}.geo.json', v) for k, v in blocos_vivos.GEO.items()]
 entidade('bloco_vivo', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, {**PV, **{k: I(0, len(TBL) - 1) for k in blocos_vivos.GEO}})
@@ -189,7 +196,7 @@ VISUAIS.append('presas')
 ALIADO = {"minecraft:persistent": {}, "minecraft:tameable": {"probability": 1.0}, "minecraft:fire_immune": {}, "minecraft:behavior.float": {"priority": 0}, "minecraft:damage_sensor": {"triggers": [{"cause": "fall", "deals_damage": "no"}, {"on_damage": {"filters": {"any_of": [{"test": "is_family", "subject": "other", "value": "player"}, {"test": "is_family", "subject": "other", "value": "njsakura_aliado"}]}}, "deals_damage": "no"}]}}
 def luta(dano, vel=1.3, alcance=1.6, dist=20): return {"minecraft:attack": {"damage": dano}, "minecraft:behavior.melee_attack": {"priority": 3, "speed_multiplier": vel, "track_target": True, "reach_multiplier": alcance}, "minecraft:behavior.owner_hurt_by_target": {"priority": 1}, "minecraft:behavior.owner_hurt_target": {"priority": 2}, "minecraft:behavior.hurt_by_target": {"priority": 3, "entity_types": [{"filters": {"test": "is_family", "subject": "other", "value": "monster"}}]}, "minecraft:behavior.nearest_attackable_target": {"priority": 4, "must_see": True, "reselect_targets": True, "entity_types": [{"filters": {"test": "is_family", "subject": "other", "value": "monster"}, "max_dist": dist}]}, "minecraft:follow_range": {"value": dist + 8, "max": dist + 8}}
 CHAO = {"minecraft:physics": {}, "minecraft:movement.basic": {}, "minecraft:jump.static": {}, "minecraft:navigation.walk": {"can_path_over_water": True, "can_sink": False, "avoid_damage_blocks": True}, "minecraft:variable_max_auto_step": {"base_value": 1.0625, "controlled_value": 1.0625, "jump_prevented_value": 0.5625}}
-def servo(n, tela, ga, vida, dano, caixa, vel, assento=None, voa=False, escala=1., pre=None):
+def servo(n, tela, ga, vida, dano, caixa, vel, assento=None, voa=False, escala=1., pre=None, tex=AT):
     g, a = ga; g.nome = n; anim(n, a); G = geo(g); LANG[f'entity.{N}{n}.name'] = tela
     comp = {"minecraft:type_family": {"family": ["njsakura_aliado", "njsakura_servo", "mob"]}, "minecraft:health": {"value": vida, "max": vida}, "minecraft:collision_box": {"width": caixa[0], "height": caixa[1]}, "minecraft:knockback_resistance": {"value": .8}, **ALIADO, **luta(dano, alcance=max(1.5, caixa[0] * 1.3), dist=30 if voa else 20)}
     segue = {"minecraft:behavior.follow_owner": {"priority": 5, "speed_multiplier": 1.2, "start_distance": 12, "stop_distance": 5 if not voa else 8, "can_teleport": True}}
@@ -203,7 +210,7 @@ def servo(n, tela, ga, vida, dano, caixa, vel, assento=None, voa=False, escala=1
     grupos = dict(solto=solto, parado={"minecraft:movement": {"value": 0}}, montado=monta); troca = lambda e: {"remove": {"component_groups": [N + k for k in grupos if k != e]}, "add": {"component_groups": [N + e]}}
     ev = {"minecraft:entity_spawned": {"add": {"component_groups": [N + 'solto']}}, "seguir": troca('solto'), "ficar": troca('parado'), "montou": troca('montado')}
     if assento: comp["minecraft:rideable"] = {"seat_count": len(assento), "family_types": ["player"], "interact_text": "Montar", "pull_in_entities": False, "crouching_skip_interact": True, "on_rider_enter_event": N + 'montou', "on_rider_exit_event": N + 'seguir', "seats": [{"position": list(p), "third_person_camera_radius": 9.0 if voa else 5.0, "camera_relax_distance_smoothing": 5.0, "min_rider_count": i, "max_rider_count": len(assento)} for i, p in enumerate(assento)]}
-    entidade(n, comp, dict(modo=I(0, 9), escala=F(.05, 16, escala)), grupos, ev); cliente(n, G, [n, 'nasce_servo'], pre, escala="q.property('njsakura:escala')")
+    entidade(n, comp, dict(modo=I(0, 9), escala=F(.05, 16, escala)), grupos, ev); cliente(n, G, [n, 'nasce_servo'], pre, escala="q.property('njsakura:escala')", tex=tex)
 anim('nasce_servo', {"raiz": {"scale": {"0.0": [.01, .01, .01], "0.7": [.01, .01, .01], "1.05": [1.15, 1.2, 1.15], "1.25": [.96, .95, .96], "1.4": [1, 1, 1]}, "rotation": {"0.0": [0, -540, 0], "0.7": [0, -360, 0], "1.3": [0, 0, 0]}}}, 'hold_on_last_frame', animation_length=1.4)
 Q = criaturas.quadrupede
 servo('golem', 'Golem Cerejeira', criaturas.golem(pos), 260, 30, (2.2, 3.6), .24)
@@ -214,6 +221,7 @@ servo('cavalo', 'Cavalo de Pétalas', Q(pos, 'cavalo', (10, 10, 22), 13, (14, -3
 servo('fenix', 'Fênix Sakura', criaturas.fenix(pos), 120, 16, (1.8, 1.8), .34, [(0, 1.3, 0)], True, 1.4); servo('dragao', 'Dragão de Pétalas', criaturas.dragao(pos), 420, 34, (3, 2.8), .4, [(0, 2.5, -1.2), (0, 2.4, .8)], True, 1.6)
 servo('serpente', 'Serpente Imperial da Sakura', monstros2.serpente(pos), 600, 30, (3, 3.2), .34, [(0, 3.4, -1.6)], escala=2.2, pre=fisica.corda(monstros2.NOS, 2 * monstros2.PASSO / 16)); [ANIM.__setitem__('animation.njsakura.serpente.' + k, v) for k, v in monstros2.golpes_serpente().items()]
 servo('kagune_centopeia', 'Centopeia Kakuja', kakuja.centopeia(pos), 420, 36, (2.4, 2.2), .36, [(0, 1.45, .3)], escala=1.5, pre=kakuja.VIVO + fisica.corda(kakuja.NOS - 1, kakuja.PASSO / 16)); servo('kagune_coruja', 'Coruja de Um Olho', kakuja.coruja(pos), 380, 52, (1.8, 3.4), .32, escala=1.35, pre=kakuja.VIVO); servo('besouro', 'Besouro Imperial', insetos.besouro(pos), 320, 32, (2, 1.9), .3, [(0, 1.5, 0)], escala=1.4); servo('louva', 'Louva-a-Deus Ceifador', insetos.louva(pos), 160, 40, (1.6, 2.8), .36, escala=1.5); servo('borboleta_imperial', 'Borboleta Imperial', insetos.imperial(pos), 180, 18, (2, 1.6), .36, [(0, 1.35, 0)], True, 1.2)
+servo('lagarto', 'Lagarto Imperial', fauna.lagarto(pos2), 300, 30, (2, 1.5), .34, [(0, 1.05, 0)], escala=1.5, pre=fauna.PRE_LAGARTO, tex=AT2); servo('escorpiao_imperial', 'Escorpião Imperial', fauna.escorpiao_imperial(pos2), 240, 34, (2, 1.5), .32, [(0, .95, 0)], escala=1.2, tex=AT2); servo('aranha_imperial', 'Aranha Imperial', fauna.aranha_imperial(pos2), 200, 28, (2, 1.5), .38, [(0, 1.05, 0)], escala=1.2, tex=AT2); servo('naja', 'Naja Imperial', fauna.naja(pos2), 180, 26, (1.1, 2.2), .36, escala=1.3, pre=fauna.PRE_NAJA, tex=AT2); servo('libelula_imperial', 'Libélula Imperial', fauna.libelula_imperial(pos2), 150, 20, (1.8, 1.3), .42, [(0, 1.05, 0)], True, 1.3, tex=AT2)
 # chapeu que voa: ele deita em cima
 (g, a), (e, ae) = vestes.chapeu_voador(pos); anim('chapeu_voador', a); anim('chapeu_voador_enfeite', {k: v for k, v in ae.items() if k != 'raiz'}); anim('chapeu_cresce', {"raiz": {"scale": {"0.0": [.3, .3, .3], "0.35": [.42, .3, .42], "0.7": [1.18, .8, 1.18], "0.9": [.92, 1.12, .92], "1.1": [1.03, .97, 1.03], "1.3": [1, 1, 1]}, "rotation": {"0.0": [180, 0, 0], "0.35": [180, 360, 0], "0.7": [0, 900, 0], "1.1": [0, 1080, 0]}}}, 'hold_on_last_frame', animation_length=1.3); LANG[f'entity.{N}chapeu_voador.name'] = 'Chapéu Voador'
 MONTA_AR = {"minecraft:movement": {"value": .05}, "minecraft:flying_speed": {"value": .05}, "minecraft:movement.hover": {}, "minecraft:free_camera_controlled": {"strafe_speed_modifier": .9, "backwards_movement_modifier": .6}, "minecraft:vertical_movement_action": {"vertical_velocity": .5}, "minecraft:behavior.player_ride_tamed": {"priority": 0}, "minecraft:body_rotation_always_follows_head": {}}

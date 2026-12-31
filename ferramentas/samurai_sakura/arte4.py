@@ -105,4 +105,5 @@ def tudo(A):
     P('manto', rasgado('#2c2146', '#5a3aa0', 881, '#8a6aff')); P('manto2', marmore('#251c3c', '#4a3a78', 882)); P('foice', marmore('#b8c0d8', '#6a5aa8', 883)); P('luz_alma2', luz('#8a6aff', '#f0eaff', 60)); P('corrente', marmore('#5a5668', '#a8a0c0', 884)); P('fogo_noite', mecha('#e0d4ff', '#5a34e0', 885, 80)); P('osso_noite', rachado('#cfc8dc', '#4a3a6a', 886))
     P('cosmos', cosmos(891)); P('cosmos2', cosmos(892)); P('coroa_sol', mecha('#fffbe8', '#ff9a1a', 893, 60)); P('luz_sol', luz('#ffb83a', '#fffdf0', 50)); P('buraco', base('#020104', 1, 894)); P('mecha_astro', mecha('#c8a0ff', '#160828', 895)); P('rocha_astro', lava('#1c1626', '#ffa83a', 896))
     P('hid_esc', escama('#143a2c', '#2c7a56', '#06180f', 901, '#a8ffb0')); P('hid_esc2', escama('#0c2820', '#1c5a48', '#04120c', 902)); P('hid_ventre', marmore('#a8b878', '#5a7a4a', 903)); P('hid_crista', barbatana('#1c5a40', '#7adf6a', '#d8ffb0', 904)); P('luz_acido', luz('#8aff3a', '#f8ffc8', 60)); P('hid_osso', rachado('#d8d8b0', '#4a5a3a', 905))
+    import fauna; fauna.texturas(P, globals()); geo.INTEIROS.update(fauna.INTEIROS_)
     return B
