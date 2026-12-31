@@ -1,42 +1,45 @@
-# 7 Pecados NJ v2.0.0 — King e Merlin
+# 7 Pecados NJ v3.0.0 — King, Merlin e seis heróis originais
 
-Antigo **Chastiefol NJ**, agora um pacote só para os Sete Pecados. Mesmos UUIDs do
-Chastiefol NJ: instalar por cima atualiza. A Chastiefol continua baseada no mod de
+Mesmos UUIDs do Chastiefol NJ: instalar por cima atualiza. A Chastiefol continua baseada no mod de
 **Embermora Studio**, com autorização do criador.
 
-- Pacotes: `Sete_Pecados_NJ_BP/` + `Sete_Pecados_NJ_RP/`
-- Arquivo final: `arquivos/Sete-Pecados-NJ-v2.0.0.mcaddon`
+- Arquivo final: `arquivos/Sete-Pecados-NJ-v3.0.0.mcaddon`
 - API estável: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0, `min_engine_version` 1.26.51
 
-## Como jogar
+## Personagens
 
-| | King | Merlin |
-|---|---|---|
-| Item que desbloqueia | Cachecol: 7 lãs verdes + 1 esmeralda no meio (o vão fica embaixo, no centro) | Chapéu: 4 lãs roxas + 1 fragmento de ametista (ponta, ametista, aba de 3) |
-| Item que chega junto | Lança do King | Morning Star Aldan |
-| Usar o item | menu das formas (agachar + usar monta na lança) | conjura a magia selecionada |
-| Agachar 2x com o item na mão | formas da Chastiefol | escolher a magia |
-| Agachar 2x sem o item | transformações e poderes do King | com a mão vazia: todas as magias, habilidades e transformações |
+| Quem | O que faz | Item da cabeça (receita) | Arma |
+|---|---|---|---|
+| King | Chastiefol, asas, Disaster | 7 lãs verdes + 1 esmeralda (vão embaixo, no centro) | Lança do King |
+| Merlin | 16 magias, Infinity | 4 lãs roxas + 1 fragmento de ametista | Morning Star Aldan |
+| Serra | gigante de 1,8 a 17,5 blocos | pedra, esmeralda, pedra / pedra, vão, pedra | Pilão de Basalto |
+| Zênite | de dia tem a altura de um Iron Golem (2,9) | cobre, girassol, cobre / cobre, vão, cobre | Machado Alvorada |
+| Cinzal | o corpo sempre volta | bebe a Taça da Brasa Eterna: 5 ouros + 1 maçã dourada, em taça | Ceifa de Osso |
+| Ciro | contra-ataque e raio | pena, para-raios, pena / 3 couros | Lâmina Fulgor |
+| Íris | lê e embaralha a mente | ametista, vidro, ametista / 3 vidros | Arco Prisma |
+| Aurora | cura e asas de luz | pena, vão, pena / lã, pó de glowstone, lã | Lampião do Amanhecer |
 
-Os itens não se perdem: ficam ao morrer, não dá para jogar fora e voltam se forem apagados.
-Voo: pulo duplo liga e desliga, pular sobe, agachar desce.
+Agachar 2x com a arma na mão escolhe o poder; com a mão vazia abre tudo (formas, tamanho, roupas).
+Os itens não se perdem ao morrer e voltam se forem apagados.
 
-Comandos de operador: `/scriptevent nj7p:esquiva 50` (chance de esquiva),
-`/scriptevent nj7p:dar king` e `/scriptevent nj7p:tirar merlin`.
+Operador: `/scriptevent nj7p:dar serra`, `nj7p:tirar serra`, `nj7p:esquiva 50`, `nj7p:destruir on` ou `off` (quebra do cenário).
 
-## Arquitetura (para os próximos Pecados)
+## Limite conhecido
 
-- `scripts/nucleo/`: itens permanentes, painéis, voo, esquiva, combate e efeitos, comuns a todos.
-- `scripts/pecados/<nome>/`: só o que é daquele personagem.
-- `scripts/pecados/_modelo.js`: modelo comentado, com o passo a passo para criar o próximo.
-- `Sete_Pecados_NJ_tools/`: `pacote.py` gera modelos, texturas, animações e itens; `icones.js` gera os
-  ícones; `valida.py` confere se tudo que o pacote cita existe.
+O tamanho usa um `player.json` próprio. Outro mod que também troque o `player.json` disputa o lugar: vale o que
+estiver mais acima na lista de pacotes, e o gigante pode não crescer.
 
-## Testes da v2.0.0
+## Arquitetura
 
-Rodado no servidor oficial do Bedrock (1.26.71) com jogadores simulados: itens, painéis, formas,
-voo, as 16 magias, transformações, esquiva e a passagem do mod antigo. Os painéis usaram um dublê que
-escolhe os botões. **Falta o teste no jogo de verdade**, porque o servidor não mostra a parte visual.
+- `scripts/nucleo/`: itens, painéis, voo, esquiva, combate, estrago do cenário, tamanho, roupas e `kit.js` (a ficha de um personagem).
+- `scripts/pecados/<nome>/`: só o que é daquele personagem. `_modelo.js` tem o passo a passo do próximo.
+- `Sete_Pecados_NJ_tools/`: `herois_dados.py` e `modelos_herois.py` descrevem os heróis, `pacote.py` gera tudo,
+  `icones_herois.js` faz os ícones e `valida.py` confere.
+
+## Testes da v3.0.0
+
+Servidor oficial do Bedrock (1.26.71) com jogadores simulados: itens, todos os poderes, formas, tamanhos medidos,
+volta da morte e esquiva. **Falta o teste no jogo de verdade**: o servidor não mostra a parte visual.
 
 ---
 

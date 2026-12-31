@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:camera_preset": {
+    "identifier": "nj7p:gigante",
+    "inherit_from": "minecraft:follow_orbit",
+    "radius": 20,
+    "entity_offset": [
+      0.0,
+      4.6,
+      0.0
+    ],
+    "view_offset": [
+      0.0,
+      0.0
+    ]
+  }
+}

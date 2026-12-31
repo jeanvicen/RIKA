@@ -13,7 +13,12 @@
         "t2": "textures/nj7p/magia_gelo",
         "t3": "textures/nj7p/magia_raio",
         "t4": "textures/nj7p/magia_veneno",
-        "t5": "textures/nj7p/magia_sangue"
+        "t5": "textures/nj7p/magia_sangue",
+        "t6": "textures/nj7p/magia_terra",
+        "t7": "textures/nj7p/magia_treva",
+        "t8": "textures/nj7p/magia_luz",
+        "t9": "textures/nj7p/magia_rosa",
+        "t10": "textures/nj7p/magia_sol"
       },
       "geometry": {
         "default": "geometry.nj7p.tornado"
@@ -28,7 +33,7 @@
         "scale": "q.property('nj7p:escala')"
       },
       "render_controllers": [
-        "controller.render.nj7p.cor6"
+        "controller.render.nj7p.cor11"
       ]
     }
   }

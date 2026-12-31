@@ -1,7 +1,7 @@
 // MODELO para o próximo Pecado Capital. Passo a passo:
 //  1. copie este arquivo para pecados/<nome>/<nome>.js e troque os textos;
-//  2. em Sete_Pecados_NJ_tools crie modelos_<nome>.py (modelo 3D e textura) e, em pacote.py, some o item da cabeça,
-//     o item de controle, a receita e os acopláveis (copie as linhas do chapéu da Merlin); rode python3 pacote.py;
+//  2. em Sete_Pecados_NJ_tools desenhe a cabeça, a arma e a roupa em modelos_herois.py e some as linhas em herois_dados.py
+//     (CABECAS, ARMAS, ROUPAS, RECEITAS); rode python3 pacote.py e depois python3 valida.py;
 //  3. importe o arquivo novo em scripts/main.js.
 // O núcleo já cuida de: entregar e nunca perder os itens, agachar 2x, painéis, voo, esquiva, dano, prisão, projéteis e efeitos.
 import { N, registrar, recarga, recarregar, segundos, aviso, peito } from "../nucleo/base.js";

@@ -31,6 +31,123 @@
     },
     "nj7p_aldan": {
       "textures": "textures/nj7p/itens/aldan"
+    },
+    "nj7p_serra": {
+      "textures": "textures/nj7p/itens/serra"
+    },
+    "nj7p_serra_geoda": {
+      "textures": "textures/nj7p/itens/serra_geoda"
+    },
+    "nj7p_zenite": {
+      "textures": "textures/nj7p/itens/zenite"
+    },
+    "nj7p_zenite_dia": {
+      "textures": "textures/nj7p/itens/zenite_dia"
+    },
+    "nj7p_zenite_unico": {
+      "textures": "textures/nj7p/itens/zenite_unico"
+    },
+    "nj7p_cinzal": {
+      "textures": "textures/nj7p/itens/cinzal"
+    },
+    "nj7p_cinzal_osso": {
+      "textures": "textures/nj7p/itens/cinzal_osso"
+    },
+    "nj7p_cinzal_carne": {
+      "textures": "textures/nj7p/itens/cinzal_carne"
+    },
+    "nj7p_cinzal_ferido": {
+      "textures": "textures/nj7p/itens/cinzal_ferido"
+    },
+    "nj7p_cinzal_fenix": {
+      "textures": "textures/nj7p/itens/cinzal_fenix"
+    },
+    "nj7p_cinzal_braco": {
+      "textures": "textures/nj7p/itens/cinzal_braco"
+    },
+    "nj7p_ciro": {
+      "textures": "textures/nj7p/itens/ciro"
+    },
+    "nj7p_ciro_carga": {
+      "textures": "textures/nj7p/itens/ciro_carga"
+    },
+    "nj7p_ciro_vendaval": {
+      "textures": "textures/nj7p/itens/ciro_vendaval"
+    },
+    "nj7p_ciro_olho": {
+      "textures": "textures/nj7p/itens/ciro_olho"
+    },
+    "nj7p_iris": {
+      "textures": "textures/nj7p/itens/iris"
+    },
+    "nj7p_iris_golem": {
+      "textures": "textures/nj7p/itens/iris_golem"
+    },
+    "nj7p_iris_coro": {
+      "textures": "textures/nj7p/itens/iris_coro"
+    },
+    "nj7p_aurora": {
+      "textures": "textures/nj7p/itens/aurora"
+    },
+    "nj7p_aurora_alva": {
+      "textures": "textures/nj7p/itens/aurora_alva"
+    },
+    "nj7p_pilao": {
+      "textures": "textures/nj7p/itens/pilao"
+    },
+    "nj7p_alvorada": {
+      "textures": "textures/nj7p/itens/alvorada"
+    },
+    "nj7p_ceifa": {
+      "textures": "textures/nj7p/itens/ceifa"
+    },
+    "nj7p_fulgor": {
+      "textures": "textures/nj7p/itens/fulgor"
+    },
+    "nj7p_prisma": {
+      "textures": "textures/nj7p/itens/prisma"
+    },
+    "nj7p_lampiao": {
+      "textures": "textures/nj7p/itens/lampiao"
+    },
+    "nj7p_taca": {
+      "textures": "textures/nj7p/itens/taca"
+    },
+    "nj7p_roupa_serra": {
+      "textures": "textures/nj7p/itens/roupa_serra"
+    },
+    "nj7p_roupa_serra_gala": {
+      "textures": "textures/nj7p/itens/roupa_serra_gala"
+    },
+    "nj7p_roupa_zenite": {
+      "textures": "textures/nj7p/itens/roupa_zenite"
+    },
+    "nj7p_roupa_zenite_gala": {
+      "textures": "textures/nj7p/itens/roupa_zenite_gala"
+    },
+    "nj7p_roupa_cinzal": {
+      "textures": "textures/nj7p/itens/roupa_cinzal"
+    },
+    "nj7p_roupa_cinzal_gala": {
+      "textures": "textures/nj7p/itens/roupa_cinzal_gala"
+    },
+    "nj7p_roupa_ciro": {
+      "textures": "textures/nj7p/itens/roupa_ciro"
+    },
+    "nj7p_roupa_ciro_gala": {
+      "textures": "textures/nj7p/itens/roupa_ciro_gala"
+    },
+    "nj7p_roupa_iris": {
+      "textures": "textures/nj7p/itens/roupa_iris"
+    },
+    "nj7p_roupa_iris_gala": {
+      "textures": "textures/nj7p/itens/roupa_iris_gala"
+    },
+    "nj7p_roupa_aurora": {
+      "textures": "textures/nj7p/itens/roupa_aurora"
+    },
+    "nj7p_roupa_aurora_gala": {
+      "textures": "textures/nj7p/itens/roupa_aurora_gala"
     }
   }
 }

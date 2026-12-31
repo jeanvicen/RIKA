@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "nj7p:garras",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/nj7p/magia_roxo",
+        "t0": "textures/nj7p/magia_roxo",
+        "t1": "textures/nj7p/magia_fogo",
+        "t2": "textures/nj7p/magia_gelo",
+        "t3": "textures/nj7p/magia_raio",
+        "t4": "textures/nj7p/magia_veneno",
+        "t5": "textures/nj7p/magia_sangue",
+        "t6": "textures/nj7p/magia_terra",
+        "t7": "textures/nj7p/magia_treva",
+        "t8": "textures/nj7p/magia_luz",
+        "t9": "textures/nj7p/magia_rosa",
+        "t10": "textures/nj7p/magia_sol"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.garras"
+      },
+      "animations": {
+        "a": "animation.nj7p.fx.garras"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ],
+        "scale": "q.property('nj7p:escala')"
+      },
+      "render_controllers": [
+        "controller.render.nj7p.cor11"
+      ]
+    }
+  }
+}

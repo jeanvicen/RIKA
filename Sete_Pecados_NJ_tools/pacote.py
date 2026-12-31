@@ -2,8 +2,8 @@
 Pecado novo? Crie modelos_<nome>.py, some uma entrada em CABECA / EFEITOS / ITENS e rode de novo."""
 import copy
 from malha import *
-import modelos_king, modelos_merlin
-N, V = NS + ":", [2, 0, 0]
+import modelos_king, modelos_merlin, modelos_poder, modelos_cabecas, modelos_armas, modelos_trajes
+N, V = NS + ":", [3, 0, 0]
 FP = "(1-variable.is_first_person)"
 
 # ---------------------------------------------------------------- animações
@@ -43,8 +43,16 @@ grava(f"{RP}/animation_controllers/nj7p.animation_controllers.json", {"format_ve
 
 # gestos do corpo do jogador (somem em 1ª pessoa para não atrapalhar a mira)
 def f1(v): return v if v == 0 else f"({v})*{FP}"
+def cintura(b):
+    """o osso do tronco gira pelo pescoço: desloca o corpo para a dobra acontecer na cintura e o quadril não descolar das pernas"""
+    r = b.get("rotation")
+    if not r or "position" in b: return b
+    def p(v):
+        if isinstance(v[0], str): return [0, f"-12+12*math.cos({v[0]})", f"-12*math.sin({v[0]})"]
+        return [0, round(-12 + 12 * cos(math.radians(v[0])), 2), round(-12 * sen(math.radians(v[0])), 2)]
+    return {**b, "position": {k: p(v) for k, v in r.items()} if isinstance(r, dict) else p(r)}
 def gesto(nome, dur, ossos, loop=False):
-    o = {}
+    o = {}; ossos = {b: cintura(c) if b == "body" else c for b, c in ossos.items()}
     for b, c in ossos.items(): o[b] = {k: ({f"{t:.2f}": [f1(x) for x in v] for t, v in q.items()} if isinstance(q, dict) else [f1(x) for x in q]) for k, q in c.items()}
     anim("p." + nome, o, dur, loop)
 Z = [0, 0, 0]
@@ -65,8 +73,8 @@ CORES = list(modelos_merlin.CORES)
 def pop(a=5, b=4): return VIDA.format(a, b)
 P_ = "q.property('nj7p:inclina')"
 EFEITOS = {   # nome: (geometria, texturas, ossos da animação)
-    "circulo": ("circulo", [f"circulo{i}" for i in range(5)], {"root": {"scale": pop(4, 4)}, "pose": {"rotation": [P_, 0, 0]}, "fora": {"rotation": [0, "q.life_time*46", 0]}, "dentro": {"rotation": [0, "-q.life_time*70", 0], "scale": f"1+{S(200, .03)}"}}),
-    "selo": ("selo", [f"circulo{i}" for i in range(5)], {"root": {"scale": pop(6, 4), "rotation": [0, "q.life_time*40", 0], "position": [0, S(120, 1), 0]}, "fora": {"rotation": [0, "q.life_time*90", 0]}, "dentro": {"rotation": [0, "-q.life_time*60", 0]}}),
+    "circulo": ("circulo", [f"circulo{i}" for i in range(10)], {"root": {"scale": pop(4, 4)}, "pose": {"rotation": [P_, 0, 0]}, "fora": {"rotation": [0, "q.life_time*46", 0]}, "dentro": {"rotation": [0, "-q.life_time*70", 0], "scale": f"1+{S(200, .03)}"}}),
+    "selo": ("selo", [f"circulo{i}" for i in range(10)], {"root": {"scale": pop(6, 4), "rotation": [0, "q.life_time*40", 0], "position": [0, S(120, 1), 0]}, "fora": {"rotation": [0, "q.life_time*90", 0]}, "dentro": {"rotation": [0, "-q.life_time*60", 0]}}),
     "cubo": ("cubo", ["magia_" + c for c in CORES], {"root": {"scale": pop(4, 5)}, "casca": {"scale": f"0.985+{S(140, .012)}"}, "quinas": {"scale": f"1+{S(140, .012, 90)}"}}),
     "caixao": ("caixao", ["magia_" + c for c in CORES], {"root": {"scale": pop(6, 5)}, "gelo": {"scale": [1, "math.clamp(q.life_time*2.4,0.001,1)", 1]}, "aro0": {"rotation": [S(40, 6), "q.life_time*50", 0]}, "aro1": {"rotation": [0, "-q.life_time*32", S(36, 8)]}, "aro2": {"rotation": [S(44, 7, 50), "q.life_time*66", 0]}}),
     "esfera": ("esfera", ["magia_" + c for c in CORES], {"root": {"scale": pop(7, 8)}, "orb": {"rotation": [0, "q.life_time*160", 0], "scale": f"1+{S(700, .06)}"}, "casca": {"rotation": ["q.life_time*90", "-q.life_time*210", 0]}, **{f"arco{i}": {"rotation": [0, f"q.life_time*{420 + i * 90}", 0]} for i in range(3)}}),
@@ -76,7 +84,29 @@ EFEITOS = {   # nome: (geometria, texturas, ossos da animação)
     "tornado": ("tornado", ["magia_" + c for c in CORES], {"root": {"scale": pop(2.5, 2)}, **{f"volta{i}": {"rotation": [S(150, 4, i * 50), f"-q.life_time*{620 - i * 38}", S(130, 4, i * 60)], "position": [S(100, i * .7, i * 34), 0, S(100, i * .7, i * 34 + 90)]} for i in range(8)}}),
     "dragao": ("dragao", ["magia_" + c for c in CORES], {"root": {"scale": pop(6, 6)}, "pose": {"rotation": [P_, 0, S(260, 8)]}, "queixo": {"rotation": [S(420, 10), 0, 0]}, "cabeca": {"rotation": [S(380, 5), S(300, 7), 0]}, **{f"seg{i}": {"rotation": [S(380, 9, -45 * i), S(300, 11, -48 * i), 0]} for i in range(9)}}),
 }
-def propriedades(): return {"nj7p:cor": {"type": "int", "range": [0, 5], "default": 0, "client_sync": True}, "nj7p:inclina": {"type": "float", "range": [-180.0, 180.0], "default": 0.0, "client_sync": True}, "nj7p:escala": {"type": "float", "range": [.05, 16.0], "default": 1.0, "client_sync": True}, "nj7p:vida": {"type": "float", "range": [0.0, 100000.0], "default": 3.0, "client_sync": True}, "nj7p:comp": {"type": "float", "range": [0.0, 64.0], "default": 1.0, "client_sync": True}}
+g_ = np.random.default_rng(14); T_ = ["magia_" + c for c in CORES]
+sobe = lambda k, h, v=5: f"-{h}*math.pow(1-math.clamp((q.life_time-{k})*{v},0,1),2)"
+cai = lambda i, r, vy: {"position": [f"{16 * r * cos(i * 2.4):.1f}*math.min(q.life_time,{vy / 9:.2f})", f"math.max(0,q.life_time*{16 * vy:.0f}-math.pow(q.life_time,2)*144)", f"{16 * r * sen(i * 2.4):.1f}*math.min(q.life_time,{vy / 9:.2f})"], "rotation": [f"math.min(q.life_time,{vy / 9:.2f})*{int(g_.integers(200, 620))}", f"math.min(q.life_time,{vy / 9:.2f})*{int(g_.integers(-420, 420))}", 0]}
+abre = "(1-math.pow(1-math.clamp(q.life_time*{0},0,1),3))"; fecha = "math.clamp((q.property('nj7p:vida')-q.life_time)*{0},0.001,1)"; ROLA = "(q.property('nj7p:comp')-1)*90"
+EFEITOS.update({
+    "destrocos": ("destrocos", T_, {"root": {"scale": fecha.format(3)}, **{f"d{i}": cai(i, 1.2 + 3 * g_.random(), 4.5 + 5 * g_.random()) for i in range(22)}}),
+"trapos": ("trapos", T_, {"root": {"scale": fecha.format(2)}, **{f"d{i}": cai(i, 1 + 2.4 * g_.random(), 3 + 3 * g_.random()) for i in range(18)}}),
+    "membros": ("membros", T_, {"root": {"scale": fecha.format(6)}, **{f"d{i}": {"position": [f"{24 * cos(i * .7):.1f}*math.sin(math.clamp(q.life_time*86,0,180))", f"{10 + 8 * (i % 3)}*math.sin(math.clamp(q.life_time*172,0,360))", f"{24 * sen(i * .7):.1f}*math.sin(math.clamp(q.life_time*86,0,180))"], "rotation": [f"math.sin(math.clamp(q.life_time*86,0,180))*{300 + i * 40}", f"math.sin(math.clamp(q.life_time*86,0,180))*{200 + i * 30}", 0]} for i in range(9)}}),
+    "rocha": ("rocha", T_, {"root": {"scale": pop(5, 8)}, "pose": {"rotation": ["q.life_time*150", "q.life_time*70", 0]}}),
+    "espinhos": ("espinhos", T_, {"root": {"scale": fecha.format(4)}, **{f"anel{k}": {"position": [0, sobe(.05 * k, 60, 7), 0], "scale": [1, "math.clamp((q.life_time-%.2f)*7,0.001,1)" % (.05 * k), 1]} for k in range(4)}}),
+    "punho": ("punho", T_, {"root": {"scale": fecha.format(5)}, "pose": {"position": [0, sobe(0, 46, 4), 0]}}), "muro": ("muro", T_, {"root": {"scale": fecha.format(6)}, "pose": {"position": [0, sobe(0, 54, 3), 0], "rotation": [S(900, .6), 0, 0]}}),
+    "impacto": ("impacto", T_, {"root": {"scale": [abre.format(3.2), f"{abre.format(3.2)}*{fecha.format(3)}", abre.format(3.2)]}, "domo": {"scale": fecha.format(4), "rotation": [0, "q.life_time*60", 0]}, "saia": {"rotation": [0, "-q.life_time*190", 0], "scale": [1, f"0.3+1.2*{abre.format(4)}", 1]}, "lancas": {"scale": f"0.4+0.8*{abre.format(4)}", "rotation": [0, "q.life_time*30", 0]}, "aro": {"scale": [f"0.5+0.7*{abre.format(2.4)}", 1, f"0.5+0.7*{abre.format(2.4)}"]}}),
+    "rachadura": ("rachadura", [f"rachadura{i}" for i in range(7)], {"root": {"scale": [f"{abre.format(5)}*{fecha.format(1.6)}", 1, f"{abre.format(5)}*{fecha.format(1.6)}"]}}),
+    "pilar": ("pilar", T_, {"root": {"scale": [pop(7, 4), "math.clamp(q.life_time*6,0.001,1)", pop(7, 4)]}, "fora": {"rotation": [0, "q.life_time*260", 0], "scale": [f"1+{S(900, .06)}", 1, f"1+{S(900, .06, 90)}"]}, "fitas": {"rotation": [0, "-q.life_time*420", 0]}, "pe": {"rotation": [0, "-q.life_time*300", 0], "scale": f"1+{S(700, .1)}"}}),
+    "corte": ("corte", T_, {"root": {"scale": pop(10, 9)}, "pose": {"rotation": [P_, 0, 0]}, "lua": {"rotation": [0, 0, ROLA]}, "eco": {"rotation": [0, 0, ROLA], "scale": [1, 1, f"1+{S(1300, .16)}"]}}),
+    "garras": ("garras", T_, {"root": {"scale": fecha.format(8)}, "pose": {"rotation": [P_, "60-110*math.clamp(q.life_time*7,0,1)", 0]}, "lua": {"rotation": [0, 0, ROLA], "scale": ["math.clamp(0.3+q.life_time*7,0,1)", 1, "math.clamp(0.4+q.life_time*7,0,1.15)"]}}),
+    "flecha": ("flecha", T_, {"root": {"scale": pop(9, 9)}, "pose": {"rotation": [P_, 0, 0]}, "fitas": {"rotation": [0, 0, "q.life_time*700"]}}),
+    "sol": ("sol", T_, {"root": {"scale": pop(1.2, 7)}, "nuc": {"scale": f"1+{S(500, .03)}"}, "pele": {"rotation": ["q.life_time*22", "q.life_time*50", 0]}, "casca": {"rotation": ["-q.life_time*30", "-q.life_time*80", 0], "scale": f"1+{S(320, .04)}"}, "arcos": {"rotation": [S(30, 20), "q.life_time*34", 0], "scale": f"1+{S(260, .07)}"}, "raios": {"rotation": ["q.life_time*24", "-q.life_time*28", 0], "scale": f"1+{S(420, .13)}"}}),
+    "chamas": ("chamas", T_, {"root": {"scale": pop(5, 4)}, **{f"f{i}": {"scale": [f"1+{S(610 + i * 37, .12, i * 50)}", f"1+{S(720 + i * 41, .26, i * 70)}", 1], "rotation": [S(430, 7, i * 60), f"q.life_time*{40 if i % 2 else -40}", S(390, 7, i * 80)]} for i in range(9)}}),
+    "clone": ("clone", T_, {"root": {"scale": pop(4, 4)}, "corpo": {"rotation": [f"8+{S(200, 3)}", S(450, 14), 0]}, "bd": {"rotation": [f"-30+{S(450, 62)}", S(450, 26, 40), 0]}, "be": {"rotation": [S(450, 24, 90), 0, 0]}, "pd": {"rotation": [S(450, 26), 0, 0]}, "pe_": {"rotation": [S(450, -26), 0, 0]}}),
+    "cupula": ("cupula", T_, {"root": {"scale": pop(2.2, 3)}, "casca": {"rotation": [0, "q.life_time*9", 0]}, "costelas": {"rotation": [0, "-q.life_time*14", 0]}, "anel": {"position": [0, S(70, 8), 0], "rotation": [0, "q.life_time*60", 0]}}),
+})
+def propriedades(): return {"nj7p:cor": {"type": "int", "range": [0, 15], "default": 0, "client_sync": True}, "nj7p:inclina": {"type": "float", "range": [-180.0, 180.0], "default": 0.0, "client_sync": True}, "nj7p:escala": {"type": "float", "range": [.05, 16.0], "default": 1.0, "client_sync": True}, "nj7p:vida": {"type": "float", "range": [0.0, 100000.0], "default": 3.0, "client_sync": True}, "nj7p:comp": {"type": "float", "range": [0.0, 64.0], "default": 1.0, "client_sync": True}}
 def entidade_bp(nome, props, extra=None): grava(f"{BP}/entities/nj7p_{nome}.json", {"format_version": "1.21.0", "minecraft:entity": {"description": {"identifier": N + nome, "is_spawnable": False, "is_summonable": True, "properties": props}, "components": {"minecraft:type_family": {"family": ["nj7p_visual", "inanimate"]}, "minecraft:health": {"value": 1, "max": 1}, "minecraft:collision_box": {"width": .05, "height": .05}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]}, "minecraft:knockback_resistance": {"value": 1}, "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False}, "minecraft:fire_immune": {}, "minecraft:persistent": {}, **(extra or {})}, "events": {}}})
 def cliente(ident, arq, desc): grava(f"{RP}/entity/{arq}.entity.json", {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": ident, **desc}}})
 RC = {"controller.render.nj7p.simples": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}}
@@ -141,21 +171,28 @@ acoplavel(N + "chapeu", "nj7p.chapeu", "chapeu", {"a": A + "chapeu", **some}, ["
 MAO = lambda x: ["a", {"m3": "!c.is_first_person"}, {"m1": "c.is_first_person"}]
 acoplavel(N + "aldan", "nj7p.aldan_mao", "aldan", {"a": A + "aldan_mao", "m3": A + "orbe_mao3", "m1": A + "orbe_mao1"}, MAO(0), False); acoplavel("njking:lanca_do_rei", "nj7p.lanca_mao", "king", {"a": A + "lanca_fitas", "m3": A + "lanca_mao3", "m1": A + "lanca_mao1"}, MAO(0), False)
 
+# ---------------------------------------------------------------- os outros seis Pecados (herois_dados.py)
+import herois_dados
+herois_dados.monta(globals())
+
 # ---------------------------------------------------------------- partículas
 def folha_particulas():
-    Q = 64; T = Image.new("RGBA", (Q * 8, Q), (255, 255, 255, 0)); y, x = np.mgrid[0:Q, 0:Q].astype(float); x = (x - 31.5) / 32; y = (y - 31.5) / 32; r = np.hypot(x, y); W = np.ones((Q, Q, 3)) * 255.; C = []
+    Q = 64; T = Image.new("RGBA", (Q * 16, Q), (255, 255, 255, 0)); y, x = np.mgrid[0:Q, 0:Q].astype(float); x = (x - 31.5) / 32; y = (y - 31.5) / 32; r = np.hypot(x, y); W = np.ones((Q, Q, 3)) * 255.; C = []
     C.append(rgba(W, np.clip(1 - r, 0, 1) ** 1.8 * 255)); est = np.clip(.06 / (np.abs(x * y) * 14 + .05) - .1, 0, 1) * np.clip(1 - r, 0, 1) ** 1.1; C.append(rgba(W, np.clip(est * 1.4 + np.clip(1 - r * 3.4, 0, 1), 0, 1) * 255))
     k = np.clip(1 - np.abs(x - .25 * y * y) / (.42 * np.clip(1 - y * y, 0, 1) ** .8 + 1e-3), 0, 1); C.append(rgba(W * (.72 + .28 * (np.abs(x - .25 * y * y) > .035))[..., None], np.where(k > .04, 255, 0) * (np.abs(y) < .92)))
     C.append(rgba(W, np.exp(-((r - .82) / .055) ** 2) * 255 + np.exp(-((r - .74) / .13) ** 2) * 70))
     S_ = 4; im = Image.new("L", (Q * S_, Q * S_), 0); d = ImageDraw.Draw(im); P = lambda a, b: (int(Q * S_ * (.5 + a * .5)), int(Q * S_ * (.5 + b * .5))); [d.line([P(*p), P(*q_)], fill=255, width=18) for p, q_ in (((0, -.8), (0, .8)), ((0, -.8), (.45, -.35)), ((.45, -.35), (-.45, .3)), ((-.45, .3), (0, .8)), ((-.4, -.5), (0, -.2)))]; C.append(rgba(W, np.asarray(im.resize((Q, Q), Image.LANCZOS), float)))
     n = ruido(Q, Q, 77, 5); C.append(rgba(W * (.7 + n * .4)[..., None], np.clip((1 - r) * 2.2 - (1 - n) * .9, 0, 1) * 235)); f = np.abs(x) + np.abs(y) * .42; C.append(rgba(W * np.where(x > 0, .72, 1.)[..., None], np.where(f < .4, 235, 0)))
     im = Image.new("L", (Q * S_, Q * S_), 0); d = ImageDraw.Draw(im); L = [P(.88 * cos(t) / (1 + sen(t) ** 2), .95 * sen(t) * cos(t) / (1 + sen(t) ** 2)) for t in np.linspace(0, 2 * PI, 90)]; d.line(L, fill=255, width=24, joint="curve"); C.append(rgba(W, np.asarray(im.resize((Q, Q), Image.LANCZOS), float)))
+    k = np.clip((y + 1) / 2, 0, 1); w = .62 * np.sin(k ** .8 * PI) ** .8 * (.35 + .65 * k) + 1e-3; q_ = np.clip(1 - np.abs(x - .16 * np.sin(y * 5)) / w, 0, 1); C.append(rgba(W * (.62 + .38 * np.clip(q_ * 1.6, 0, 1))[..., None], np.where(q_ > .02, 90 + 165 * np.clip(q_ * 2, 0, 1), 0) * (np.abs(y) < .94)))
+    k = np.clip(1 - np.abs(x - .2 * y * y + .1) / (.3 * np.clip(1 - y * y, 0, 1) ** .6 + 1e-3), 0, 1); C.append(rgba(W * (.8 + .2 * (np.abs(((y * 7 + np.abs(x) * 6) % 1) - .5) > .16) * (np.abs(x - .2 * y * y + .1) > .025))[..., None], np.where(k > .05, 250, 0) * (np.abs(y) < .94)))
+    k = np.hypot(x / np.clip(.16 + .4 * np.clip((y + .8) / 1.3, 0, 1), .05, 1), np.where(y > .2, (y - .2) / .56, 0)); C.append(rgba(W * (.7 + .3 * (np.hypot(x + .16, y - .2) < .15))[..., None], np.where((k < 1) & (y > -.82), 255, 0)))
     for i, c in enumerate(C): T.paste(Image.fromarray(c), (i * Q, 0))
     T.save(f"{RP}/textures/nj7p/particulas.png", optimize=True)
-SP = dict(brilho=0, faisca=1, folha=2, anel=3, runa=4, fumaca=5, caco=6, infinito=7)
+SP = dict(brilho=0, faisca=1, folha=2, anel=3, runa=4, fumaca=5, caco=6, infinito=7, chama=8, pena=9, gota=10)
 def part(nome, sprite, tam, vida, forma, vel="0", ac=(0, 0, 0), arrasto=0, qtd="variable.n", alfa="1-v.particle_age/v.particle_lifetime", gira=None, modo="rotate_xyz", clareia=.45):
     i = SP[sprite]; sx = f"(1-(1-variable.{{0}})*math.min(1,v.particle_age/v.particle_lifetime+{1 - clareia:.2f}))"
-    c = {"minecraft:emitter_lifetime_once": {"active_time": .1}, "minecraft:emitter_rate_instant": {"num_particles": qtd}, **forma, "minecraft:particle_lifetime_expression": {"max_lifetime": vida}, "minecraft:particle_appearance_billboard": {"size": [tam, tam], "facing_camera_mode": modo, "uv": {"texture_width": 512, "texture_height": 64, "uv": [i * 64, 0], "uv_size": [64, 64]}}, "minecraft:particle_initial_speed": vel, "minecraft:particle_motion_dynamic": {"linear_acceleration": list(ac), "linear_drag_coefficient": arrasto}, "minecraft:particle_appearance_tinting": {"color": [sx.format("r"), sx.format("g"), sx.format("b"), alfa]}}
+    c = {"minecraft:emitter_lifetime_once": {"active_time": .1}, "minecraft:emitter_rate_instant": {"num_particles": qtd}, **forma, "minecraft:particle_lifetime_expression": {"max_lifetime": vida}, "minecraft:particle_appearance_billboard": {"size": [tam, tam], "facing_camera_mode": modo, "uv": {"texture_width": 1024, "texture_height": 64, "uv": [i * 64, 0], "uv_size": [64, 64]}}, "minecraft:particle_initial_speed": vel, "minecraft:particle_motion_dynamic": {"linear_acceleration": list(ac), "linear_drag_coefficient": arrasto}, "minecraft:particle_appearance_tinting": {"color": [sx.format("r"), sx.format("g"), sx.format("b"), alfa]}}
     if gira: c["minecraft:particle_initial_spin"] = {"rotation": "math.random(0,360)", "rotation_rate": gira}
     grava(f"{RP}/particles/nj7p_{nome}.json", {"format_version": "1.10.0", "particle_effect": {"description": {"identifier": N + nome, "basic_render_parameters": {"material": "particles_alpha", "texture": "textures/nj7p/particulas"}}, "components": c}})
 esf = lambda r, d="outwards", sup=False: {"minecraft:emitter_shape_sphere": {"offset": [0, 0, 0], "radius": r, "surface_only": sup, "direction": d}}
@@ -171,17 +208,23 @@ part("rastro", "brilho", f"{R_}*(1-v.particle_age/v.particle_lifetime)", "0.45",
 part("fumaca", "fumaca", "0.25+v.particle_random_1*0.35+v.particle_age*0.5", "0.8+v.particle_random_2*0.9", esf(R_), "0.3+v.particle_random_3*0.7", ac=(0, .5, 0), arrasto=1.4, alfa="(1-v.particle_age/v.particle_lifetime)*0.75", gira="math.random(-50,50)", clareia=.05)
 part("caco", "caco", "0.07+v.particle_random_1*0.1", "0.5+v.particle_random_2*0.6", esf(.3), f"{R_}*(1.5+v.particle_random_3*2.4)", ac=(0, -7, 0), arrasto=.6, gira="math.random(-400,400)"); part("infinito", "infinito", "0.16+v.particle_random_1*0.12", "1.0", esf(R_), "0.3", ac=(0, .8, 0), alfa="math.sin(v.particle_age/v.particle_lifetime*180)")
 
+part("chama", "chama", "(0.18+v.particle_random_1*0.3)*(1-math.pow(v.particle_age/v.particle_lifetime,2)*0.8)", "0.45+v.particle_random_2*0.6", disco_(R_, [0, 1, 0]), "0.8+v.particle_random_3*1.8", ac=("math.sin(v.particle_age*500+v.particle_random_1*360)*1.6", 1.6, 0), arrasto=.8, alfa="math.min(1,(1-v.particle_age/v.particle_lifetime)*2)", clareia=.6)
+part("pena", "pena", "0.1+v.particle_random_1*0.12", "1.8+v.particle_random_2*1.6", esf(R_), "0.4+v.particle_random_3*1.0", ac=("math.sin(v.particle_age*160+v.particle_random_1*360)*1.6", -.9, "math.cos(v.particle_age*140+v.particle_random_2*360)*1.6"), arrasto=1.6, gira="math.random(-90,90)", clareia=.7)
+part("gota", "gota", "0.05+v.particle_random_1*0.07", "0.5+v.particle_random_2*0.6", esf(.3), f"{R_}*(1.4+v.particle_random_3*2)", ac=(0, -9, 0), arrasto=.3, alfa="1", clareia=.15)
+part("vapor", "fumaca", "0.14+v.particle_random_1*0.2+v.particle_age*0.45", "0.7+v.particle_random_2*0.7", esf(R_), "0.2+v.particle_random_3*0.4", ac=(0, 1.8, 0), arrasto=1, alfa="(1-v.particle_age/v.particle_lifetime)*0.6", gira="math.random(-60,60)", clareia=.5)
+
 # ---------------------------------------------------------------- textos, manifestos e registro de texturas
 def textos():
-    ent = dict(aldan="Morning Star Aldan", **{n: "Magia da Merlin" for n in EFEITOS})
+    ent = dict(aldan="Morning Star Aldan", **{n: "Poder" for n in EFEITOS})
     for l in ("pt_BR", "en_US"):
         p = f"{RP}/texts/{l}.lang"; L = [x for x in open(p, encoding="utf-8").read().splitlines() if "nj7p:" not in x and x.strip() and not x.startswith("pack.")]; L += [f"entity.nj7p:{k}.name={v}" for k, v in ent.items()]; open(p, "w", encoding="utf-8").write("\n".join(L) + "\n")
 def registros():
     p = f"{RP}/textures/item_texture.json"; d = json.load(open(p)); d["resource_pack_name"] = "nj7p"
-    for n in ("cachecol", "cachecol_asas", "cachecol_rei", "chapeu", "chapeu_infinity", "aldan"): d["texture_data"]["nj7p_" + n] = {"textures": "textures/nj7p/itens/" + n}
+    d["texture_data"] = {k: v for k, v in d["texture_data"].items() if not k.startswith("nj7p_")}   # refaz a lista: nada velho fica
+    for n in ("cachecol", "cachecol_asas", "cachecol_rei", "chapeu", "chapeu_infinity", "aldan", *herois_dados.ICONES): d["texture_data"]["nj7p_" + n] = {"textures": "textures/nj7p/itens/" + n}
     d["texture_data"]["njking_lanca"] = {"textures": "textures/nj7p/itens/lanca"}; d["texture_data"]["njking_dominio"] = {"textures": "textures/nj7p/itens/dominio"}; grava(p, d)
     for r, s in ((BP, "BP"), (RP, "RP")):
-        p = r + "/manifest.json"; d = json.load(open(p)); d["header"].update(name=f"7 Pecados NJ ({s})", description="7 Pecados NJ — King e Merlin, por 0neajx. Inspirado em Nanatsu no Taizai; Chastiefol baseada na de Embermora Studio.", version=V)
+        p = r + "/manifest.json"; d = json.load(open(p)); d["header"].update(name=f"7 Pecados NJ ({s})", description="7 Pecados NJ — King, Merlin e seis heróis originais, por 0neajx. King e Merlin inspirados em Nanatsu no Taizai; Chastiefol baseada na de Embermora Studio.", version=V)
         for m in d["modules"]: m["version"] = V
         for q in d.get("dependencies", []):
             if "uuid" in q: q["version"] = V

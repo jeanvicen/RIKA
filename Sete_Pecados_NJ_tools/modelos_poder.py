@@ -88,7 +88,16 @@ def cupula(A):
     for k in range(6): t = k * PI / 3; m.tubo("costelas", [[R * cos(a) * cos(t), R * sen(a), R * cos(a) * sen(t)] for a in np.linspace(0, PI / 2, 15)], [.9 - .05 * j for j in range(15)], "luz", 5)
     m.tubo("costelas", [[R * cos(t), .8, R * sen(t)] for t in np.linspace(0, 2 * PI, 49)], 1.4, "ouro", 6, (8, 1), True); m.osso("anel", (0, 60, 0), "pose"); m.tubo("anel", [[60 * cos(t), 58, 60 * sen(t)] for t in np.linspace(0, 2 * PI, 41)], .9, "luz", 5, fecha=True); return m.salva()
 
-PECAS = (destrocos, rocha, espinhos, punho, muro, impacto, pilar, corte, garras, flecha, sol, chamas, clone, cupula)
+def trapos(A):   # tiras de roupa que estouram e caem
+    m = base("trapos", A, (8, 7, 2)); g = np.random.default_rng(21)
+    for i in range(18):
+        b = f"d{i}"; a = i * 2.4; c = V(4 * cos(a), 14 + 10 * g.random(), 3 * sen(a)); m.osso(b, tuple(c), "pose"); w, h = 1 + g.random() * 1.6, 2.4 + g.random() * 3; m.grade(b, [[c + V(w * (u - .5) * (1 - .5 * v), h * (.5 - v), .5 * sen(v * 5 + i)) for v in np.linspace(0, 1, 5)] for u in (0, .5, 1)], ("casca", "nebula")[i % 2])
+    return m.salva()
+def membros(A):  # ossos que saltam e voltam para o corpo
+    m = base("membros", A, (6, 6, 1.5))
+    for i in range(9): b = f"d{i}"; c = V(0, 14 + (i % 3) * 4, 0); m.osso(b, tuple(c), "pose"); m.tubo(b, [c + V(0, -3, 0), c + V(0, -2.2, 0), c + V(0, 2.2, 0), c + V(0, 3, 0)], [1.1, .6, .6, 1.1], "luz", 7); [m.esfera(b, .85, "luz", tuple(c + V(s * .7, y, 0)), 7, 5) for s in (1, -1) for y in (-3, 3)]
+    return m.salva()
+PECAS = (trapos, membros, destrocos, rocha, espinhos, punho, muro, impacto, pilar, corte, garras, flecha, sol, chamas, clone, cupula)
 RACHAS = (((178, 60, 255), (250, 220, 255)), ((255, 90, 10), (255, 236, 140)), ((70, 50, 36), (120, 92, 66)), ((92, 14, 150), (206, 120, 255)), ((255, 206, 110), (255, 252, 230)), ((255, 60, 160), (255, 220, 240)), ((200, 10, 40), (255, 150, 150)))
 def gera():
     A = atlas_magia("sangue"); q = {f.__name__: f(A) for f in PECAS}

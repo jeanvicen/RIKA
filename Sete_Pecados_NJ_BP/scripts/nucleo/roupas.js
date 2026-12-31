@@ -16,6 +16,9 @@ export function vesteRoupa(p, id, quieto) {
   eq.setEquipment(EquipmentSlot.Chest, id ? faz(id) : undefined); p.setDynamicProperty(N + "roupa", id);
   if (quieto) return; gesto(p, id ? "danca" : "conjura"); part(p.dimension, "explode", peito(p), ativo(p)?.cor ?? "luz", 26, 1); part(p.dimension, "sobe", p.location, ativo(p)?.cor ?? "luz", 20, 0.7); som(p.dimension, "armor.equip_leather", p.location, 1, 1); if (id) aviso(p, "§f" + ROUPAS.get(id).nome);
 }
+/** tira a roupa do Pecado sem esquecer qual era (rasgou); revesteRoupa devolve */
+export function despe(p) { const id = vestida(p); if (!id) return; p.setDynamicProperty(N + "roupa_antes", id); vesteRoupa(p, undefined, true); }
+export function revesteRoupa(p) { const id = p.getDynamicProperty(N + "roupa_antes"); if (!id) return; p.setDynamicProperty(N + "roupa_antes", undefined); if (ROUPAS.has(id) && !vestida(p)) { if (!equipado(p, EquipmentSlot.Chest)) vesteRoupa(p, id, true); } }
 /** botões de roupa para o painel de um Pecado */
 export const botoes = (p, pecado) => [...ROUPAS].filter(([, r]) => r.pecado === pecado).map(([id, r]) => ({ t: `§lRoupa: ${r.nome}${vestida(p) === id ? " §2(vestida)" : ""}§r\n§8Toque para ${vestida(p) === id ? "tirar" : "vestir"}`, i: "textures/nj7p/itens/" + id.slice(5), f: () => vesteRoupa(p, vestida(p) === id ? undefined : id) }));
 /** primeira vez: veste sozinha, se o peito estiver livre */

@@ -6,11 +6,11 @@ V = lambda *a: np.array(a, float); MOVE = {}
 
 def membros(m):
     m.osso("rightArm", (-5, 22, 0), "body"); m.osso("leftArm", (5, 22, 0), "body"); m.osso("rightLeg", (-1.9, 12, 0), "root"); m.osso("leftLeg", (1.9, 12, 0), "root")
-def fios(h, w, cor, luz, sd=0):
+def fios(h, w, cor, luz, sd=0, longo=False):
     """mechas: risco ao longo de u"""
-    u, v = uvg(h, w); g = np.random.default_rng(sd); r = np.asarray(Image.fromarray((g.random((h // 3 + 1, 3)) * 255).astype("uint8")).resize((w, h), Image.BICUBIC), float) / 255; n = ruido(h, w, sd + 1); k = .1 + r * .75 + (n - .5) * .3 + .35 * np.exp(-((u - .3) / .12) ** 2); a = mistura(np.array(cor) * .62, luz, k * .8); return rgba(a * (1 - .25 * u[..., None]))
-def tinta(cor, luz, sd=0, extra=None, n=256):
-    a = Atlas(n); f = fios(96, 96, cor, luz, sd); a.poe("fio", f); a.poe("cap", np.transpose(f, (1, 0, 2))[:, ::-1]); a.poe("ouro", metal(40, 60, (240, 192, 84), 3)); a.poe("prata", metal(40, 60, (206, 212, 224), 4)); a.poe("luz", brilho(32, 32, (255, 196, 90), (255, 250, 220)))
+    u, v = uvg(h, w); g = np.random.default_rng(sd); r = np.asarray(Image.fromarray((g.random((h // 3 + 1, 3)) * 255).astype("uint8")).resize((w, h), Image.BICUBIC), float) / 255; n = ruido(h, w, sd + 1); k = .22 + r * .7 + (n - .5) * .25 + (0 if longo else .3 * np.exp(-((u - .3) / .12) ** 2)); a = mistura(np.array(cor) * .85, luz, k * .95); return rgba(np.clip(a * (1.12 - (0 if longo else .18) * u[..., None]), 0, 255), 215)
+def tinta(cor, luz, sd=0, extra=None, n=512):
+    a = Atlas(n); f = fios(96, 96, cor, luz, sd); a.poe("fio", f); a.poe("longo", fios(96, 96, cor, luz, sd + 5, True)); a.poe("cap", np.transpose(f, (1, 0, 2))[:, ::-1]); a.poe("ouro", metal(40, 60, (240, 192, 84), 3)); a.poe("prata", metal(40, 60, (206, 212, 224), 4)); a.poe("luz", brilho(32, 32, (255, 196, 90), (255, 250, 220)))
     for n, x in (extra or {}).items(): a.poe(n, x)
     return a
 def calota(m, o, baixo, r=4.7, topo=33.0, n=36, cel="cap"):
@@ -25,7 +25,7 @@ def franja(m, o, L, y0=32.4, z=-4.7, w=1.25):
     for x0, x1, y1 in L: mecha(m, o, [(x0 * .7, y0, z + 1.3), (x0, y0 - 1.1, z - .3), ((x0 + x1) / 2, (y0 + y1) / 2, z - .55), (x1, y1, z - .2)], w)
 def espeto(m, o, L):
     for (x, y, z), (dx, dy, dz), w in L: b = V(x, y, z); d = V(dx, dy, dz); mecha(m, o, [b, b + d * .45, b + d * .8 + [0, -.3, .3], b + d], w, chato=.75, sobe=(0, 1, .01))
-def cadeia(m, pai, nome, P, w, n, forca=3, cel="fio", chato=.7):
+def cadeia(m, pai, nome, P, w, n, forca=3, cel="longo", chato=.7):
     """rabo longo dividido em n ossos, para balançar"""
     P = np.array(P, float); q = 6; tot = n * q; k = np.linspace(0, 1, len(P)); C = np.stack([np.interp(np.linspace(0, 1, tot + 1), k, P[:, i]) for i in range(3)], 1)
     for _ in range(3): C[1:-1] = (C[:-2] + 2 * C[1:-1] + C[2:]) / 4
@@ -52,7 +52,7 @@ def trevas_asas(m, tam, cel, borda):
         r = V(s * 1.6, 20.5, 2.6); m.osso(f"asa0_{l}", tuple(r), "body"); m.osso(f"asa0_{l}p", tuple(r + V(s * 8 * tam, 5 * tam, 1)), f"asa0_{l}"); m.osso(f"asa1_{l}", tuple(r - V(0, 4, 0)), "body"); m.osso(f"asa1_{l}p", tuple(r + V(s * 6 * tam, -7 * tam, 1)), f"asa1_{l}")
         for i in range(9):
             a = 1.25 - i * .29; L = tam * (24 - abs(i - 2) * 1.9); o = f"asa{0 if i < 5 else 1}_{l}"; P = [r + V(s * L * t * cos(a), L * t * sen(a) + 3 * tam * sen(t * 3.2), 1.5 * t) for t in np.linspace(0, .8, 9)]; c = P[-1]; g = a - .3
-            P += [c + V(s * tam * 3.4 * (sen(q) * (1 - q / 7)), tam * 3.4 * ((1 - cos(q)) * (1 - q / 7)) * (1 if i < 5 else -1), .2 * q) for q in np.linspace(.4, 5.4, 11)]; W = [tam * (2.4 * sen(PI * min(1, .18 + .82 * j / 19)) ** .8) * (1 - .55 * j / 19) + .05 for j in range(20)]; m.tubo(o, P, W, cel, 7, chato=.4, sobe=(0, 0, 1)); m.tubo(o, [p + V(0, 0, -.7) for p in P], [w * .3 for w in W], borda, 5)
+            P += [c + V(s * tam * 3.4 * (sen(q) * (1 - q / 7)), tam * 3.4 * ((1 - cos(q)) * (1 - q / 7)) * (1 if i < 5 else -1), .2 * q) for q in np.linspace(.4, 5.4, 11)]; W = [tam * (2.4 * sen(PI * min(1, .18 + .82 * j / 19)) ** .8) * (1 - .55 * j / 19) + .05 for j in range(20)]; P, W = P[::2] + [P[-1]], W[::2] + [W[-1]]; m.tubo(o, P, W, cel, 6, chato=.4, sobe=(0, 0, 1)); m.tubo(o, [p + V(0, 0, -.7) for p in P], [w * .3 for w in W], borda, 4)
 def pele_corpo(m, cel, inf=.12, partes="cabdepf", rosto=True):
     """segunda pele no corpo todo (osso, músculo, cortes)"""
     membros(m); f = dict.fromkeys("nsewud", cel); m.caixa_("head", (-4, 24, -4), (8, 8, 8), {**f, "n": cel + "_rosto" if rosto else cel}, inf); m.caixa_("body", (-4, 12, -2), (8, 12, 4), {**f, "n": cel + "_peito", "s": cel + "_peito"}, inf)
@@ -61,7 +61,7 @@ def pele_corpo(m, cel, inf=.12, partes="cabdepf", rosto=True):
 
 # ---------------------------------------------------------------- Diane
 def diane(ident, danca):
-    a = tinta((92, 50, 28), (176, 112, 66), 41, dict(fita=pano(48, 64, (244, 128, 30), 5), brilha=brilho(32, 32, (255, 140, 30), (255, 230, 170)), terra=osso_tex(48, 48, (168, 126, 84), 6))); a.salva("nj7p/" + ident); m = Modelo("nj7p." + ident, a, (5, 5, 1.5)); corpo(m); h = "head"
+    a = tinta((98, 54, 30), (190, 124, 76), 41, dict(fita=pano(48, 64, (244, 128, 30), 5), brilha=brilho(32, 32, (255, 140, 30), (255, 230, 170)), terra=osso_tex(48, 48, (168, 126, 84), 6))); a.salva("nj7p/" + ident); m = Modelo("nj7p." + ident, a, (5, 5, 1.5)); corpo(m); h = "head"
     calota(m, h, lambda f, l: 30.6 if f > .55 else 25.2 if f < -.3 else 27.5); franja(m, h, [(-3.6, -4.3, 26.6), (-2.4, -2.9, 28.2), (-1.1, -1.2, 28.7), (.3, .1, 28.9), (1.6, 1.7, 28.5), (2.9, 3.3, 28), (3.8, 4.4, 26.4)])
     for s, l in ((1, "e"), (-1, "d")):
         cadeia(m, h, "rabo" + l, [(s * 4.4, 30.4, 1), (s * 7.4, 31, 1.8), (s * 8.6, 27, 2.2), (s * 8.2, 21, 2.2), (s * 7.4, 15, 1.6), (s * 7, 11.6, .8)], lambda t: 2.15 * (.55 + 1.5 * t) * (1 - t) ** .55 + .06, 4, 4); cadeia(m, h, "pont" + l, [(s * 6.4, 31, 2.4), (s * 9.6, 28, 3), (s * 9.4, 22, 3.2), (s * 8.8, 17, 2.6)], lambda t: 1.1 * (1 - t ** 2) + .05, 3, 5)
@@ -133,7 +133,7 @@ def ban(ident, fase):
         for i, x in enumerate((-3.6, -1.8, 0, 1.8, 3.6)): cadeia(m, h, f"longo{i}", [(x, 30, 4.4), (x * 1.2, 26, 5.8), (x * 1.3, 21, 6), (x * 1.15, 16 - (i % 2), 5.2)], lambda t: 1.5 * (1 - t ** 2.2) + .05, 3, 4)
         for i in range(7): x = -3 + i; mecha(m, h, [(x, 25.2, -4.2), (x * .95, 24.4, -4.7), (x * .8, 23.2, -4.6)], .5)
         for s in (1, -1): m.esfera(h, .5, "rubro", (s * 2, 27.7, -4.1), 8, 6, estica=(1.5, .7, .5))
-        for i in range(9): t = i * .7; b = V(5 * cos(t), 12 + (i % 3) * 4, 3.4 * sen(t)); m.osso(f"brasa{i}", tuple(b), "body"); m.cristal(f"brasa{i}", b, b + V(cos(t) * 2.6, 5, sen(t) * 2.6), .7, "rubro", 4, .3); MOVE.setdefault(m.id, []).append((f"brasa{i}", 9, i))
+        for i in range(9): t = i * .7; b = V(6 * cos(t), 12 + (i % 3) * 4, 1.4 + 2.4 * abs(sen(t))); m.osso(f"brasa{i}", tuple(b), "body"); m.cristal(f"brasa{i}", b, b + V(cos(t) * 2.6, 5, abs(sen(t)) * 2.6), .7, "rubro", 4, .3); MOVE.setdefault(m.id, []).append((f"brasa{i}", 9, i))
     return m.salva()
 # ---------------------------------------------------------------- Meliodas
 def cabo_dragao(m, o, f, k=1):
@@ -141,7 +141,7 @@ def cabo_dragao(m, o, f, k=1):
     m.tubo(o, [f(0, y, 0) for y in (0, 2, 4.4)], [.62 * k, .74 * k, .62 * k], "couro", 8, (3, 1)); m.tubo(o, [f(x, .1 + abs(x) * .16, 0) for x in np.linspace(-2.6, 2.6, 9)], [.2 * k, .5 * k, .62 * k, .72 * k, .8 * k, .72 * k, .62 * k, .5 * k, .2 * k], "verde", 7); m.tubo(o, [f(0, 4.2, 0), f(0, 5.4, 0), f(0, 6.4, -.5), f(0, 6.7, -1.9), f(0, 6.4, -3)], [.75 * k, 1.05 * k, 1.1 * k, .8 * k, .3 * k], "verde", 8)
     for s in (1, -1): m.esfera(o, .26 * k, "olho", f(s * .72, 6.9, -1), 8, 5); m.tubo(o, [f(s * .6, 6.8, 0), f(s * 1.2, 7.8, .8), f(s * 1.1, 8.6, 2)], [.34 * k, .24 * k, .03], "osso", 5)
 def meliodas(ident, q):
-    pret = lambda h, w: rgba(mistura((8, 4, 16), (54, 20, 92), ruido(h, w, 5, 5) * 1.4 - .3)); rx = brilho(32, 32, (140, 40, 230), (236, 190, 255)); a = tinta((226, 178, 62), (255, 244, 176), 71, dict(verde=osso_tex(48, 48, (52, 118, 70), 4), couro=pano(40, 48, (110, 66, 40), 7), olho=brilho(16, 16, (255, 60, 40), (255, 230, 160)), osso=osso_tex(32, 32, (226, 216, 190), 8), trevas=pret(64, 96), borda=rx, preto=rgba(np.ones((16, 16, 3)) * (10, 4, 18)))); a.salva("nj7p/" + ident); m = Modelo("nj7p." + ident, a, (12, 8, 1.6) if q >= 2 else (5, 5, 1.5)); corpo(m); h = "head"
+    pret = lambda h, w: rgba(mistura((8, 4, 16), (54, 20, 92), ruido(h, w, 5, 5) * 1.4 - .3)); rx = brilho(32, 32, (140, 40, 230), (236, 190, 255)); a = tinta((240, 192, 74), (255, 246, 186), 71, dict(verde=osso_tex(48, 48, (52, 118, 70), 4), couro=pano(40, 48, (110, 66, 40), 7), olho=brilho(16, 16, (255, 60, 40), (255, 230, 160)), osso=osso_tex(32, 32, (226, 216, 190), 8), trevas=pret(64, 96), borda=rx, preto=rgba(np.ones((16, 16, 3)) * (10, 4, 18)))); a.salva("nj7p/" + ident); m = Modelo("nj7p." + ident, a, (12, 8, 1.6) if q >= 2 else (5, 5, 1.5)); corpo(m); h = "head"
     calota(m, h, lambda f, l: 30.6 if f > .55 else 25.2 if f < -.2 else 27.2); g = np.random.default_rng(9); L = []
     for i in range(26): t = i * 2.4; r = 4.2 * math.sqrt((i + .5) / 26); x, z = r * cos(t), r * sen(t); L.append(((x, 32.7 - r * .25, z), (x * .62, 2.4 - r * .18 + g.random() * 1.2, z * .55 + .5), 1.5))
     espeto(m, h, L); franja(m, h, [(-3.8, -4.6, 26.4), (-2.8, -3.6, 28), (-1.6, -1.2, 28.6), (-.4, -.9, 29.3), (.8, 1.4, 28.4), (2, 3, 28.4), (3.4, 4.5, 26.4)], w=1.35)
@@ -153,7 +153,7 @@ def meliodas(ident, q):
     if q >= 1:   # marca do demônio, olhos negros
         for s in (1, -1): m.esfera(h, .72, "preto", (s * 2, 27.6, -4.02), 10, 6, estica=(1.35, .8, .25)); m.esfera(h, .24, "borda", (s * 2, 27.6, -4.25), 8, 5, estica=(1, 1.3, .3))
         esp = lambda cx, cy, r, v, s=1, z=-4.3: [[cx + s * r * (1 - t) * cos(v * t * 6.28), cy + r * (1 - t) * sen(v * t * 6.28), z] for t in np.linspace(0, .9, 26)]; m.tubo(h, esp(1.6, 30.2, 1.7, 1.5), [.34 * (1 - .6 * j / 25) for j in range(26)], "preto", 5); m.tubo(h, [[3.1, 30, -4.3], [3.8, 28.6, -4.35], [3.5, 26.6, -4.35], [3.9, 25.2, -4.2]], [.34, .4, .3, .04], "preto", 5); m.osso("fumo", (0, 24, 0), "body"); g = np.random.default_rng(3)
-        for i in range(7 + q * 3): t = i * 2.4; b = V(4.4 * cos(t), 13 + 10 * g.random(), 3 * sen(t)); n = f"fumo{i}"; m.osso(n, tuple(b), "fumo"); m.tubo(n, [b + V(cos(t) * k * 3 + sen(k * 5) * .8, 6 * k, sen(t) * k * 3) for k in np.linspace(0, 1, 9)], [1.05 * sen(PI * min(1, .15 + .85 * k)) + .03 for k in np.linspace(0, 1, 9)], "trevas", 6); MOVE.setdefault(m.id, []).append((n, 10, i))
+        for i in range(7 + q * 3): t = i * 2.4; b = V(5.2 * cos(t), 12 + 9 * g.random(), 1.6 + 2 * abs(sen(t))); n = f"fumo{i}"; m.osso(n, tuple(b), "fumo"); m.tubo(n, [b + V(cos(t) * k * 3 + sen(k * 5) * .8, 6 * k, abs(sen(t)) * k * 3) for k in np.linspace(0, 1, 9)], [1.05 * sen(PI * min(1, .15 + .85 * k)) + .03 for k in np.linspace(0, 1, 9)], "trevas", 6); MOVE.setdefault(m.id, []).append((n, 10, i))
     if q >= 2: trevas_asas(m, .92 if q == 2 else 1.25, "trevas", "borda"); membros(m); [m.tubo(o, [[x + 2.35 * cos(t * 7), 21 - 8.6 * t, 2.35 * sen(t * 7)] for t in np.linspace(0, 1, 26)], .3, "preto", 5) for o, x in (("rightArm", -6), ("leftArm", 6))]
     if q == 3:
         for s in (1, -1): m.tubo(h, [[s * 3.4, 31.6, -1.4], [s * 6, 34, -2.2], [s * 6.6, 38, -1.6], [s * 4.8, 41.4, .4]], [1.25, 1.1, .75, .04], "trevas", 8); m.tubo(h, [[s * 3.6, 31.8, -2.2], [s * 6.2, 34.2, -3], [s * 6.8, 38, -2.1], [s * 4.9, 41, .1]], [.3, .3, .2, .03], "borda", 5); m.torno("body", [(2.4, 0), (3.6, .8), (3.1, 2.2), (.05, 3.4)], "trevas", (s * 6, 23, 0), "y", 12, (1, 1)); [m.cristal("body", (s * (6 + k), 25, k - 1), (s * (9 + k * 2), 30 - k, k), .8, "borda", 4, .3) for k in range(3)]

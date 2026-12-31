@@ -13,7 +13,7 @@ export const ligado = () => tentar(() => world.getDynamicProperty(N + "sem_estra
 export const defineEstrago = (v) => world.setDynamicProperty(N + "sem_estrago", v ? undefined : true);
 
 const fila = []; let pendentes = 0;
-const memoria = [];                                     // o que foi quebrado, para a Elizabeth poder curar a terra
+const memoria = [];                                     // o que foi quebrado, para a Aurora poder curar a terra
 const mexe = (dim, x, y, z, novo) => tentar(() => {
   const b = dim.getBlock({ x, y, z }); if (!b || b.isAir || b.isLiquid || duro(b.typeId)) return false;
   memoria.push([dim.id, x, y, z, b.permutation, agora()]); if (memoria.length > MEMORIA) memoria.splice(0, 2000);

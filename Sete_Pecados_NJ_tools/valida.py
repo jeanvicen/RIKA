@@ -1,6 +1,7 @@
 """Confere se tudo que o pacote cita existe: geometria, ossos, texturas, animações, partículas, itens, receitas, propriedades e importações."""
 import json, glob, os, re, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BP, RP = R + "/Sete_Pecados_NJ_BP", R + "/Sete_Pecados_NJ_RP"; E = []
+R = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)));   # python3 valida.py [pasta com BP e RP]
+BP, RP = R + "/Sete_Pecados_NJ_BP", R + "/Sete_Pecados_NJ_RP"; E = []
 def ler(p):
     try: return json.loads(re.sub(r"^\s*//.*$", "", open(p, encoding="utf-8-sig").read(), flags=re.M))
     except Exception as x: E.append(f"JSON ruim {p}: {x}"); return {}
@@ -42,7 +43,7 @@ def cliente(p, d, tipo):
     return i
 SOBRA = ("trono_",)   # entidades antigas que nenhum script usa
 ce = {cliente(p, d, "client_entity") for p, d in J(RP, "entity").items() if not any(s in p for s in SOBRA)}; at = {cliente(p, d, "attachable") for p, d in J(RP, "attachables").items()}
-E += [f"entidade {e} sem visual" for e in set(ents) - ce if not any(s in e for s in SOBRA)] + [f"visual {e} sem entidade" for e in ce - set(ents) if e] + [f"acoplável {a} sem item" for a in at - set(itens) if a]
+E += [f"entidade {e} sem visual" for e in set(ents) - ce if e != "minecraft:player" and not any(s in e for s in SOBRA)] + [f"visual {e} sem entidade" for e in ce - set(ents) if e] + [f"acoplável {a} sem item" for a in at - set(itens) if a]
 IT = ler(RP + "/textures/item_texture.json").get("texture_data", {})
 for k, v in IT.items():
     if isinstance(v["textures"], str) and not img(v["textures"]): E.append(f"item_texture {k}: {v['textures']} não existe")
@@ -55,7 +56,7 @@ js = {p: open(p, encoding="utf-8").read() for p in glob.glob(BP + "/scripts/**/*
 for n in set(re.findall(r'\bpart\([^,"\n]+(?:\([^)]*\))?, "(\w+)"', tudo)):
     if "nj7p:" + n not in parts: E.append(f"script usa partícula {n} que não existe")
 for n in set(re.findall(r'gesto\([\w.]+, "(\w+)"', tudo)):
-    if "animation.nj7p.p." + n not in anim: E.append(f"gesto {n} não existe")
+    if "animation.nj7p.p." + n not in anim and not (n.endswith("_") and any(a.startswith("animation.nj7p.p." + n) for a in anim)): E.append(f"gesto {n} não existe")
 for n in set(re.findall(r'peca\([^"\n]*?"(\w+)"', tudo)) | set(re.findall(r'tipo: "(\w+)"', tudo)):
     if "nj7p:" + n not in ents: E.append(f"peça {n} não existe")
 for n in set(re.findall(r'\bI\("(\w+)"\)', tudo)) | {"m_" + m for m in re.findall(r"^  (\w+): \{ nome:", js[BP + "/scripts/pecados/merlin/magias.js"], re.M)}:

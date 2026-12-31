@@ -12,7 +12,12 @@
         "t1": "textures/nj7p/circulo1",
         "t2": "textures/nj7p/circulo2",
         "t3": "textures/nj7p/circulo3",
-        "t4": "textures/nj7p/circulo4"
+        "t4": "textures/nj7p/circulo4",
+        "t5": "textures/nj7p/circulo5",
+        "t6": "textures/nj7p/circulo6",
+        "t7": "textures/nj7p/circulo7",
+        "t8": "textures/nj7p/circulo8",
+        "t9": "textures/nj7p/circulo9"
       },
       "geometry": {
         "default": "geometry.nj7p.selo"
@@ -27,7 +32,7 @@
         "scale": "q.property('nj7p:escala')"
       },
       "render_controllers": [
-        "controller.render.nj7p.cor5"
+        "controller.render.nj7p.cor10"
       ]
     }
   }

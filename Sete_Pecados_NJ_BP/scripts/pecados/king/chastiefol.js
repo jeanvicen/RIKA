@@ -3,7 +3,8 @@ import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { solido, impede, podeAgir } from "../../nucleo/base.js";
 import { portao, empurra, certeiro } from "../../nucleo/combate.js";
 import { daVoo } from "../../nucleo/voo.js";
-import { part, peca, gesto, CIRCULO } from "../../nucleo/efeitos.js";
+import { part, peca, gesto, CIRCULO, COR } from "../../nucleo/efeitos.js";
+import { cratera, destrocos } from "../../nucleo/estrago.js";
 
 export const CONTROL_ITEM = "njking:lanca_do_rei";
 const DOMAIN_ITEM = "njking:poderes_dominio";   // v1.4.0 — item dos Poderes do Domínio
@@ -1039,6 +1040,8 @@ function fireSunRay(sf, player, aim, target, evo) {
     dim.playSound("random.explode", base, { volume: 1.6, pitch: 0.7 });
     dim.playSound("ambient.weather.thunder", base, { volume: 1.2, pitch: 1.6 });
     dim.spawnParticle("minecraft:huge_explosion_emitter", base);
+    peca(dim, "impacto", base, { escala: R / 4, vida: 1.1, cor: COR.sol[0] }); peca(dim, "rachadura", { ...base, y: base.y + 0.05 }, { escala: R / 3, vida: 4, cor: 1 });
+    destrocos(dim, base, evo ? 2.2 : 1.5); cratera(dim, base, evo ? 5.5 : 3.6, { achata: 0.6, borda: ["minecraft:magma", "minecraft:blackstone"], poupa: player });
     for (let i = 0; i < 3; i++) ring(dim, base, R * (0.4 + i * 0.3), 28, base.y + 0.3);
     for (let i = 0; i < 24; i++) beamParticle(dim, { x: head.x + (Math.random() - 0.5), y: head.y + (Math.random() - 0.5), z: head.z + (Math.random() - 0.5) });
   } catch (err) { /* ignora */ }

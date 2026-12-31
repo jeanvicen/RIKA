@@ -1,0 +1,35 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "nj7p:ciro"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "FRF",
+      "LLL"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:feather"
+      },
+      "R": {
+        "item": "minecraft:lightning_rod"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:feather"
+      }
+    ],
+    "result": {
+      "item": "nj7p:ciro",
+      "count": 1
+    }
+  }
+}

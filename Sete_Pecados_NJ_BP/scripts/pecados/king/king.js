@@ -1,7 +1,8 @@
 // King, o Pecado da Preguiça: cachecol, asas e poderes do Rei das Fadas. O Chastiefol em si mora em chastiefol.js.
 import { registrar, N, tentar, cada, agora, est, jogadores, cabeca, recarga, recarregar, segundos, aviso, fala, ef, ativo, treme, ladoDe, cabe, menos, tam, peito } from "../../nucleo/base.js";
-import { part, som, peca, gesto, CIRCULO } from "../../nucleo/efeitos.js";
+import { part, som, peca, gesto, CIRCULO, COR } from "../../nucleo/efeitos.js";
 import { fere, hostil, vida, vivo, mira, emVolta, depois } from "../../nucleo/combate.js";
+import { impacto } from "../../nucleo/golpes.js";
 import { veste } from "../../nucleo/itens.js";
 import { daVoo } from "../../nucleo/voo.js";
 import { menu } from "../../nucleo/painel.js";
@@ -56,7 +57,7 @@ function desastre(p) {
     const h = vida(e), falta = h ? h.effectiveMax - h.currentValue : 0, ven = tentar(() => e.getEffect("poison"));
     fere(p, e, Math.min(e.typeId === "minecraft:player" ? 7 : 40, 2 + falta * 0.3));
     if (ven) ef(e, "wither", Math.min(200, ven.duration + 60), Math.min(3, ven.amplifier + 1)); else { ef(e, "poison", 120, 1); ef(e, "wither", 60, 0); }
-    const c = peito(e); part(d, "suga", c, "sangue", 16, 1.2); part(d, "fumaca", c, "veneno", 6, 0.6); part(d, "explode", c, "sangue", 14, 0.9);
+    peca(d, "espinhos", e.location, { escala: 0.55, vida: 2, cor: COR.veneno[0], yaw: Math.random() * 360 }); peca(d, "rachadura", { ...e.location, y: e.location.y + 0.05 }, { escala: 1, vida: 3, cor: 3 }); const c = peito(e); part(d, "suga", c, "sangue", 16, 1.2); part(d, "fumaca", c, "veneno", 6, 0.6); part(d, "explode", c, "sangue", 14, 0.9);
   }
   treme(p, 0.2, 0.25); aviso(p, `§2Disaster §7agravou as feridas de ${al.length}`);
 }
@@ -85,7 +86,7 @@ function danca(p) {
     for (const g of [2.1, 1.6, 2.6, 1, 3.1]) { const q = { x: a.x + Math.cos(base + g) * 2, y: a.y + 0.1, z: a.z + Math.sin(base + g) * 2 }; if (cabe(d, q)) { vai = q; break; } }
     const c0 = peito(p); if (vai) tentar(() => p.teleport(vai, { facingLocation: peito(alvo) })); const c1 = peito(p), v = menos(c1, c0);
     for (let k = 0; k <= 6; k++) part(d, "folha", { x: c0.x + v.x * k / 6, y: c0.y + v.y * k / 6, z: c0.z + v.z * k / 6 }, "fada", 3, 0.3);
-    gesto(p, "danca", 0.1); fere(p, alvo, i === 2 ? 7 : 4); part(d, "explode", peito(alvo), i === 2 ? "ouro" : "fada", 20, 1.2); part(d, "onda", peito(alvo), "fada", 1, 1.6); som(d, "mace.smash_air", a, 0.8, 1.2 + i * 0.2);
+    gesto(p, "danca", 0.1); if (i === 2) impacto(p, { ...alvo.location }, { raio: 4.5, dano: 3, cor: "ouro", cratera: 2.8, sobe: 0.7 }); fere(p, alvo, i === 2 ? 7 : 4); part(d, "explode", peito(alvo), i === 2 ? "ouro" : "fada", 20, 1.2); part(d, "onda", peito(alvo), "fada", 1, 1.6); som(d, "mace.smash_air", a, 0.8, 1.2 + i * 0.2);
   });
 }
 /** o travesseiro (Guardian simplificado) vira montaria */

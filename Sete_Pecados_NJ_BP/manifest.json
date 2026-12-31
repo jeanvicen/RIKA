@@ -8,10 +8,10 @@
   },
   "header": {
     "name": "7 Pecados NJ (BP)",
-    "description": "7 Pecados NJ — King e Merlin, por 0neajx. Inspirado em Nanatsu no Taizai; Chastiefol baseada na de Embermora Studio.",
+    "description": "7 Pecados NJ — King, Merlin e seis heróis originais, por 0neajx. King e Merlin inspirados em Nanatsu no Taizai; Chastiefol baseada na de Embermora Studio.",
     "uuid": "f0fdaf18-e818-4818-af0b-a6181ea96baa",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -26,7 +26,7 @@
       "type": "data",
       "uuid": "e7c94e6e-dda0-4d98-a9b9-562cd590794c",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -36,7 +36,7 @@
       "language": "javascript",
       "uuid": "db18abed-2e62-4c89-9299-061f23a340f9",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -47,7 +47,7 @@
     {
       "uuid": "91191e35-3979-454a-b734-3f0016901167",
       "version": [
-        2,
+        3,
         0,
         0
       ]

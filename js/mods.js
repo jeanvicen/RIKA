@@ -142,20 +142,24 @@ var MODS = {
   chastiefol: {
     nome: "7 Pecados NJ",
     cores: { fundo: "#1f4d2e", topo: "#6fae3f", luz: "#ffe45c" },
-    frase: "O King com a lança Chastiefol e a Merlin com o Aldan, no mesmo mod.",
+    frase: "King, Merlin e seis heróis novos, com gigante de 17 blocos e poder que quebra o cenário.",
     partes: [
       ["King", "Crie o cachecol verde e a Lança do King chega junto. São as 9 formas da Chastiefol, com o urso guardião e o Parar o Tempo."],
       ["Asas do King", "Agache 2 vezes sem a lança na mão e abra as transformações. As asas voam de verdade, e com as Asas do Rei você usa 3 formas ao mesmo tempo."],
       ["Merlin", "Crie o chapéu e o Aldan flutua do seu lado. São 16 magias: agache 2 vezes com ele na mão, escolha uma e é só tocar pra usar."],
       ["Infinity", "Mantém suas magias ativas enquanto durar a mana. A Forma Infinity ainda deixa a Merlin voar."],
+      ["Serra, a Colossa", "Vira gigante de até 17 blocos, uns 6 Iron Golems empilhados. Anda, corre, senta e minera em blocão."],
+      ["Zênite", "Machado de sol. De dia rasga a roupa e fica do tamanho de um Iron Golem, só músculo."],
+      ["Cinzal", "Beba a taça e o corpo sempre volta: do osso, para a carne, para a pele, na frente de todo mundo."],
+      ["Ciro, Íris e Aurora", "Espada de raio, arco de cristal e asas de luz. Cada um com roupas, golpes e transformações."],
       ["Nada se perde", "Os itens ficam com você mesmo quando você morre."]
     ],
-    aviso: "Versão recém-lançada, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
+    aviso: "Versão recém-lançada, ainda em teste no celular. Teste numa cópia do mundo e sem outros mods que mexem no jogador, porque o gigante pode não crescer.",
     credito: "Chastiefol baseada no mod da Embermora Studio, com autorização do criador. Versão NJ de @0neajx.",
     idioma: "Português", minecraft: "1.26.51 ou mais novo",
-    versao: "2.0.0", tamanho: 3819414,
-    arquivo: "Sete-Pecados-NJ-v2.0.0.mcaddon",
-    baixar: "arquivos/Sete-Pecados-NJ-v2.0.0.mcaddon"
+    versao: "3.0.0", tamanho: 9305143,
+    arquivo: "Sete-Pecados-NJ-v3.0.0.mcaddon",
+    baixar: "arquivos/Sete-Pecados-NJ-v3.0.0.mcaddon"
   },
   gauntlet: {
     nome: "Manopla do Infinito",

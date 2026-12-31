@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "nj7p:rachadura",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/nj7p/rachadura0",
+        "t0": "textures/nj7p/rachadura0",
+        "t1": "textures/nj7p/rachadura1",
+        "t2": "textures/nj7p/rachadura2",
+        "t3": "textures/nj7p/rachadura3",
+        "t4": "textures/nj7p/rachadura4",
+        "t5": "textures/nj7p/rachadura5",
+        "t6": "textures/nj7p/rachadura6"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.rachadura"
+      },
+      "animations": {
+        "a": "animation.nj7p.fx.rachadura"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ],
+        "scale": "q.property('nj7p:escala')"
+      },
+      "render_controllers": [
+        "controller.render.nj7p.cor7"
+      ]
+    }
+  }
+}

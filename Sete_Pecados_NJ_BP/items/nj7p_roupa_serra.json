@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "nj7p:roupa_serra",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "nj7p_roupa_serra",
+      "minecraft:display_name": {
+        "value": "§fCouro de Montanhista"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 6
+      }
+    }
+  }
+}

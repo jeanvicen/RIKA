@@ -72,8 +72,8 @@ CORES = dict(roxo=((190, 70, 255), (246, 214, 255)), fogo=((255, 96, 20), (255, 
     terra=((128, 92, 62), (196, 160, 118)), treva=((34, 8, 52), (168, 70, 240)), luz=((255, 206, 110), (255, 252, 236)), rosa=((255, 70, 170), (255, 220, 242)), sol=((255, 120, 10), (255, 240, 150)))
 def atlas_terra():
     """mesmas células da magia, em pedra e areia: nada brilha"""
-    a = Atlas(256); T = lambda h, w, c, s: osso_tex(h, w, c, s); a.poe("luz", T(48, 48, (150, 116, 84), 31)); a.poe("nucleo", T(48, 48, (186, 156, 118), 32)); a.poe("cristal", T(64, 64, (122, 104, 92), 33)); a.poe("casca", T(64, 96, (104, 82, 62), 34)); a.poe("trama", T(128, 128, (112, 92, 74), 35)); a.poe("nebula", T(96, 128, (118, 88, 60), 36))
-    n = ruido(64, 128, 37); u, v = uvg(64, 128); f = np.abs(((u * 2 + v * 1.2 + n * .9) % .5) - .25) < .1 + .06 * n; a.poe("fluxo", rgba(mistura((150, 112, 70), (224, 190, 132), n * 1.5 - .2), np.where(f, 255, 0))); a.poe("escama", T(64, 64, (96, 78, 64), 38)); a.poe("ouro", metal(48, 64, (150, 140, 130), 24)); return a
+    a = Atlas(256); T = lambda h, w, c, s: osso_tex(h, w, c, s); a.poe("luz", T(48, 48, (206, 168, 126), 31)); a.poe("nucleo", T(48, 48, (232, 204, 164), 32)); a.poe("cristal", T(64, 64, (178, 156, 138), 33)); a.poe("casca", T(64, 96, (160, 130, 100), 34)); a.poe("trama", T(128, 128, (168, 142, 116), 35)); a.poe("nebula", T(96, 128, (170, 130, 92), 36))
+    n = ruido(64, 128, 37); u, v = uvg(64, 128); f = np.abs(((u * 2 + v * 1.2 + n * .9) % .5) - .25) < .1 + .06 * n; a.poe("fluxo", rgba(mistura((150, 112, 70), (224, 190, 132), n * 1.5 - .2), np.where(f, 255, 0))); a.poe("escama", T(64, 64, (150, 124, 102), 38)); a.poe("ouro", metal(48, 64, (150, 140, 130), 24)); return a
 def atlas_magia(cor):
     if cor == "terra": return atlas_terra()
     c, l = CORES[cor]; a = Atlas(256); e = tuple(int(q * .35) for q in c); a.poe("luz", brilho(48, 48, c, l)); a.poe("nucleo", brilho(48, 48, l, (255, 255, 255))); a.poe("cristal", cristal(64, 64, c, l, 21, 50)); a.poe("casca", trama(64, 96, l, 4)); a.poe("trama", trama(128, 128, c, 7)); a.poe("nebula", cosmos(96, 128, e, c, l, 22, .01, 26))

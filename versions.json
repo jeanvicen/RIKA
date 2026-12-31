@@ -1,15 +1,15 @@
 {
  "chastiefol": {
-  "download_url": "arquivos/Sete-Pecados-NJ-v2.0.0.mcaddon",
-  "file_name": "Sete-Pecados-NJ-v2.0.0.mcaddon",
+  "download_url": "arquivos/Sete-Pecados-NJ-v3.0.0.mcaddon",
+  "file_name": "Sete-Pecados-NJ-v3.0.0.mcaddon",
   "highlights": [
-   "O Chastiefol NJ agora é o 7 Pecados NJ",
-   "Merlin nova: chapéu, Aldan flutuante e 16 magias",
-   "Asas do King com voo refeito e 3 formas ao mesmo tempo",
-   "Lança, travesseiro e girassol com visual novo"
+   "Seis heróis novos: Serra, Zênite, Cinzal, Ciro, Íris e Aurora",
+   "Gigante de verdade: até 17 blocos, mina em blocão",
+   "Poderes do King e da Merlin mais fortes e quebrando o cenário",
+   "Regeneração do osso até a pele, na frente de todo mundo"
   ],
-  "version": "2.0.0",
-  "size": 3819414
+  "version": "3.0.0",
+  "size": 9305143
  },
  "mahoraga": {
   "version": "1.3.13 PT-BR",

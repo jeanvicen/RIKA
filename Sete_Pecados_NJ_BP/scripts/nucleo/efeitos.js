@@ -46,5 +46,6 @@ const varre = () => { for (const d of DIMS) for (const e of tentar(() => world.g
 world.afterEvents.worldLoad.subscribe(() => daqui(20, varre));
 world.afterEvents.entityLoad.subscribe(({ entity }) => { if (visual(entity) && !vivos.has(entity.id)) system.run(() => tentar(() => entity.remove())); });
 
-export const gesto = (p, nome, mistura = 0.2, controle = "nj7p_gesto") => tentar(() => p.playAnimation("animation.nj7p.p." + nome, { blendOutTime: mistura, controller: controle }));
+const FICA = new Set(["senta", "agarra", "gig_parado", "gig_anda", "gig_corre"]);                        // poses que ficam até outra animação entrar no mesmo controle
+export const gesto = (p, nome, mistura = 0.2, controle = "nj7p_gesto") => tentar(() => p.playAnimation("animation.nj7p.p." + nome, { blendOutTime: mistura, controller: controle, ...(FICA.has(nome) ? { stopExpression: "0" } : {}) }));
 export const paraGesto = (p, controle = "nj7p_gesto") => tentar(() => p.playAnimation("animation.nj7p.nada", { blendOutTime: 0.25, controller: controle }));

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:camera_preset": {
+    "identifier": "nj7p:colosso",
+    "inherit_from": "minecraft:follow_orbit",
+    "radius": 36,
+    "entity_offset": [
+      0.0,
+      9.2,
+      0.0
+    ],
+    "view_offset": [
+      0.0,
+      0.0
+    ]
+  }
+}
