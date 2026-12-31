@@ -68,8 +68,14 @@ def trama(h, w, cor, n=6):
             cx, cy = (i + .5 * (j % 2) + .5) * p, j * p * .86; P = [(cx + p * .5 * cos(a), cy + p * .5 * sen(a)) for a in np.linspace(PI / 6, 2 * PI + PI / 6, 7)]; d.line(P, fill=255, width=S * 2); d.ellipse([cx - S * 1.3, cy - S * 1.3, cx + S * 1.3, cy + S * 1.3], fill=255) if (i + j) % 3 == 0 else None
     k = np.asarray(m.resize((w, h), Image.LANCZOS), float) / 255; return rgba(mistura(cor, (255, 255, 255), k * .8), np.where(k > .3, LUZ, 0))
 
-CORES = dict(roxo=((190, 70, 255), (246, 214, 255)), fogo=((255, 96, 20), (255, 236, 150)), gelo=((70, 170, 255), (230, 250, 255)), raio=((255, 206, 40), (255, 253, 214)), veneno=((104, 210, 40), (230, 255, 150)), sangue=((224, 24, 64), (255, 190, 190)))
+CORES = dict(roxo=((190, 70, 255), (246, 214, 255)), fogo=((255, 96, 20), (255, 236, 150)), gelo=((70, 170, 255), (230, 250, 255)), raio=((255, 206, 40), (255, 253, 214)), veneno=((104, 210, 40), (230, 255, 150)), sangue=((224, 24, 64), (255, 190, 190)),
+    terra=((128, 92, 62), (196, 160, 118)), treva=((34, 8, 52), (168, 70, 240)), luz=((255, 206, 110), (255, 252, 236)), rosa=((255, 70, 170), (255, 220, 242)), sol=((255, 120, 10), (255, 240, 150)))
+def atlas_terra():
+    """mesmas células da magia, em pedra e areia: nada brilha"""
+    a = Atlas(256); T = lambda h, w, c, s: osso_tex(h, w, c, s); a.poe("luz", T(48, 48, (150, 116, 84), 31)); a.poe("nucleo", T(48, 48, (186, 156, 118), 32)); a.poe("cristal", T(64, 64, (122, 104, 92), 33)); a.poe("casca", T(64, 96, (104, 82, 62), 34)); a.poe("trama", T(128, 128, (112, 92, 74), 35)); a.poe("nebula", T(96, 128, (118, 88, 60), 36))
+    n = ruido(64, 128, 37); u, v = uvg(64, 128); f = np.abs(((u * 2 + v * 1.2 + n * .9) % .5) - .25) < .1 + .06 * n; a.poe("fluxo", rgba(mistura((150, 112, 70), (224, 190, 132), n * 1.5 - .2), np.where(f, 255, 0))); a.poe("escama", T(64, 64, (96, 78, 64), 38)); a.poe("ouro", metal(48, 64, (150, 140, 130), 24)); return a
 def atlas_magia(cor):
+    if cor == "terra": return atlas_terra()
     c, l = CORES[cor]; a = Atlas(256); e = tuple(int(q * .35) for q in c); a.poe("luz", brilho(48, 48, c, l)); a.poe("nucleo", brilho(48, 48, l, (255, 255, 255))); a.poe("cristal", cristal(64, 64, c, l, 21, 50)); a.poe("casca", trama(64, 96, l, 4)); a.poe("trama", trama(128, 128, c, 7)); a.poe("nebula", cosmos(96, 128, e, c, l, 22, .01, 26))
     n = ruido(64, 128, 23, 6); u, v = uvg(64, 128); f = np.abs(((u * 2 + v * 1.2 + n * .9) % .5) - .25) < .07 + .06 * n; a.poe("fluxo", rgba(mistura(c, l, n * 1.5 - .2), np.where(f, LUZ, 0)))
     y, x = np.mgrid[0:64, 0:64].astype(float); r = np.hypot(((x + (y // 8 % 2) * 4) % 8) - 4, y % 8) / 6; a.poe("escama", rgba(mistura(l, e, r * 1.2), 60)); a.poe("ouro", metal(48, 64, (240, 190, 80), 24)); return a
@@ -135,9 +141,9 @@ def gera():
     q = {}
     for inf, n in ((0, "chapeu"), (1, "chapeu_infinity")): a = atlas_chapeu(inf); a.salva("nj7p/" + n); q[n] = chapeu(a, "nj7p." + n, inf)
     a = atlas_aldan(); a.salva("nj7p/aldan"); q["aldan"] = aldan(a, "nj7p.aldan", 0); q["aldan_mao"] = aldan(a, "nj7p.aldan_mao", 1)
-    for c in CORES: A = atlas_magia(c); A.salva("nj7p/magia_" + c)
-    for i, (cor, claro, modo) in enumerate((((178, 70, 255), (255, 230, 255), 0), ((255, 190, 50), (255, 252, 214), 1), ((60, 220, 120), (236, 255, 214), 2), ((232, 26, 60), (255, 206, 206), 3), ((60, 160, 255), (230, 250, 255), 0))): C = Atlas(256); C.poe("c", runas(256, cor, claro, modo)); C.salva(f"nj7p/circulo{i}")
+    for c in CORES: A = atlas_magia(c); A.salva("nj7p/magia_" + c); A6 = A if c == "sangue" else (A6 if c in list(CORES)[6:] else None)
+    for i, (cor, claro, modo) in enumerate((((178, 70, 255), (255, 230, 255), 0), ((255, 190, 50), (255, 252, 214), 1), ((60, 220, 120), (236, 255, 214), 2), ((232, 26, 60), (255, 206, 206), 3), ((60, 160, 255), (230, 250, 255), 0), ((255, 196, 80), (255, 252, 230), 4), ((255, 120, 10), (255, 244, 170), 5), ((255, 70, 170), (255, 226, 244), 0), ((214, 130, 50), (255, 226, 170), 6), ((110, 24, 180), (220, 150, 255), 3))): C = Atlas(256); C.poe("c", runas(256, cor, claro, modo)); C.salva(f"nj7p/circulo{i}")
     q["circulo"] = circulo(C); q["selo"] = selo(C)
-    for f in (cubo, caixao, esfera, agulha, raio, gelo, tornado, dragao): q[f.__name__] = f(A)
+    for f in (cubo, caixao, esfera, agulha, raio, gelo, tornado, dragao): q[f.__name__] = f(A6)
     return q
 if __name__ == "__main__": print(gera())

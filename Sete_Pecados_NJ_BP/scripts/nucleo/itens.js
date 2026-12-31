@@ -35,7 +35,7 @@ export function desbloqueia(p, x) {
 export function esquece(p, x) { p.setDynamicProperty(N + "tem_" + x.id, undefined); tentar(() => x.aoTirar?.(p)); for (const { i } of acha(p, [...x.vestes, x.controle.id])) bolsa(p).setItem(i, undefined); if (x.vestes.includes(cabeca(p)?.typeId)) p.getComponent("minecraft:equippable").setEquipment(EquipmentSlot.Head, undefined); }
 
 function cuida(p) {
-  const s = est(p), at = ativo(p), sumiu = (s.sumiu ??= {});
+  const s = est(p), at = ativo(p), sumiu = (s.sumiu ??= {}), meus = [...pecados.values()].filter((x) => tem(p, x)).length;
   for (const x of pecados.values()) {
     const naCabeca = at?.id === x.id, v = acha(p, x.vestes);
     if (!tem(p, x)) { if (naCabeca || v.length || tentar(() => x.herdou?.(p), false)) desbloqueia(p, x); continue; }
@@ -45,7 +45,7 @@ function cuida(p) {
     if (naCabeca) { const c = cabeca(p); if (c.lockMode === ItemLockMode.none || !c.keepOnDeath) p.getComponent("minecraft:equippable").setEquipment(EquipmentSlot.Head, cria(c.typeId, { nome: x.vesteNome, lore: x.vesteLore, trava: c.typeId === x.vestes[0] ? ItemLockMode.inventory : ItemLockMode.slot })); }
     if (naCabeca || presas.length || x.vestes.includes(cursor(p)?.typeId)) sumiu[x.id] = 0;
     else if (++sumiu[x.id] >= 3 || !(sumiu[x.id] >= 0)) { sumiu[x.id] = 0; if (v.length) bolsa(p).setItem(v[0].i, undefined); bolsa(p).addItem(cria(x.vestes[0], { nome: x.vesteNome, lore: x.vesteLore })); }
-    garante(p, x.controle);
+    if (naCabeca || meus <= 2) garante(p, x.controle);   // com muitos Pecados, só a arma do que está em uso fica garantida
   }
   const era = s.usava, novo = ativo(p)?.id; if (era !== novo) { s.usava = novo; tentar(() => pecados.get(era)?.aoTirar?.(p)); tentar(() => pecados.get(novo)?.aoVestir?.(p)); }
 }

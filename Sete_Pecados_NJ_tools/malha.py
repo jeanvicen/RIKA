@@ -81,6 +81,17 @@ def runas(R, cor, claro, modo=0, dentes=12):
         anel(c * .13, 3 * e)
     elif modo == 3:    # maldição: olho e correntes
         pol(5, 2, c * .74, 2.6 * e); d.polygon([(c - c * .34, c), (c, c - c * .2), (c + c * .34, c), (c, c + c * .2)], outline=255, width=int(3 * e)); d.ellipse([c - c * .11, c - c * .16, c + c * .11, c + c * .16], fill=255)
+    elif modo == 4:    # trísceles das deusas
+        for k in range(3):
+            f = 2 * PI * k / 3; P = [(c + r * c * sen(f + a), c - r * c * cos(f + a)) for r, a in [(.02 + .6 * t, 2.6 * t * t) for t in np.linspace(0, 1, 40)]]; P += [(P[-1][0] + (c * .14 * (1 - q)) * cos(f + 2.6 + 5.2 * q) - c * .14 * cos(f + 2.6), P[-1][1] + (c * .14 * (1 - q)) * sen(f + 2.6 + 5.2 * q) - c * .14 * sen(f + 2.6)) for q in np.linspace(0, .85, 24)]; d.line(P, fill=255, width=int(8 * e), joint="curve")
+        anel(c * .1, 5 * e); anel(c * .69, 1.4 * e)
+    elif modo == 5:    # sol: raios retos e ondulados
+        d.ellipse([c - c * .26, c - c * .26, c + c * .26, c + c * .26], outline=255, width=int(5 * e)); anel(c * .17, 1.6 * e)
+        for i in range(16):
+            f = 2 * PI * i / 16; r1 = .72 if i % 2 == 0 else .56; w = .075; d.polygon([(c + .3 * c * sen(f - w), c - .3 * c * cos(f - w)), (c + r1 * c * sen(f), c - r1 * c * cos(f)), (c + .3 * c * sen(f + w), c - .3 * c * cos(f + w))], fill=255 if i % 2 == 0 else 0, outline=255)
+    elif modo == 6:    # terra: hexágonos encaixados
+        for r in (.74, .56, .38, .2): pol(6, 1, c * r, 3 * e, PI / 6 * (int(r * 100) % 4 > 1))
+        for i in range(6): f = 2 * PI * i / 6; d.line([(c + .2 * c * sen(f), c - .2 * c * cos(f)), (c + .74 * c * sen(f), c - .74 * c * cos(f))], fill=255, width=int(2.4 * e))
     m = m.resize((R, R), Image.LANCZOS); h = np.asarray(m.filter(ImageFilter.GaussianBlur(R / 90)), float) / 255; k = np.asarray(m, float) / 255
     a = mistura(cor, claro, k * 1.1); al = np.where(k > .28, LUZ, 0); al = np.where((k <= .28) & (h > .2), 40, al); return rgba(a, al)
 
@@ -163,5 +174,21 @@ class Modelo:
     def cristal(s, osso, base, topo, r, cel, lados=6, cint=.62):
         A, B = np.array(base, float), np.array(topo, float); s.tubo(osso, [A, A + (B - A) * .02, A + (B - A) * cint, B], [.01, r * .8, r, .01], cel, seg=lados, facetas=True)
     def placa(s, osso, cantos, cel): a, b, c, d = cantos; s.grade(osso, [[a, d], [b, c]], cel, facetas=True)
+    def quad(s, osso, P, cel, uv=(0, 0, 1, 1)):
+        """face chata: P = [sup-esq, sup-dir, inf-dir, inf-esq] vistos de fora; uv em fração da célula"""
+        b = s.o[osso].setdefault("poly_mesh", {"normalized_uvs": True, "positions": [], "normals": [], "uvs": [], "polys": []}); A = np.array(P, float); n = np.cross(A[1] - A[0], A[3] - A[0]); n = n / (np.linalg.norm(n) or 1); b["normals"].append([round(float(x), 3) for x in n]); f = []; u0, v0, u1, v1 = uv
+        for q, (u, v) in zip(A, ((u0, v0), (u1, v0), (u1, v1), (u0, v1))): b["positions"].append([round(float(x), 3) for x in q]); b["uvs"].append(s.a.uv(cel, u, v)); f.append([len(b["positions"]) - 1, len(b["normals"]) - 1, len(b["uvs"]) - 1])
+        b["polys"].append(f); s.q += 1
+    def caixa_(s, osso, o, t, faces, inf=0):
+        """caixa com uma célula por face: faces = {n,s,e,w,u,d: célula ou (célula, uv)}; n = frente (z-), e = x-, w = x+"""
+        X0, Y0, Z0 = [o[i] - inf for i in range(3)]; X1, Y1, Z1 = [o[i] + t[i] + inf for i in range(3)]
+        Q = dict(n=[(X0, Y1, Z0), (X1, Y1, Z0), (X1, Y0, Z0), (X0, Y0, Z0)], s=[(X1, Y1, Z1), (X0, Y1, Z1), (X0, Y0, Z1), (X1, Y0, Z1)], e=[(X0, Y1, Z1), (X0, Y1, Z0), (X0, Y0, Z0), (X0, Y0, Z1)], w=[(X1, Y1, Z0), (X1, Y1, Z1), (X1, Y0, Z1), (X1, Y0, Z0)], u=[(X0, Y1, Z1), (X1, Y1, Z1), (X1, Y1, Z0), (X0, Y1, Z0)], d=[(X0, Y0, Z0), (X1, Y0, Z0), (X1, Y0, Z1), (X0, Y0, Z1)]); C = np.array([(X0 + X1) / 2, (Y0 + Y1) / 2, (Z0 + Z1) / 2])
+        for k, c in faces.items():
+            if not c: continue
+            c, uv = c if isinstance(c, tuple) else (c, (0, 0, 1, 1)); s.quad(osso, Q[k], c, uv); N = s.o[osso]["poly_mesh"]["normals"]
+            if np.dot(N[-1], np.mean(np.array(Q[k], float), 0) - C) < 0: N[-1] = [-x for x in N[-1]]
+    def rocha(s, osso, r, cel, c=(0, 0, 0), sd=0, seg=8, an=5, estica=(1, 1, 1), bruto=.34):
+        """pedregulho facetado"""
+        g = np.random.default_rng(sd); K = 1 - bruto / 2 + bruto * g.random((seg, an + 1)); G = [[[c[0] + estica[0] * r * (K[i % seg][j] if 0 < j < an else 1) * sen(PI * j / an) * cos(2 * PI * (i % seg) / seg + j), c[1] + estica[1] * r * (K[i % seg][j] if 0 < j < an else .9) * cos(PI * j / an), c[2] + estica[2] * r * (K[i % seg][j] if 0 < j < an else 1) * sen(PI * j / an) * sen(2 * PI * (i % seg) / seg + j)] for j in range(an + 1)] for i in range(seg + 1)]; s.grade(osso, G, cel, fora=c, facetas=True)
     def json(s): return {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": "geometry." + s.id, "texture_width": s.a.n, "texture_height": s.a.n, "visible_bounds_width": s.caixa[0], "visible_bounds_height": s.caixa[1], "visible_bounds_offset": [0, s.caixa[2], 0]}, "bones": list(s.o.values())}]}
     def salva(s, arq=None): grava(f"{RP}/models/entity/{arq or s.id.replace('.', '_') + '.geo'}.json", s.json(), True); return s.q

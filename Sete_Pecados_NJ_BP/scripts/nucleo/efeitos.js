@@ -3,9 +3,10 @@ import { world, system, MolangVariableMap } from "@minecraft/server";
 import { N, DIMS, tentar, cada, agora, daqui } from "./base.js";
 
 /** cor das peças 3D (índice da textura) e das partículas (rgb) */
-export const COR = { roxo: [0, 0.75, 0.32, 1], fogo: [1, 1, 0.42, 0.1], gelo: [2, 0.36, 0.74, 1], raio: [3, 1, 0.84, 0.24], veneno: [4, 0.45, 0.9, 0.2], sangue: [5, 0.95, 0.12, 0.28], fada: [2, 0.4, 0.95, 0.5], ouro: [1, 1, 0.8, 0.3] };
-/** índice dos círculos: 0 estrela roxa, 1 relógio dourado, 2 flor verde, 3 maldição, 4 estrela azul */
-export const CIRCULO = { roxo: 0, relogio: 1, flor: 2, maldicao: 3, azul: 4 };
+export const COR = { roxo: [0, 0.75, 0.32, 1], fogo: [1, 1, 0.42, 0.1], gelo: [2, 0.36, 0.74, 1], raio: [3, 1, 0.84, 0.24], veneno: [4, 0.45, 0.9, 0.2], sangue: [5, 0.95, 0.12, 0.28], fada: [2, 0.4, 0.95, 0.5], ouro: [1, 1, 0.8, 0.3],
+  terra: [6, 0.62, 0.45, 0.3], treva: [7, 0.4, 0.08, 0.6], luz: [8, 1, 0.94, 0.7], rosa: [9, 1, 0.42, 0.74], sol: [10, 1, 0.62, 0.16], vapor: [8, 0.92, 0.94, 1] };
+/** índice dos círculos: 0 estrela roxa, 1 relógio dourado, 2 flor verde, 3 maldição, 4 estrela azul, 5 trísceles, 6 sol, 7 estrela rosa, 8 terra, 9 treva */
+export const CIRCULO = { roxo: 0, relogio: 1, flor: 2, maldicao: 3, azul: 4, deusa: 5, sol: 6, rosa: 7, terra: 8, treva: 9 };
 
 export function part(dim, nome, loc, cor = "roxo", n = 12, raio = 1) {
   tentar(() => {
@@ -20,7 +21,7 @@ const vivos = new Map();   // id -> { e, nasceu, fim }
 /** cria uma peça 3D. o = { yaw, pitch, escala, vida (s), cor (índice), comp } */
 export function peca(dim, tipo, loc, o = {}) {
   return tentar(() => {
-    if (vivos.size > 160) return undefined;                       // teto geral: visual nunca pesa mais que o jogo
+    if (vivos.size > 200) return undefined;                       // teto geral: visual nunca pesa mais que o jogo
     const e = dim.spawnEntity(N + tipo, loc, { initialRotation: o.yaw ?? 0 });
     vivos.set(e.id, { e, nasceu: agora(), fim: agora() + Math.min(o.vida ?? 3, 3600) * 20 + 2 });
     e.setProperty(N + "vida", o.vida ?? 3); e.setProperty(N + "escala", o.escala ?? 1); e.setProperty(N + "cor", o.cor ?? 0);
