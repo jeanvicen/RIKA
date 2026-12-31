@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "authors": [
+      "0neajx"
+    ]
+  },
+  "header": {
+    "name": "Suzaki NJ (BP)",
+    "description": "O ninja da Brasa Azul: vista a máscara, segure o orbe e lute. Personagem original de 0neajx.",
+    "uuid": "7c1e0f0a-52c1-4f3c-9b7a-2f6d5f0c1a01",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      51
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7c1e0f0a-52c1-4f3c-9b7a-2f6d5f0c1a02",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "7c1e0f0a-52c1-4f3c-9b7a-2f6d5f0c1a03",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7c1e0f0a-52c1-4f3c-9b7a-2f6d5f0c1a04",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.2.0"
+    }
+  ]
+}

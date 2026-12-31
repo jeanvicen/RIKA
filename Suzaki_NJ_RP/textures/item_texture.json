@@ -1,0 +1,30 @@
+{
+  "resource_pack_name": "njsz",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "njsz_mascara": {
+      "textures": "textures/njsz/itens/mascara"
+    },
+    "njsz_mascara_sopro": {
+      "textures": "textures/njsz/itens/mascara_sopro"
+    },
+    "njsz_mascara_furia": {
+      "textures": "textures/njsz/itens/mascara_furia"
+    },
+    "njsz_mascara_oculta": {
+      "textures": "textures/njsz/itens/mascara"
+    },
+    "njsz_orbe": {
+      "textures": "textures/njsz/itens/orbe"
+    },
+    "njsz_katana": {
+      "textures": "textures/njsz/itens/katana"
+    },
+    "njsz_presas": {
+      "textures": "textures/njsz/itens/presas"
+    },
+    "njsz_agulhas": {
+      "textures": "textures/njsz/itens/agulhas"
+    }
+  }
+}

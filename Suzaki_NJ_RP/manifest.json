@@ -1,0 +1,44 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "authors": [
+      "0neajx"
+    ]
+  },
+  "header": {
+    "name": "Suzaki NJ (RP)",
+    "description": "O ninja da Brasa Azul: vista a máscara, segure o orbe e lute. Personagem original de 0neajx.",
+    "uuid": "7c1e0f0a-52c1-4f3c-9b7a-2f6d5f0c1a04",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      51
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7c1e0f0a-52c1-4f3c-9b7a-2f6d5f0c1a05",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7c1e0f0a-52c1-4f3c-9b7a-2f6d5f0c1a01",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

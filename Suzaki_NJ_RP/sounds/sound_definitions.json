@@ -1,0 +1,386 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "njsz.corte": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/corte1",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/corte2",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/corte3",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.faca": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/faca1",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/faca2",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/faca3",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.acerta": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/acerta1",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/acerta2",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/acerta3",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.punho": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/punho1",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/punho2",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/punho3",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.esquiva": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/esquiva1",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/esquiva2",
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/njsz/esquiva3",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.corte_forte": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/corte_forte",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.saca": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/saca",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.apara": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/apara",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.apanha": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/apanha",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.lanca": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/lanca",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.crava": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/crava",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.impacto": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/impacto",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.chama": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/chama",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.sombra": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/sombra",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.sopro": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/sopro",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.desperta": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/desperta",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.veste": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/veste",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.furia": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 96.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/furia",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.fumaca": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/fumaca",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.corrente": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/corrente",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.raiz": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/raiz",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.agua": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/agua",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.vidro": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/vidro",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.trovao": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 96.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/trovao",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.peso": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/peso",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.eclipse": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 96.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/eclipse",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.explosao": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 96.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/explosao",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.explosao_grande": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 96.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/explosao_grande",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.salto": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/salto",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.passo": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/passo",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "njsz.menu": {
+      "category": "player",
+      "min_distance": 6.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/njsz/menu",
+          "load_on_low_memory": true
+        }
+      ]
+    }
+  }
+}

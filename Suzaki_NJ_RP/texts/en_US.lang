@@ -1,0 +1,17 @@
+pack.name=Suzaki NJ
+pack.description=O ninja da Brasa Azul
+entity.njsz:corte.name=Corte
+entity.njsz:punho.name=Punho do Sopro
+entity.njsz:esfera.name=Esfera
+entity.njsz:eclipse.name=Eclipse
+entity.njsz:onda.name=Onda
+entity.njsz:chama.name=Brasa Azul
+entity.njsz:raiz.name=Raiz
+entity.njsz:mare.name=Maré
+entity.njsz:cristal.name=Vidro
+entity.njsz:raio.name=Trovão
+entity.njsz:agulha.name=Agulha
+entity.njsz:flecha.name=Flecha devolvida
+entity.njsz:corrente.name=Corrente
+entity.njsz:sombra.name=Sombra
+entity.njsz:marca.name=Marca

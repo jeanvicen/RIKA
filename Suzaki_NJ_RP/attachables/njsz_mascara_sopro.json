@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "njsz:mascara_sopro",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/njsz/traje_sopro",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.njsz.traje"
+      },
+      "animations": {
+        "pano": "animation.njsz.pano",
+        "some": "animation.njsz.some"
+      },
+      "scripts": {
+        "animate": [
+          "pano",
+          {
+            "some": "c.is_first_person"
+          }
+        ],
+        "parent_setup": "v.helmet_layer_visible=0.0;",
+        "initialize": [
+          "v.szm=0;",
+          "v.szv=0;",
+          "v.szg=0;"
+        ],
+        "pre_animation": [
+          "v.szk=math.min(1,q.delta_time*6);",
+          "v.szm=v.szm+(math.clamp(q.modified_move_speed,0,1.15)-v.szm)*v.szk;",
+          "v.szv=v.szv+(math.clamp(q.vertical_speed*0.09,-1.6,1)-v.szv)*v.szk;",
+          "v.szg=v.szg+(math.clamp(q.yaw_speed*0.05,-1.5,1.5)-v.szg)*v.szk;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njsz.simples"
+      ]
+    }
+  }
+}

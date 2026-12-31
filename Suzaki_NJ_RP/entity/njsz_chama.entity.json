@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njsz:chama",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/njsz/fx_brasa",
+        "t0": "textures/njsz/fx_brasa",
+        "t1": "textures/njsz/fx_furia",
+        "t2": "textures/njsz/fx_jade",
+        "t3": "textures/njsz/fx_ouro",
+        "t4": "textures/njsz/fx_sombra",
+        "t5": "textures/njsz/fx_vidro"
+      },
+      "geometry": {
+        "default": "geometry.njsz.fx_chama"
+      },
+      "animations": {
+        "a": "animation.njsz.fx.chama"
+      },
+      "scripts": {
+        "animate": [
+          "a"
+        ],
+        "scale": "q.property('njsz:escala')"
+      },
+      "render_controllers": [
+        "controller.render.njsz.cor"
+      ]
+    }
+  }
+}

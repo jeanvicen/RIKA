@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "njsz:mascara_sopro",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "njsz_mascara_sopro",
+      "minecraft:display_name": {
+        "value": "§aMáscara do Suzaki §2(Sopro)"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 6
+      }
+    }
+  }
+}
