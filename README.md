@@ -1,4 +1,48 @@
-# Chastiefol NJ v1.8.0 — Lança Espiritual do King (versão do 0neajx)
+# 7 Pecados NJ v2.0.0 — King e Merlin
+
+Antigo **Chastiefol NJ**, agora um pacote só para os Sete Pecados. Mesmos UUIDs do
+Chastiefol NJ: instalar por cima atualiza. A Chastiefol continua baseada no mod de
+**Embermora Studio**, com autorização do criador.
+
+- Pacotes: `Sete_Pecados_NJ_BP/` + `Sete_Pecados_NJ_RP/`
+- Arquivo final: `arquivos/Sete-Pecados-NJ-v2.0.0.mcaddon`
+- API estável: `@minecraft/server` 2.10.0 + `@minecraft/server-ui` 2.2.0, `min_engine_version` 1.26.51
+
+## Como jogar
+
+| | King | Merlin |
+|---|---|---|
+| Item que desbloqueia | Cachecol: 7 lãs verdes + 1 esmeralda no meio (o vão fica embaixo, no centro) | Chapéu: 4 lãs roxas + 1 fragmento de ametista (ponta, ametista, aba de 3) |
+| Item que chega junto | Lança do King | Morning Star Aldan |
+| Usar o item | menu das formas (agachar + usar monta na lança) | conjura a magia selecionada |
+| Agachar 2x com o item na mão | formas da Chastiefol | escolher a magia |
+| Agachar 2x sem o item | transformações e poderes do King | com a mão vazia: todas as magias, habilidades e transformações |
+
+Os itens não se perdem: ficam ao morrer, não dá para jogar fora e voltam se forem apagados.
+Voo: pulo duplo liga e desliga, pular sobe, agachar desce.
+
+Comandos de operador: `/scriptevent nj7p:esquiva 50` (chance de esquiva),
+`/scriptevent nj7p:dar king` e `/scriptevent nj7p:tirar merlin`.
+
+## Arquitetura (para os próximos Pecados)
+
+- `scripts/nucleo/`: itens permanentes, painéis, voo, esquiva, combate e efeitos, comuns a todos.
+- `scripts/pecados/<nome>/`: só o que é daquele personagem.
+- `scripts/pecados/_modelo.js`: modelo comentado, com o passo a passo para criar o próximo.
+- `Sete_Pecados_NJ_tools/`: `pacote.py` gera modelos, texturas, animações e itens; `icones.js` gera os
+  ícones; `valida.py` confere se tudo que o pacote cita existe.
+
+## Testes da v2.0.0
+
+Rodado no servidor oficial do Bedrock (1.26.71) com jogadores simulados: itens, painéis, formas,
+voo, as 16 magias, transformações, esquiva e a passagem do mod antigo. Os painéis usaram um dublê que
+escolhe os botões. **Falta o teste no jogo de verdade**, porque o servidor não mostra a parte visual.
+
+---
+
+# Histórico — Chastiefol NJ (até a v1.8.1)
+
+O que está abaixo é da época do mod antigo. Onde houver diferença, vale o que está acima.
 
 Versão NJ da Lança Espiritual Chastiefol (Os Sete Pecados Capitais), feita a partir
 do mod original **Chastiefol v1.7.15, de Embermora Studio** — com autorização do

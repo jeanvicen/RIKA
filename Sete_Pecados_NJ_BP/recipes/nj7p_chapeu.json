@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "nj7p:chapeu"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " W ",
+      " A ",
+      "WWW"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:purple_wool"
+      },
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:purple_wool"
+      }
+    ],
+    "result": {
+      "item": "nj7p:chapeu",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "njking:fossil_spear",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/nj7p/king",
+        "evolved": "textures/nj7p/king_evo"
+      },
+      "geometry": {
+        "default": "geometry.njking_fossil_spear"
+      },
+      "animations": {
+        "pop": "animation.njking.pop",
+        "float": "animation.njking.fossil.float",
+        "attack": "animation.njking.fossil.attack",
+        "nucleo": "animation.nj7p.fossil_nucleo"
+      },
+      "scripts": {
+        "animate": [
+          "pop",
+          "float",
+          "attack",
+          "nucleo"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.njking_evolvable"
+      ]
+    }
+  }
+}

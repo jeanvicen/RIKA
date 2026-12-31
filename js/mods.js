@@ -21,16 +21,17 @@ var MODS = {
       ["Modo Instinto", "Um brilho branco cobre o corpo e você desvia de 100% dos golpes. Também dá para subir paredes correndo e dar mortal no ar."],
       ["Corpo de pétalas", "Vire um enxame de folhas que ninguém acerta, abra asas gigantes ou solte tsunami e tornados de pétalas."],
       ["Fúria do 1 ao 10", "Uma cauda a cada nível, e elas protegem você. No 10, você vira a raposa gigante."],
+      ["Kagune", "Cinco tipos que nascem das suas costas e lutam sozinhos. Vão do Rank C ao Dragão, e quando você agacha elas se fecham em volta e nada passa."],
       ["Expansão de Domínio", "Um botão de flor colossal fecha em volta de todos e abre num jardim de 512 blocos, com a Árvore-Mãe, rio, serra nevada, ilhas no céu e castelo."],
-      ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, cinco deuses gigantes ou uma katana viva na mão de um amigo."],
+      ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, cinco deuses gigantes ou uma katana viva: o amigo que carrega você ganha todos os seus poderes."],
       ["Vila Sakura", "Moradores que plantam, mineram e lutam, e dão tudo de graça pra você."]
     ],
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.3.1", tamanho: 4625365,
-    arquivo: "Samurai_Sakura_NJ_v1.3.1.mcaddon",
-    baixar: "arquivos/Samurai_Sakura_NJ_v1.3.1.mcaddon"
+    versao: "1.5.0", tamanho: 5570684,
+    arquivo: "Samurai_Sakura_NJ_v1.5.0.mcaddon",
+    baixar: "arquivos/Samurai_Sakura_NJ_v1.5.0.mcaddon"
   },
   arsenal: {
     nome: "Arsenal Infinito NJ", largo: true,
@@ -137,17 +138,22 @@ var MODS = {
     baixar: "arquivos/Demon_Blood_Race_v8_1_0_0_bo6r.mcaddon"
   },
   chastiefol: {
-    nome: "Chastiefol NJ",
+    nome: "7 Pecados NJ",
     cores: { fundo: "#1f4d2e", topo: "#6fae3f", luz: "#ffe45c" },
-    frase: "A Lança Espiritual do King, com as 9 formas.",
+    frase: "O King com a lança Chastiefol e a Merlin com o Aldan, no mesmo mod.",
     partes: [
-      ["Urso guardião", "Um pet de musgo que fica livre por perto e só avança quando tem inimigo ou quando atacam você."],
-      ["Parar o Tempo", "Abra o domo do Jardim de Pólen: todo mundo congela lá dentro e só você se mexe. O dano fica guardado e cai de uma vez na volta, com a Flor do Tempo no meio."]
+      ["King", "Crie o cachecol verde e a Lança do King chega junto. São as 9 formas da Chastiefol, com o urso guardião e o Parar o Tempo."],
+      ["Asas do King", "Agache 2 vezes sem a lança na mão e abra as transformações. As asas voam de verdade, e com as Asas do Rei você usa 3 formas ao mesmo tempo."],
+      ["Merlin", "Crie o chapéu e o Aldan flutua do seu lado. São 16 magias: agache 2 vezes com ele na mão, escolha uma e é só tocar pra usar."],
+      ["Infinity", "Mantém suas magias ativas enquanto durar a mana. A Forma Infinity ainda deixa a Merlin voar."],
+      ["Nada se perde", "Os itens ficam com você mesmo quando você morre."]
     ],
-    credito: "Baseado no Chastiefol da Embermora Studio. Versão NJ de @0neajx, com autorização do criador.",
-    versao: "1.8.0", tamanho: 914993,
-    arquivo: "Chastiefol-NJ-v1.8.0.mcaddon",
-    baixar: "arquivos/Chastiefol-NJ-v1.8.0.mcaddon"
+    aviso: "Versão recém-lançada, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
+    credito: "Chastiefol baseada no mod da Embermora Studio, com autorização do criador. Versão NJ de @0neajx.",
+    idioma: "Português", minecraft: "1.26.51 ou mais novo",
+    versao: "2.0.0", tamanho: 3819414,
+    arquivo: "Sete-Pecados-NJ-v2.0.0.mcaddon",
+    baixar: "arquivos/Sete-Pecados-NJ-v2.0.0.mcaddon"
   },
   gauntlet: {
     nome: "Manopla do Infinito",

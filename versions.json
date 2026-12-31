@@ -1,14 +1,15 @@
 {
  "chastiefol": {
-  "download_url": "arquivos/Chastiefol-NJ-v1.8.0.mcaddon",
-  "file_name": "Chastiefol-NJ-v1.8.0.mcaddon",
+  "download_url": "arquivos/Sete-Pecados-NJ-v2.0.0.mcaddon",
+  "file_name": "Sete-Pecados-NJ-v2.0.0.mcaddon",
   "highlights": [
-   "Urso voltou ao código 100% original do mod",
-   "Flor do Tempo agora aparece e fica no meio do domo durante o Parar o Tempo",
-   "Parar o Tempo: congela todo mundo no domo, só você se mexe, dano guardado cai de uma vez na volta",
-   "Urso guardião pet livre: mantém distância sozinho, só vem com inimigo perto ou você atacado"
+   "O Chastiefol NJ agora é o 7 Pecados NJ",
+   "Merlin nova: chapéu, Aldan flutuante e 16 magias",
+   "Asas do King com voo refeito e 3 formas ao mesmo tempo",
+   "Lança, travesseiro e girassol com visual novo"
   ],
-  "version": "1.8.0"
+  "version": "2.0.0",
+  "size": 3819414
  },
  "mahoraga": {
   "version": "1.3.13 PT-BR",
@@ -157,11 +158,12 @@
   ]
  },
  "samuraisakura": {
-  "version": "1.3.1",
-  "download_url": "arquivos/Samurai_Sakura_NJ_v1.3.1.mcaddon",
-  "file_name": "Samurai_Sakura_NJ_v1.3.1.mcaddon",
+  "version": "1.5.0",
+  "download_url": "arquivos/Samurai_Sakura_NJ_v1.5.0.mcaddon",
+  "file_name": "Samurai_Sakura_NJ_v1.5.0.mcaddon",
   "highlights": [
-   "Painel do cristal voltou a mostrar os botões junto com outros mods",
+   "Aba Kagune: cinco tipos que lutam sozinhos, seis ranks, o Dragão e dois monstros kakuja",
+   "Lâmina Viva: quem carrega você ganha todos os seus poderes, e você manda em todos eles",
    "Katana Sakura com dez respirações e 50 combos que se misturam sozinhos",
    "Supremos com câmera de cinema, borboletas roxas e o Modo Instinto que desvia de tudo",
    "Expansão de Domínio com 512 blocos: rio, serra nevada, ilhas no céu e castelo",

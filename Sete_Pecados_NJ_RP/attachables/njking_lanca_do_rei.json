@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "njking:lanca_do_rei",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/nj7p/king",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.lanca_mao"
+      },
+      "animations": {
+        "a": "animation.nj7p.lanca_fitas",
+        "m3": "animation.nj7p.lanca_mao3",
+        "m1": "animation.nj7p.lanca_mao1"
+      },
+      "scripts": {
+        "animate": [
+          "a",
+          {
+            "m3": "!c.is_first_person"
+          },
+          {
+            "m1": "c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.nj7p.simples"
+      ]
+    }
+  }
+}

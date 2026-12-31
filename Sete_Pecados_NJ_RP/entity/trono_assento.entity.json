@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "animations": {
+        "pop": "animation.njking.pop"
+      },
+      "geometry": {
+        "default": "geometry.njking_pillow"
+      },
+      "identifier": "njking:trono_assento",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "render_controllers": [
+        "controller.render.njking_seat"
+      ],
+      "scripts": {
+        "animate": [
+          "pop"
+        ]
+      },
+      "textures": {
+        "default": "textures/nj7p/king"
+      }
+    }
+  }
+}
