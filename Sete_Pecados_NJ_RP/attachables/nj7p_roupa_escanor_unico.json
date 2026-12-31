@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "nj7p:roupa_escanor_unico",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/nj7p/roupa_escanor_unico",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.roupa_escanor_unico"
+      },
+      "animations": {
+        "some": "animation.nj7p.some",
+        "a": "animation.nj7p.mv.roupa_escanor_unico"
+      },
+      "scripts": {
+        "animate": [
+          "a",
+          {
+            "some": "c.is_first_person"
+          }
+        ],
+        "parent_setup": "v.chest_layer_visible=0.0;"
+      },
+      "render_controllers": [
+        "controller.render.nj7p.simples"
+      ]
+    }
+  }
+}

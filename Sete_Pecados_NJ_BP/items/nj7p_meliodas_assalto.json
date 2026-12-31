@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "nj7p:meliodas_assalto",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "nj7p_meliodas_assalto",
+      "minecraft:display_name": {
+        "value": "§5Meliodas §7(Modo Assalto)"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 6
+      }
+    }
+  }
+}

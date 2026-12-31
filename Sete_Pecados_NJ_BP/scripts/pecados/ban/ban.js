@@ -8,18 +8,18 @@ import { veste, desbloqueia } from "../../nucleo/itens.js";
 import { cratera } from "../../nucleo/estrago.js";
 import { impacto, corte, investe, estoura, perto } from "../../nucleo/golpes.js";
 
-const S = COR.sangue[0], V = { normal: 0, osso: 1, carne: 2, ferido: 3, purgatorio: 4 }, jog = (e) => e.typeId === "minecraft:player";
+const S = COR.sangue[0], V = { normal: 0, osso: 1, carne: 2, ferido: 3, purgatorio: 4, braco: 5 }, jog = (e) => e.typeId === "minecraft:player";
 const cura = (p, n) => { const h = vida(p); if (h) h.setCurrentValue(Math.min(h.effectiveMax, h.currentValue + n)); };
 const garra = (p, q, escala = 1.5, rola = 0) => { const e = peca(p.dimension, "garras", q, { escala, vida: 0.45, cor: S, yaw: p.getRotation().y, comp: 1 + rola }); part(p.dimension, "caco", q, "sangue", 14, 1.6); return e; };
 const rouba = (p, e) => { const d = p.dimension, a = peito(e); for (let t = 0; t < 10; t++) depois(1 + t, p, () => { const v = menos(peito(p), a); part(d, "rastro", soma(a, v, t / 9), "sangue", 3, 0.5); }); };
 const B = criaKit({
-  id: "ban", nome: "Ban", cor: "sangue", circulo: "maldicao", vestes: [N + "ban", N + "ban_osso", N + "ban_carne", N + "ban_ferido", N + "ban_purgatorio"], vesteNome: "§cCabelo do Ban Imortal", titulo: "§cBan", subtitulo: "§7Raposa da Ganância — o imortal",
+  id: "ban", nome: "Ban", cor: "sangue", circulo: "maldicao", vestes: [N + "ban", N + "ban_osso", N + "ban_carne", N + "ban_ferido", N + "ban_purgatorio", N + "ban_braco"], vesteNome: "§cCabelo do Ban Imortal", titulo: "§cBan", subtitulo: "§7Raposa da Ganância — o imortal",
   ensina: ["§c[Ban] §fVocê bebeu a Fonte da Juventude: agora é imortal, e nada disso se perde.", "§7Morreu? O corpo se refaz do osso para fora, na frente de todo mundo.", "§7Courechouse na mão: agachar 2x escolhe o golpe. Sem ela: poderes, purgatório e roupas."],
-  arma: { id: N + "courechouse", nome: "§cCourechouse" }, roupas: [["ban", "Couro Vermelho do Ban"], ["ban_rei", "Manto do Purgatório"]], energia: { nome: "Vigor roubado", max: 100, regen: 6, cor: "§c" },
+  arma: { id: N + "courechouse", nome: "§cCourechouse" }, roupas: [["ban", "Couro Vermelho do Ban"], ["ban_rei", "Manto do Purgatório"]], energia: { nome: "Vigor roubado", max: 100, regen: 7, cor: "§c" },
   forca: (p) => (B.qual(p) === V.purgatorio ? 1.7 : 1) * (1 + (est(p).roubado ?? 0) * 0.08), topo: (p) => `Força roubada: §c+${(est(p).roubado ?? 0) * 8}%§r · Mortes vencidas: §c${p.getDynamicProperty(N + "ban_mortes") ?? 0}§r`,
   formas: [{ id: "purgatorio", nome: "Ban do Purgatório", desc: "Corpo endurecido por séculos, 60s", qual: V.purgatorio, dura: 60, cd: 60, entra(p) { ef(p, "speed", 1200, 1); }, sai(p) { tiraEf(p, "speed"); } }],
   passivo(p) {
-    const h = vida(p), falta = h.effectiveMax - h.currentValue; if (falta > 0 && !est(p).refaz) { cura(p, B.qual(p) === V.purgatorio ? 2 : 1); const c = peito(p); part(p.dimension, "vapor", c, "vapor", 5, 0.5); part(p.dimension, "gota", c, "sangue", 4, 0.6); if (agora() % 20 < 10) som(p.dimension, "bubble.pop", c, 0.5, 0.7); }
+    const h = vida(p), falta = h.effectiveMax - h.currentValue; if (falta > 0 && !est(p).refaz) { cura(p, B.qual(p) === V.purgatorio ? 4 : falta > h.effectiveMax / 2 ? 3 : 2); const c = peito(p); part(p.dimension, "vapor", c, "vapor", 5, 0.5); part(p.dimension, "gota", c, "sangue", 4, 0.6); if (agora() % 20 < 10) som(p.dimension, "bubble.pop", c, 0.5, 0.7); }
     if (B.qual(p) === V.purgatorio) { ef(p, "resistance", 20, 1); if (agora() % 20 < 10) part(p.dimension, "chama", p.location, "sangue", 6, 0.6); } if ((est(p).roubadoAte ?? 0) < agora()) est(p).roubado = 0;
   },
   aoTirar(p) { est(p).refaz = undefined; est(p).roubado = 0; },
@@ -68,19 +68,21 @@ portao(({ vitima: p, dano, causa }) => {
 }, 9);
 function refaz(p) {
   const s = est(p), r = s.refaz; if (!r) return; const era = r.era === V.purgatorio ? V.purgatorio : 0, d = p.dimension, h = vida(p); h.setCurrentValue(1); tentar(() => p.extinguishFire(false)); solta(p);
-  const n = (p.getDynamicProperty(N + "ban_mortes") ?? 0) + 1; p.setDynamicProperty(N + "ban_mortes", n); const f = (t, g) => depois(t, p, () => { if (s.refaz === r && B.ativo(p)) g(); else if (s.refaz === r) s.refaz = undefined; });
+  const n = (p.getDynamicProperty(N + "ban_mortes") ?? 0) + 1; p.setDynamicProperty(N + "ban_mortes", n); const f = (t, g) => depois(t, p, () => { if (s.refaz === r && B.ativo(p)) g(); else if (s.refaz === r) { s.refaz = undefined; tiraEf(p, "invisibility"); } });
   // 1) o corpo cai aos pedaços e sobra o esqueleto
-  veste(p, B.pecado, V.osso); gesto(p, "refaz", 0.2, "nj7p_refaz"); const c = peito(p); part(d, "explode", c, "sangue", 60, 1.6); part(d, "gota", c, "sangue", 50, 1.4); part(d, "caco", c, "sangue", 30, 2.4); peca(d, "rachadura", { ...p.location, y: p.location.y + 0.05 }, { escala: 1.1, vida: 4, cor: 6 }); som(d, "mob.skeleton.hurt", c, 1.2, 0.6); som(d, "mob.slime.big", c, 1, 0.6); ef(p, "slowness", 60, 6);
+  ef(p, "invisibility", 44); veste(p, B.pecado, V.osso); peca(d, "membros", p.location, { escala: 1, vida: 2.1, yaw: p.getRotation().y }); gesto(p, "refaz", 0.2, "nj7p_refaz"); const c = peito(p); part(d, "explode", c, "sangue", 60, 1.6); part(d, "gota", c, "sangue", 50, 1.4); part(d, "caco", c, "sangue", 30, 2.4); peca(d, "rachadura", { ...p.location, y: p.location.y + 0.05 }, { escala: 1.1, vida: 4, cor: 6 }); som(d, "mob.skeleton.hurt", c, 1.2, 0.6); som(d, "mob.slime.big", c, 1, 0.6); ef(p, "slowness", 60, 6);
   peca(d, "circulo", p.location, { escala: 1, vida: 3, cor: CIRCULO.maldicao });
   for (let t = 4; t < 42; t += 2) f(t, () => { const q = { ...p.location, y: p.location.y + 0.2 + (t / 42) * 1.7 }; part(d, "suga", q, "sangue", 14, 1.5); part(d, "vapor", q, "vapor", 7, 0.5); part(d, "gota", q, "sangue", 5, 0.5); if (t % 8 === 0) som(d, "mob.slime.small", q, 1, 0.5 + t / 60); });
   // 2) músculo sobe pelos ossos   3) a pele fecha
-  f(20, () => { veste(p, B.pecado, V.carne); part(d, "clarao", peito(p), "sangue", 1, 2); som(d, "mob.warden.heartbeat", p.location, 1.6, 0.9); h.setCurrentValue(h.effectiveMax * 0.4); });
+  f(22, () => { veste(p, B.pecado, V.carne); tiraEf(p, "invisibility"); part(d, "clarao", peito(p), "sangue", 1, 2); som(d, "mob.warden.heartbeat", p.location, 1.6, 0.9); h.setCurrentValue(h.effectiveMax * 0.4); });
   f(36, () => { veste(p, B.pecado, V.ferido); h.setCurrentValue(h.effectiveMax * 0.8); som(d, "mob.warden.heartbeat", p.location, 1.6, 1.2); });
   f(46, () => { s.refaz = undefined; veste(p, B.pecado, era); h.setCurrentValue(h.effectiveMax); tiraEf(p, "slowness", "wither", "poison"); s.intocavel = agora() + 20; gesto(p, "ri"); part(d, "vapor", peito(p), "vapor", 30, 1); part(d, "onda", peito(p), "sangue", 1, 3); part(d, "clarao", peito(p), "luz", 1, 2.4); for (const e of emVolta(p, p.location, 5)) empurra(e, e.location.x - p.location.x, e.location.z - p.location.z, 1.4, 0.4); aviso(p, `§cO corpo se refez. §7Morte vencida nº ${n}`); s.quieto = agora() + 50; });
 }
 world.afterEvents.entityHurt.subscribe(({ hurtEntity: p, damage }) => tentar(() => {
   if (!p || !jog(p) || damage < 2 || !B.ativo(p) || est(p).refaz) return; const s = est(p), c = peito(p), d = p.dimension; part(d, "gota", c, "sangue", 18, 0.9); part(d, "vapor", c, "vapor", 10, 0.6);
+  if (B.qual(p) === V.purgatorio) return;
+  if (damage >= 6 && (s.braco ?? 0) < agora()) { s.braco = agora() + 70; s.fecha = agora() + 40; veste(p, B.pecado, V.braco); peca(d, "membros", p.location, { escala: 1, vida: 2.1, comp: 2, yaw: p.getRotation().y }); part(d, "gota", c, "sangue", 34, 1.2); som(d, "mob.slime.big", c, 1, 0.7); depois(4, p, () => gesto(p, "braco_volta", 0.2)); for (let t = 6; t < 34; t += 3) depois(t, p, () => { const L = ladoDe(p), l = p.location, q = { x: l.x + L.dx * 0.4, y: l.y + 1.45 - (t / 34) * 0.7, z: l.z + L.dz * 0.4 }; part(d, "vapor", q, "vapor", 5, 0.25); part(d, "suga", q, "sangue", 7, 0.8); part(d, "gota", q, "sangue", 3, 0.4); if (t % 6 === 0) som(d, "mob.slime.small", q, 0.8, 0.6 + t / 50); }); return; }
   if (B.qual(p) !== 0) return; veste(p, B.pecado, V.ferido); s.fecha = agora() + 24;
 }));
-cada(2, () => { for (const p of jogadores()) { const s = est(p); if (!s.refaz && B.qual(p) >= V.osso && B.qual(p) <= V.ferido) { part(p.dimension, "vapor", peito(p), "vapor", 3, 0.5); if ((s.fecha ?? 0) <= agora()) { veste(p, B.pecado, 0); part(p.dimension, "explode", peito(p), "luz", 10, 0.6); } } } });
+cada(2, () => { for (const p of jogadores()) { const s = est(p); if (!s.refaz && B.qual(p) >= V.osso && B.qual(p) !== V.purgatorio) { part(p.dimension, "vapor", peito(p), "vapor", 3, 0.5); if ((s.fecha ?? 0) <= agora()) { if (B.qual(p) === V.braco) { veste(p, B.pecado, V.ferido); s.fecha = agora() + 12; continue; } veste(p, B.pecado, 0); part(p.dimension, "explode", peito(p), "luz", 10, 0.6); } } } });
 export const poderes = B;

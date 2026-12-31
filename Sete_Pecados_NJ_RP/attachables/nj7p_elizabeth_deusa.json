@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "nj7p:elizabeth_deusa",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/nj7p/elizabeth_deusa",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.elizabeth_deusa"
+      },
+      "animations": {
+        "some": "animation.nj7p.some",
+        "a": "animation.nj7p.mv.elizabeth_deusa",
+        "w": "controller.animation.nj7p.asas",
+        "abre": "animation.nj7p.asas_abrem",
+        "w_chao": "animation.nj7p.asas_chao",
+        "w_paira": "animation.nj7p.asas_paira",
+        "w_plana": "animation.nj7p.asas_plana",
+        "w_mergulho": "animation.nj7p.asas_mergulho"
+      },
+      "scripts": {
+        "animate": [
+          "a",
+          "w",
+          "abre",
+          {
+            "some": "c.is_first_person"
+          }
+        ],
+        "parent_setup": "v.helmet_layer_visible=0.0;"
+      },
+      "render_controllers": [
+        "controller.render.nj7p.simples"
+      ]
+    }
+  }
+}

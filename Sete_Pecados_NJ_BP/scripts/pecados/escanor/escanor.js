@@ -6,9 +6,12 @@ import { mira, emVolta, empurra, prende, depois, vivo, vida, fere, portao } from
 import { criaKit } from "../../nucleo/kit.js";
 import { veste } from "../../nucleo/itens.js";
 import { cratera } from "../../nucleo/estrago.js";
+import { incha, normal } from "../../nucleo/gigante.js";
+import { despe, revesteRoupa } from "../../nucleo/roupas.js";
 import { impacto, corte, noChao, estoura, segue, investe, corre } from "../../nucleo/golpes.js";
 
 const SOL = COR.sol[0], V = { noite: 0, dia: 1, unico: 2 };
+const GOLEM = 2, MAIOR = 3;                                   // 1,5x = altura do Iron Golem; O Único passa disso
 export const hora = () => tentar(() => world.getTimeOfDay(), 6000);
 const noite = () => { const t = hora(); return t > 12800 && t < 23200; };
 /** 0,45 de madrugada, 1 ao nascer do sol, 2,2 ao meio-dia */
@@ -20,12 +23,14 @@ const X = criaKit({
   ensina: ["§6[Escanor] §fA juba do leão e o machado Rhitta agora são teus e não se perdem.", "§7Sunshine segue o sol do mundo: fraco à noite, no auge ao meio-dia.", "§7Ao meio-dia em ponto vem O Único. Fora de hora, só com a Rhitta cheia."],
   arma: { id: N + "rhitta", nome: "§6Machado Divino Rhitta" }, roupas: [["escanor", "Roupa de Taverneiro"], ["escanor_unico", "Armadura do Leão"]], energia: { nome: "Calor na Rhitta", max: 100, regen: 5, cor: "§6" },
   forca: (p) => (X.qual(p) === V.unico ? 3 : sunshine()), topo: (p) => `Hora: §6${relogio()}§r · Sunshine: §6×${X.forca(p).toFixed(2)}§r`,
-  formas: [{ id: "unico", nome: "O Único", desc: "Um minuto invencível: força ×3", qual: V.unico, dura: 60, cd: 180, minimo: 100, gesto: "orgulho", espera: 16, entra(p) { unico(p); }, sai(p, c) { tiraEf(p, "strength", "resistance", "regeneration"); if (c) { ef(p, "weakness", 400, 1); ef(p, "slowness", 400, 1); fala(p, "§7O minuto acabou. O corpo cobra."); } est(p).solQual = undefined; } }],
+  formas: [{ id: "unico", nome: "O Único", desc: "Um minuto invencível: força ×3", qual: V.unico, dura: 60, cd: 180, minimo: 100, gesto: "orgulho", espera: 16, entra(p) { unico(p); }, sai(p, c) { tiraEf(p, "strength", "resistance", "regeneration"); if (c) { ef(p, "weakness", 400, 1); ef(p, "slowness", 400, 1); fala(p, "§7O minuto acabou. O corpo cobra."); } est(p).solQual = undefined; incha(p, GOLEM); } }],
+  aoTirar(p) { normal(p); revesteRoupa(p); est(p).solQual = undefined; },
   passivo(p) {
+    if (p.getComponent("minecraft:equippable")?.getEquipment("Mainhand")?.typeId === N + "rhitta" && X.qual(p) > 0) { const L = ladoDe(p), l = p.location, e = X.qual(p) === V.unico ? 1.75 : 1.5; part(p.dimension, "chama", { x: l.x + (L.fx * 0.9 + L.dx * 0.45) * e, y: l.y + 1.5 * e, z: l.z + (L.fz * 0.9 + L.dz * 0.45) * e }, "sol", 6, 0.45); }
     const q = X.qual(p), s = est(p), dia = p.getDynamicProperty(N + "sol_dia"), hoje = tentar(() => world.getDay(), 0), t = hora();
     if (q === V.unico) { ef(p, "strength", 20, 3); ef(p, "resistance", 20, 3); ef(p, "regeneration", 60, 2); ef(p, "fire_resistance", 40); part(p.dimension, "chama", p.location, "sol", 12, 0.9); part(p.dimension, "sobe", p.location, "sol", 6, 1.2); for (const e of emVolta(p, p.location, 6)) { fere(p, e, 2); queima(e); } return; }
     if (t > 5700 && t < 6300 && dia !== hoje) { p.setDynamicProperty(N + "sol_dia", hoje); est(p).cd.escanor_f_unico = 0; X.e(p).v = 100; aviso(p, "§6§lMEIO-DIA"); X.entra(p, X.ficha.formas[0]); return; }
-    const vai = noite() ? V.noite : V.dia; if (q !== vai) { const primeira = s.solQual === undefined; veste(p, X.pecado, vai); s.solQual = vai; if (!primeira || vai) { part(p.dimension, vai ? "clarao" : "fumaca", peito(p), "sol", vai ? 1 : 14, vai ? 3 : 0.8); som(p.dimension, vai ? "beacon.activate" : "beacon.deactivate", p.location, 0.9, 0.8); fala(p, vai ? "§6O sol nasceu, e com ele o Leão do Orgulho." : "§7O sol se foi. Sobrou o Escanor tímido de sempre."); } }
+    const vai = noite() ? V.noite : V.dia; if (q !== vai) { const primeira = s.solQual === undefined; s.solQual = vai; if (vai) { rasga(p, V.dia, GOLEM); fala(p, "§6O sol manda aqui. O Leão do Orgulho despertou."); } else { veste(p, X.pecado, vai); incha(p, 0); revesteRoupa(p); } if (!primeira && !vai) { part(p.dimension, vai ? "clarao" : "fumaca", peito(p), "sol", vai ? 1 : 14, vai ? 3 : 0.8); som(p.dimension, vai ? "beacon.activate" : "beacon.deactivate", p.location, 0.9, 0.8); fala(p, vai ? "§6O sol nasceu, e com ele o Leão do Orgulho." : "§7O sol se foi. Sobrou o Escanor tímido de sempre."); } }
     if (vai === V.dia) { const k = sunshine(); ef(p, "strength", 20, k > 1.8 ? 2 : k > 1.3 ? 1 : 0); ef(p, "resistance", 20, k > 1.6 ? 1 : 0); ef(p, "fire_resistance", 40); X.enche(p, k); if (agora() % 20 < 10) part(p.dimension, "sobe", p.location, "sol", 3, 0.7); } else ef(p, "weakness", 20, 0);
   },
   poderes: {
@@ -48,7 +53,18 @@ const X = criaKit({
     leap: { nome: "Salto do Leão", desc: "Cai do céu em cima do alvo", custo: 26, cd: 9, gesto: "salto", f(p) { const d = p.dimension, m = mira(p, 30); est(p).semQueda = agora() + 80; tentar(() => p.applyKnockback({ x: 0, z: 0 }, 1.5)); part(d, "anel", p.location, "sol", 1, 3); depois(15, p, () => { if (vivo(m.alvo)) investe(p, m.alvo, 1.4, "sol"); else { const q = noChao(p, m, 30); tentar(() => p.tryTeleport({ ...q, y: q.y + 0.1 }, { checkForBlocks: true })); } gesto(p, "soco_baixo"); impacto(p, p.location, { raio: 6, dano: X.dano(p, 7), cor: "sol", cratera: 3.4, achata: 0.45, fogo: 5, sobe: 0.9 }); }); } },
   },
 });
-function unico(p) { const d = p.dimension, l = p.location; tentar(() => vida(p).setCurrentValue(vida(p).effectiveMax)); impacto(p, l, { raio: 9, dano: 12, cor: "sol", cratera: 4, achata: 0.3, fogo: 8, forca: 2 }); segue(p, peca(d, "sol", { ...l, y: l.y + 5 }, { escala: 0.9, vida: 6, cor: SOL }), 118, () => ({ x: 0, y: 5, z: 0 }), false); tentar(() => p.onScreenDisplay.setTitle("§6§lO ÚNICO", { subtitle: "§eMeio-dia", fadeInDuration: 4, stayDuration: 40, fadeOutDuration: 12 })); }
+// o despertar: o corpo encolhe, incha e a roupa estoura em tiras
+function rasga(p, qual, tam) {
+  const d = p.dimension; gesto(p, "rasga", 0.25); est(p).quieto = agora() + 40; som(d, "mob.warden.heartbeat", p.location, 1.6, 0.7); part(d, "suga", peito(p), "sol", 50, 3); peca(d, "circulo", p.location, { escala: 1.5, vida: 2.6, cor: CIRCULO.sol });
+  depois(8, p, () => { som(d, "mob.warden.heartbeat", p.location, 1.8, 0.9); som(d, "armor.equip_leather", p.location, 1.4, 0.6); part(d, "vapor", peito(p), "vapor", 14, 0.7); });
+  depois(15, p, () => {
+    if (!X.ativo(p)) return; const l = p.location, c = peito(p); if (X.qual(p) !== qual) veste(p, X.pecado, qual); despe(p); incha(p, tam); peca(d, "trapos", l, { escala: 1.2, vida: 2.4, yaw: p.getRotation().y }); peca(d, "impacto", l, { escala: 1.4, vida: 1, cor: SOL }); peca(d, "pilar", l, { escala: 1.5, vida: 1.4, cor: SOL });
+    part(d, "explode", c, "sol", 70, 2.6); part(d, "clarao", c, "sol", 1, 4); part(d, "chama", l, "sol", 40, 1.4); part(d, "anel", { ...l, y: l.y + 0.3 }, "sol", 1, 9); som(d, "armor.equip_leather", l, 1.6, 0.4); som(d, "mob.ravager.roar", l, 1.3, 0.6); som(d, "beacon.activate", l, 1.2, 0.7); for (const e of emVolta(p, l, 5)) { empurra(e, e.location.x - l.x, e.location.z - l.z, 1.6, 0.4); queima(e); }
+  });
+}
+// de dia, até o golpe comum da Rhitta sai pegando fogo
+world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: p, hitEntity: e }) => tentar(() => { if (p?.typeId !== "minecraft:player" || !X.ativo(p) || X.qual(p) < 1 || p.getComponent("minecraft:equippable").getEquipment("Mainhand")?.typeId !== N + "rhitta" || !vivo(e)) return; const s = est(p); if ((s.brasa ?? 0) > agora()) return; s.brasa = agora() + 9; queima(e); X.fere(p, e, 3); const q = peito(e), L = ladoDe(p); peca(p.dimension, "corte", { ...q, y: q.y - 0.6 }, { escala: 1.3, vida: 0.35, cor: SOL, yaw: p.getRotation().y, comp: 1.6 }); part(p.dimension, "chama", e.location, "sol", 16, 0.7); part(p.dimension, "explode", q, "sol", 20, 1.2); empurra(e, L.fx, L.fz, 1.1, 0.35); som(p.dimension, "mob.blaze.shoot", q, 0.8, 0.7); X.enche(p, 3); }));
+function unico(p) { const d = p.dimension, l = p.location; rasga(p, V.unico, MAIOR); tentar(() => vida(p).setCurrentValue(vida(p).effectiveMax)); impacto(p, l, { raio: 9, dano: 12, cor: "sol", cratera: 4, achata: 0.3, fogo: 8, forca: 2 }); segue(p, peca(d, "sol", { ...l, y: l.y + 5 }, { escala: 0.9, vida: 6, cor: SOL }), 118, () => ({ x: 0, y: 5, z: 0 }), false); tentar(() => p.onScreenDisplay.setTitle("§6§lO ÚNICO", { subtitle: "§eMeio-dia", fadeInDuration: 4, stayDuration: 40, fadeOutDuration: 12 })); }
 function cruel(p, k) {
   const d = p.dimension, l = noChao(p, mira(p, 44)), r = 1.1 * k * Math.min(1.5, Math.sqrt(X.forca(p))), alto = 4 + r * 3.2, s = peca(d, "sol", { ...p.location, y: p.location.y + alto }, { escala: r, vida: 4, cor: SOL }); som(d, "mob.blaze.breathe", p.location, 1.6, 0.4); som(d, "beacon.power", p.location, 1.4, 0.5); peca(d, "circulo", { ...l, y: l.y + 0.08 }, { escala: 2 + 1.6 * k, vida: 2.6, cor: CIRCULO.sol });
   let q = { ...p.location, y: p.location.y + alto }; const n = Math.round(20 + 8 * k);

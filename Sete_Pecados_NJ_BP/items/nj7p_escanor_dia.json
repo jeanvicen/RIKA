@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "nj7p:escanor_dia",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "nj7p_escanor_dia",
+      "minecraft:display_name": {
+        "value": "§6Escanor §7(Sunshine)"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 5
+      }
+    }
+  }
+}

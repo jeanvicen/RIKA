@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "nj7p:rhitta",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/nj7p/rhitta",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.nj7p.rhitta"
+      },
+      "animations": {
+        "m3": "animation.nj7p.arma_mao3",
+        "m1": "animation.nj7p.arma_mao1"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "m3": "!c.is_first_person"
+          },
+          {
+            "m1": "c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.nj7p.simples"
+      ]
+    }
+  }
+}

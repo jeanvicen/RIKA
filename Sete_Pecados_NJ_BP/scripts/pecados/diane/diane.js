@@ -5,9 +5,9 @@ import { mira, emVolta, empurra, prende, solta, atira, depois, vivo, portao, mir
 import { criaKit } from "../../nucleo/kit.js";
 import { cratera, destrocos } from "../../nucleo/estrago.js";
 import { impacto, corre, noChao, estoura } from "../../nucleo/golpes.js";
-import { muda, normal, degrau, gigante, escala, senta, sentado, trocaCamera, cameraLigada, CHEIO, MEDIO } from "../../nucleo/gigante.js";
+import { muda, normal, degrau, gigante, escala, senta, sentado, trocaCamera, cameraLigada, COLOSSO, CHEIO, MEDIO } from "../../nucleo/gigante.js";
 
-const T = COR.terra[0], I = (n) => "textures/nj7p/itens/" + n, g = (p) => Math.sqrt(escala(p));         // golpe cresce com o corpo
+const T = COR.terra[0], I = (n) => "textures/nj7p/itens/" + n, g = (p) => Math.min(2.4, Math.sqrt(escala(p)));         // golpe cresce com o corpo
 const mao_ = (p) => { const L = ladoDe(p), l = p.location, e = escala(p); return { x: l.x + (L.fx * 0.7 + L.dx * 0.4) * e, y: l.y + 1.25 * e, z: l.z + (L.fz * 0.7 + L.dz * 0.4) * e }; };
 const D = criaKit({
   id: "diane", nome: "Diane", cor: "terra", circulo: "terra", vestes: [N + "diane", N + "diane_danca"], vesteNome: "§6Laços da Diane", titulo: "§6Diane", subtitulo: "§7Serpente da Inveja — a raça dos gigantes",
@@ -17,6 +17,7 @@ const D = criaKit({
   formas: [{ id: "danca", nome: "Dança do Drole", desc: "Poder da terra ×1,5 por 40s", qual: 1, dura: 40, cd: 60, gesto: "danca_drole", espera: 34, entra(p) { ef(p, "regeneration", 200, 1); for (let i = 0; i < 6; i++) { const a = i * 1.047, l = p.location, q = chao(p.dimension, { x: l.x + Math.cos(a) * 4, y: l.y, z: l.z + Math.sin(a) * 4 }, 6, 4); if (q) peca(p.dimension, "espinhos", q, { escala: 0.5, vida: 2, cor: T }); } } }],
   topo: (p) => `Tamanho: §6${escala(p).toFixed(2).replace(/\.?0+$/, "")}x§r`,
   extras: (p) => [
+    ...(degrau(p) !== COLOSSO ? [{ t: "§lFicar colossal (8x)§r\n§814 blocos de altura", i: I("diane_colosso"), f: () => { muda(p, COLOSSO); } }] : []),
     ...(degrau(p) !== CHEIO ? [{ t: "§lFicar gigante (5x)§r\n§89 blocos de altura", i: I("diane_gigante"), f: () => { muda(p, CHEIO); } }] : []),
     ...(degrau(p) !== MEDIO ? [{ t: "§lTamanho médio (3x)§r\n§85 blocos e meio de altura", i: I("diane_medio"), f: () => { muda(p, MEDIO); } }] : []),
     ...(degrau(p) ? [{ t: "§lVoltar ao tamanho normal§r\n§8Encolhe com a magia da Merlin", i: I("diane_normal"), f: () => { muda(p, 0, "roxo"); } }, { t: `§lCâmera de gigante: ${cameraLigada(p) ? "§2ligada" : "§4desligada"}§r\n§8Afasta a visão para caber o corpo`, i: I("m_telepatia"), f: () => { aviso(p, trocaCamera(p) ? "§aCâmera de gigante ligada" : "§7Câmera normal"); } }] : []),

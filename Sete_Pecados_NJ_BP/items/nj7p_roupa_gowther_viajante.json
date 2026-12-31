@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "nj7p:roupa_gowther_viajante",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "nj7p_roupa_gowther_viajante",
+      "minecraft:display_name": {
+        "value": "§fManto de Viajante"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 6
+      }
+    }
+  }
+}
