@@ -122,12 +122,15 @@
   ]
  },
  "sukuna": {
-  "version": "10.0.0",
-  "download_url": "arquivos/Sukuna-20-Dedos-v10.0.0_0_huv0.mcaddon",
-  "file_name": "Sukuna-20-Dedos-v10.0.0_0_huv0.mcaddon",
+  "version": "11.0.0",
+  "download_url": "arquivos/Sukuna-20-Dedos-v11.0.0.mcaddon",
+  "file_name": "Sukuna-20-Dedos-v11.0.0.mcaddon",
   "highlights": [
-   "NOVO na v10: os 20 dedos substituem a máscara — energia infinita",
-   "Domínio e poderes com visual novo",
+   "NOVO: Fuga gigante, com cratera de até 100 blocos de largura e cena de cinema",
+   "NOVO: quase morrendo, o Sukuna cura seu corpo e assume o controle total por 50 segundos",
+   "NOVO: uniforme do Yuji, animação em todo ataque e cortes que saem sozinhos nos socos",
+   "Máscara do Sukuna + roda de 10 técnicas: Dismantle, Cleave, Santuário Malevolente, Black Flash",
+   "Os 20 dedos: cada um +2 corações, +15% de dano e libera poderes",
    "Forma Verdadeira Heian: 4 braços, 4 olhos e a lança Hiten",
    "Precisa de Beta APIs ligado no mundo"
   ]
