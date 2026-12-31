@@ -1,43 +1,101 @@
-"""A Maldicao Florida: um espirito de cerejeira, comprido e solto no ar. Mascara de porcelana, galhada em flor, quatro bracos e cauda com fisica de corda."""
+"""A Maldicao das Mil Folhas: uma fera colossal toda vestida de folhas de cerejeira. Juba em flor, galhada, quatro bracos com garras de lamina e cauda com fisica de corda."""
 import math
 from geo import *
 import deuses2 as D, fisica
-from corpos import titan, face, bola, cabelo, coroa, fogo, corno, petalona, sen, cos
-from criaturas import galhada, petalas_soltas
+from corpos import bola
+from criaturas import galhada
 from deuses2 import onda, mais
-from raposa import loft, fiapos
+from raposa import loft
 L = 'q.life_time'; NOS = 7
-PRE = ["v.nj_s=0;", "v.nj_k=0;", "v.nj_n=0;"] + fisica.corda(NOS, .62, torce=38, sobe=30, solta=9)
+PRE = ["v.nj_s=0;", "v.nj_k=0;", "v.nj_n=0;"] + fisica.corda(NOS, .8, torce=38, sobe=30, solta=9)
+def _n(v): m = math.sqrt(sum(x * x for x in v)) or 1; return tuple(x / m for x in v)
+def _m(a, b, k): return tuple(a[i] + b[i] * k for i in range(3))
+def folha(g, o, p, d, fora, comp, larg, t, curva=.16, n=3):
+    """uma folha de verdade: nasce em p, cresce para d e a ponta vira para fora. Duas faces, desenho de 64 pixels"""
+    d, fora = _n(d), _n(fora); w = _n(cruz(d, fora)); X, Y = g.pos[t]; H = 64 if t in GRANDES else 32; Q, U = g.canos.setdefault(o, ([], [])); P = lambda u: _m(_m(p, d, comp * u), fora, comp * curva * u * u)
+    for i in range(n):
+        u, v = i / n, (i + 1) / n; a, b = P(u), P(v); h = larg / 2; q = [_m(a, w, -h), _m(a, w, h), _m(b, w, h), _m(b, w, -h)]; c0, c1 = Y + .5 + u * (H - 1), Y + .5 + v * (H - 1); uv = [(X + .5, c0), (X + H - .5, c0), (X + H - .5, c1), (X + .5, c1)]; Q.append(q); U.append(uv); Q.append(q[::-1]); U.append(uv[::-1])
+def anel(g, an, pai, nome, c, eixo, r, n, comp, larg, t, abre, vel, fase, amp, setores=4, curva=.16, de=0):
+    """uma volta de folhas em torno do eixo (elas crescem para onde ele aponta, abertas 'abre' graus). Cada quarto da volta balanca sozinho, e a onda corre o corpo"""
+    e = _n(eixo); u = _n(cruz(e, (0, 0, 1) if abs(e[2]) < .8 else (1, 0, 0))); v = cruz(e, u); rx, rz = r if isinstance(r, tuple) else (r, r)
+    for k in range(setores): o = g.osso(f'{nome}{k}', pai, c); an[o] = {"rotation": [onda(vel, fase + k * 80, amp), onda(vel * .7, fase + k * 60, amp * .5), onda(vel * .83, fase + k * 95 + 50, amp)]}
+    for i in range(n):
+        a = math.radians(de + i * 360 / n); f = tuple(u[j] * math.cos(a) + v[j] * math.sin(a) for j in range(3)); p = tuple(c[j] + u[j] * math.cos(a) * rx + v[j] * math.sin(a) * rz for j in range(3)); q = math.radians(abre + (i % 2) * 7); d = tuple(e[j] * math.cos(q) + f[j] * math.sin(q) for j in range(3))
+        folha(g, f'{nome}{i * setores // n}', p, d, f, comp * (1 + .12 * (i % 3 == 0)), larg, t[i % len(t)] if isinstance(t, (list, tuple)) else t, curva)
 def modelo(pos):
-    g = Geo('maldicao', pos, 34, 26, 6); an = {}; g.osso('raiz'); g.osso('voo', 'raiz', (0, 24, 0)); an['voo'] = {"position": [0, onda(62, 0, 2.6), 0], "rotation": [f"{onda(62, 80, 3)}+math.clamp(v.cbate*2,-12,12)", "v.cvira*0.12", f"{onda(41, 0, 3)}-v.cvira*0.34"]}
-    c = titan(g, an, 'casca_flor2', 1.16, ((0, 12), (7, 34)), pernas=False, garra='osso', comp=1.42, cintura=.74, pai='voo'); an['quadril'] = {"rotation": [onda(62, -40, 3), 0, 0]}
-    # costelas de galho e o coracao aceso no peito
-    for s in (-1, 1): [g.cano('tronco', (s * 6.4, 37 - k * 2.6, -1), (s * 1.2, 35.6 - k * 2.8, -5.8), .8, .3, 'osso', 6) for k in range(4)]
-    o = g.osso('coracao', 'tronco', (0, 34.6, -5.2)); bola(g, o, (0, 34.6, -5), (2, 2.3, 1.4), 'luz_rosa', 8); g.centro(o, (0, 34.6, -6.2), (6, 6, 0), 'flor'); an[o] = {"scale": f"1+math.pow(math.abs(math.sin({L}*70)),6)*0.35"}
-    # cabeca: mascara, galhada, cabeleira e uma boca que se abre por baixo da mascara
-    g.idx[c]['pivot'] = [0, 46, 0]; an[c] = {"rotation": [f"-4+{onda(58, 30, 4)}", f"{onda(37, 0, 9)}+v.cvira*0.3", onda(29, 60, 5)]}; bola(g, c, (0, 51.6, .6), (5.2, 6.4, 5.4), 'casca_flor2', 13); face(g, c, (0, 51.8, -.4), (5.6, 6.8, 5.8), 'mascara_flor', 70, (-46, 70))
-    for s in (-1, 1): g.centro(c, (s * 2.5, 51.9, -6), (2.4, .8, .5), 'luz_rosa', rot=(0, s * -20, s * 18)); galhada(g, c, (s * 3.4, 57, .6), s, 1.12, 'casca_flor2'); corno(g, c, (s * 4.8, 47.6, -2.6), [(s * 1.4, -.6, -1.6), (s * .2, 1.8, -1.8), (s * -.4, 2.4, -.4)], .8, 'osso')
-    m = g.osso('mandibula', c, (0, 47.4, .4)); loft(g, m, [(47.2, 1, 4.4, 1.6, 'casca_flor2'), (45.6, -3, 3.9, 2.2, 'casca_flor2'), (45.4, -6.4, 2.6, 1.5, 'casca_flor2')], 10); g.cubo(m, (-3.4, 45.8, -7), (6.8, 3.4, 0), 'gengiva', rot=(10, 0, 180), piv=(0, 47, -7)); [g.cubo(m, (s * 3.6, 45.8, -6.4), (0, 3, 5.6), 'gengiva', rot=(180, 0, 0), piv=(s * 3.6, 47, -3.6)) for s in (-1, 1)]; g.cubo(m, (-2.8, 46.9, -6.4), (5.6, .2, 6.4), 'boca'); g.cubo(c, (-3.5, 45.4, -6.2), (7, 2.8, 0), 'gengiva'); an[m] = {"rotation": [f"7+{onda(66, 0, 5)}", 0, 0]}
-    cabelo(g, an, c, (0, 56.4, 1.4), 5, 9, 34, 'mecha_sakura', 70, 290, -58, 6.4, 72)
-    # gola de petalas enormes e capa que respira
-    coroa(g, an, 'tronco', 'gola', (0, 42.4, 1.2), 11, 9, 14, 'petala_grande', 52, 64, 6, 0, 58); coroa(g, an, 'tronco', 'golab', (0, 41.6, 1.6), 9, 11, 19, 'petala_grande', 80, 52, 7, 20, 40)
-    for k in range(3): coroa(g, an, 'quadril', f'saia{k}_', (0, 25 - k, 0), 9, 8.4 + k, 13 + k * 5, 'petala_grande', 180 - (30 + k * 16), 56, 7, k * 20)
-    # auras: uma roda de petalas atras das costas e aneis soltos
-    for i in range(14): o = g.osso(f'aureola{i}', 'tronco', (0, 46, 8), (0, 0, i * 360 / 14)); g.cubo(o, (-3.4, 60 + (i % 2) * 3, 8 + (i % 2) * .3), (6.8, 12, 0), 'petala_grande'); an[o] = {"rotation": [onda(70, i * 50, 6), 0, f"{L}*13"], "scale": f"1+{onda(80, i * 51, .08)}"}
-    for i in range(8): a = i * 45; o = g.osso(f'lanterna{i}', 'raiz', (0, 30, 0), (0, a, 0)); q = g.osso(f'lanternaf{i}', o, (0, 24 + (i % 4) * 9, -24 - (i % 2) * 5)); p = g.idx[q]['pivot']; bola(g, q, tuple(p), (1.7, 1.9, 1.7), 'luz_rosa', 7); [petalona(g, q, (p[0], p[1] - 1.6, p[2]), 4, 5, 'petala_grande', 24, r) for r in range(0, 360, 72)]; an[o] = {"rotation": [0, f"{L}*{22 + (i % 2) * 9}", 0]}; an[q] = {"position": [0, onda(56, i * 67, 5), 0], "rotation": [0, f"{L}*70", 0]}
-    for s, n in ((-1, 'd'), (1, 'e')):
-        for b in (0, 1): h = f'ante_{n}{b}'; p = g.idx[h]['pivot']; o = g.osso(f'manga{n}{b}', h, p); [petalona(g, o, (p[0], p[1] - 1, p[2] + .6), 7, 13, 'petala_grande', 180 - 28, r) for r in range(0, 360, 60)]; an[o] = {"rotation": [onda(74, b * 70, 6), 0, onda(60, b * 50 + 40, 6)]}
-        bola(g, 'tronco', (s * 8.6, 41, .8), (4.4, 4, 4.4), 'petalas', 9); [petalona(g, 'tronco', (s * 8.6, 42, .8), 6, 8, 'petala_grande', 40, r) for r in range(0, 360, 60)]
+    g = Geo('maldicao', pos, 44, 36, 9); an = {}; F, C_, B = 'mal_folha', 'mal_clara', 'mal_noite'; g.osso('raiz'); g.osso('voo', 'raiz', (0, 40, 0)); an['voo'] = {"position": [0, onda(56, 0, 3.4), 0], "rotation": [f"{onda(56, 80, 3)}+math.clamp(v.cbate*2,-12,12)", "v.cvira*0.12", f"{onda(37, 0, 3)}-v.cvira*0.34"]}
+    # ---- tronco: madeira por dentro, folhas por fora, e o coracao em flor acesso no peito
+    q = g.osso('quadril', 'voo', (0, 38, 0)); an[q] = {"rotation": [onda(56, -40, 3), onda(41, 0, 3), 0]}; loft(g, q, [(31, 1.6, 4.4, 4, B), (38, 0, 6, 5, B), (43, 0, 6.6, 5.4, B)], 12)
+    t = g.osso('tronco', q, (0, 42, 0)); an[t] = {"rotation": [f"{onda(56, 0, 3)}", onda(41, 40, 4), onda(37, 60, 3)]}; loft(g, t, [(41, 0, 6.4, 5.4, B), (50, -.6, 9, 6.6, B), (59, -.4, 13, 8.2, B), (65, .4, 13.4, 7.6, B), (70, .8, 7, 5.6, B), (74, .4, 4.6, 4.4, B)], 14)
+    for i, (y, r, n, c, w) in enumerate(((41, (6.4, 5.6), 12, 17, 6.4), (46, (7.8, 6.2), 12, 15, 6.2), (51, (9.6, 7.2), 14, 14, 6), (56, (12, 8.2), 14, 13, 6.2), (61, (13.6, 8.6), 16, 12.5, 6.4), (66, (12, 8), 14, 13, 7), (71, (7.4, 6), 12, 13, 7.4), (74, (5.2, 4.8), 10, 10, 6))): anel(g, an, q if y < 43 else t, f'co{i}_', (0, y, 0), (0, -1, 0), r, n, c, w, (F, C_) if i % 2 else F, 20 + i * 3, 62, -i * 46, 4 + i * .4, de=i * 13)
+    o = g.osso('coracao', t, (0, 57, -9)); bola(g, o, (0, 57, -8.6), (3, 3.4, 2), 'luz_rosa', 10); an[o] = {"scale": f"1+math.pow(math.abs(math.sin({L}*64)),6)*0.3"}
+    for i in range(10): a = math.radians(i * 36); folha(g, o, (math.cos(a) * 1.6, 57 + math.sin(a) * 1.6, -9.6), (math.cos(a), math.sin(a), -.3), (0, 0, -1), 6.6 - (i % 2) * 1.6, 5, 'mal_petala', .2, 2)
+    # ---- cabeca de fera: focinho comprido, folhas no lugar do pelo, olhos em brasa, galhada florida e uma boca que rasga ate a orelha
+    c = g.osso('cabeca', t, (0, 73, 0)); an[c] = {"rotation": [f"2+{onda(52, 30, 4)}", f"{onda(33, 0, 9)}+v.cvira*0.3", onda(27, 60, 5)], "scale": 1.24}; g.cano(c, (0, 71, .6), (0, 80, -.6), 5, 5.6, B, 12)
+    loft(g, c, [(82, 7, 3.6, 3.4, 'mal_osso'), (83.4, 3.6, 7.2, 6.2, 'mal_osso'), (83.8, -1.4, 8, 6.6, 'mal_osso'), (83, -6.4, 6.6, 5.2, 'mal_osso'), (81.6, -11.4, 4.8, 3.6, 'mal_osso'), (80.8, -16, 3.6, 2.6, 'mal_osso'), (80.6, -18.6, 2.2, 1.6, 'mal_osso')], 14)
+    for s in (-1, 1):
+        g.centro(c, (s * 1.2, 82.4, -18.4), (.9, .7, 1), 'boca'); bola(g, c, (s * 5.5, 85, -5.8), (1.9, 1.7, 2.6), 'luz_rosa', 8); g.centro(c, (s * 6.6, 85.2, -7.2), (6.4, 6.4, 0), 'flor', rot=(-14, s * -52, 0)); folha(g, c, (s * 6.4, 87.6, -5), (s * .75, .5, .35), (0, 1, -.5), 9, 4, C_, .1, 2); folha(g, c, (s * 5, 88.6, -7), (s * .5, .8, .2), (0, 1, -.5), 7, 3.4, F, .1, 2)
+        for k in range(3): bola(g, c, (s * (4.9 - k * .8), 86.9 + k * .8, -7.4 - k * 1.5), (.75, .65, .8), 'luz_rosa', 6)
+        galhada(g, c, (s * 4.4, 89, 1), s, 1.55, 'mal_osso')
+        for k, (x, y, z, cc) in enumerate(((6.6, 87, 1, 15), (7.4, 85, 3, 18), (7, 82.6, 4.6, 16))): o = g.osso(f'orelha{k}{"de"[s > 0]}', c, (s * x, y, z)); folha(g, o, (s * x, y, z), (s * (1 - .1 * k), .55 - k * .4, .8), (0, 1, -.4), cc, 6.4 - k * .5, (F, C_, F)[k], .1); an[o] = {"rotation": [onda(74, k * 50 + s * 20, 7), f"{s}*{onda(66, k * 40, 7)}", f"{s}*{onda(83, k * 60, 6)}"]}
+        for k in range(8): z = -17.4 + k * 1.9; x = 2.2 + k * .55; g.cano(c, (s * x, 79.6 + k * .1, z), (s * (x + .1), 79.6 - (3.4 if k in (1, 2) else 2) + k * .1, z - .3), .55, .06, 'osso', 5)
+    for k in range(9): folha(g, c, (0, 90.4 - abs(k - 2) * .35, -9 + k * 1.9), (0, .55 + k * .02, .75), (0, 1, -.6), 9 + k * .7, 5.6, C_ if k % 2 else F, .1, 2)     # a crista
+    m = g.osso('mandibula', c, (0, 79.6, 1.4)); loft(g, m, [(78.4, 3, 5, 2.4, B), (76.8, -3, 5.4, 2.2, 'mal_osso'), (76.4, -9.4, 4.2, 1.7, 'mal_osso'), (76.6, -15, 2.9, 1.3, 'mal_osso'), (77, -17.4, 1.6, .8, 'mal_osso')], 12); g.cubo(m, (-3.6, 78.1, -15), (7.2, .2, 16), 'boca'); an[m] = {"rotation": [f"9+{onda(60, 0, 5)}", 0, 0]}; l = g.osso('lingua', m, (0, 78.4, 0)); loft(g, l, [(78.6, 0, 2, .7, 'gengiva'), (78.8, -8, 1.8, .6, 'gengiva'), (78.6, -14.4, .7, .3, 'gengiva')], 8); an[l] = {"rotation": [onda(90, 0, 4), onda(70, 40, 6), 0]}
+    for s in (-1, 1): [g.cano(m, (s * (1.9 + k * .5), 77.6, -15.6 + k * 1.9), (s * (1.9 + k * .5), 79.8 + (1.4 if k == 1 else 0), -15.9 + k * 1.9), .5, .06, 'osso', 5) for k in range(7)]
+    for k in range(5): folha(g, m, (0, 76.6, -12 + k * 3), (0, -1, .7), (0, -1, -.6), 7 + k, 5, F if k % 2 else C_, .1, 2)     # a barba
+    # ---- juba: tres voltas de folhas enormes, abertas como uma flor em volta do pescoco
+    for i, (y, z, r, n, cc, w, ab) in enumerate(((80, 5.4, 6, 14, 19, 7.6, 62), (77, 6, 7, 16, 23, 8, 74), (73.4, 5, 8, 16, 24, 8.4, 92))): anel(g, an, c if i < 2 else t, f'juba{i}_', (0, y, z), (0, -.35, 1), (r, r), n, cc, w, (C_, F, 'mal_petala')[i], ab, 58 + i * 5, -i * 50, 5, 8, .2, i * 11)
+    # ---- a flor colossal que gira devagar atras dela: cinco petalas por volta
+    h = g.osso('aureola', t, (0, 70, 17)); an[h] = {"rotation": [0, 0, f"{L}*9"]}
+    for vv, (r, cc, w, n) in enumerate(((7, 40, 27, 5), (5, 27, 18, 5), (3, 15, 10, 5))):
+        for i in range(n): a = math.radians(i * 72 + vv * 36); o = g.osso(f'petala{vv}{i}', h, (math.cos(a) * r, 70 + math.sin(a) * r, 17)); folha(g, o, (math.cos(a) * r, 70 + math.sin(a) * r, 17 - vv * .8), (math.cos(a), math.sin(a), .1), (0, 0, -1), cc, w, 'mal_petala', .16, 4); an[o] = {"rotation": [onda(48, i * 72 + vv * 40, 5), onda(43, i * 60, 5), 0], "scale": f"1+{onda(52, i * 72 + vv * 60, .05)}"}
+    # ---- quatro bracos: dois colossais, de manga em folhas e garras de lamina, e dois menores junto ao peito
+    for s, l in ((-1, 'd'), (1, 'e')):
         f = 0 if s < 0 else 100
-        for b in (0, 1): mais(an, f'braco_{n}{b}', (onda(48, f + b * 70, 14), f"{s}*{onda(39, f + b * 50, 12)}", f"{s}*({onda(44, f + b * 60, 10)}+6)")); mais(an, f'ante_{n}{b}', (onda(48, f + b * 70 - 60, 18), 0, onda(40, f, 9)))
-    # a cauda: some em petalas; dobra por onde ela passou
-    ant = 'quadril'; y, z = 21., .6; P = 9.92
-    for k in range(NOS * 2 - 2):
-        u = k / (NOS * 2 - 2); r = lambda t: 4.6 * (1 - t) ** .8 + .25; o = g.osso(f'cauda{k}', ant, (0, y, z), ((-68, 7, 8, 9, 9, 8, 6)[k] if k < 7 else 3, 0, 0)); c_ = P / 2; g.cano(o, (0, y, z), (0, y, z + c_ * 1.1), r(u), r(u + 1 / (NOS * 2 - 2)), 'casca_flor2' if u < .6 else 'petalas', 10)
-        for j in range(4): q = g.osso(f'franja{k}{j}', o, (0, y, z), (0, 0, j * 90 + k * 40)); g.cubo(q, (-2.6 * (1.2 - u), y + r(u) * .7, z), (5.2 * (1.2 - u), 0, 9), 'petala_grande' if k % 2 else 'mecha_sakura', rot=(-22, 0, 0), piv=(0, y + r(u), z)); an[q] = {"rotation": [onda(88, k * 40 + j * 80, 8), 0, 0]}
-        no = min(NOS, k // 2 + 1); an[o] = {"rotation": [f"v.ci{no}/2+{onda(58, -k * 36, r3(3 + 4 * u))}", f"v.cg{no}/2+{onda(46, -k * 38, r3(4 + 8 * u))}", 0]}; z += c_; ant = o
-    petalas_soltas(g, an, 'raiz', (0, 34, 0), 34, 16, 'petala', 3.4, 46, 20); return g, D.troca_soco(an)
+        for b, (x, y, z, a1, a2, r0, r1, garra, nf) in enumerate(((14.6, 65, .4, 27, 28, 4.8, 3.6, 21, 9), (8.6, 52, -5.6, 14, 14, 2.1, 1.6, 9, 6))):
+            p = (s * x, y, z); o = g.osso(f'braco_{l}{b}', t, p); bola(g, o, p, (r0 * 1.25,) * 3, B, 10); g.cano(o, p, (s * x, y - a1, z), r0, r1 * 1.1, B, 10); q = g.osso(f'ante_{l}{b}', o, (s * x, y - a1, z)); bola(g, q, (s * x, y - a1, z), (r1 * 1.3,) * 3, B, 9); g.cano(q, (s * x, y - a1, z), (s * x, y - a1 - a2, z), r1 * 1.15, r1 * .8, B, 10); w = (s * x, y - a1 - a2, z); h = g.osso(f'mao_{l}{b}', q, w); bola(g, h, _m(w, (0, -1, 0), r1 * .7), (r1 * 1.3, r1 * 1.25, r1 * .8), 'mal_osso', 9)
+            for k in range(4 if b == 0 else 2): anel(g, an, o, f'mg{b}{k}{l}_', (s * x, y + 4.6 - k * a1 / (4 if b == 0 else 2), z), (0, -1, 0), r0 * (1.15 - k * .06), nf, a1 * (.5 if b == 0 else .62), r0 * 1.7, F if k % 2 else C_, 26, 66, -k * 50 + f, 5, 3, de=k * 19)
+            for k in range(4 if b == 0 else 2): anel(g, an, q, f'mf{b}{k}{l}_', (s * x, y - a1 + 1 - k * a2 / (4.4 if b == 0 else 2.2), z), (0, -1, 0), r1 * (1.2 - k * .06), nf, a2 * (.46 if b == 0 else .6), r1 * 2.1, F if k % 2 else 'mal_escura', 30, 66, -k * 50 - 90 + f, 6, 3, de=k * 23)
+            for k in range(5):
+                ang = (-1.15, -.42, .3, 1.02, s * -1.9)[k]; e = (w[0] + ang * r1 * .95, w[1] - r1 * 1.5, w[2] - (r1 * .5 if k == 4 else 0)); o2 = g.osso(f'dedo_{l}{b}{k}', h, e, (0, 0, ang * 21)); m_ = (e[0], e[1] - garra * .36, e[2] + .4); g.cano(o2, e, m_, r1 * .5, r1 * .4, 'mal_osso', 7); q2 = g.osso(f'garra_{l}{b}{k}', o2, m_); folha(g, q2, m_, (0, -1, -.14), (0, 0, -1), garra * .95, r1 * 1.5, 'mal_lamina', .3); folha(g, q2, m_, (0, -1, -.14), (1, 0, -.4), garra * .9, r1 * 1.1, 'mal_lamina', .04)
+                an[o2] = {"rotation": [f"-8+{onda(61, k * 35 + f, 7)}", 0, 0]}; an[q2] = {"rotation": [f"-10+{onda(61, k * 35 + f - 50, 9)}", 0, 0]}
+            mais(an, f'braco_{l}{b}', (f"{-6 if b == 0 else -34}+{onda(44, f + b * 70, 11)}", f"{s}*{onda(37, f + b * 50, 9)}", f"{-s}*({onda(41, f + b * 60, 8)}+{20 if b == 0 else 10})")); mais(an, f'ante_{l}{b}', (f"{-26 if b == 0 else -52}+{onda(44, f + b * 70 - 60, 12)}", 0, f"{s}*({onda(38, f, 7)}+{12 if b == 0 else 6})")); mais(an, f'mao_{l}{b}', (onda(47, f - 100, 12), 0, onda(40, f + 30, 8)))
+    # ---- a cauda: gomos com fisica, vestidos de folhas, que se desfazem no vento
+    ant = 'quadril'; y, z = 33., 1.; P = 9.92; N_ = NOS * 2 - 2
+    for k in range(N_):
+        u = k / N_; r = lambda v: 5.6 * (1 - v) ** .75 + .3; o = g.osso(f'cauda{k}', ant, (0, y, z), ((-72, 7, 8, 9, 9, 9, 7, 6)[k] if k < 8 else 2, 0, 0)); c_ = P / 2 * 1.3; g.cano(o, (0, y, z), (0, y, z + c_ * 1.12), r(u), r(u + 1 / N_), B, 10); anel(g, an, o, f'cf{k}_', (0, y, z + .6), (0, 0, 1), r(u) * 1.05, 10 if u < .5 else 7, (13 - 3 * u) * (1.25 if k == N_ - 1 else 1), 6.6 - 2.6 * u, (F, C_) if k % 2 else F, 24 + 10 * u, 78, -k * 40, 5 + 4 * u, 3, de=k * 17)
+        no = min(NOS, k // 2 + 1); an[o] = {"rotation": [f"v.ci{no}/2+{onda(54, -k * 36, r3(3 + 4 * u))}", f"v.cg{no}/2+{onda(43, -k * 38, r3(4 + 8 * u))}", 0]}; z += c_; ant = o
+    # ---- folhas soltas giram em volta em duas alturas
+    for j, (alt, raio, n, v) in enumerate(((30, 30, 9, 26), (64, 40, 11, -19))):
+        h = g.osso(f'vento{j}', 'raiz', (0, alt, 0)); an[h] = {"rotation": [onda(23, j * 90, 8), f"{L}*{v}", onda(19, j * 60, 8)]}
+        for i in range(n): a = math.radians(i * 360 / n); p = (math.cos(a) * raio, alt + (i * 7 % 5 - 2) * 4, math.sin(a) * raio); o = g.osso(f'solta{j}{i}', h, p); folha(g, o, p, (math.sin(a), .3, -math.cos(a)), (0, 1, 0), 7, 4.6, (F, C_, 'mal_petala')[i % 3], .3, 2); an[o] = {"rotation": [f"{L}*{70 + i * 9}", onda(60, i * 50, 30), f"{L}*{40 + i * 7}"], "position": [0, onda(47, i * 63, 6), 0]}
+    return g, D.troca_soco(an)
+def texturas(P, G, A4):
+    import numpy as np
+    from PIL import Image
+    from arte import rgb
+    from arte2 import degrade, marmore
+    def folha64(paradas, nervo, seed, al, forma=1.6, dente=.03, entalhe=0.):
+        """folha inteira: contorno serrilhado, nervura central e laterais acesas"""
+        S = 256; a = np.zeros((S, S, 4)); r = np.random.default_rng(seed); v = (np.arange(S) + .5) / S; w = .49 * np.sin(np.pi * np.clip(v * .97 + .015, 0, 1) ** (1 / forma)) ** .82; w *= 1 - dente * 2 * ((v * 17) % 1)
+        for j in range(S):
+            u = (np.arange(S) + .5) / S - .5; au = np.abs(u); m = w[j]; dentro = au < m
+            if entalhe and v[j] > .9: dentro &= au > (v[j] - .9) * entalhe
+            k = au / max(m, 1e-3); cor = np.array([degrade(paradas, min(1, max(0, x))) for x in (v[j] * .8 + k * .2)[::8]], float).repeat(8, 0)[:S]; lat = np.abs(((v[j] * 9 - au * 7) % 1) - .08) < .055; cor = cor * (1 + r.normal(0, .02)) * np.where(u > 0, 1.05, .93)[:, None]; cor[lat & (au < m * .9)] = cor[lat & (au < m * .9)] * .55 + np.array(rgb(nervo)) * .45; cor[au < .02 * (1.4 - v[j])] = rgb(nervo); borda = (k > .88); cor[borda] = cor[borda] * .55 + np.array(rgb(nervo)) * .45
+            a[j, :, :3] = np.clip(cor, 0, 255); a[j, :, 3] = np.where(dentro, 255, 0)
+        im = Image.fromarray(a.astype('uint8')).convert('RGBa').resize((64, 64), Image.LANCZOS).convert('RGBA'); b = np.array(im); ok = b[..., 3] > 120; y = np.linspace(0, 1, 64)[:, None]; b[..., 3] = np.where(ok, 255 - (255 - al) * np.clip((y - .3) / .7, 0, 1), 0); return Image.fromarray(b.astype('uint8'))
+    G('mal_folha', folha64([(0, '#5a1038'), (.35, '#b02468'), (.7, '#ef5b9c'), (1, '#ffc2dc')], '#ffd9ea', 61, 120)); G('mal_clara', folha64([(0, '#a83468'), (.4, '#f48ab6'), (.75, '#ffd0e2'), (1, '#ffffff')], '#fffafc', 62, 140))
+    G('mal_petala', folha64([(0, '#e8408c'), (.3, '#ff9cc4'), (.7, '#ffd9e8'), (1, '#fff6fa')], '#ffffff', 63, 110, .55, 0, 1.6)); G('mal_lamina', folha64([(0, '#3a0c24'), (.4, '#a81e5e'), (.8, '#ff8abc'), (1, '#fff0f8')], '#ffffff', 64, 70, 1.1, .05))
+    e = folha64([(0, '#24081a'), (.5, '#5a1840'), (1, '#c04a86')], '#ffb0d2', 67, 170); P('mal_escura', e.resize((32, 32), Image.NEAREST)); INTEIROS.add('mal_escura')
+    P('mal_noite', marmore('#3a1628', '#7a2450', 65)); P('mal_osso', marmore('#fff4ee', '#f0b8c8', 66))
 def golpes():
+    """braco que abre vai para fora do corpo: o giro de lado e o de volta trocam de sinal em todos os quadros"""
+    A = _golpes()
+    for a in A.values():
+        for o, c in a['bones'].items():
+            if o.startswith(('braco', 'ante')) and 'rotation' in c: c['rotation'] = {t: [v[0], -v[1], -v[2]] for t, v in c['rotation'].items()}
+    return A
+def _golpes():
     A = lambda dur, ossos, fim=False: {"loop": "hold_on_last_frame" if fim else False, "animation_length": dur, "bones": ossos}
     R = lambda *ps: {"rotation": {f"{t:.2f}": list(v) for t, v in ps}}; Z = (0, 0, 0); ts = lambda ps: R((0, Z), *ps)
     def par(j, de): return {f'{o}_{n}{j}': ts([(t, (v[0], v[1] * s, v[2] * s)) for t, v in ps]) for o, ps in de.items() for n, s in (('d', 1), ('e', -1))}

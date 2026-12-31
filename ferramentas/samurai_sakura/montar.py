@@ -188,8 +188,8 @@ _e.setdefault('events', {}).update({N + 'gente': {"remove": {"component_groups":
 _e['description'].setdefault('properties', {}).update({k: {"type": "float", "range": list(v), "default": 0.0, "client_sync": True} for k, v in kagune.PROPS.items()})      # para onde cada fio da kagune estica
 grava(f'{BP}/entities/player.json', JOGADOR)
 # a maldicao: parada + golpes por cima
-g, a = maldicao2.modelo(pos); anim('maldicao', a); G = geo(g); GM = maldicao2.golpes(); [ANIM.__setitem__('animation.njsakura.maldicao.' + k, v) for k, v in GM.items()]; VISUAIS.append('maldicao')
-entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], maldicao2.PRE, escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
+g, a = maldicao2.modelo(pos2); anim('maldicao', a); G = geo(g); GM = maldicao2.golpes(); [ANIM.__setitem__('animation.njsakura.maldicao.' + k, v) for k, v in GM.items()]; VISUAIS.append('maldicao')
+entidade('maldicao', {"minecraft:type_family": {"family": ["njsakura_visual", "inanimate"]}, **PARADO}, PV); cliente('maldicao', G, ['maldicao'], maldicao2.PRE, tex=AT2, escala="q.property('njsakura:some')?0.001:q.property('njsakura:escala')")
 # o espaco: o mesmo cubo do ceu com outra pintura, e os astros girando dentro
 imagem(RP + '/' + TEX + 'ceu_espaco.png', espaco.ceu()); imagem(RP + '/' + TEX + 'espaco.png', espaco.folha())
 for n, ga in espaco.tudo().items(): visual(n, ga, tex=TEX + 'espaco')
