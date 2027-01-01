@@ -5,7 +5,6 @@ import { acao } from "./passos.js";
 import { atirar } from "./projeteis.js";
 import { poder } from "./registro.js";
 import { invocar } from "./servos.js";
-import { chamarInsetos } from "./aliados.js";
 import { borboleta, ateOnde } from "./respiracoes.js";
 const C = "Insetos", cor = "_borboleta", QTD = 8, livre = (s) => !s.forma && !s.fora && !s.gigante;
 
@@ -33,7 +32,6 @@ poder(C, "i_tornado", "Tornado de Borboletas", "Uma coluna roxa anda para onde v
 poder(C, "i_vespas", "Vespeiro", "Dezesseis vespas furiosas, cada uma no seu alvo", "i_vespa", (p) => { acao(p, "apontar"); const d = p.dimension; som(d, "mob.bee.aggressive", p.location, 0.8, 2); repetir(p, 16, 2, (i) => { const l = inimigos(p, p.location, 32), v = p.getViewDirection(), o = acima(roda(p.location, 1.6, i * 0.8), sorte(0.8, 2.6)); atirar(p, { de: o, dir: { x: v.x + sorte(-0.7, 0.7), y: v.y + sorte(0, 0.7), z: v.z + sorte(-0.7, 0.7) }, alvo: l.length ? l[i % l.length] : naMira(p, 40), modelo: "vespa", escala: 1.2, vel: 1.05, vida: 60, dano: 11, raio: 1.3, curva: 0.34, trilha: "fagulha_trovao", ao: (e) => { ef(e, "poison", 5, 2); ef(e, "slowness", 2, 1); }, fim: () => {} }); }); }, 56);
 poder(C, "i_vagalumes", "Noite dos Vagalumes", "Milhares de luzes: você enxerga tudo, e elas cegam e queimam quem é inimigo", "i_vagalume", (p) => { acao(p, "selo"); const d = p.dimension, c = { ...p.location }; ef(p, "night_vision", 60); som(d, "beacon.ambient", c, 1.6, 1); repetir(p, 16, 10, (i) => { if (i % 2 === 0) vagalumes(d, c, 16, 60); for (const e of inimigos(p, c, 16)) { ef(e, "blindness", 2); ef(e, "weakness", 2, 1); vagalumes(d, e.location, 1.4, 8); ferir(p, e, 5); } }, () => { for (const e of p.isValid ? inimigos(p, c, 16) : []) { fx(d, "clarao_trovao", peito(e)); ferir(p, e, 22); empurrar(e, norm(sub(e.location, c)), 0.8, 0.5); } }); }, 160);
 poder(C, "i_jardim", "Jardim de Borboletas", "Um bando calmo cura você e os amigos por dez segundos", "i_borboleta", (p) => { acao(p, "selo"); const d = p.dimension, c = { ...p.location }, e0 = visual(d, "borboletas_roxas", c, 204, { escala: 0.9 }); void e0; som(d, "beacon.activate", c, 1.9, 0.8); repetir(p, 20, 10, (i) => { if (i % 3 === 0) esfera(d, acima(c, 1), 1, 7, { qtd: 40, tempo: 1.6, giro: 40, cor }); for (const q of d.getPlayers({ location: c, maxDistance: 9 })) if (q.id === p.id || q.hasTag("njsakura_amigo")) { curar(q, 2); for (const k of ["poison", "wither", "weakness", "blindness"]) q.removeEffect(k); } }); }, 160);
-poder(C, "i_mundo", "Chamar os Insetos do Mundo", "Aranhas, abelhas, traças e endermites em volta passam a lutar por você", "i_aranha", (p) => chamarInsetos(p), 40);
 poder(C, "servo_besouro", "Besouro Imperial", "Um besouro-rinoceronte gigante. Aguenta tudo e dá para montar", "i_besouro", (p) => invocar(p, "besouro"), 14);
 poder(C, "servo_louva", "Louva-a-Deus Ceifador", "Duas foices rápidas que não erram", "i_louva", (p) => invocar(p, "louva"), 14);
 poder(C, "servo_borboleta", "Borboleta Imperial", "Voa com você em cima. O cristal solta borboletas venenosas", "i_borboleta", (p) => invocar(p, "borboleta_imperial"), 14);

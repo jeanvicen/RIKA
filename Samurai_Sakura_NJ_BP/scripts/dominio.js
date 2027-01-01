@@ -88,7 +88,7 @@ const ceus = new Map(), enfeites = new Map();
 const ENFEITE = /** @type {[string, number[], number][]} */ ([["coroa_celeste", [96, 8, 72], 16], ...[[88, 12, 156], [104, 12, 132], [84, 12, 108], [110, 12, 96]].map((v) => ["borboletas", v, 1.6])]);
 const carregado = (v) => { try { return !!dim().getBlock(v); } catch (e) { return false; } };
 /** tamanho do céu: até onde o aparelho mais fraco que está lá enxerga (o horizonte some atrás dele) */
-const alcance = (l) => { if (cfg(l[0], "ceu_perto", false)) return 1.65; const n = Math.min(...l.map((p) => tentar(() => p.clientSystemInfo.maxRenderDistance, "alcance") || 12)), r = Math.max(105, Math.min(250, n * 16 * 0.85)) ; return Math.round((r / 64) * 20) / 20; };
+export const alcance = (l) => { if (cfg(l[0], "ceu_perto", false)) return 1.65; const n = Math.min(...l.map((p) => tentar(() => p.clientSystemInfo.maxRenderDistance, "alcance") || 12)), r = Math.max(105, Math.min(250, n * 16 * 0.85)) ; return Math.round((r / 64) * 20) / 20; };
 cada(5, () => {
   const l = jogadores().filter(noJardim), donos = new Set(l.map((p) => String(p.getDynamicProperty(N + "jardim_de") ?? "")));
   for (const [id, l_] of enfeites) if (!donos.has(id)) { l_.forEach(remover); enfeites.delete(id); }

@@ -21,13 +21,6 @@ export function chamarFloresta(p) {
   // ninguém por perto: a floresta manda alguém
   ["wolf", "wolf", "fox", "panda", "polar_bear"].forEach((k, i) => depois(8 + i * 4, () => { if (!p.isValid) return; const a = (i / 5) * 6.28, v = cabe(d, { x: c.x + Math.cos(a) * 5, y: c.y, z: c.z + Math.sin(a) * 5 }), e = tentar(() => d.spawnEntity(/** @type {any} */ ("minecraft:" + k), v), "bicho da floresta"); if (!e) return; tentar(() => e.getComponent("minecraft:tameable")?.tame(p), "amansar"); entrar(p, e); fx(d, "junta", acima(v, 0.8)); fx(d, "estouro", acima(v, 0.8)); })); aviso(p, "§dA floresta mandou cinco amigos");
 }
-const INSETO = /spider|bee$|silverfish|endermite/;
-/** os insetos do mundo largam o que estiverem fazendo e entram no bando; sem nenhum por perto, saem do chão */
-export function chamarInsetos(p) {
-  const d = p.dimension, c = p.location, cor = "_borboleta", vaga = Math.max(0, TETO - aliados(p).length); acao(p, "conjurar"); subida(d, c, 5, { qtd: 60, tempo: 1.6, alto: 3, giro: 200, cor }); som(d, "mob.spider.say", c, 0.6, 1.4); const l = perto(d, c, 40).filter((e) => INSETO.test(e.typeId) && !e.hasTag(MARCA)).slice(0, vaga);
-  l.forEach((e) => { entrar(p, e); curar(e, 500); rio(d, peito(p), peito(e), { qtd: 16, tempo: 0.6, cor }); }); if (l.length) return void aviso(p, `§5${l.length} insetos agora são seus`); if (!vaga) return void aviso(p, "§7O bando está cheio §8(solte alguns)");
-  ["spider", "cave_spider", "bee", "bee", "spider"].slice(0, vaga).forEach((k, i) => depois(6 + i * 4, () => { if (!p.isValid) return; const a = i * 1.26, v = cabe(d, { x: c.x + Math.cos(a) * 4, y: c.y, z: c.z + Math.sin(a) * 4 }), e = tentar(() => d.spawnEntity(/** @type {any} */ ("minecraft:" + k), v), "inseto"); if (!e) return; entrar(p, e); fx(d, "sopro_borboleta", v); subida(d, v, 0.8, { qtd: 16, tempo: 0.7, alto: 2, cor }); })); aviso(p, "§5Os insetos saíram do chão por você");
-}
 export function soltarFloresta(p) { const l = aliados(p); for (const { e } of l) { bando.delete(e.id); e.removeTag(MARCA); e.removeTag("njsakura_amigo"); e.setDynamicProperty(N + "amo", undefined); fx(e.dimension, "petalas", peito(e)); } aviso(p, l.length ? `§d${l.length} amigos voltaram para a mata` : "§7Nenhum amigo com você"); }
 /** quem eles atacam: o alvo que ele marcou, quem bateu nele, ou o monstro mais perto */
 function alvoDe(p, a) { const s = est(p), m = s.marcado; if (m?.isValid && m.dimension.id === a.e.dimension.id && dist(m.location, a.e.location) < 40) return m; const l = ameacas(p, p.location, 18).filter((x) => !x.hasTag(MARCA)); if (!l.length) return undefined; return l.sort((x, y) => dist(x.location, a.e.location) - dist(y.location, a.e.location))[0]; }

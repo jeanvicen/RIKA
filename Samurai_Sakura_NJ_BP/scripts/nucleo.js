@@ -4,7 +4,8 @@ import { VISUAIS } from "./dados.js";
 
 export const N = "njsakura:";
 export const JARDIM = "njsakura:jardim";
-export const DIMENSOES = ["overworld", "nether", "the_end", JARDIM];
+export const ESPACO = "njsakura:espaco";
+export const DIMENSOES = ["overworld", "nether", "the_end", JARDIM, ESPACO];
 
 // ---------- estado e registro ----------
 /** @type {Map<string, any>} */
@@ -76,7 +77,7 @@ export function achaChao(dim, v, sobe = 6, desce = 14) {
 // ---------- som, texto e brilho ----------
 export const fx = (dim, nome, v) => { try { dim.spawnParticle(N + nome, v); } catch (e) { /* longe demais */ } };
 export const som = (dim, id, v, pitch = 1, volume = 1) => { try { dim.playSound(id, v, { pitch, volume }); } catch (e) { /* longe demais */ } };
-export const aviso = (p, t) => { if (!p.isValid) return; est(p).avisoAte = system.currentTick + 40; p.onScreenDisplay.setActionBar(t); const a = est(p).alma && world.getEntity(est(p).alma); if (a?.isValid) /** @type {any} */ (a).onScreenDisplay.setActionBar(t); };
+export const aviso = (p, t) => { if (!p.isValid || p.semTela) return; est(p).avisoAte = system.currentTick + 40; p.onScreenDisplay.setActionBar(t); const a = est(p).alma && world.getEntity(est(p).alma); if (a?.isValid) /** @type {any} */ (a).onScreenDisplay.setActionBar(t); };
 export const tremer = (p, forca = 0.2, s = 0.3) => tentar(() => p.runCommand(`camerashake add @a[r=28] ${forca} ${s} positional`), "tremor");
 export const gesto = (p, nome, op) => { if (p.isValid && !est(p).forma && !est(p).fora) tentar(() => p.playAnimation("animation.njsakura.j." + nome, { blendOutTime: 0.18, ...op }), "gesto " + nome); };
 export function linha(dim, a, b, nome = "rastro", passo = 0.7) { const d = sub(b, a), n = Math.min(40, Math.ceil(tam(d) / passo)); for (let i = 0; i <= n; i++) fx(dim, nome, soma(a, d, i / (n || 1))); }
@@ -112,13 +113,13 @@ export function dar(p, it) { const sobra = inv(p).addItem(it); if (sobra) p.dime
 const cofre = (p) => { const e = p.getComponent("minecraft:ender_inventory"); return e?.container; };
 export function guardarPeca(p, slot) {
   const it = veste(p, slot); if (!it) return;
-  if (/^njsakura:(forma_|deus_|furia_|kagune_|avatar|asas)/.test(it.typeId)) return vestir(p, slot);
+  if (/^njsakura:(forma_|deus_|furia_|kagune_|cobras_|avatar|asas)/.test(it.typeId)) return vestir(p, slot);
   const s = est(p); (s.pecas ??= {})[slot] = it; vestir(p, slot);
   setCfg(p, "peca_" + slot, JSON.stringify({ id: it.typeId, nome: it.nameTag, dano: it.getComponent("minecraft:durability")?.damage, enc: it.getComponent("minecraft:enchantable")?.getEnchantments().map((e) => [e.type.id, e.level]) }));
 }
 export function devolverPeca(p, slot) {
   const s = est(p), g = cfg(p, "peca_" + slot, undefined); let it = s.pecas?.[slot];
-  const atual = veste(p, slot); if (atual && /^njsakura:(forma_|deus_|furia_|kagune_|avatar|asas)/.test(atual.typeId)) vestir(p, slot);
+  const atual = veste(p, slot); if (atual && /^njsakura:(forma_|deus_|furia_|kagune_|cobras_|avatar|asas)/.test(atual.typeId)) vestir(p, slot);
   if (!it && g) it = tentar(() => { const d = JSON.parse(String(g)), n = new ItemStack(d.id); if (d.nome) n.nameTag = d.nome; const dur = n.getComponent("minecraft:durability"); if (dur && d.dano) dur.damage = d.dano; const enc = n.getComponent("minecraft:enchantable"); for (const [type, level] of d.enc ?? []) tentar(() => enc?.addEnchantment({ type: /** @type {any} */ (tipoEnc(type)), level }), "encanto"); return n; }, "devolver peça");
   if (s.pecas) delete s.pecas[slot]; setCfg(p, "peca_" + slot, undefined);
   if (it) { if (veste(p, slot)) dar(p, it); else vestir(p, slot, it); }
@@ -162,7 +163,8 @@ cada(100, () => { for (const d of DIMENSOES) try { for (const e of world.getDime
 
 // ---------- quem é alvo ----------
 const INTOCAVEL = new Set(["minecraft:item", "minecraft:xp_orb", "minecraft:armor_stand", "minecraft:villager_v2", "minecraft:wandering_trader", "minecraft:painting", "minecraft:npc"]);
-export const aliado = (e) => e.typeId.startsWith(N);
+/** tudo o que é do mod é amigo, menos Oni que ainda não mudou de vida */
+export const aliado = (e) => e.typeId.startsWith(N) && !(e.typeId === N + "oni" && e.matches({ families: ["monster"] }));
 export function ehAlvo(p, e) {
   if (!e?.isValid || e.id === p.id || aliado(e) || INTOCAVEL.has(e.typeId) || !e.getComponent("minecraft:health")) return false;
   if (e.id === est(p).dono || est(e).alma === p.id) return false; if (e.typeId !== "minecraft:player" && e.hasTag("njsakura_amigo")) return false;
@@ -210,8 +212,9 @@ export function ferir(p, alvo, dano, op = {}) {
 }
 cada(60, () => { const t = system.currentTick - JANELA; for (const [k, v] of golpes) if (v.t < t) golpes.delete(k); }, "golpes");
 /** quem precisa sair do corpo antes de uma transformação se inscreve aqui (evita import em círculo) */
-/** @type {{ kagune: (p: any) => void }} */
-export const largar = { kagune: () => {} };
+/** @type {{ kagune: (p: any) => void, cobras: (p: any) => void }} */
+/** @type {Record<string, (p: any) => void>} */
+export const largar = { kagune: () => {}, cobras: () => {}, espaco: () => {} };
 export const FORCA = []; // quem aumenta a força: fúria, jardim, avatar
 export const forca = (p) => (p.typeId === "minecraft:player" ? FORCA.reduce((n, f) => n * (tentar(() => f(p), "força") ?? 1), Number(cfg(p, "potencia", 1))) : 1);
 export const empurrar = (e, d, f, cima = 0.3) => tentar(() => { if (!e.isValid) return; if (e.typeId === "minecraft:player" || e.getComponent("minecraft:health")) e.applyKnockback({ x: d.x * f, z: d.z * f }, cima); }, "empurrar");

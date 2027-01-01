@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.njsakura.lua_ceifa":{"loop":true,"bones":{"raiz":{"scale":"math.max(0.001,math.min(1,q.life_time*1.2))"},"b":{"rotation":[0,"q.life_time*12",0]},"r":{"rotation":[0,"q.life_time*40",0]}}}}}

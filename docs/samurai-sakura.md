@@ -1,4 +1,4 @@
-# Samurai Sakura: Mil Pétalas (v1.6.0)
+# Samurai Sakura: Mil Pétalas (v1.7.0)
 
 Mod de Minecraft Bedrock por @0neajx. Alvo: celular, versão 26.70. Não precisa de Beta APIs.
 
@@ -28,6 +28,8 @@ O chapéu e a katana são itens de fim de jogo. Primeiro vêm quatro materiais, 
 | Chapéu de Palha | 3 Palhas Celestiais | palha, Coração da Cerejeira, palha | fio, palha, fio |
 | Katana Sakura | . aço . | fio, aço, fio | . coração . |
 
+A Espada do Samurai e as armas do Arsenal usam os mesmos quatro materiais. As roupas pedem lã e cristal sakura; os seis trajes vivos pedem também um ingrediente raro (maçã dourada, pena, ametista, sopro do dragão, trigo ou lágrima de ghast).
+
 O painel só chama a katana de volta para quem já forjou ou ganhou uma. No criativo é livre.
 
 ## O que tem no painel
@@ -35,8 +37,11 @@ O painel só chama a katana de volta para quem já forjou ou ganhou uma. No cria
 | Parte | O que faz |
 | --- | --- |
 | Katana Sakura | Uma katana curva, com doze respirações e 60 combos que se misturam sozinhos |
+| Espada do Samurai | Corta bicho, árvore e parede, mas nada cai na hora: tudo desaba junto no clique da bainha |
+| Arsenal | Lâmina Inversa do Céu, Adagas Gêmeas, Martelo Colosso, Foice da Lua e Cajado das Estrelas (portais, espaço, buraco negro) |
 | Supremos | Oito golpes gigantes com câmera de cinema |
-| Insetos | Borboletas roxas que caçam com você, vespas, vaga-lumes e três insetos gigantes |
+| Insetos | Borboletas, vespas, vaga-lumes, insetos gigantes e enxames próprios do mod (libélula, gafanhoto, formiga, escorpião, aranha, joaninha, mariposa, centopeia) |
+| Cobras e Répteis | Cobras que se enrolam no corpo, descem, rastejam, picam e protegem; naja e lagartos |
 | Modo Instinto | Brilho branco colado no corpo: desvia de 100% dos golpes |
 | Corpo de Pétalas | Enxame, sumir, passo das pétalas, asas gigantes, véu de névoa, Transformação Sakura |
 | Proteção | Cúpula, casulo, folhas ao longe, Espada Guardiã, Chapéu Guardião |
@@ -45,15 +50,15 @@ O painel só chama a katana de volta para quem já forjou ou ganhou uma. No cria
 | Mil Pétalas | Rio de lâminas autônomo, prisão que implode, corredor de espadas, asas brancas, mar de flores |
 | Serpente Imperial | Serpente colossal que luta sozinha, obedece e deixa montar |
 | O Vazio | Fogo do Asceta (Hibōshi), modo Zéfiro, lâmina sem forma, pedras em brasa, árvore de espinhos em chamas |
-| Tao | Sentir quem está em volta, equilibrar, controlar, rajada, fluir e as cinco energias |
-| Tensen | Quatro corpos celestiais e os poderes deles: jardim que suga vida, corpo que não acaba, yin ou yang |
-| Virar | 88 bichos do jogo, qualquer bloco, Lâmina Viva, 7 deuses, 3 formas de terror e 4 Tensen |
-| Fúria | Três linhagens de 1 a 10: Raposa (caudas), Serpente (o corpo vira cobra aos poucos) e Oni (braços e chifres). No 10, o corpo gigante |
+| Tao | Sentir quem está em volta, equilibrar, controlar, rajada, fluir, as cinco energias e os poderes dos antigos Tensen |
+| Virar | 88 bichos do jogo, qualquer bloco, Lâmina Viva, 7 deuses e 3 formas de terror |
+| Fúria | Treze linhagens de 1 a 10: Raposa, Serpente, Oni, Sangue, Mutante, Serafim, Wendigo, Abissal, Boneco, Mariposa, Ceifador, Eclipse e Hidra. No 10, o corpo gigante |
 | Kagune | Ukaku, Koukaku, Rinkaku, Bikaku e Quimera, em seis ranks (C a SSS); no sétimo nível, o Dragão. Também chama a Centopeia Kakuja e a Coruja de Um Olho |
 | Maldição | O espírito da cerejeira: anda por perto, caça e protege. Não deixar você morrer é uma opção, e vem desligada |
 | Servos | Samurais, arqueiros e esquadrão (homens e mulheres), golem, fênix, dragão para montar e animais |
 | Construir | De casa a castelo, formas livres e desfazer |
-| Vila e Acampamento | Vila com 14 construções e moradores com ofício; acampamento de sobreviventes que constroem a vida do zero |
+| Vilas e Discípulos | Quatro tipos de vila, quantas você quiser. Crescem sozinhas, com escola, Hashiras, famílias, comércio e religião. E o acampamento de sobreviventes |
+| Clãs de Onis | Onde estão os clãs, o que andam fazendo, chamar um esquadrão ou desligar tudo |
 | Expansão de Domínio | O Jardim Eterno, de 512 x 512 blocos: Árvore-Mãe, rio, pontes, serra nevada, ilhas no céu, castelo, pagode, templo e arena |
 | Natureza, Aparência e Ajustes | Amigos da Floresta, clima, colheita, roupas, chapéu, amigos e força dos poderes |
 
@@ -70,6 +75,34 @@ O painel só chama a katana de volta para quem já forjou ou ganhou uma. No cria
 - **Voltar ao normal:** agache 2 vezes em qualquer corpo diferente.
 - **Habilidade do bicho ou sopro do dragão:** use o cristal.
 - **Desvio:** metade dos golpes nem encosta. Dá para desligar em Ajustes.
+
+## Vilas vivas
+
+- **Jeito e corpo:** cada pessoa tem nome, rosto, porte, personalidade e técnicas sorteadas. São 64 aparências de morador e 8 Hashiras.
+- **Rotina:** colhem, constroem, consertam o que quebrou, cozinham, estudam, treinam, tocam música, rezam, bebem na taverna, fazem amizade, casam e têm filhos.
+- **Escola:** as crianças têm aula, crescem e viram aprendizes. O aprendiz que treina bastante vira Hashira.
+- **Você é o Sensei:** todos conhecem você e dão tudo de graça. Outros jogadores trocam por esmeralda, com estoque por dia e preço que melhora com a fama. Quem ofende ou bate arruma briga, e a guarda expulsa quem é odiado.
+- **Crescimento:** Aldeia, Vila, Vila Grande, Cidade, até Império, sem teto de construções. Vilas fortes mandam um grupo fundar outra.
+- **Limite honesto:** cerca de 56 moradores andando por vila. O resto da população existe só como número, para o celular aguentar.
+
+## Clãs de Onis
+
+- Cinco classes: Fraco B, Fraco A, Ancestral, Chefe e Rei dos Onis, cada uma mais forte, mais rápida e com mais regeneração.
+- Longe de você, o clã continua: junta recurso, ergue casa, forja, templo e torre, cria religião e recruta. O baú deles tem itens de verdade, e roubar quebra a trégua.
+- Atacam vilas e jogadores. Alguns conhecem você e respeitam, outros querem provar que são melhores.
+- Feridos, podem fugir, se render ou **fingir** rendição. Um Oni poupado pode mudar de vida e virar aliado.
+
+## O que mudou na 1.7.0
+
+- Saíram os corpos Tensen; os poderes ficaram na aba Tao.
+- Dez fúrias novas, níveis 1 a 10, cada uma com cinco poderes, transformação própria e colosso no fim.
+- Espada do Samurai, Arsenal com cinco armas e o espaço de verdade do Cajado das Estrelas.
+- Insetos, cobras e lagartos próprios do mod.
+- Vilas vivas e Clãs de Onis (acima).
+- Maldição refeita em flores e galhos, gigante, e a proteção contra a morte desligada também em mundo antigo.
+- Asas novas que não atravessam o corpo, e voo sem tranco.
+- Kagune e cobra da fúria não travam mais: cada fio tem o próprio movimento, parado ou correndo.
+- Seis trajes vivos: Grande Sensei, Corvo da Meia-Noite, Dança da Borboleta, Senhor do Dragão, Ronin da Tempestade e Espectro da Lua.
 
 ## O que mudou na 1.6.0
 
@@ -121,6 +154,6 @@ Mundo antigo: o Jardim é plantado de novo uma vez, em outro lugar da dimensão 
 
 ## O que foi testado
 
-No servidor oficial do Bedrock (1.26.71), com jogadores simulados: combos, técnicas, supremos, insetos, desvios, escalada, Lâmina Viva, os deuses, a raposa, as proteções dentro do Jardim e o plantio completo dele.
+No servidor oficial do Bedrock (1.26.71), com jogadores simulados: combos, técnicas, supremos, insetos, desvios, escalada, Lâmina Viva, baú, câmera, os deuses, as fúrias, as kagunes, o Jardim e o espaço, a vida nas vilas (trocas, brigas, aulas, religião, obras e vila-filha) e os clãs de Onis nas cinco classes.
 
 O que o servidor não mostra é a **imagem**: modelos, animações e partículas foram conferidos só em desenho fora do jogo. Rastejar em vão de 1 bloco também só dá para conferir no celular.

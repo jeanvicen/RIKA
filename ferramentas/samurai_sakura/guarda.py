@@ -27,7 +27,7 @@ def tudo(pos):
     g, an = novo(F, 'cupula_petalas', 12, 9, 2)
     for a in range(5):
         ang = a * 19; r = 50 * math.cos(math.radians(ang)); y = 50 * math.sin(math.radians(ang)); n = (16, 15, 13, 9, 5)[a]; o = g.osso(f'n{a}', 'raiz', (0, 0, 0)); an[o] = {"rotation": [0, f"{L}*{(26, -34, 42, -52, 64)[a]}", 0], "scale": f"math.clamp({L}*5-{a * .45:.2f},0.01,1)*(1+math.sin({L}*110-{a * 50})*0.018)"}
-        for i in range(n): b = g.osso(f'n{a}_{i}', o, (0, 0, 0), (0, (i + a * .5) * 360 / n, 0)); q = g.osso(f'n{a}_{i}p', b, (0, y, -r)); w = 6.283 * r / n * .92; g.cubo(q, (-w / 2, y, -r), (w, 17, .02), ('penugem', 'petalas_claras', 'espalhadas', 'penugem')[(i + a) % 4], rot=(-ang - 8, 0, 0), piv=(0, y, -r)); (g.centro(q, (0, y + 8, -r - .6), (8, 8, .02), 'flor', rot=(-ang - 8, 0, 0)) if (i + a) % 3 == 0 else None)
+        for i in range(n): b = g.osso(f'n{a}_{i}', o, (0, 0, 0), (0, (i + a * .5) * 360 / n, 0)); q = g.osso(f'n{a}_{i}p', b, (0, y, -r)); w = 6.283 * r / n * .92; g.cubo(q, (-w / 2, y, -r), (w, 17, .02), ('penugem', 'petalas_claras', 'espalhadas', 'penugem')[(i + a) % 4], rot=(-ang - 8, 0, 0), piv=(0, y, -r)); an[q] = {"rotation": [f"math.sin({L}*130-{a * 48 + i * 31})*5", 0, f"math.sin({L}*96+{i * 53})*3"]}; (g.centro(q, (0, y + 8, -r - .6), (8, 8, .02), 'flor', rot=(-ang - 8, 0, 0)) if (i + a) % 3 == 0 else None)
     # ---- leque de laminas de petala as costas, prontas para voar
     g, an = novo(F, 'leque_laminas', 9, 7, 2); g.osso('leque', 'raiz', (0, 20, 12)); an['leque'] = {"position": [0, f"math.sin({L}*80)*1.6", 0]}
     for i in range(9):

@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:hakama_ronin"},"tags":["crafting_table"],"pattern":["LXL","LEL","L L"],"key":{"L":{"item":"minecraft:blue_wool"},"X":{"item":"njsakura:cristal_sakura"},"E":{"item":"minecraft:wheat"}},"unlock":[{"item":"minecraft:blue_wool"}],"result":{"item":"njsakura:hakama_ronin","count":1}}}

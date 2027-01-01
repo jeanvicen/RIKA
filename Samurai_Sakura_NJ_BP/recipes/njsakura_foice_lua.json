@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"njsakura:foice_lua"},"tags":["crafting_table"],"pattern":["AAC"," FA","F  "],"key":{"A":{"item":"njsakura:aco_petalas"},"C":{"item":"njsakura:coracao_cerejeira"},"F":{"item":"njsakura:fio_vazio"}},"unlock":[{"item":"njsakura:aco_petalas"}],"result":{"item":"njsakura:foice_lua","count":1}}}

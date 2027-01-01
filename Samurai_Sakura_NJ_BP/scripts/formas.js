@@ -76,11 +76,11 @@ const provocado = (p, e) => (est(p).provocados?.[e.id] ?? 0) > system.currentTic
 /** quem já vinha atrás dele perde o rastro; quem apanhou dele continua */
 const despistar = (p) => { for (const e of perto(p.dimension, p.location, 48)) if (ehMonstro(e) && !provocado(p, e)) esquecer(p, e); };
 // em outro corpo o jogo para de contar ele como jogador: nenhum monstro o escolhe como alvo
-cada(4, () => { for (const p of jogadores()) { const s = est(p), quer = !!(s.forma || s.fora);
+cada(4, () => { for (const p of jogadores()) { const s = est(p), quer = !!(s.forma || s.fora || s.oculto);
   if (s.disfarce !== quer) { s.disfarce = quer; try { p.triggerEvent(N + (quer ? "disfarce" : "gente")); } catch (e) { /* outro mod trocou a ficha do jogador: fica só o despiste */ } if (quer) for (const t of [2, 34]) depois(t, () => p.isValid && s.disfarce && despistar(p)); } } }, "disfarce");
 world.afterEvents.playerSpawn.subscribe(({ player: p }) => { est(p).disfarce = undefined; });
-defesa(8, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity; if (!s.forma || !o?.isValid || o.typeId === "minecraft:player" || provocado(p, o)) return; ev.cancel = true; system.run(() => { if (p.isValid && o.isValid && s.forma) esquecer(p, o); }); return true; });
-world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource: q }) => { const p = q.damagingEntity; if (p?.typeId === "minecraft:player" && e?.isValid && est(p).forma) provocou(p, e); });
+defesa(8, (p, ev) => { const s = est(p), o = ev.damageSource.damagingEntity; if (!(s.forma || s.oculto) || !o?.isValid || o.typeId === "minecraft:player" || provocado(p, o)) return; ev.cancel = true; system.run(() => { if (p.isValid && o.isValid && (s.forma || s.oculto)) esquecer(p, o); }); return true; });
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: e, damageSource: q }) => { const p = q.damagingEntity; if (p?.typeId === "minecraft:player" && e?.isValid && (est(p).forma || est(p).oculto)) provocou(p, e); });
 
 // ---------- dano: a vida dele vira a vida do bicho ----------
 defesa(10, (p, ev) => {
@@ -88,11 +88,11 @@ defesa(10, (p, ev) => {
   if ((s.semExplosao ?? 0) > system.currentTick && /xplosion/.test(c)) { ev.cancel = true; return true; } if (c === "fall" && o.queda) { ev.cancel = true; return true; } if ((s.casco ?? 0) > system.currentTick) ev.damage *= 0.1;
   ev.damage *= 20 / V; const h = vida(p)?.currentValue ?? 20;
   if (ev.damage >= h && c !== "void") {   // o bicho morre de verdade; ele, não
-    if (cfg(p, "nao_morre", false) !== true) return true; ev.cancel = true; const f = s.forma, l = { ...p.location }, g = p.getRotation().y, d = p.dimension; system.run(() => { voltarAoNormal(p); if (SONS[f]?.death) som(d, SONS[f].death, l); corpo(d, f, l, g); s.intocavel = system.currentTick + 40; curar(p, 12); aviso(p, "§dO bicho caiu. Você, não."); });
+    if (cfg(p, "segura_morte", false) !== true) return true; ev.cancel = true; const f = s.forma, l = { ...p.location }, g = p.getRotation().y, d = p.dimension; system.run(() => { voltarAoNormal(p); if (SONS[f]?.death) som(d, SONS[f].death, l); corpo(d, f, l, g); s.intocavel = system.currentTick + 40; curar(p, 12); aviso(p, "§dO bicho caiu. Você, não."); });
   } system.run(() => p.isValid && falar(p, "hurt")); return true;
 });
 function corpo(d, f, l, giro) { if (/wither$|ender_dragon|warden/.test(f)) return fx(d, "explosao", acima(l, 1)); tentar(() => { const e = d.spawnEntity(/** @type {any} */ ("minecraft:" + f), l); e.addTag("njs_corpo"); e.setRotation({ x: 0, y: giro }); system.runTimeout(() => e.isValid && e.kill(), 2); }, "corpo"); }
-world.afterEvents.entitySpawn.subscribe(({ entity: i }) => tentar(() => { if (i.isValid && i.typeId === "minecraft:item") { const id = i.getComponent("minecraft:item")?.itemStack?.typeId ?? ""; if (/^njsakura:(forma_|deus_|furia_|kagune_|avatar$|asas$)/.test(id) || i.dimension.getEntities({ tags: ["njs_corpo"], location: i.location, maxDistance: 3 }).length) i.remove(); } }, "corpo"));
+world.afterEvents.entitySpawn.subscribe(({ entity: i }) => tentar(() => { if (i.isValid && i.typeId === "minecraft:item") { const id = i.getComponent("minecraft:item")?.itemStack?.typeId ?? ""; if (/^njsakura:(forma_|deus_|furia_|kagune_|cobras_|avatar$|asas$)/.test(id) || i.dimension.getEntities({ tags: ["njs_corpo"], location: i.location, maxDistance: 3 }).length) i.remove(); } }, "corpo"));
 const TOQUE = { veneno: (e) => ef(e, "poison", 7), fome: (e) => ef(e, "hunger", 10), murchar: (e) => ef(e, "wither", 10), fogo: (e) => tentar(() => e.setOnFire(5, true), "fogo"), jogar: (e) => empurrar(e, { x: 0, z: 0 }, 0, 1) };
 GOLPE.push((p, ev) => { const s = est(p); if (!s.forma) return; const x = BICHOS[s.forma], o = x[5], e = ev.hurtEntity; ev.damage = x[3]; system.run(() => { if (!e.isValid || !p.isValid) return; TOQUE[o.golpe]?.(e); falar(p, "attack"); if (o.area) for (const q of inimigos(p, e.location, o.area)) if (q.id !== e.id) { ferir(p, q, x[3] * 0.6); paraLonge(q, p.location, 1); } }); });
 

@@ -25,7 +25,7 @@ function proximo(p, s, ant) {
   const bons = [l.filter((x) => liga(x) && cabe_(x)), l.filter(jeito ? cabe_ : liga), l].find((x) => x.length), x = bons[Math.floor(Math.random() * bons.length)]; l.splice(l.indexOf(x), 1); return { k: x[0], c: x[1], i: 0 };
 }
 /** o fecho de cada combo. (p, dimensão, ponto, frente, cor, dano) */
-const FECHO = {
+export const FECHO = {
   flor: (p, d, q, f, cor, dano) => { if (!cor) { visual(d, "flor_gigante", q, 18, { escala: 0.9 }); fx(d, "estouro", acima(q, 0.8)); } for (const r of [1.6, 3, 4.4]) muralha(d, q, r, { qtd: 34, tempo: 0.7, giro: r % 2 ? 320 : -320, alto: 5.4 - r, cor }); esfera(d, acima(q, 1), 0.2, 4.2, { qtd: 60, tempo: 0.6, cor }); acertar(p, inimigos(p, q, 4), dano, cor, 1, 0.45); },
   onda: (p, d, q, f, cor, dano) => { const pegos = new Set(); repetir(p, 6, 1, (i) => { const r = 1 + i; muralha(d, q, r, { qtd: 26 + i * 5, tempo: 0.45, giro: 120, alto: 1.5, cor }); for (const e of inimigos(p, q, r + 0.6)) if (!pegos.has(e.id)) { pegos.add(e.id); acertar(p, [e], dano, cor, 0, 0.1); if (e.isValid) paraLonge(e, q, 1.1, 0.4); } }); som(d, "random.explode", q, 1.5, 0.5); },
   corte: (p, d, q, f, cor, dano) => { const v = p.getViewDirection(); atirar(p, { de: soma(acima(p.location, 1.1), v, 1.6), dir: v, modelo: "corte" + cor, escala: 2.7, vel: 1.5, vida: 20, dano, raio: 2.2, fura: true, trilha: "sopro_" + tinta(cor), joga: 0.6 }); som(d, "item.trident.riptide_1", q, 1.3, 0.8); },

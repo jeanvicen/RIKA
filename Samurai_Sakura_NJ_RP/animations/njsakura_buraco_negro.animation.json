@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.njsakura.buraco_negro":{"loop":true,"bones":{"raiz":{"scale":"math.max(0.001,math.min(1,q.life_time*1.4))"},"d":{"rotation":[0,"q.life_time*220",0]},"h":{"rotation":[0,0,"q.life_time*-160"]},"p":{"rotation":[0,"q.life_time*300",0]}}}}}

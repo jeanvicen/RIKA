@@ -442,7 +442,7 @@ if os.path.isdir(AQUI + '/scripts'): [shutil.copy(f'{AQUI}/scripts/{f}', f'{BP}/
 # ---------- fechamento ----------
 grava(RP + '/ui/server_form.json', json.load(open(AQUI + '/base/painel.json')))   # a lista de botoes original: outro mod que mexa na do jogo nao esvazia o nosso painel
 grava(RP + '/textures/item_texture.json', {"resource_pack_name": "njsakura", "texture_name": "atlas.items", "texture_data": ITEX}); grava(RP + '/textures/terrain_texture.json', {"resource_pack_name": "njsakura", "texture_name": "atlas.terrain", "padding": 8, "num_mip_levels": 4, "texture_data": TERR}); grava(RP + '/textures/flipbook_textures.json', FLIP); grava(RP + '/blocks.json', SOM)
-DESC = 'Vista o chapéu de palha e vire o Samurai Sakura: pétalas, espada, fúria de 10 caudas, vilas e o Jardim Infinito. Por @0neajx'
+DESC = 'Vista o chapéu de palha e vire o Samurai Sakura: pétalas, espadas, treze fúrias, vilas vivas, clãs de Onis e o Jardim Infinito. Por @0neajx'
 for d, x in ((BP, DESC), (RP, DESC)):
     os.makedirs(d + '/texts', exist_ok=True); json.dump(["pt_BR", "en_US"], open(d + '/texts/languages.json', 'w'))
     for l in ('pt_BR', 'en_US'): open(f'{d}/texts/{l}.lang', 'w', encoding='utf8').write('\n'.join([f'pack.name={NOME}', f'pack.description={x}'] + ([f'{k}={v}' for k, v in LANG.items()] if d == RP else [])) + '\n')
@@ -451,6 +451,10 @@ cab = lambda u: {"name": NOME, "description": DESC, "uuid": u, "version": VERSAO
 grava(RP + '/manifest.json', {"format_version": 2, "header": cab(UUID['rp']), "modules": [{"type": "resources", "uuid": UUID['rpm'], "version": VERSAO}], "metadata": META})
 grava(BP + '/manifest.json', {"format_version": 2, "header": cab(UUID['bp']), "modules": [{"type": "data", "uuid": UUID['bpd'], "version": VERSAO}, {"type": "script", "language": "javascript", "uuid": UUID['bps'], "entry": "scripts/main.js", "version": VERSAO}], "dependencies": [{"uuid": UUID['rp'], "version": VERSAO}, {"module_name": "@minecraft/server", "version": "2.8.0"}, {"module_name": "@minecraft/server-ui", "version": "2.1.0"}], "metadata": META})
 grava(RP + '/textures/textures_list.json', sorted(os.path.relpath(os.path.join(r, f), RP)[:-4] for r, _, fs in os.walk(RP + '/textures') for f in fs if f.endswith('.png')))
+# uma criatura que usa animacao feita para a mao do jogador le variaveis que so o jogador tem: nela comecam em zero
+for f in os.listdir(RP + '/entity'):
+    p_ = f'{RP}/entity/{f}'; d_ = json.load(open(p_, encoding='utf8')); sc = d_['minecraft:client_entity']['description']; usa = set(re.findall(r'v\.nj_\w+', ' '.join(json.dumps(ANIM.get(a) or ANIM.get(a.replace('animation.njsakura.', '')) or '') for a in sc.get('animations', {}).values()))); feito = set(re.findall(r'(v\.nj_\w+)\s*=', json.dumps(sc['scripts'])))
+    if usa - feito: sc['scripts']['initialize'] = sc['scripts'].get('initialize', []) + [f'{v}=0;' for v in sorted(usa - feito)]; grava(p_, d_)
 fiscal.renomear(BP, RP); fiscal.ordenar(RP); fiscal.conferir(BP, RP)
 saida = f"{RAIZ}/Samurai_Sakura_NJ_v{'.'.join(map(str, VERSAO))}.mcaddon"
 with zipfile.ZipFile(saida, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z_:

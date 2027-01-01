@@ -1,1 +1,0 @@
-{"format_version":"1.8.0","animations":{"animation.njsakura.escala_gasha":{"loop":true,"bones":{"root":{"scale":"4.3*(0.7+0.3*(1-math.pow(1-v.nj_b,3))+math.sin(v.nj_b*180)*0.08)"}}}}}

@@ -1,0 +1,74 @@
+// Enxames: insetos do próprio mod saem do chão, das folhas e da água em volta dele, e obedecem. Cada espécie caça do seu jeito.
+import { system } from "@minecraft/server";
+import { N, est, tentar, jogadores, desperto, cfg, setCfg, cada, depois, repetir, fx, som, soma, sub, norm, dist, acima, peito, frente, visual, remover, sumir, apontar, ameacas, inimigos, naMira, pontoMira, achaChao, ferir, area, puxar, empurrar, paraLonge, ef, curar, bloco, vazio, liquido, roda, sorte, escolha, aviso, defesa, esfera, muralha, subida, rio, tremer, dar } from "./nucleo.js";
+import { acao } from "./passos.js";
+import { poder } from "./registro.js";
+const C = "Enxames", IC = "i_";
+/** nome, jeito, voa, quantos bandos, velocidade, dano, cor, ícone, o que faz com quem é mordido (p, alvo) */
+export const ESPECIES = {
+  libelula: ["Libélulas", "As mais velozes: cortam e somem", true, 5, 1.25, 9, "mare", "libelula", (p, x) => { const d = norm(sub(x.location, p.location)); empurrar(x, d, 0.5, 0.15); }],
+  gafanhoto: ["Gafanhotos", "Praga que salta e devora a força do inimigo", false, 5, 0.8, 7, "vento", "gafanhoto", (p, x) => { ef(x, "weakness", 6, 1); ef(x, "hunger", 6, 2); }],
+  formiga: ["Formigas Vermelhas", "Cobrem o chão, prendem os pés e trazem itens para você", false, 5, 0.6, 5, "carmesim", "formiga", (p, x) => ef(x, "slowness", 4, 3)],
+  escorpiao: ["Escorpiões da Noite", "Poucos e mortais: o veneno não para", false, 4, 0.55, 16, "noite", "escorpiao", (p, x) => { ef(x, "fatal_poison", 7, 2); ef(x, "weakness", 6, 1); }],
+  aranha: ["Aranhas Tecelãs", "Enrolam o inimigo até ele não andar", false, 4, 0.75, 9, "noite", "aranha", (p, x) => { ef(x, "slowness", 3, 5); ef(x, "poison", 4, 1); fx(p.dimension, "nevoa", peito(x)); }],
+  joaninha: ["Joaninhas da Sorte", "Curam você e os amigos e tiram veneno", true, 4, 0.7, 4, "fogo", "joaninha", (p) => curar(p, 2)],
+  mariposa: ["Mariposas-Caveira", "Trazem o murchar: a vida deles vira sua", true, 5, 0.8, 9, "noite", "mariposa", (p, x) => { ef(x, "wither", 5, 1); curar(p, 1); }],
+  centopeia: ["Centopeias Rubras", "Sobem pelo inimigo e mordem sem soltar", false, 4, 0.8, 12, "carmesim", "centopeia", (p, x) => { ef(x, "poison", 5, 2); depois(8, () => x.isValid && p.isValid && ferir(p, x, 6)); }],
+  vagalume: ["Vagalumes", "Iluminam a noite, cegam e queimam", true, 4, 0.7, 6, "trovao", "vagalume", (p, x) => { ef(x, "blindness", 3); x.setOnFire?.(3, true); }],
+};
+const TETO = 12, livre = (s) => !s.forma && !s.fora && !s.gigante, naLista = (p) => String(cfg(p, "enxames", "") || "").split(",").filter((k) => ESPECIES[k]);
+export const enxamesDe = naLista, modoDe = (p) => String(cfg(p, "enxame_modo", "caca"));
+const MODOS = { caca: "caçam quem ameaça você", escudo: "fecham em volta de você", solto: "vivem soltos, sem atacar" };
+/** de onde eles saem: grama, folha, água ou pedra de verdade em volta dele */
+function nascente(p, voa) { const d = p.dimension; for (let i = 0; i < 6; i++) { const v = roda(p.location, sorte(5, 11), sorte(0, 6.28)), y = achaChao(d, acima(v, 1), 5, 8); if (y !== undefined) return { x: v.x, y: y + (voa ? 0.6 : 0.05), z: v.z }; } return acima(roda(p.location, 2, sorte(0, 6.28)), 0.4); }
+const guarda = (p, l) => setCfg(p, "enxames", l.length ? l.join(",") : undefined);
+export function chamar(p, k, quer) {
+  const l = naLista(p), tem = l.includes(k); quer ??= !tem; if (quer === tem) return; if (!quer) { guarda(p, l.filter((x) => x !== k)); return aviso(p, `§7${ESPECIES[k][0]} voltaram para a terra`); }
+  if (l.length >= 3) l.shift(); l.push(k); guarda(p, l); acao(p, "conjurar"); const d = p.dimension, cor = "_" + ESPECIES[k][6]; som(d, "mob.silverfish.say", p.location, 0.7, 1.4); subida(d, p.location, 5, { qtd: 50, tempo: 1.4, alto: 2, giro: 160, cor }); aviso(p, `§a${ESPECIES[k][0]} §7${MODOS[modoDe(p)]}`);
+}
+/** um passo de voo ou de chão: quem anda gruda no terreno e sobe parede baixa */
+function mover(d, b, alvo, vel, voa, t, i) {
+  const quer = norm(sub(alvo, b.v)), h = dist(alvo, b.v), v = Math.min(vel, 0.1 + h * 0.28); b.w = { x: b.w.x * 0.68 + quer.x * v * 0.32, y: voa ? b.w.y * 0.7 + quer.y * v * 0.3 + Math.sin(t * 0.4 + i * 2) * 0.03 : 0, z: b.w.z * 0.68 + quer.z * v * 0.32 }; b.v = soma(b.v, b.w, 2);
+  if (!voa) { if ((t / 2 + i) % 2 === 0) { const y = achaChao(d, acima(b.v, 1.2), 2, 4); if (y !== undefined) b.y = y; } b.y ??= b.v.y; b.v.y += Math.max(-0.7, Math.min(0.7, b.y + 0.02 - b.v.y)); }
+  if (Math.hypot(b.w.x, b.w.z) > 0.01) b.g = { x: b.w.x, y: voa ? b.w.y * 0.4 : 0, z: b.w.z }; apontar(b.e, b.v, b.g ?? { x: 0, y: 0, z: 1 });
+}
+const limpar = (s) => { for (const b of s.enx?.l ?? []) remover(b.e); s.enx = undefined; };
+cada(2, () => { for (const p of jogadores()) { const s = est(p), quais = desperto(p) && livre(s) ? naLista(p) : []; if (!quais.length) { if (s.enx) { for (const b of s.enx.l) sumir(b.e, 4); s.enx = undefined; } continue; }
+  const d = p.dimension, t = system.currentTick, q = (s.enx ??= { l: [], dim: d.id }), modo = modoDe(p); if (q.dim !== d.id) { limpar(s); continue; } q.l = q.l.filter((b) => { if (b.e.isValid && quais.includes(b.k)) return true; if (b.e.isValid) { fx(d, "sopro_" + ESPECIES[b.k][6], b.v); sumir(b.e, 4); } return false; });
+  if (t % 6 === 0 && q.l.length < TETO) { const k = quais.find((x) => q.l.filter((b) => b.k === x).length < Math.min(ESPECIES[x][3], Math.floor(TETO / quais.length))); if (k) { const v = nascente(p, ESPECIES[k][2]), e = visual(d, "bando_" + k, v, 0, { escala: sorte(0.85, 1.15) }); if (e) { q.l.push({ e, k, v: { ...v }, w: { x: 0, y: 0, z: 0 }, f: sorte(0, 6.28), volta: 0 }); fx(d, "sopro_" + ESPECIES[k][6], v); som(d, "dig.grass", v, 1.4, 0.6); } } }
+  if (t % 10 === 0) { const m = s.foco2?.isValid && s.foco2.dimension.id === d.id && (s.foco2Ate ?? 0) > t ? [s.foco2] : []; q.x = modo === "solto" ? m : [...m, ...ameacas(p, p.location, modo === "escudo" ? 9 : 22)].slice(0, 5); }
+  q.l.forEach((b, i) => { const [, , voa, , vel, dano, cor, , efeito] = ESPECIES[b.k]; b.f += modo === "escudo" ? 0.16 : 0.09; const x = q.x?.length ? q.x[i % q.x.length] : undefined, caca = x?.isValid && b.volta < t, r = modo === "escudo" ? 1.9 : 2.8 + (i % 3) * 1.1, casa = { x: p.location.x + Math.cos(b.f + i * 0.9) * r, y: p.location.y + (voa ? 1.2 + Math.sin(b.f * 1.7 + i) * 0.8 : 0), z: p.location.z + Math.sin(b.f + i * 0.9) * r }, alvo = caca ? (voa ? peito(x) : x.location) : casa;
+    if (dist(b.v, p.location) > 42) { b.v = nascente(p, voa); b.y = undefined; } mover(d, b, alvo, caca ? vel : Math.min(vel, 0.7), voa, t, i); if ((t / 2 + i) % 7 === 0) fx(d, "fagulha_" + cor, acima(b.v, 0.3));
+    if (caca && Math.hypot(b.v.x - x.location.x, b.v.z - x.location.z) < 1.5 && Math.abs(b.v.y - x.location.y) < 3.2) { ferir(p, x, dano, { quieto: true }); if (x.isValid) efeito(p, x); fx(d, "clarao_" + cor, b.v); b.volta = t + 16; b.w = { x: sorte(-0.5, 0.5), y: voa ? 0.4 : 0, z: sorte(-0.5, 0.5) }; }
+  });
+  // formigas carregam o que está no chão; joaninhas cuidam de quem está perto
+  if (t % 20 === 0) { if (quais.includes("formiga")) for (const e of d.getEntities({ type: "minecraft:item", location: p.location, maxDistance: 14 }).slice(0, 6)) { fx(d, "sopro_carmesim", e.location); e.teleport(acima(p.location, 0.3)); } if (quais.includes("joaninha")) { for (const a of d.getPlayers({ location: p.location, maxDistance: 8 })) if (a.id === p.id || a.hasTag("njsakura_amigo")) { curar(a, 1); for (const k of ["poison", "wither", "fatal_poison"]) a.removeEffect(k); } } }
+} }, "enxames");
+// em escudo, o enxame se joga na frente do golpe
+defesa(18, (p, ev) => { const s = est(p); if (modoDe(p) !== "escudo" || !s.enx?.l.length || !ev.damageSource.damagingEntity || Math.random() > 0.35 + s.enx.l.length * 0.04) return; const o = ev.damageSource.damagingEntity; ev.cancel = true; system.run(() => { if (!p.isValid || !s.enx) return; const b = s.enx.l[Math.floor(Math.random() * s.enx.l.length)]; if (!b?.e.isValid) return; const v = o.isValid ? norm(sub(o.location, p.location)) : frente(p); b.v = soma(acima(p.location, 1), v, 1); fx(p.dimension, "clarao_" + ESPECIES[b.k][6], b.v); som(p.dimension, "mob.silverfish.hit", b.v, 1.2, 0.8); if (o.isValid) ferir(p, o, 5, { quieto: true }); }); return true; });
+for (const [k, x] of Object.entries(ESPECIES)) poder(C, "enx_" + k, x[0], x[1] + ". Toque de novo para dispensar", IC + x[7], (p) => chamar(p, k), 10, { grupo: "especie" });
+poder(C, "enx_lugar", "Chamar os insetos do lugar", "Olha o chão, as folhas e a água em volta e traz quem mora ali", "i_enxame", (p) => {
+  const d = p.dimension, c = p.location, conta = {}; const mais = (k, n) => { conta[k] = (conta[k] ?? 0) + n; }; acao(p, "selo"); esfera(d, acima(c, 1), 0.5, 11, { qtd: 90, tempo: 1.2, cor: "_vento" });
+  for (let i = 0; i < 60; i++) { const b = tentar(() => bloco(d, { x: c.x + sorte(-9, 9), y: c.y + sorte(-3, 6), z: c.z + sorte(-9, 9) }), "olhar"), id = b?.typeId ?? ""; if (/water/.test(id)) mais("libelula", 4); else if (/leaves|_log/.test(id)) mais(Math.random() < 0.5 ? "mariposa" : "aranha", 2); else if (/flower|petals|tulip|dandelion|poppy|bush/.test(id)) mais("joaninha", 5); else if (/grass|wheat|crop/.test(id)) mais(Math.random() < 0.6 ? "gafanhoto" : "joaninha", 1); else if (/sand/.test(id)) mais("escorpiao", 2); else if (/dirt|podzol|mud/.test(id)) mais(Math.random() < 0.5 ? "formiga" : "centopeia", 1); else if (/stone|slate|ore/.test(id)) mais(Math.random() < 0.5 ? "centopeia" : "aranha", 1); }
+  const l = Object.entries(conta).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k); if (!l.length) l.push("vagalume"); guarda(p, l); aviso(p, `§aVieram: §f${l.map((k) => ESPECIES[k][0]).join(", ")}`); som(d, "mob.silverfish.say", c, 0.6, 1.6);
+}, 60);
+poder(C, "enx_alvo", "Devorem aquele ali", "Todos os seus enxames caem em cima de quem você olha", "i_vespa", (p) => { const a = naMira(p, 44), s = est(p); if (!naLista(p).length) return aviso(p, "§7Chame um enxame primeiro"); if (!a) return aviso(p, "§7Olhe para alguém"); s.foco2 = a; s.foco2Ate = system.currentTick + 200; if (s.enx) for (const b of s.enx.l) b.volta = 0; acao(p, "apontar"); rio(p.dimension, peito(p), peito(a), { qtd: 60, tempo: 0.6, abre: 1.4, giro: 300, cor: "_vento" }); som(p.dimension, "mob.silverfish.hit", p.location, 0.7, 1.4); }, 16);
+poder(C, "enx_modo", "Mudar a ordem do enxame", "Caçar, escudo em volta de você, ou soltos", "i_enxame", (p) => { const l = Object.keys(MODOS), m = l[(l.indexOf(modoDe(p)) + 1) % l.length]; setCfg(p, "enxame_modo", m); acao(p, "apontar"); aviso(p, `§aEles agora ${MODOS[m]}`); }, 6);
+poder(C, "enx_praga", "Praga Bíblica", "Uma nuvem de insetos do tamanho de uma vila anda para onde você olha e devora tudo", "i_gafanhoto", (p) => {
+  const d = p.dimension; let c = soma(p.location, frente(p), 7); acao(p, "conjurar"); som(d, "mob.warden.heartbeat", c, 0.7, 2); const tipos = Object.keys(ESPECIES).filter((k) => ESPECIES[k][2]).concat("gafanhoto", "gafanhoto"), l = Array.from({ length: 14 }, (_, i) => ({ e: visual(d, "bando_" + tipos[i % tipos.length], c, 0, { escala: sorte(1.6, 2.6) }), a: i * 0.9, r: 2 + (i % 4) * 2, h: 1 + (i % 5) * 1.3 }));
+  repetir(p, 80, 2, (i) => { const m = pontoMira(p, 40), w = { ...sub(m, c), y: 0 }, h = Math.hypot(w.x, w.z); if (h > 0.5) c = soma(c, w, Math.min(0.75, h) / h); const y = achaChao(d, acima(c, 3), 6, 9); if (y !== undefined) c.y += Math.max(-0.6, Math.min(0.6, y - c.y));
+    for (const b of l) if (b.e?.isValid) { const a = b.a + i * 0.22; apontar(b.e, { x: c.x + Math.cos(a) * b.r, y: c.y + b.h + Math.sin(i * 0.3 + b.a) * 0.8, z: c.z + Math.sin(a) * b.r }, { x: -Math.sin(a), y: 0, z: Math.cos(a) }); } if (i % 4 === 0) { muralha(d, c, 8, { qtd: 40, tempo: 0.9, giro: 420, alto: 7, cor: "_vento" }); som(d, "mob.silverfish.step", c, 0.7, 1.4); }
+    if (i % 4 === 1) for (const e of inimigos(p, c, 9)) { ferir(p, e, 8, { quieto: true }); if (e.isValid) { ef(e, "hunger", 5, 3); ef(e, "weakness", 5, 1); ef(e, "slowness", 2, 1); puxar(e, c, 0.3, 0.2); } } }, () => { l.forEach((b) => b.e && sumir(b.e, 5)); esfera(d, acima(c, 3), 0.5, 13, { qtd: 120, tempo: 1, cor: "_vento" }); });
+}, 200);
+poder(C, "enx_colosso", "Colosso de Insetos", "Milhares deles se juntam num punho gigante e esmagam o lugar", "i_besouro", (p) => {
+  const d = p.dimension, m = pontoMira(p, 34), c = { ...m, y: achaChao(d, acima(m, 2), 4, 12) ?? m.y }; acao(p, "conjurar"); const k = ["formiga", "centopeia", "aranha", "escorpiao"], l = Array.from({ length: 12 }, (_, i) => visual(d, "bando_" + k[i % 4], roda(c, 9, i * 0.52), 60, { escala: 2.2 })); som(d, "mob.silverfish.say", c, 0.4, 2);
+  repetir(p, 22, 1, (i) => { const u = i / 21; l.forEach((e, j) => { if (!e?.isValid) return; const a = j * 0.52 + u * 4, r = 9 * (1 - u) + 0.8, y = u < 0.7 ? (u / 0.7) * 13 : 13; apontar(e, { x: c.x + Math.cos(a) * r, y: c.y + y * (0.5 + (j % 4) * 0.17), z: c.z + Math.sin(a) * r }, { x: -Math.sin(a), y: 0.4, z: Math.cos(a) }); }); if (i % 5 === 0) subida(d, c, 5, { qtd: 50, tempo: 0.7, alto: 11, giro: 460, cor: "_carmesim" }); }, () => {
+    repetir(p, 5, 1, (i) => l.forEach((e, j) => e?.isValid && apontar(e, { x: c.x + Math.cos(j) * 1.6, y: c.y + 12 - (i + 1) * 2.4 + (j % 4) * 0.5, z: c.z + Math.sin(j) * 1.6 }, { x: 0, y: -1, z: 0.3 })), () => { l.forEach((e) => e && sumir(e, 3)); fx(d, "explosao", acima(c, 1)); fx(d, "onda", c); esfera(d, acima(c, 1), 0.4, 12, { qtd: 140, tempo: 0.9, cor: "_carmesim" }); som(d, "random.explode", c, 0.6, 1.6); tremer(p, 0.6, 0.6); for (const e of area(p, c, 8, 48, { joga: 1.2, cima: 0.7 })) ef(e, "slowness", 5, 3); });
+  });
+}, 160);
+poder(C, "enx_casulo", "Casulo de Seda", "As aranhas prendem todos em volta e a seda cura você", "i_aranha", (p) => { const d = p.dimension, l = inimigos(p, p.location, 18).slice(0, 8); acao(p, "selo"); curar(p, 8); som(d, "mob.spider.say", p.location, 0.6, 1.4); for (const e of l) { const v = { ...e.location }, b = visual(d, "bando_aranha", acima(v, 0.1), 70, { escala: 1.4 }); void b; rio(d, peito(p), peito(e), { qtd: 30, tempo: 0.5, abre: 0.3, cor: "_neve" }); repetir(p, 14, 5, (i) => { if (!e.isValid) return false; e.clearVelocity?.(); ef(e, "slowness", 1, 9); if (i % 2 === 0) { muralha(d, e.location, 0.9, { qtd: 14, tempo: 0.5, giro: 300, alto: 2, cor: "_neve" }); ferir(p, e, 5, { quieto: true }); } }); } if (!l.length) aviso(p, "§7Ninguém por perto"); }, 120);
+poder(C, "servo_libelula", "Libélula Imperial", "Voa rápido com você em cima", "i_libelula", (p) => invocar(p, "libelula_imperial"), 14);
+poder(C, "servo_escorpiao", "Escorpião Imperial", "Ferrão que desce de cima; dá para montar", "i_escorpiao", (p) => invocar(p, "escorpiao_imperial"), 14);
+poder(C, "servo_aranha", "Aranha Imperial", "Rápida, oito pernas; dá para montar", "i_aranha", (p) => invocar(p, "aranha_imperial"), 14);
+import { invocar } from "./servos.js";
+export { N, dar, vazio, liquido, escolha, paraLonge, MODOS };

@@ -67,7 +67,7 @@ def enroladas(pos):
     g = Geo('caudas_guarda', pos, 6, 6, 1.2); an = {}; g.osso('raiz'); T = ['petalas_escuras', 'petalas', 'petalas', 'petalas_claras']
     for i in range(4):
         d = 1 if i % 2 else -1; o = g.osso(f'volta{i}', 'raiz', (0, 6 + i * 7, 0)); an[o] = {"rotation": [f"math.sin(q.life_time*160+{i * 80})*4", f"{d}*math.min(q.life_time*900,150)+{d}*q.life_time*22+{i * 90}", f"math.sin(q.life_time*130+{i * 70})*4"], "scale": "math.min(1,0.4+q.life_time*4)"}
-        for k in range(15): a = d * k * 24; w = 4.6 * (.45 + math.sin(min(1, (k + 1) / 13) * math.pi * .86)); q = g.osso(f'v{i}_{k}', o, (0, 6 + i * 7, 0), (0, a, 0)); g.cubo(q, (-2.6, 4 + i * 7 + k * .34, -11.5 - w / 2 + (i % 2)), (5.4, w, w * .8), T[min(3, k // 4)])
+        for k in range(15): a = d * k * 24; w = 4.6 * (.45 + math.sin(min(1, (k + 1) / 13) * math.pi * .86)); q = g.osso(f'v{i}_{k}', o, (0, 6 + i * 7, 0), (0, a, 0)); g.cubo(q, (-2.6, 4 + i * 7 + k * .34, -11.5 - w / 2 + (i % 2)), (5.4, w, w * .8), T[min(3, k // 4)]); an[q] = {"position": [0, f"math.sin(q.life_time*210-{k * 38}+{i * 60})*{.5 + k * .09:.2f}", 0], "scale": [f"1+math.sin(q.life_time*150-{k * 30})*0.05", f"1+math.sin(q.life_time*210-{k * 38})*0.07", f"1+math.sin(q.life_time*150-{k * 30})*0.05"]}
     return g, an
 def golpe(pos, cor='b', nome='cauda_golpe'):
     """uma cauda que se estica ate o alvo (cresce no eixo z com njsakura:tam)"""

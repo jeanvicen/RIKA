@@ -10,7 +10,7 @@ export const modoDoChapeu = (p) => String(cfg(p, "chapeu", "cabeca"));
 /** cabeca | costas | sumido | cama | guardiao */
 export function porChapeu(p, m) {
   const s = est(p), antes = modoDoChapeu(p); setCfg(p, "chapeu", m); if (antes === "guardiao" && m !== "guardiao") guardar(p, "chapeu");
-  if ((s.kagune || (s.furia > 0 && s.furia < 10)) && m !== "cama") { if (s.pecas) delete s.pecas.Head; setCfg(p, "peca_Head", m === "cabeca" || m === "costas" ? JSON.stringify({ id: N + (m === "cabeca" ? "chapeu" : "chapeu_costas") }) : undefined); if (m === "guardiao") chamar(p, "chapeu"); return; }
+  if ((s.kagune || s.cobras || (s.furia > 0 && s.furia < 10)) && m !== "cama") { if (s.pecas) delete s.pecas.Head; setCfg(p, "peca_Head", m === "cabeca" || m === "costas" ? JSON.stringify({ id: N + (m === "cabeca" ? "chapeu" : "chapeu_costas") }) : undefined); if (m === "guardiao") chamar(p, "chapeu"); return; }
   const it = veste(p, "Head"); if (EH(it)) vestir(p, "Head"); else if (it && (m === "cabeca" || m === "costas")) { vestir(p, "Head"); dar(p, it); }
   if (m === "cabeca" || m === "costas") { vestir(p, "Head", item(m === "cabeca" ? "chapeu" : "chapeu_costas")); acao(p, "ajeitar_chapeu"); } else if (m === "sumido") { fx(p.dimension, "estouro", acima(p.location, 2)); som(p.dimension, "break.cherry_leaves", p.location, 1.3, 1); }
   else if (m === "guardiao") { acao(p, "lancar_chapeu"); fx(p.dimension, "petalas", acima(p.location, 2)); chamar(p, "chapeu"); }
