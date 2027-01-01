@@ -1,0 +1,25 @@
+// Onis soltos no mundo: saem à noite, do comum ao especial, e viram cinza quando o sol nasce.
+import { world, system, ItemStack } from "@minecraft/server";
+import { N, est, tentar, cada, depois, jogadores, fx, som, soma, acima, roda, sorte, escolha, aviso, dist, achaChao, bloco, vazio, vida, esfera, pontoMira, visual, mao, inv } from "./nucleo.js";
+import { CLASSES, cacar, sossegar, semOni } from "./onis.js";
+import { ONI_FAZ } from "./cortes.js";
+import { ELEMENTO } from "./tecnicas.js";
+ONI_FAZ.cacar = (e) => { if (e.isValid && e.matches({ families: ["monster"] })) cacar(e); }; ONI_FAZ.parar = (e) => { if (e.isValid) sossegar(e); };
+const ONI = N + "oni", NOMES = ["Akuro", "Genma", "Kageru", "Hiroku", "Dosai", "Raiden", "Shibuki", "Onimaru", "Zenkai", "Tetsuo", "Yamiko", "Benika", "Kuroha", "Sayomi", "Tsukiko", "Arashi"];
+const JEITO = ["sangue", "ossos", "sombra", "fogo", "trovao", "neve"];
+/** faz nascer um Oni sem clã. c: 0 comum, 1 forte, 2 ancestral, 3 superior, 4 especial */
+export function nascer(d, v, c) {
+  const e = tentar(() => d.spawnEntity(/** @type {any} */ (ONI), v), "oni solto"); if (!e) return; const q = CLASSES[c], m = Math.random() < 0.4, P = (k, x) => e.setDynamicProperty(N + k, x), X = (k, x) => e.setProperty(N + k, x); P("livre", true); P("nome", escolha(NOMES)); P("estilo", escolha(JEITO.filter((k) => ELEMENTO[k]))); P("titulo", q.cor + q.nome);
+  X("classe", c); X("pele", q.peles[m ? 1 : 0]); X("mulher", m); X("escala", q.escala); X("porte", escolha([0, 2, 2, 4])); X("arma", c > 1 ? 2 : Math.random() < 0.3 ? 1 : 0); X("couraca", c > 2 || (c === 2 && Math.random() < 0.5)); e.triggerEvent(N + "classe" + c); e.triggerEvent(N + "ser_mau"); e.nameTag = `${q.cor}${q.nome}`;
+  depois(3, () => { if (!e.isValid) return; const h = vida(e); h?.setCurrentValue(h.effectiveMax); cacar(e); }); fx(d, "cinza_oni", acima(v, 1)); esfera(d, acima(v, 1), 2.6, 0.3, { qtd: 40 + c * 20, tempo: 0.8, cor: "_carmesim" }); som(d, c > 2 ? "mob.ravager.roar" : "mob.warden.heartbeat", v, 0.7, 1 + c * 0.3); return e;
+}
+const noite = () => { const t = world.getTimeOfDay(); return t > 13000 && t < 23200; };
+const PESO = [50, 28, 14, 6, 2];
+cada(160, () => { if (semOni() || world.getDifficulty() === "Peaceful" || !noite()) return; const d = world.getDimension("overworld"), todos = d.getEntities({ type: ONI }).filter((e) => e.getDynamicProperty(N + "livre")); let n = todos.length;
+  for (const p of jogadores()) { if (n >= 8 || p.dimension.id !== d.id || Math.random() > 0.3 || todos.filter((e) => dist(e.location, p.location) < 70).length >= 3) continue; const v = roda(p.location, sorte(28, 44), Math.random() * 6.283), y = achaChao(d, v, 20, 24); if (y === undefined) continue; const q = { x: v.x, y, z: v.z }, pe = bloco(d, { ...q, y: y - 1 }); if (!pe || pe.isLiquid || !vazio(bloco(d, q)) || !vazio(bloco(d, acima(q, 1))) || !vazio(bloco(d, acima(q, 2)))) continue;
+    let r = Math.random() * 100, c = 0; while (c < 4 && r > PESO[c]) r -= PESO[c++]; if (nascer(d, q, c)) { n++; if (c > 2) aviso(p, `${CLASSES[c].cor}Um ${CLASSES[c].nome} sentiu o seu cheiro`); } } }, "onis da noite");
+cada(40, () => { if (noite()) return; const d = world.getDimension("overworld"), l = jogadores(); for (const e of d.getEntities({ type: ONI })) { if (!e.getDynamicProperty(N + "livre") || e.getDynamicProperty(N + "selo")) continue; fx(d, "cinza_oni", acima(e.location, 1)); if (Math.random() < 0.3 || !l.some((p) => dist(p.location, e.location) < 60)) { som(d, "random.fizz", e.location, 0.8, 1); e.remove(); } } }, "sol nos onis");
+world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource: q }) => tentar(() => { if (e?.typeId !== ONI) return; const c = Number(e.getProperty(N + "classe")), d = e.dimension, v = { ...e.location }, p = /** @type {any} */ (q.damagingEntity); if (Math.random() < [0.22, 0.35, 0.7, 1, 1][c]) d.spawnItem(new ItemStack(N + "sangue_oni", 1), v); if (!e.getDynamicProperty(N + "livre")) return; for (const [k, n] of [["bone", 2], ["iron_ingot", 1 + c], ...(c > 1 ? [["diamond", c - 1], ["emerald", c]] : []), ...(c > 2 ? [["golden_apple", c - 1]] : [])]) d.spawnItem(new ItemStack("minecraft:" + k, Number(n)), v); if (p?.typeId === "minecraft:player" && p.isValid) p.addExperience(10 + c * 30); }, "oni cai"));
+// selos: quebram na mão e chamam um Oni do nível escrito, para treinar ou marcar duelo
+world.afterEvents.itemUse.subscribe(({ source: p, itemStack: it }) => tentar(() => { const m = /^njkatana:selo_oni_(\d)$/.exec(it?.typeId ?? ""), s = est(p); if (!m || (s.usouSelo ?? 0) > system.currentTick) return; s.usouSelo = system.currentTick + 10; if (semOni()) return aviso(p, "§7Os Onis estão desligados neste mundo"); const v = pontoMira(p, 16), d = p.dimension, c = Number(m[1]); visual(d, "selo_oni", acima(v, 0.06), 30, { escala: 2 + c * 0.6 }); depois(16, () => { const e = nascer(d, v, c); e?.setDynamicProperty(N + "selo", true); }); if (String(p.getGameMode()) === "Creative") return; const h = mao(p); if (h.amount > 1) { h.amount--; inv(p).setItem(p.selectedSlotIndex, h); } else inv(p).setItem(p.selectedSlotIndex); }, "selo de oni"));
+export { soma };
