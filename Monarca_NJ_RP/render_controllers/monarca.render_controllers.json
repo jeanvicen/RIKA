@@ -1,0 +1,376 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.monarca.sombra_59073": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "hat": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_87202": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "jacket": false
+    },
+    {
+     "hat": false
+    },
+    {
+     "rightSleeve": false
+    },
+    {
+     "leftSleeve": false
+    },
+    {
+     "rightPants": false
+    },
+    {
+     "leftPants": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_74102": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "helmet": false
+    },
+    {
+     "brim": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_18786": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "tornado_body": false
+    },
+    {
+     "tornado_bottom": false
+    },
+    {
+     "tornado_mid": false
+    },
+    {
+     "tornado_top": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_61727": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "MuleEarL": false
+    },
+    {
+     "MuleEarR": false
+    },
+    {
+     "ReinsL": false
+    },
+    {
+     "ReinsR": false
+    },
+    {
+     "Bridle": false
+    },
+    {
+     "BitL": false
+    },
+    {
+     "BitR": false
+    },
+    {
+     "BagL": false
+    },
+    {
+     "BagR": false
+    },
+    {
+     "Saddle": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_2996": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "EarL": false
+    },
+    {
+     "EarR": false
+    },
+    {
+     "ReinsL": false
+    },
+    {
+     "ReinsR": false
+    },
+    {
+     "Bridle": false
+    },
+    {
+     "BitL": false
+    },
+    {
+     "BitR": false
+    },
+    {
+     "BagL": false
+    },
+    {
+     "BagR": false
+    },
+    {
+     "Saddle": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_78077": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "chest1": false
+    },
+    {
+     "chest2": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_47299": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "saddle": false
+    },
+    {
+     "bridle": false
+    },
+    {
+     "reins": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_89681": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "body_rolled_up": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.sombra_43572": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "croaking_body": false
+    },
+    {
+     "tongue": false
+    }
+   ],
+   "overlay_color": {
+    "r": 0.56,
+    "g": 0.2,
+    "b": 1.0,
+    "a": "q.is_on_fire?0:(q.property('monarca:fase')==0?math.clamp(0.9-q.life_time*0.42,0,1):(q.property('monarca:fase')==2?0.55:(q.property('monarca:forte')?0.2+math.sin(q.life_time*300)*0.12:0)))"
+   }
+  },
+  "controller.render.monarca.peca": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  }
+ }
+}

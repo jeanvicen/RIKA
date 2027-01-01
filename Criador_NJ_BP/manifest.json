@@ -1,0 +1,64 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Criador da Existência",
+  "description": "Um Núcleo com os quinze poderes do Criador. Poder de Deus, vida de gente: você ainda pode morrer. Por @0neajx",
+  "uuid": "c71ad0e1-15d0-4e57-9c0a-7a31f0c15003",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   30
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "c71ad0e1-15d0-4e57-9c0a-7a31f0c15004",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "c71ad0e1-15d0-4e57-9c0a-7a31f0c15005",
+   "entry": "scripts/main.js",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "c71ad0e1-15d0-4e57-9c0a-7a31f0c15001",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.8.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.1.0"
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "@0neajx"
+  ],
+  "product_type": "addon"
+ }
+}

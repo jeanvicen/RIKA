@@ -1,0 +1,55 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "reinonj:zumbi",
+   "materials": {
+    "default": "zombie"
+   },
+   "textures": {
+    "default": "textures/entity/zombie/zombie"
+   },
+   "geometry": {
+    "default": "geometry.reinonj.zumbi"
+   },
+   "animations": {
+    "olhar": "animation.reinonj.olhar",
+    "parado": "animation.reinonj.parado",
+    "andar": "animation.reinonj.andar",
+    "atacar": "animation.reinonj.atacar",
+    "minerar": "animation.reinonj.minerar",
+    "construir": "animation.reinonj.construir",
+    "farejar": "animation.reinonj.farejar",
+    "gritar": "animation.reinonj.gritar"
+   },
+   "scripts": {
+    "animate": [
+     "parado",
+     "andar",
+     "olhar",
+     "atacar",
+     {
+      "minerar": "q.property('reinonj:acao')==1"
+     },
+     {
+      "construir": "q.property('reinonj:acao')==2"
+     },
+     {
+      "farejar": "q.property('reinonj:acao')==3"
+     },
+     {
+      "gritar": "q.property('reinonj:acao')==4"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.reinonj.zumbi"
+   ],
+   "enable_attachables": true,
+   "spawn_egg": {
+    "base_color": "#00afaf",
+    "overlay_color": "#799c65"
+   }
+  }
+ }
+}

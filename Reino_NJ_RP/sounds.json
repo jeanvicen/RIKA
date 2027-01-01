@@ -1,0 +1,23 @@
+{
+ "entity_sounds": {
+  "entities": {
+   "reinonj:zumbi": {
+    "volume": 1,
+    "pitch": [
+     0.85,
+     1.1
+    ],
+    "events": {
+     "ambient": "reinonj:gemido",
+     "hurt": "reinonj:dor",
+     "death": "reinonj:morte",
+     "step": {
+      "sound": "mob.zombie.step",
+      "volume": 0.15,
+      "pitch": 1
+     }
+    }
+   }
+  }
+ }
+}

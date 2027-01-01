@@ -1,0 +1,40 @@
+<!doctype html><body style="margin:0;background:#888"><script type="module">
+import * as T from "./node_modules/three/build/three.module.js";
+const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});document.body.appendChild(R.domElement);
+const D=Math.PI/180;let Q={life_time:0,modified_distance_moved:0,modified_move_speed:0,has_target:0,target_x_rotation:0,target_y_rotation:0,is_on_ground:1,anim_time:0};
+function mol(e){ if(typeof e==='number')return e; if(mol.c[e])return mol.c[e](Q); let s=e.replace(/query\.|(?<![a-z])q\./g,'Q.').replace(/Q\.property\([^)]*\)/g,'(Q.prop||0)').replace(/math\.(sin|cos)\(/g,'M.$1(').replace(/math\./g,'M.').replace(/(?<![a-zA-Z.])v\.|variable\./g,'Q.');
+ mol.c[e]=new Function('Q','M','return ('+s+')').bind(null);const f=mol.c[e];mol.c[e]=q=>+f(q,M);return mol.c[e](Q)} mol.c={};
+const M={sin:x=>Math.sin(x*D),cos:x=>Math.cos(x*D),min:Math.min,max:Math.max,abs:Math.abs,mod:(a,b)=>a%b,clamp:(a,b,c)=>Math.max(b,Math.min(c,a)),pow:Math.pow,floor:Math.floor,sqrt:Math.sqrt,random:(a,b)=>(a+b)/2,lerp:(a,b,t)=>a+(b-a)*t,pi:Math.PI};
+function val(ch,t,d){ if(ch===undefined)return[d,d,d]; if(typeof ch!=='object')return[mol(ch),mol(ch),mol(ch)]; if(Array.isArray(ch))return ch.map(mol);
+ const k=Object.keys(ch).map(Number).sort((a,b)=>a-b),g=x=>{let v=ch[x]??ch[x.toFixed(1)]??ch[Object.keys(ch).find(q=>+q===x)];if(v&&v.post)v=v.post;if(!Array.isArray(v))v=[v,v,v];return v.map(mol)};
+ if(t<=k[0])return g(k[0]);if(t>=k[k.length-1])return g(k[k.length-1]);let i=0;while(k[i+1]<t)i++;const a=g(k[i]),b=g(k[i+1]),f=(t-k[i])/(k[i+1]-k[i]);return a.map((x,j)=>x+(b[j]-x)*f)}
+function caixa(c,tw,th,mir){const[sx,sy,sz]=c.size,inf=c.inflate||0;const o=[-(c.origin[0]+sx)-inf,c.origin[1]-inf,c.origin[2]-inf],s=[sx+2*inf,sy+2*inf,sz+2*inf];
+ const[x0,y0,z0]=o,x1=x0+s[0],y1=y0+s[1],z1=z0+s[2];const fx=Math.floor(sx+1e-6),fy=Math.floor(sy+1e-6),fz=Math.floor(sz+1e-6);let F={};
+ if(Array.isArray(c.uv)){const[u,v]=c.uv;F={up:[u+fz,v,fx,fz],down:[u+fz+fx,v+fz,fx,-fz],east:[u,v+fz,fz,fy],north:[u+fz,v+fz,fx,fy],west:[u+fz+fx,v+fz,fz,fy],south:[u+2*fz+fx,v+fz,fx,fy]};
+  if(c.mirror??mir){for(const k in F){F[k][0]+=F[k][2];F[k][2]*=-1}const e=F.east;F.east=F.west;F.west=e}}
+ else for(const k in c.uv){const q=c.uv[k];F[k]=[q.uv[0],q.uv[1],q.uv_size[0],q.uv_size[1]]}
+ // espaco blockbench: norte=-z ; east = +x do blockbench
+ const V={north:[[x1,y1,z0],[x0,y1,z0],[x0,y0,z0],[x1,y0,z0]],south:[[x0,y1,z1],[x1,y1,z1],[x1,y0,z1],[x0,y0,z1]],east:[[x1,y1,z1],[x1,y1,z0],[x1,y0,z0],[x1,y0,z1]],west:[[x0,y1,z0],[x0,y1,z1],[x0,y0,z1],[x0,y0,z0]],up:[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],down:[[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0]]};
+ const N={north:[0,0,-1],south:[0,0,1],east:[1,0,0],west:[-1,0,0],up:[0,1,0],down:[0,-1,0]};const P=[],U=[],NN=[],I=[];let n=0;
+ for(const k in F){const[u,v,w,h]=F[k];if(!w||!h)continue;P.push(...V[k].flat());U.push(u/tw,1-v/th,(u+w)/tw,1-v/th,(u+w)/tw,1-(v+h)/th,u/tw,1-(v+h)/th);for(let i=0;i<4;i++)NN.push(...N[k]);I.push(n,n+2,n+1,n,n+3,n+2);n+=4}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(NN,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);return g}
+function malha(m){const P=[],U=[],N=[];for(const f of m.polys){const t=f.length===4?[0,1,2,0,2,3]:[0,1,2];for(const i of t){const[a,b,c]=f[i];const p=m.positions[a],n=m.normals[b],u=m.uvs[c];P.push(-p[0],p[1],p[2]);N.push(-n[0],n[1],n[2]);U.push(u[0],u[1])}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));return g}
+const mat=(t,op=1)=>new T.ShaderMaterial({side:T.DoubleSide,transparent:op<1,uniforms:{m:{value:t},amb:{value:1},op:{value:op}},vertexShader:`varying vec2 u;varying vec3 n;void main(){u=uv;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D m;uniform float amb,op;varying vec2 u;varying vec3 n;void main(){vec4 c=texture2D(m,u);if(c.a<.01)discard;float l=.62+.3*max(0.,dot(normalize(n),normalize(vec3(.35,.8,-.55))))+.12*max(0.,n.y);l*=amb;vec3 k=c.rgb*mix(1.,l,c.a);gl_FragColor=vec4(k,op);}`});
+async function tex(u){const t=await new T.TextureLoader().loadAsync(u);t.magFilter=t.minFilter=T.NearestFilter;t.generateMipmaps=false;t.premultiplyAlpha=false;return t}
+window.monta=async function(o){ // {geo:{tw,th,bones},tex,anims:[[anim,t]],esc,esconde}
+ const t=await tex(o.tex),mm=mat(t);mm.uniforms.amb.value=o.amb??1;const g=o.geo,B={},root=new T.Group();const esc=o.esconde?new RegExp(o.esconde,'i'):null;
+ for(const b of g.bones){const q=new T.Group();q.userData=b;const pv=b.pivot||[0,0,0];q.userData.pv=[-pv[0],pv[1],pv[2]];B[b.name]=q}
+ for(const b of g.bones){const q=B[b.name],p=b.parent&&B[b.parent];const pp=p?p.userData.pv:[0,0,0];q.position.set(q.userData.pv[0]-pp[0],q.userData.pv[1]-pp[1],q.userData.pv[2]-pp[2]);(p||root).add(q);q.userData.p0=q.position.clone();
+  const r=b.rotation||b.bind_pose_rotation||[0,0,0];q.userData.r0=r;
+  if(!(esc&&esc.test(b.name))&&!b.neverRender){for(const c of b.cubes||[]){let h=q;const cg=caixa(c,g.tw,g.th,b.mirror);const me=new T.Mesh(cg,mm);if(c.rotation){const cp=c.pivot||[c.origin[0]+c.size[0]/2,c.origin[1]+c.size[1]/2,c.origin[2]+c.size[2]/2],w=new T.Group();w.position.set(-cp[0]-q.userData.pv[0],cp[1]-q.userData.pv[1],cp[2]-q.userData.pv[2]);w.rotation.set(-c.rotation[0]*D,-c.rotation[1]*D,c.rotation[2]*D,'ZYX');q.add(w);me.position.set(cp[0],-cp[1],-cp[2]);w.add(me)}else{me.position.set(-q.userData.pv[0],-q.userData.pv[1],-q.userData.pv[2]);q.add(me)}}
+  if(b.poly_mesh){const me=new T.Mesh(malha(b.poly_mesh),mm);me.position.set(-q.userData.pv[0],-q.userData.pv[1],-q.userData.pv[2]);q.add(me)}}}
+ root.scale.setScalar(o.esc||1);root.userData={B,o};return root};
+window.posa=function(root,anims,q){Object.assign(Q,q||{});for(const n in root.userData.B){const b=root.userData.B[n],r=[...b.userData.r0],p=[0,0,0],s=[1,1,1];for(const[a,t]of anims){const c=a.bones&&a.bones[n];if(!c)continue;Q.anim_time=t;const R_=val(c.rotation,t,0),P_=val(c.position,t,0),S_=val(c.scale,t,1);for(let i=0;i<3;i++){r[i]+=R_[i];p[i]+=P_[i];s[i]*=S_[i]}}
+  b.rotation.set(-r[0]*D,-r[1]*D,r[2]*D,'ZYX');b.position.copy(b.userData.p0).add(new T.Vector3(-p[0],p[1],p[2]));b.scale.set(...s.map(x=>x||1e-4))}};
+window.T=T;window.R=R;window.pronto=true;
+window.folha=async function(itens,cols,px,ang=[28,18],mult=1,fundo=1){const rows=Math.ceil(itens.length/cols);R.setSize(cols*px,rows*px);R.setClearColor(0x6d7486,fundo);R.setScissorTest(true);R.clear();
+ for(let i=0;i<itens.length;i++){const o=itens[i];const root=await monta(o);posa(root,o.anims||[],o.q);const sc=new T.Scene();sc.add(root);root.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(root),c=bb.getCenter(new T.Vector3()),r=(o.raio||bb.getSize(new T.Vector3()).length()/2)*mult;
+  const a=(o.ang||ang)[0]*D,e=(o.ang||ang)[1]*D,cam=new T.PerspectiveCamera(30,1,1,9000),d=r/Math.sin(15*D);cam.position.set(c.x+Math.sin(a)*Math.cos(e)*d,c.y+Math.sin(e)*d,c.z-Math.cos(a)*Math.cos(e)*d);cam.lookAt(c);
+  const x=i%cols,y=rows-1-Math.floor(i/cols);R.setViewport(x*px,y*px,px,px);R.setScissor(x*px,y*px,px,px);R.render(sc,cam)}return true};
+</script></body>

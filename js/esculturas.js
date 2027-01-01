@@ -159,6 +159,47 @@ var Esculturas = (function(){
       [-1, 1].forEach(function(k){ b.linha([0, 7, 0], [k * 6, 8, 0], 1.2, "#2a1516", .9).linha([k * 6, 8, 0], [k * 8, 13, 0], .9, "#3b1d1e", .5).linha([k * 3, 7, 0], [k * 5, 4, 0], .8, "#2a1516", .5); });
       b.linha([0, 0, 0], [0, 6, 0], .9, "#4a1a18").bola(0, 8, 1, 1.6, "*#ff3a2a"); for(var i = 0; i < 9; i++) b.linha([-9 + i * 2.2, 0, 2], [-9 + i * 2.2, acaso(i + 2) * 3, 2], .8, "#3b0f0e");
     },
+    /* planeta com anel de ouro nas mãos abertas do Criador, e duas luas em volta */
+    criador: function(b){
+      b.bola(0, 15, 0, 6, function(x, y, z){ var n = Math.sin(x * .8 + 1) + Math.cos(z * .7 + y * .5) + Math.sin(y * .9); return Math.abs(y) > 4.6 ? "#eef6ff" : n > .5 ? "#5fa043" : n > .2 ? "#c9b26a" : acaso(x + y * 9 + z * 5) > .8 ? "#4aa0e6" : "#2468b8"; });
+      for(var i = 0; i < 110; i++){ var a = i / 110 * Math.PI * 2; [9, 10, 11].forEach(function(r){ b.p(Math.cos(a) * r, 15 + Math.cos(a) * r * .32, Math.sin(a) * r, r === 10 ? "*#ffe08a" : "#d99a2e"); }); }
+      b.bola(-9, 23, 2, 1.8, mistura("*#ff8a3a", "#a8321a")).bola(9, 8, 3, 1.6, mistura("*#d08cff", "#6a2cc0"));
+      [-1, 1].forEach(function(k){ b.linha([k * 2, 0, 0], [k * 5, 6, 1], 1.5, mistura("#2a1660", "#1c0f48", "#3b2080"), 1.1); for(var d = -1; d <= 1; d++) b.linha([k * 5, 6, 1 + d], [k * 7, 9, 1 + d * 2], .6, "#f1e6c8"); });
+      b.bola(0, 3, 0, 1.6, "*#ffd27a").anel(0, 0, 0, 7, .5, "#d99a2e", "y");
+    },
+    besouroserra: function(b){
+      /* busto do besouro com as duas mandíbulas de serra e o motor no peito */
+      var casco = mistura("#1b7480", "#186873", "#218390"), serra = function(x0, y0, x1, y1, z){ var n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)), dx = (x1 - x0) / n, dy = (y1 - y0) / n;
+        for(var i = 0; i <= n; i++){ var x = x0 + dx * i, y = y0 + dy * i; for(var w = -1; w <= 1; w++) b.p(x - dy * w, y + dx * w, z, w ? "#2a2e33" : "#8a9098"); if(i % 2 === 0) [-2, 2].forEach(function(w){ b.p(x - dy * w, y + dx * w, z, "#eef2f5"); }); } b.p(x1 + dx, y1 + dy, z, "#eef2f5"); };
+      b.caixa(-5, 0, -2, 5, 7, 2, casco).caixa(-6, 6, -2, 6, 9, 2, casco).caixa(-3, 1, 3, 3, 5, 3, "#c8783c").caixa(-2, 2, 4, 2, 4, 4, "#2a2e33").p(0, 3, 5, "*#ffb43c").p(-1, 3, 5, "#c8783c").p(1, 3, 5, "#c8783c");
+      b.linha([3, 2, 4], [6, 0, 5], .6, "#8a9098").caixa(6, 0, 5, 8, 0, 5, "#d8302a");
+      [-1, 1].forEach(function(s){ b.bola(s * 8, 8, 0, 2.6, casco).p(s * 3, 7, 3, "*#ffb43c").linha([s * 9, 6, 0], [s * 10, 3, 2], 1.3, "#26282c"); serra(s * 10, 2, s * 15, -0 + 9, 3); });
+      b.caixa(-3, 10, -2, 3, 15, 3, casco).caixa(-1, 15, -2, 1, 16, 3, "#c8783c").caixa(-2, 10, 4, 2, 11, 4, "#26282c");
+      [-1, 1].forEach(function(s){ b.caixa(s * 2, 13, 4, s * 2, 13, 4, "*#ffb43c").p(s * 3, 13, 4, "*#ffb43c").p(s * 4, 14, 1, "#c8783c").p(s * 5, 15, 1, "#c8783c"); serra(s * 5, 16, s * 8, 26, 1); });
+      for(var i = 0; i < 8; i++) b.p(-10 + acaso(i) * 20, 11 + acaso(i + 20) * 14, 4, "*#ffd27a");
+    },
+    monarcasombras: function(b){
+      b.bola(0, 11, 0, 5.4, function(x, y, z){ var k = Math.sin(Math.atan2(x, z) * 2 + y * .8); return k > .72 ? "*#e9ccff" : k > .35 ? "*#9a45ff" : "#0c0618"; });
+      for(var i = 0; i < 64; i++){ var a = i / 64 * 6.283; if(i % 16 > 2) b.p(Math.cos(a) * 9, 11 + Math.sin(a) * 3.4, Math.sin(a) * 9, "*#b45cff"); }
+      b.caixa(-5, 20, -5, 5, 21, 5, function(x, y){ return y === 20 && (x + 5) % 2 === 0 ? "*#b45cff" : "#2b1847"; }); for(var x = -4; x <= 4; x++) for(var z = -4; z <= 4; z++) for(var y = 20; y <= 21; y++) b.tira(x, y, z);
+      [[-5, -5, 5], [5, -5, 5], [-5, 5, 5], [5, 5, 5], [0, 5, 8], [0, -5, 4], [-5, 0, 4], [5, 0, 4]].forEach(function(p){ for(var y = 0; y < p[2]; y++) b.p(p[0], 22 + y, p[1], y > p[2] - 3 ? "*#d59cff" : "#4a2390"); }); b.bola(0, 21, 5.6, 1.2, "*#f3e4ff");
+      [[-10, 5], [10, 5], [-12, -3], [12, -3]].forEach(function(s){ var x = s[0], z = s[1]; b.caixa(x - 1, 0, z, x + 1, 5, z + 1, mistura("#150b24", "#1f1136", "#0d0717")).caixa(x - 1, 6, z - 1, x + 1, 8, z + 1, "#1a0e2c"); b.p(x - 1, 7, z + 1, "*#e9ccff").p(x + 1, 7, z + 1, "*#e9ccff"); });
+      for(var j = 0; j < 70; j++){ var q = acaso(j) * 6.283, r = 5 + acaso(j + 90) * 8; b.p(Math.cos(q) * r, 0, Math.sin(q) * r, acaso(j + 7) > .7 ? "*#9a45ff" : "#1c0f30"); }
+    },
+    reinodanoite: function(b){
+      /* três zumbis saindo do chão na frente da lua de sangue */
+      var pele = mistura("#5b8a3c", "#4c7a32", "#67994a"), blusa = mistura("#0aa3a3", "#089090", "#12b0ae"), calca = mistura("#4a3aa8", "#3f3194");
+      for(var x = -9; x <= 9; x++) for(var y = -9; y <= 9; y++) if(x * x + y * y <= 84) b.p(x, 17 + y, -6, acaso(x * 7 + y * 13) > .78 ? "*#b02424" : "*#e8463a");
+      function zumbi(cx, cz, h, bravo){
+        if(h > 3) b.caixa(cx - 2, 1, cz - 1, cx + 1, h - 1, cz, calca);
+        b.caixa(cx - 2, h, cz - 1, cx + 1, h + 5, cz, blusa).caixa(cx - 2, h + 6, cz - 2, cx + 1, h + 9, cz + 1, pele);
+        [-2, 1].forEach(function(s){ b.p(cx + s, h + 8, cz + 1, "*#ff5a3c"); }); b.caixa(cx - 1, h + 6, cz + 1, cx, h + 6, cz + 1, "#2c4a1e");
+        [-1, 1].forEach(function(s){ var o = s < 0 ? cx - 3 : cx + 2; if(bravo){ b.linha([o, h + 5, cz], [o + s * 3, h + 9, cz + 1], .9, function(t){ return t < .35 ? "#0aa3a3" : "#5b8a3c"; }); } else { b.caixa(o, h + 4, cz - 1, o, h + 5, cz, blusa).caixa(o, h + 4, cz + 1, o, h + 5, cz + 5, pele); } });
+      }
+      zumbi(0, 2, 6, true); zumbi(-8, 4, 2, false); zumbi(9, 4, 2, false);
+      for(var i = -13; i <= 13; i++) for(var z = -6; z <= 9; z++) if(i * i / 180 + (z - 1) * (z - 1) / 72 <= 1) b.p(i, 0, z, acaso(i * 5 + z * 17) > .7 ? "#3a1a24" : "#26121c");
+      for(var j = 0; j < 10; j++) b.p(-11 + acaso(j) * 22, 5 + acaso(j + 30) * 20, 5, "*#ff9a5c");
+    },
     frutasdodiabo: function(b){
       var casca = function(x, y, z){ var a = Math.atan2(z, x), h = (y - 12) / 8, k = Math.sin(a * 3 + h * 5 + Math.sin(h * 6 + a) * 1.8); return k > .62 ? "*#ffd27a" : k > .05 ? "#e0562a" : k > -.5 ? "#c23a22" : "#8a2418"; };
       b.bola(0, 11, 0, 8.4, casca, 8, 8.4); [[-5, 7, 3], [5, 7, 3], [0, 6, -5], [-4, 16, -3], [4, 16, 3]].forEach(function(p){ b.bola(p[0], p[1], p[2], 4.6, casca, 4.2, 4.6); });

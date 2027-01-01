@@ -1,0 +1,10 @@
+entity.njserra:ronco.name=Ronco
+item.spawn_egg.entity.njserra:ronco.name=Gerar Ronco
+entity.njserra:cupim.name=Cupim de Ferro
+item.spawn_egg.entity.njserra:cupim.name=Gerar Cupim de Ferro
+entity.njserra:vespa.name=Vespa-Broca
+item.spawn_egg.entity.njserra:vespa.name=Gerar Vespa-Broca
+entity.njserra:tesoura.name=Dona Tesoura
+item.spawn_egg.entity.njserra:tesoura.name=Gerar Dona Tesoura
+entity.njserra:estaca.name=Bate-Estaca
+item.spawn_egg.entity.njserra:estaca.name=Gerar Bate-Estaca

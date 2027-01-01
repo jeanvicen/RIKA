@@ -1,0 +1,59 @@
+{
+ "format_version": "1.14.0",
+ "sound_definitions": {
+  "reinonj:gemido": {
+   "category": "hostile",
+   "max_distance": 24,
+   "sounds": [
+    {
+     "name": "sounds/reino/gemido1",
+     "volume": 0.8
+    },
+    {
+     "name": "sounds/reino/gemido2",
+     "volume": 0.8
+    }
+   ]
+  },
+  "reinonj:grito": {
+   "category": "hostile",
+   "max_distance": 64,
+   "sounds": [
+    {
+     "name": "sounds/reino/grito",
+     "volume": 1
+    }
+   ]
+  },
+  "reinonj:dor": {
+   "category": "hostile",
+   "max_distance": 24,
+   "sounds": [
+    {
+     "name": "sounds/reino/dor",
+     "volume": 1
+    }
+   ]
+  },
+  "reinonj:morte": {
+   "category": "hostile",
+   "max_distance": 24,
+   "sounds": [
+    {
+     "name": "sounds/reino/morte",
+     "volume": 1
+    }
+   ]
+  },
+  "reinonj:picareta": {
+   "category": "hostile",
+   "max_distance": 20,
+   "sounds": [
+    {
+     "name": "sounds/reino/picareta",
+     "volume": 1
+    }
+   ]
+  }
+ }
+}
