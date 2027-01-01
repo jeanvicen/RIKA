@@ -1,0 +1,20 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "njsukuna:marcas_head",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/njsukuna/marcas"
+   },
+   "geometry": {
+    "default": "geometry.njsukuna.marcas"
+   },
+   "render_controllers": [
+    "controller.render.njsukuna.padrao"
+   ]
+  }
+ }
+}

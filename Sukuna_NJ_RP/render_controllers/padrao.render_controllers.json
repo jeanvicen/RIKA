@@ -1,0 +1,48 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.njsukuna.padrao": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.njsukuna.aceso": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.njsukuna.lamina": {
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.default",
+      "Texture.vazio"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('njsukuna:vazio')]"
+   ],
+   "ignore_lighting": true
+  }
+ }
+}

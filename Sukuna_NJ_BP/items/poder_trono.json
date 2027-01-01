@@ -1,0 +1,28 @@
+{
+ "format_version": "1.20.80",
+ "minecraft:item": {
+  "description": {
+   "identifier": "njsukuna:poder_trono",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "njsukuna_poder_trono",
+   "minecraft:display_name": {
+    "value": "§4§lTrono de Ossos"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:food": {
+    "can_always_eat": true,
+    "nutrition": 0,
+    "saturation_modifier": 0
+   },
+   "minecraft:use_modifiers": {
+    "use_duration": 3600,
+    "movement_modifier": 0.1
+   },
+   "minecraft:use_animation": "block"
+  }
+ }
+}

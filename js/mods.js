@@ -105,24 +105,27 @@ var MODS = {
   sukuna: {
     nome: "Sukuna", largo: true,
     cores: { fundo: "#431a17", topo: "#a5342a", luz: "#ffb59e" },
-    frase: "Coma os 20 dedos, acorde o Rei e suba no Trono de Ossos.",
+    frase: "Refeito do zero: coma os 20 dedos, acorde o Rei e suba no Trono de Ossos.",
     partes: [
-      ["Roda de 10 técnicas", "Coma um dedo e agache 2 vezes para abrir a roda: Desmantelar, Fatiar, Trono de Ossos, Teia da Ruína, Flecha Infernal, Corte do Fim, Soco do Eclipse, Chute do Abismo, Ira do Trovão e Sangue Renascido. Agachado, quatro deles viram outra versão."],
-      ["Sentença", "Mecânica exclusiva da versão NJ. Acerte o mesmo alvo com 3 poderes diferentes em 10 segundos: o selo embaixo dele fecha, explode e prende."],
-      ["Flecha Infernal", "A técnica mais forte do mod. Na carga máxima abre uma cratera de até 100 blocos de largura, com cena própria, coluna de fogo e tudo queimando no caminho."],
+      ["Roda de 10 poderes", "Coma um dedo e agache 2 vezes para abrir a roda: Desmantelar, Fatiar, Trono de Ossos, Teia da Ruína, Flecha Infernal, Corte do Fim, Soco do Eclipse, Chute do Abismo, Ira do Trovão e Sangue Renascido. Agachado, quatro deles viram outra versão."],
+      ["Sentença", "Mecânica exclusiva deste mod. Acerte o mesmo alvo com 3 poderes diferentes em 10 segundos: o selo embaixo dele fecha, explode e prende."],
+      ["Flecha Infernal", "O poder mais forte do mod, puxado num arco de fogo. Na carga máxima abre uma cratera de até 100 blocos de largura, com cena própria, coluna de fogo e tudo queimando no caminho."],
       ["Luta de mão vazia", "Cinco golpes em sequência: direto, gancho, joelhada, chute giratório e palma dupla. De 3 a 5 socos no mesmo alvo, Fatiar ou Desmantelar saem sozinhos."],
       ["Os 20 dedos", "Cada dedo dá 2 corações a mais, 15% de dano e libera poderes. Quem comeu um dedo também ganha outro jeito de andar, correr, pular e pousar."],
       ["Uniforme do Yuji", "Jaqueta escura, capuz vermelho, botão dourado e tênis vermelho, vestidos no primeiro dedo. Com os 20, as marcas aparecem por cima."],
       ["Forte, mas não imortal", "A vida volta 2% por vez e 5% de cada dano retorna na hora. Há 5% de chance de desviar e 5% de o golpe virar cura. Fogo não machuca."],
       ["Sukuna no controle", "Quase morrendo, ele desperta, cura seu corpo e assume por 50 segundos. Você não controla nada, não leva dano e assiste ele destruir tudo. Depois ele dorme por 3 minutos."],
       ["Forma Verdadeira", "Corpo novo, com cabelo, máscara, quimono e garras. Quatro braços que lutam junto, a boca da barriga, a Lança Rasga-Céu e uma tempestade de cortes em volta (agache e use a lança)."],
-      ["Trono de Ossos", "O domínio: o céu vira uma noite vermelha com lua de sangue, portais e montes de caveiras, e o santuário sobe do chão."]
+      ["Trono de Ossos", "O domínio: noite vermelha, lua de sangue e chão rachado em brasa. O trono sobe do chão com costelas abertas e um crânio de chifres e quatro olhos, e quem tenta fugir é puxado de volta."],
+      ["Fornalha", "Use a Flecha Infernal com o trono aberto: o domínio inteiro pega fogo e explode de uma vez."],
+      ["Choque de Domínios", "Dois tronos no mesmo lugar? O de quem tem mais dedos engole o outro. Com dedos iguais, é na sorte."]
     ],
-    credito: "Versão NJ de @0neajx: nomes, ícones, animações, Sentença, tomada de controle e uniforme. Código de base de TheDemonTuan.",
-    idioma: "Português", beta: true,
-    versao: "12.0.0", tamanho: 18365326,
-    arquivo: "Sukuna-20-Dedos-v12.0.0.mcaddon",
-    baixar: "arquivos/Sukuna-20-Dedos-v12.0.0.mcaddon"
+    credito: "Mod criado do zero por @0neajx: código, modelos, animações, sons e efeitos. Sukuna é personagem de Jujutsu Kaisen; este é um mod de fã.",
+    idioma: "Português", beta: false,
+    aviso: "Esta versão foi refeita do zero. Tire a antiga do mundo antes: os dedos dela não passam para cá. Ainda em teste no celular, use uma cópia do mundo.",
+    versao: "13.0.0", tamanho: 4265314,
+    arquivo: "Sukuna-20-Dedos-v13.0.0.mcaddon",
+    baixar: "arquivos/Sukuna-20-Dedos-v13.0.0.mcaddon"
   },
   demonblood: {
     nome: "Demon Blood Race", largo: true,

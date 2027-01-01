@@ -1,0 +1,22 @@
+{
+ "format_version": "1.20.80",
+ "minecraft:item": {
+  "description": {
+   "identifier": "njsukuna:poder_fatiar",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "njsukuna_poder_fatiar",
+   "minecraft:display_name": {
+    "value": "§c§lFatiar"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:cooldown": {
+    "category": "njsukuna:fatiar",
+    "duration": 0.4
+   }
+  }
+ }
+}

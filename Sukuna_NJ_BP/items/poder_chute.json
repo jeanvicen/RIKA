@@ -1,0 +1,22 @@
+{
+ "format_version": "1.20.80",
+ "minecraft:item": {
+  "description": {
+   "identifier": "njsukuna:poder_chute",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "njsukuna_poder_chute",
+   "minecraft:display_name": {
+    "value": "§6§lChute do Abismo"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:cooldown": {
+    "category": "njsukuna:chute",
+    "duration": 0.4
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "njsukuna:dedo"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " R ",
+   "OCO",
+   " B "
+  ],
+  "key": {
+   "R": {
+    "item": "minecraft:redstone"
+   },
+   "O": {
+    "item": "minecraft:gold_ingot"
+   },
+   "C": {
+    "item": "minecraft:rotten_flesh"
+   },
+   "B": {
+    "item": "minecraft:bone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:rotten_flesh"
+   }
+  ],
+  "result": {
+   "item": "njsukuna:dedo",
+   "count": 1
+  }
+ }
+}

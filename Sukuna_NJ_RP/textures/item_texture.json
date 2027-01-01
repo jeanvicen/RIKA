@@ -1,0 +1,45 @@
+{
+ "resource_pack_name": "njsukuna",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "njsukuna_poder_desmantelar": {
+   "textures": "textures/njsukuna/itens/poder_desmantelar"
+  },
+  "njsukuna_poder_fatiar": {
+   "textures": "textures/njsukuna/itens/poder_fatiar"
+  },
+  "njsukuna_poder_chute": {
+   "textures": "textures/njsukuna/itens/poder_chute"
+  },
+  "njsukuna_poder_eclipse": {
+   "textures": "textures/njsukuna/itens/poder_eclipse"
+  },
+  "njsukuna_poder_teia": {
+   "textures": "textures/njsukuna/itens/poder_teia"
+  },
+  "njsukuna_poder_sangue": {
+   "textures": "textures/njsukuna/itens/poder_sangue"
+  },
+  "njsukuna_poder_flecha": {
+   "textures": "textures/njsukuna/itens/poder_flecha"
+  },
+  "njsukuna_poder_trovao": {
+   "textures": "textures/njsukuna/itens/poder_trovao"
+  },
+  "njsukuna_poder_trono": {
+   "textures": "textures/njsukuna/itens/poder_trono"
+  },
+  "njsukuna_poder_corte": {
+   "textures": "textures/njsukuna/itens/poder_corte"
+  },
+  "njsukuna_dedo": {
+   "textures": "textures/njsukuna/itens/dedo"
+  },
+  "njsukuna_lanca": {
+   "textures": "textures/njsukuna/itens/lanca"
+  },
+  "njsukuna_forma": {
+   "textures": "textures/njsukuna/itens/forma"
+  }
+ }
+}

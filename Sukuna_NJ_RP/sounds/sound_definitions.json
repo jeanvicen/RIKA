@@ -1,0 +1,313 @@
+{
+ "format_version": "1.14.0",
+ "sound_definitions": {
+  "njsukuna.corte_a": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/corte_a",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.corte_b": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/corte_b",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.corte_c": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/corte_c",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.corte_fim": {
+   "category": "player",
+   "min_distance": 24.0,
+   "max_distance": 160.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/corte_fim",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.soco": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/soco",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.chute": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/chute",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.eclipse": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/eclipse",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.teia": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/teia",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.trovao": {
+   "category": "player",
+   "min_distance": 24.0,
+   "max_distance": 160.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/trovao",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.flecha_carga": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/flecha_carga",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.flecha_solta": {
+   "category": "player",
+   "min_distance": 24.0,
+   "max_distance": 160.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/flecha_solta",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.explosao": {
+   "category": "player",
+   "min_distance": 24.0,
+   "max_distance": 160.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/explosao",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.explosao_funda": {
+   "category": "player",
+   "min_distance": 24.0,
+   "max_distance": 160.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/explosao_funda",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.carga": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/carga",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.nivel": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/nivel",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.sangue": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/sangue",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.selo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/selo",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.batida": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/batida",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.lanca": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/lanca",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.esquiva": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/esquiva",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.roda": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/roda",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.risada": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/risada",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.sussurro": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/sussurro",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.canto": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/canto",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.rugido": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/rugido",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.trono_abre": {
+   "category": "player",
+   "min_distance": 24.0,
+   "max_distance": 160.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/trono_abre",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.trono_fundo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/trono_fundo",
+     "volume": 1.0
+    }
+   ]
+  },
+  "njsukuna.trono_fecha": {
+   "category": "player",
+   "min_distance": 24.0,
+   "max_distance": 160.0,
+   "sounds": [
+    {
+     "name": "sounds/njsukuna/trono_fecha",
+     "volume": 1.0
+    }
+   ]
+  }
+ }
+}
