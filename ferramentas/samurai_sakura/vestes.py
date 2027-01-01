@@ -81,7 +81,7 @@ def capa(g, an, nome, t, topo, barra, comp, segs, cols, y=24.2, z=3.4, corre=11,
     for i in range(cols):
         k = i - (cols - 1) / 2; fita(g, an, f'{nome}{i}_', 'body', (meio + k * topo / cols, y, z + (i % 2) * .16), w, segs, comp / segs, t, 3.2, 74, fase + i * 16, 5, corre, 13, .5, .35, w2, k * (barra - topo) / cols / comp * 57)
 def roupa(pos, chave):
-    if 'f' in ESTILOS[chave]: import vestes2; return vestes2.roupa(pos, chave)
+    if 'f' in ESTILOS[chave]: import vestes2, vestes3; return (vestes3 if chave in vestes3.ESTILOS else vestes2).roupa(pos, chave)
     E = ESTILOS[chave]; g = Geo(f'roupa_{chave}', pos, 7, 6, 1.4, E['t']); an = {}; corpo_jogador(g); g.o = [b for b in g.o if b['name'] in ('body', 'rightArm', 'leftArm')]
     c, t = E['capa'], E['capa_t']; lado = lambda s, n='pano': E['meio'] if E.get('meio') and s < 0 and n == 'pano' else n
     # quimono por baixo, gola cruzada em duas camadas e obi com cordao e pingente
@@ -316,4 +316,4 @@ def espada_guardia(pos):
         fita(g, an, f'fita{s + 1}', I, (s * .4, 3, 0), 1.8, 6, 3.2, ['obi', 'petalas_claras', 'petalas_claras', 'petalas', 'petalas', 'penugem'], 10, 120, s * 60, 8, 20, 8, 8, .15)
     o = g.osso('halo', I, (0, 16, 0)); g.centro(o, (0, 16, 0), (19, .02, 19), 'aro'); an[o] = {"rotation": [0, "q.life_time*110", 0]}; petalas_soltas(g, an, I, (0, 30, 0), 6.4, 12, tam=2.6, vel=170, alt=14)
     return g, an
-import vestes2; ESTILOS.update(vestes2.ESTILOS)
+import vestes2, vestes3; ESTILOS.update(vestes2.ESTILOS); ESTILOS.update(vestes3.ESTILOS)

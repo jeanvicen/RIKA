@@ -7,6 +7,7 @@ import { oficioDe, DADIVAS, idDe, ganha, dizer, vilaDe } from "./vila.js";
 import { gestoDe } from "./tecnicas.js";
 // quanto vale em esmeraldas um punhado de cada coisa; o que não está aqui vale 2
 const VALE = { netherite_ingot: 30, netherite_sword: 46, netherite_pickaxe: 46, netherite_axe: 44, netherite_shovel: 36, totem_of_undying: 40, diamond: 6, emerald: 1, emerald_block: 9, golden_apple: 8, enchanted_book: 14, enchanting_table: 24, saddle: 8, ender_pearl: 3, spyglass: 6, iron_ingot: 1, gold_ingot: 2, cristal_sakura: 5, iron_sword: 7, shield: 5, jukebox: 9, cake: 3, name_tag: 9, experience_bottle: 2 };
+const valor = (x) => VALE[x.replace(N, "")] ?? 2;
 const PT = { bread: "pão", wheat: "trigo", carrot: "cenoura", potato: "batata", iron_ingot: "barra de ferro", raw_iron: "ferro bruto", coal: "carvão", cod: "bacalhau", salmon: "salmão", cherry_log: "tronco de cerejeira", oak_log: "tronco de carvalho", cobblestone: "pedregulho", string: "linha", leather: "couro", paper: "papel", book: "livro", arrow: "flecha", emerald: "esmeralda", diamond: "diamante", beef: "carne crua", pink_wool: "lã rosa", stick: "graveto", rotten_flesh: "carne podre", bone: "osso", gold_ingot: "barra de ouro" };
 const nome = (k) => PT[k] ?? k.replace(/^\w+:/, "").replaceAll("_", " ");
 /** o que cada ofício compra: [item, quantos por 1 esmeralda] */
@@ -24,8 +25,8 @@ export function trocarCom(p, e, da, nDa, quer, nQuer, chave) {
 export function ofertas(p, e, fama = 0) {
   const k = oficioDe(e), l = livro(e), xp = l.xp?.[p.id] ?? 0, nivel = SOBE.filter((q) => xp >= q).length, taxa = Math.max(0.6, Math.min(2.2, 1 - fama / 160)), o = [];
   for (const [x, n] of COMPRA[OFICIOS[k][0]] ?? [["emerald", 0]].slice(1)) o.push({ da: x, nDa: n, quer: "emerald", nQuer: 1, chave: "c" + x });
-  /** @type {any[][]} */ (DADIVAS()[k]).slice(0, 2 + nivel * 2).forEach(([x, n]) => { if (x === "emerald") return; const v = VALE[x.replace(N, "")] ?? 2, q = v >= 6 ? Math.min(n, 1) : Math.min(n, Math.max(1, v >= 2 ? Math.ceil(n / 4) : Math.ceil(n / 3))); o.push({ da: "emerald", nDa: Math.min(64, Math.max(1, Math.round(v * taxa))), quer: x, nQuer: q, chave: "v" + x }); });
-  return { lista: o, nivel, xp };
+  /** @type {any[][]} */ (DADIVAS()[k]).slice().sort((a, b) => valor(a[0]) - valor(b[0])).slice(0, 3 + nivel * 2).forEach(([x, n]) => { if (x === "emerald") return; const v = valor(x), q = v >= 6 ? Math.min(n, 1) : Math.min(n, Math.max(1, v >= 2 ? Math.ceil(n / 4) : Math.ceil(n / 3))); o.push({ da: "emerald", nDa: Math.min(64, Math.max(1, Math.round(v * taxa))), quer: x, nQuer: q, chave: "v" + x }); });
+  o.sort((a, b) => (a.quer === "emerald" ? 0 : a.nDa) - (b.quer === "emerald" ? 0 : b.nDa)); return { lista: o, nivel, xp };
 }
 export function negocio(p, e, fama = 0) {
   const { lista, nivel, xp } = ofertas(p, e, fama), l = livro(e), usados = l.dia === world.getDay() ? l.usos ?? {} : {}, prox = SOBE[nivel];

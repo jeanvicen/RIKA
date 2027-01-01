@@ -85,7 +85,7 @@ def roupa(pos, k):
     E = ESTILOS[k]; g = Geo(f'roupa_{k}', pos, 8, 6, 1.4, E['t']); an = {}; corpo_jogador(g); g.o = [b for b in g.o if b['name'] in ('body', 'rightArm', 'leftArm')]; g.idx = {b['name']: b for b in g.o}; globals()[E['f']](g, an); bainha(g, an); return g, an
 def calca(pos, k):
     """calca justa, enfaixada do joelho para baixo, com coldre na coxa"""
-    g = Geo(f'hakama_{k}', pos, 4, 4, .8, ESTILOS[k]['t']); g.osso('body', None, (0, 24, 0)); g.cubo('body', (-4, 11.4, -2), (8, 1.6, 4), 'pano', inf=.3)
+    g = Geo(f'hakama_{k}', pos, 4, 4, .8, V.ESTILOS[k]['t']); g.osso('body', None, (0, 24, 0)); g.cubo('body', (-4, 11.4, -2), (8, 1.6, 4), 'pano', inf=.3)
     for s, b in ((-1, 'rightLeg'), (1, 'leftLeg')):
         x = s * 1.95; g.osso(b, None, (s * 1.9, 12, 0)); g.cubo(b, (x - 2, 5.6, -2), (4, 6.4, 4), 'pano', inf=.28)
         if k == 'sobretudo': g.cubo(b, (x - 2, 2, -2), (4, 4, 4), 'pano', inf=.28); g.cubo(b, (x + s * 2.2 - .15, 2, -.3), (.3, 9.6, .6), 'ouro')
@@ -94,6 +94,6 @@ def calca(pos, k):
     return g, {}
 def bota(pos, k):
     """bota de couro de cano medio"""
-    g = Geo(f'tabi_{k}', pos, 4, 3, .5, ESTILOS[k]['t'])
+    g = Geo(f'tabi_{k}', pos, 4, 3, .5, V.ESTILOS[k]['t'])
     for s, b in ((-1, 'rightLeg'), (1, 'leftLeg')): x = s * 1.95; g.osso(b, None, (s * 1.9, 12, 0)); g.cubo(b, (x - 2, .3, -2), (4, 5.4, 4), 'couro_ninja', inf=.42); g.cubo(b, (x - 2, .2, -3.4), (4, 2, 1.6), 'couro_ninja', inf=.32); g.cubo(b, (x - 2.2, -.3, -3.7), (4.4, .6, 6), 'pano'); g.cubo(b, (x - 2.1, 5.2, -2.1), (4.2, .8, 4.2), 'ouro' if k == 'sobretudo' else 'atadura' if k == 'shinobi' else 'laca_branca', inf=.44); [g.cubo(b, (x - 1.4, 1.8 + i * 1.2, -2.7), (2.8, .4, .3), 'ouro' if k == 'sobretudo' else 'atadura') for i in range(3)]
     return g, {}

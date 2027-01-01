@@ -171,7 +171,7 @@ def atlas():
     for s_, e_, c_ in (('verde', '#1f5a45', '#58a884'), ('roxo', '#3a1d5e', '#8456b8'), ('ouro', '#a8762a', '#f0cf86'), ('neve', '#d9dcef', '#fbfcff')):
         tinge('pano_petala', f'pano_{s_}_petala', e_, c_); tinge('barra', f'barra_{s_}', e_, c_)
     A.por('pano_verde', pano('#2f7a5c', 96)); A.por('pano_roxo', pano('#56308a', 97)); A.por('pano_ouro', pano('#d0a04a', 98, .08)); A.por('pano_neve', pano('#eceefa', 99, .03)); A.por('laca_ouro', laca('#c9973c', '#fff0be', 35)); A.por('laca_roxa', laca('#4a2a78', '#e8c56a', 36)); A.por('laca_verde', laca('#1f5f48', '#e8c56a', 37)); A.por('laca_vermelha', laca('#a3202f', '#f3d07c', 38))
-    A.por('obi_verde', cinto('#1f5a45', '#58a884', '#f3d78c')); A.por('obi_vermelho', cinto('#a3202f', '#dc5a64', '#f3d78c'))
+    import arte2; A.por('pluma_corvo', arte2.pluma([(0, '#14121d'), (.45, '#24223a'), (.78, '#41398a'), (1, '#8a78ea')], 11, 255, '#6b6490')); A.por('obi_vermelho', cinto('#a3202f', '#dc5a64', '#f3d78c'))
     # cristal de sakura: facetas que brilham
     def gema(c1, c2, c3, seed, al=255):
         im = base(c2, 6, seed); d = ImageDraw.Draw(im); r = random.Random(seed)
