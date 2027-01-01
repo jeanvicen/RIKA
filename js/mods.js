@@ -16,22 +16,25 @@ var MODS = {
     frase: "Vista o chapéu de palha e as pétalas de cerejeira obedecem a você.",
     partes: [
       ["Tudo num cristal", "O chapéu coloca um cristal preto na sua mão. Agache 2 vezes com ele e o painel de poderes abre. Os poderes ficam mesmo sem o chapéu."],
-      ["Katana Sakura", "Uma katana curva que sai da bainha cortando. São dez respirações e 50 combos que se misturam sozinhos enquanto você luta."],
-      ["Supremos e Insetos", "Oito golpes gigantes com câmera de cinema, e um bando de borboletas roxas que caça junto com você."],
+      ["Katana Sakura", "Uma katana curva que sai da bainha cortando. São doze respirações e 60 combos que se misturam sozinhos enquanto você luta."],
+      ["Espada do Samurai", "Ela corta bicho, árvore e parede, mas nada cai na hora. Quando a espada volta para a bainha, tudo desaba junto."],
+      ["Arsenal", "Lâmina que corta poderes, adagas gêmeas, martelão, foice e um cajado que abre portal para onde você escrever, até para o espaço."],
+      ["Supremos e Insetos", "Oito golpes gigantes com câmera de cinema, enxames de insetos próprios do mod e cobras que se enrolam em você e protegem."],
       ["Modo Instinto", "Um brilho branco cobre o corpo e você desvia de 100% dos golpes. Também dá para subir paredes correndo e dar mortal no ar."],
       ["Corpo de pétalas", "Vire um enxame de folhas que ninguém acerta, abra asas gigantes ou solte tsunami e tornados de pétalas."],
-      ["Fúria do 1 ao 10", "Uma cauda a cada nível, e elas protegem você. No 10, você vira a raposa gigante."],
+      ["Treze fúrias, do 1 ao 10", "Raposa, Serpente, Oni, Sangue, Mutante, Serafim, Hidra e mais. O corpo muda a cada nível e, no 10, você vira o colosso inteiro."],
       ["Kagune", "Cinco tipos que nascem das suas costas e lutam sozinhos. Vão do Rank C ao Dragão, e quando você agacha elas se fecham em volta e nada passa."],
       ["Expansão de Domínio", "Um botão de flor colossal fecha em volta de todos e abre num jardim de 512 blocos, com a Árvore-Mãe, rio, serra nevada, ilhas no céu e castelo."],
-      ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, cinco deuses gigantes ou uma katana viva: o amigo que carrega você ganha todos os seus poderes."],
-      ["Vila Sakura", "Moradores que plantam, mineram e lutam, e dão tudo de graça pra você."]
+      ["Vire o que quiser", "88 bichos iguais aos do jogo, qualquer bloco, sete deuses gigantes ou uma katana viva: o amigo que carrega você ganha todos os seus poderes."],
+      ["Vilas vivas", "Crianças vão pra escola, Hashiras treinam com você, o povo casa, faz festa, briga e constrói até a aldeia virar cidade. Pra você é tudo de graça."],
+      ["Clãs de Onis", "Cinco classes que constroem, forjam, rezam e atacam mesmo longe de você. Uns fingem que se rendem, outros mudam de lado de verdade."]
     ],
     aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo.",
     credito: "Criado do zero por @0neajx.",
     idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
-    versao: "1.5.0", tamanho: 5570684,
-    arquivo: "Samurai_Sakura_NJ_v1.5.0.mcaddon",
-    baixar: "arquivos/Samurai_Sakura_NJ_v1.5.0.mcaddon"
+    versao: "1.7.0", tamanho: 13653363,
+    arquivo: "Samurai_Sakura_NJ_v1.7.0.mcaddon",
+    baixar: "arquivos/Samurai_Sakura_NJ_v1.7.0.mcaddon"
   },
   arsenal: {
     nome: "Arsenal Infinito NJ", largo: true,
