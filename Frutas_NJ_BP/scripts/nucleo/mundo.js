@@ -36,7 +36,8 @@ cada(40, "lugares secretos", () => {
   }
 });
 // colher com um toque
-world.beforeEvents.playerInteractWithBlock.subscribe((e) => { const t = e.block.typeId; if (!t.startsWith(NS + "pe_") || !e.isFirstEvent) return; e.cancel = true; const { block: b, player: p } = e, pos = { ...b.location }, d = b.dimension; system.run(() => roda("colher", () => { const q = d.getBlock(pos); if (q?.typeId !== t) return; q.setType("minecraft:air"); entrega(p, new ItemStack(t.replace("pe_", "fruta_"), 1)); const c = { x: pos.x + 0.5, y: pos.y + 0.5, z: pos.z + 0.5 }; part(d, "faisca", c, FRUTAS[t.slice((NS + "pe_").length)].corNome, 14, 0.4); som(d, "random.pop", c, 0.8, 0.8); conta(p, `Você colheu a §e${FRUTAS[t.slice((NS + "pe_").length)].nome}§r. Segure para comer. Uma só, pra vida toda.`); })); });
+export function colhe(d, pos, p, t) { const q = d.getBlock(pos); if (q?.typeId !== t) return; q.setType("minecraft:air"); entrega(p, new ItemStack(t.replace("pe_", "fruta_"), 1)); const c = { x: pos.x + 0.5, y: pos.y + 0.5, z: pos.z + 0.5 }, F = FRUTAS[t.slice((NS + "pe_").length)]; part(d, "faisca", c, F.corNome, 14, 0.4); som(d, "random.pop", c, 0.8, 0.8); conta(p, `Você colheu a §e${F.nome}§r. Segure para comer. Uma só, pra vida toda.`); }
+world.beforeEvents.playerInteractWithBlock.subscribe((e) => { const t = e.block.typeId; if (!t.startsWith(NS + "pe_")) return; e.cancel = true; const { block: b, player: p } = e, pos = { ...b.location }, d = b.dimension; system.run(() => roda("colher", () => colhe(d, pos, p, t))); });
 // pesca: o peixe sai junto do anzol; chance mínima de vir uma fruta também
 const CH_PESCA = 1 / 150; let anzol = -9999; export const pesca = { forca: false };
 world.afterEvents.entitySpawn.subscribe(({ entity: e }) => {

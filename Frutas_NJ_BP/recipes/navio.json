@@ -14,7 +14,7 @@
   ],
   "key": {
    "V": {
-    "item": "minecraft:white_banner"
+    "item": "minecraft:white_wool"
    },
    "T": {
     "tag": "minecraft:planks"
@@ -25,7 +25,7 @@
   },
   "unlock": [
    {
-    "item": "minecraft:white_banner"
+    "item": "minecraft:white_wool"
    }
   ],
   "result": {

@@ -449,5 +449,32 @@ var MODS = {
     versao: "1.0.0", tamanho: 465506,
     arquivo: "Demon-Vamp-NJ-v1.0.0.mcaddon",
     baixar: "arquivos/Demon-Vamp-NJ-v1.0.0.mcaddon"
+  },
+  frutasdodiabo: {
+    nome: "Frutas do Diabo", largo: true,
+    cores: { fundo: "#3a1a4c", topo: "#e0703e", luz: "#ffd27a" },
+    frase: "Coma uma fruta, ganhe um poder pra vida toda e dê adeus à natação.",
+    sobre: "Doze Akuma no Mi completas de One Piece, com golpes, defesas, transformações e despertar com cutscene. Tem Haki, espadas lendárias, navio que navega, mapa do tesouro e chefes piratas.",
+    comeco: "Abra o Diário de Bordo que aparece na mochila. Procure uma árvore de folha florida com uma fruta só no galho baixo, colha e coma. Toque com o Orbe pra atacar; agache e toque pra abrir o menu.",
+    tipos: ["transformacao", "armas", "dominio"],
+    origem: "zero",
+    receita: {"nome": "Navio Pirata", "grade": [" v ", "tbt", "ttt"], "itens": {"v": ["Lã branca", "#f2efe6"], "t": ["Tábuas", "#9a6a38"], "b": ["Baú", "#c48a3a"]}, "obs": "Use olhando pra água. Fruta do Diabo não se fabrica: ou você acha, ou o mar ri de você."},
+    direitos: {"quem": "@0neajx", "papel": "Código, modelos, texturas, sons e animações feitos do zero por @0neajx. Obra de fã: One Piece é de Eiichiro Oda, sem vínculo oficial."},
+    partes: [
+      ["12 frutas completas", "Gomu Gomu (Nika), Mera Mera, Hie Hie, Goro Goro, Pika Pika, Yami Yami, Gura Gura, Ope Ope, Magu Magu, Uo Uo Modelo Seiryu, Hana Hana e Suna Suna. São 136 golpes, cada um com animação, som e tremor."],
+      ["Orbe pra vida toda", "Comeu, ganhou o Orbe da sua fruta. Ele não cai quando você morre e abre as abas de Ataque, Defesa, Movimento, Transformação e Despertar."],
+      ["Maestria e Despertar", "Usar a fruta sobe de nível e libera os golpes mais fortes. No nível 50 vem o Despertar, tipo o Gear 5."],
+      ["O mar cobra", "Você não nada, a água apaga seus poderes e Kairoseki anula tudo. Logia atravessa golpe comum, mas Haki acerta."],
+      ["Haki treinável", "Armamento, Observação e Rei sobem de nível lutando."],
+      ["Vida de pirata", "Sabre, Wado Ichimonji, Enma, Yoru e Shusui, roupas, navio de quatro lugares com canhões, mapas do tesouro, Berries, cartaz de recompensa e três capitães raros."],
+      ["Funciona em mundo antigo", "Frutas aparecem em árvores raríssimas, baús enterrados e, com muita sorte, na pesca. Dá pra desligar o estrago no cenário nas opções."]
+    ],
+    credito: "Criado por @0neajx.",
+    minecraft: "1.26.51 ou mais novo",
+    idioma: "Português",
+    semExperimentos: true,
+    versao: "1.0.0", tamanho: 2875336,
+    arquivo: "Frutas-do-Diabo-NJ-v1.0.0.mcaddon",
+    baixar: "arquivos/Frutas-do-Diabo-NJ-v1.0.0.mcaddon"
   }
 };

@@ -15,7 +15,7 @@ export const ativa = (p) => !!J(p).d.f && !semPoder(p);
 export function hostil(p, e) {
   if (!e?.isValid || e.id === p.id || IGNORA.has(e.typeId) || e.typeId.startsWith(NS + "fx_") || e.typeId === NS + "xis" || !e.hasComponent("minecraft:health")) return false;
   if (e.typeId === "minecraft:player") return tenta(() => world.gameRules.pvp, true) && !tenta(() => { const m = String(e.getGameMode()); return m === "Creative" || m === "Spectator"; }, false) && vivo(e);
-  if (tenta(() => e.getDynamicProperty(NS + "dono"), undefined) === p.id) return false; const d = e.getComponent("minecraft:tameable"); if (d?.tamedToPlayerId === p.id) return false;
+  if (tenta(() => e.getDynamicProperty(NS + "dono"), undefined) === p.id) return false; if (e.hasComponent("minecraft:is_tamed")) return false;
   return tenta(() => p.getComponent("minecraft:riding")?.entityRidingOn?.id, undefined) !== e.id && vivo(e);
 }
 export const perto = (p, pos, raio, op = {}) => tenta(() => p.dimension.getEntities({ location: pos, maxDistance: raio + 1.2, ...op }), []).filter((e) => hostil(p, e));

@@ -158,6 +158,13 @@ var Esculturas = (function(){
       for(var y = 9; y <= 27; y++){ var w = y > 24 ? 28 - y : 3 - (y % 3 === 0 ? 1 : 0), s = Math.round(Math.sin(y * .5) * .8); for(var x = -w; x <= w; x++) b.p(x + s, y, 0, Math.abs(x) === w ? "#2a0a0c" : (x + y) % 4 === 0 ? "*#ff5a36" : "#8f1f18"); b.p(s, y, 1, "*#ff3a2a"); }
       [-1, 1].forEach(function(k){ b.linha([0, 7, 0], [k * 6, 8, 0], 1.2, "#2a1516", .9).linha([k * 6, 8, 0], [k * 8, 13, 0], .9, "#3b1d1e", .5).linha([k * 3, 7, 0], [k * 5, 4, 0], .8, "#2a1516", .5); });
       b.linha([0, 0, 0], [0, 6, 0], .9, "#4a1a18").bola(0, 8, 1, 1.6, "*#ff3a2a"); for(var i = 0; i < 9; i++) b.linha([-9 + i * 2.2, 0, 2], [-9 + i * 2.2, acaso(i + 2) * 3, 2], .8, "#3b0f0e");
+    },
+    frutasdodiabo: function(b){
+      var casca = function(x, y, z){ var a = Math.atan2(z, x), h = (y - 12) / 8, k = Math.sin(a * 3 + h * 5 + Math.sin(h * 6 + a) * 1.8); return k > .62 ? "*#ffd27a" : k > .05 ? "#e0562a" : k > -.5 ? "#c23a22" : "#8a2418"; };
+      b.bola(0, 11, 0, 8.4, casca, 8, 8.4); [[-5, 7, 3], [5, 7, 3], [0, 6, -5], [-4, 16, -3], [4, 16, 3]].forEach(function(p){ b.bola(p[0], p[1], p[2], 4.6, casca, 4.2, 4.6); });
+      b.linha([0, 18, 0], [1, 24, 0], 1.2, "#5b3a1e", .9).linha([1, 24, 0], [4, 26, 0], .9, "#6f4a28", .6); b.linha([1, 21, 0], [6, 22, 2], 1.1, "#3f9a4a", .5).linha([1, 21, 0], [-5, 23, 1], 1.1, "#57b85c", .5);
+      b.anel(0, 1, 0, 10, .8, function(t){ return Math.floor(t * 16) % 3 ? "#2f7fc4" : "*#9fe4ff"; }, "y"); b.caixa(-6, 0, -6, 6, 1, 6, mistura("#1f5f9c", "#2f7fc4", "#3b93d8"));
+      for(var i = 0; i < 12; i++) b.p(Math.cos(i * .52) * 11, 6 + acaso(i) * 14, Math.sin(i * .52) * 11, "*#ffb14a");
     }
   };
   function bloco(b, c){ b.caixa(-6, 5, -6, 6, 17, 6, function(x, y, z){ return acaso(x * 3 + y * 7 + z * 11) > .6 ? c.luz : c.topo; }); }

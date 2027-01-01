@@ -15,12 +15,10 @@
     "default": "geometry.frutasnj.hie_corpo"
    },
    "animations": {
-    "some": "animation.frutasnj.some",
-    "v": "animation.frutasnj.v.hie_corpo"
+    "some": "animation.frutasnj.some"
    },
    "scripts": {
     "animate": [
-     "v",
      {
       "some": "c.is_first_person"
      }

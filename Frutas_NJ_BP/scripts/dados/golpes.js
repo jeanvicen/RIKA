@@ -46,7 +46,7 @@ export const FRUTAS = {
     {"id": "jamboule", "nome": "60.000.000 Volts: Jamboule", "aba": "ataque", "nivel": 16, "cd": 10.0, "tremor": [0.6, 0.6], "icone": "fera", "canon": true, "desc": "O dragão de raio. Explode em trovão no fim."},
     {"id": "elthor", "nome": "El Thor", "aba": "ataque", "nivel": 24, "cd": 13.0, "tremor": [0.9, 0.8], "icone": "pilar", "canon": true, "desc": "Aponta e um pilar de raio desce do céu."},
     {"id": "mamaragan", "nome": "Mamaragan", "aba": "ataque", "nivel": 36, "cd": 28.0, "tremor": [0.7, 3.0], "icone": "chuva", "canon": true, "desc": "Tempestade: dezenas de raios caem em volta por 5 segundos."},
-    {"id": "kari", "nome": "60.000.000 Volts: Kari", "aba": "defesa", "nivel": 4, "cd": 12.0, "tremor": [0.5, 0.4], "icone": "escudo", "canon": true, "desc": "O corpo inteiro descarrega: empurra todos e deixa você eletrizado por 5 s."},
+    {"id": "kari", "nome": "Kari", "aba": "defesa", "nivel": 4, "cd": 12.0, "tremor": [0.5, 0.4], "icone": "escudo", "canon": true, "desc": "O corpo inteiro descarrega: empurra todos e deixa você eletrizado por 5 s."},
     {"id": "relampago", "nome": "Passo do Relâmpago", "aba": "movimento", "nivel": 1, "cd": 2.0, "tremor": [0.2, 0.2], "icone": "bota", "canon": true, "desc": "Vira raio e aparece até 24 blocos à frente."},
     {"id": "amaru", "nome": "200.000.000 Volts: Amaru", "aba": "transformacao", "nivel": 12, "cd": 10.0, "tremor": [0.6, 0.8], "icone": "raio", "canon": true, "desc": "O gigante de raio com os tambores nas costas. Voa."},
     {"id": "despertar", "nome": "Despertar: Deus do Trovão", "aba": "despertar", "nivel": 50, "cd": 150.0, "tremor": [0.9, 1.6], "icone": "coroa", "canon": false, "desc": "Nuvem negra em cima de você: raios caem sozinhos nos inimigos por 90 segundos."},
@@ -127,7 +127,7 @@ export const FRUTAS = {
   hana: { "nome": "Hana Hana no Mi", "pt": "Fruta da Flor", "tipo": "Paramecia", "usuario": "Nico Robin", "passiva": "Braços sobrando: você recolhe itens do chão de mais longe.", "cor": 10, "corNome": "petala", "rgb": "#e87ac0", "golpes": [
     {"id": "clutch", "nome": "Seis Fleur: Clutch", "aba": "ataque", "nivel": 1, "cd": 3.0, "tremor": [0.25, 0.2], "icone": "mao", "canon": true, "desc": "Seis braços brotam no alvo e torcem."},
     {"id": "delphinium", "nome": "Cien Fleur: Delphinium", "aba": "ataque", "nivel": 5, "cd": 7.0, "tremor": [0.3, 0.6], "icone": "onda", "canon": true, "desc": "Cem mãos no chão carregam os inimigos pra longe."},
-    {"id": "stomp", "nome": "Gigantesco Pierna: Stomp", "aba": "ataque", "nivel": 14, "cd": 10.0, "tremor": [0.9, 0.7], "icone": "pe", "canon": true, "desc": "Mil pernas viram uma só, gigante. Ela pisa."},
+    {"id": "stomp", "nome": "Gigantesco Mano: Stomp", "aba": "ataque", "nivel": 14, "cd": 10.0, "tremor": [0.9, 0.7], "icone": "pe", "canon": true, "desc": "Mil pernas viram uma só, gigante. Ela pisa."},
     {"id": "spank", "nome": "Gigantesco Mano: Spank", "aba": "ataque", "nivel": 20, "cd": 10.0, "tremor": [0.8, 0.6], "icone": "mao", "canon": true, "desc": "A mão gigante desce no tapa."},
     {"id": "jardim", "nome": "Mil Fleur: Campo de Flores", "aba": "ataque", "nivel": 30, "cd": 20.0, "tremor": [0.5, 2.0], "icone": "flor", "canon": false, "desc": "Um jardim de braços agarra todos em 10 blocos."},
     {"id": "calendula", "nome": "Veinte Fleur: Calendula", "aba": "defesa", "nivel": 4, "cd": 12.0, "tremor": [0.1, 0.2], "icone": "escudo", "canon": true, "desc": "Vinte mãos formam um escudo giratório por 5 s."},

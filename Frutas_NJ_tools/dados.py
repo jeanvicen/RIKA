@@ -54,7 +54,7 @@ kiten|30.000.000 Volts: Kiten|a|8|7|aponta|raio*.7 rugido*.6@.1 raio*.7@.35|.4 .
 jamboule|60.000.000 Volts: Jamboule|a|16|10|ergue|raio rugido@.15 boom*.7@.5|.6 .6|fera|c|O dragão de raio. Explode em trovão no fim.
 elthor|El Thor|a|24|13|aponta2|grave*.6 raio@.5 boom@.55|.9 .8|pilar|c|Aponta e um pilar de raio desce do céu.
 mamaragan|Mamaragan|a|36|28|ergue2|grave raio@.3 raio@.7 raio@1.1 boom*.7@1.2|.7 3|chuva|c|Tempestade: dezenas de raios caem em volta por 5 segundos.
-kari|60.000.000 Volts: Kari|d|4|12|abre|raio boom*.7@.1|.5 .4|escudo|c|O corpo inteiro descarrega: empurra todos e deixa você eletrizado por 5 s.
+kari|Kari|d|4|12|abre|raio boom*.7@.1|.5 .4|escudo|c|O corpo inteiro descarrega: empurra todos e deixa você eletrizado por 5 s.
 relampago|Passo do Relâmpago|m|1|2|investe|raio*.9 vento*.4|.2 .2|bota|c|Vira raio e aparece até 24 blocos à frente.
 amaru|200.000.000 Volts: Amaru|t|12|10|explode|raio grave raio@.4|.6 .8|raio|c|O gigante de raio com os tambores nas costas. Voa.
 despertar|Despertar: Deus do Trovão|x|50|150|explode|grave raio@.4 raio@.8 boom@1.4|.9 1.6|coroa|a|Nuvem negra em cima de você: raios caem sozinhos nos inimigos por 90 segundos.
@@ -142,7 +142,7 @@ hakke|Shoryu: Kaen Hakke|x|55|40|investe2|rugido fogo@.3 raio@.9 boom@1. boom@1.
   passiva="Braços sobrando: você recolhe itens do chão de mais longe.", golpes="""
 clutch|Seis Fleur: Clutch|a|1|3|cruza|flor estalo@.25 impacto*.6@.28|.25 .2|mao|c|Seis braços brotam no alvo e torcem.
 delphinium|Cien Fleur: Delphinium|a|5|7|conjura|flor flor*.7@.15 vento*.5@.2|.3 .6|onda|c|Cem mãos no chão carregam os inimigos pra longe.
-stomp|Gigantesco Pierna: Stomp|a|14|10|martelo|flor grave@.2 boom@.35|.9 .7|pe|c|Mil pernas viram uma só, gigante. Ela pisa.
+stomp|Gigantesco Mano: Stomp|a|14|10|martelo|flor grave@.2 boom@.35|.9 .7|pe|c|Mil pernas viram uma só, gigante. Ela pisa.
 spank|Gigantesco Mano: Spank|a|20|10|varre2|flor grave@.2 impacto@.3 boom*.7@.32|.8 .6|mao|c|A mão gigante desce no tapa.
 jardim|Mil Fleur: Campo de Flores|a|30|20|abre|flor flor@.2 flor@.4 estalo@.8 boom*.5@.9|.5 2|flor|a|Um jardim de braços agarra todos em 10 blocos.
 calendula|Veinte Fleur: Calendula|d|4|12|cruza|flor sino*.5|.1 .2|escudo|c|Vinte mãos formam um escudo giratório por 5 s.
