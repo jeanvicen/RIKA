@@ -1,0 +1,32 @@
+"""Ícones do menu do Orbe: desenhados em traço de luz sobre um selo escuro. E a capa do pacote."""
+from base import *
+from PIL import ImageDraw, ImageFilter
+S = 512; C = S / 2
+def selo(f, cor=(176, 92, 255), miolo=(246, 228, 255)):
+    tr = Image.new("L", (S, S), 0); f(ImageDraw.Draw(tr)); im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); p = [(C + 236 * cos(PI / 8 + i * PI / 4), C + 236 * sen(PI / 8 + i * PI / 4)) for i in range(8)]
+    d.polygon(p, fill=(16, 9, 32, 255)); d.line(p + p[:2], fill=(*[int(v * .62) for v in cor], 255), width=18, joint="curve"); g = tr.filter(ImageFilter.GaussianBlur(20)); im.paste(Image.new("RGBA", (S, S), (*cor, 255)), (0, 0), g.point(lambda v: int(v * .7))); gr = Image.fromarray(np.uint8(np.linspace(0, 255, S))[:, None].repeat(S, 1)); im.paste(Image.composite(Image.new("RGBA", (S, S), (*cor, 255)), Image.new("RGBA", (S, S), (*miolo, 255)), gr), (0, 0), tr); return im.resize((64, 64), Image.LANCZOS)
+L = lambda d, p, w=26: (d.line([tuple(q) for q in p], fill=255, width=w, joint="curve"), [d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=255) for x, y in (p[0], p[-1])])
+def gente(d, x, y, k): d.ellipse([x - 30 * k, y - 78 * k, x + 30 * k, y - 18 * k], fill=255); d.polygon([(x - 54 * k, y + 84 * k), (x - 40 * k, y), (x + 40 * k, y), (x + 54 * k, y + 84 * k)], fill=255)
+def seta(d, x0, y0, x1, y1, w=26, t=56):
+    a = math.atan2(y1 - y0, x1 - x0); L(d, [(x0, y0), (x1 - t * .6 * cos(a), y1 - t * .6 * sen(a))], w); d.polygon([(x1, y1)] + [(x1 - t * cos(a + s), y1 - t * sen(a + s)) for s in (.55, -.55)], fill=255)
+def lua(d, x, y, r, c=.38): d.ellipse([x - r, y - r, x + r, y + r], fill=255); d.ellipse([x - r * (1 - c * 1.5), y - r * 1.12, x + r * (1 + c * 1.5), y + r * .88], fill=0)
+def coroa(d, k=1., y=0): d.polygon([(C - 130 * k, 340 + y), (C - 150 * k, 190 + y), (C - 72 * k, 256 + y), (C, 140 + y), (C + 72 * k, 256 + y), (C + 150 * k, 190 + y), (C + 130 * k, 340 + y)], fill=255); d.rectangle([C - 130 * k, 356 + y, C + 130 * k, 384 + y], fill=255)
+D = {
+ "invocar": lambda d: (gente(d, C, 216, 1.15), d.arc([110, 300, 402, 410], 0, 360, fill=255, width=20), seta(d, 120, 290, 120, 150, 20, 44), seta(d, 392, 290, 392, 150, 20, 44)),
+ "exercito": lambda d: [gente(d, x, y, k) for x, y, k in ((150, 190, .6), (256, 176, .6), (362, 190, .6), (196, 300, .9), (316, 300, .9))],
+ "recolher": lambda d: (d.arc([126, 126, 386, 386], 40, 330, fill=255, width=28), seta(d, 360, 150, 384, 236, 20, 64), d.ellipse([216, 216, 296, 296], fill=255)),
+ "ordens": lambda d: (L(d, [(170, 400), (170, 120)], 24), d.polygon([(184, 124), (380, 150), (330, 205), (380, 262), (184, 250)], fill=255)),
+ "atacar": lambda d: (L(d, [(140, 372), (368, 138)], 30), L(d, [(372, 372), (144, 138)], 30), L(d, [(128, 300), (212, 384)], 22), L(d, [(384, 300), (300, 384)], 22)),
+ "seguir": lambda d: (gente(d, 330, 220, 1), seta(d, 110, 210, 250, 210, 24, 60), seta(d, 110, 290, 230, 290, 24, 60)), "ficar": lambda d: (gente(d, C, 200, 1.1), d.rectangle([130, 330, 382, 360], fill=255), d.polygon([(226, 372), (286, 372), (256, 412)], fill=255)),
+ "guarda": lambda d: (d.polygon([(256, 108), (384, 154), (372, 290), (256, 408), (140, 290), (128, 154)], fill=255), d.polygon([(256, 150), (348, 182), (338, 276), (256, 360), (174, 276), (164, 182)], fill=0), lua(d, C, 250, 58)),
+ "troca": lambda d: (d.arc([120, 130, 392, 380], 195, 335, fill=255, width=26), seta(d, 380, 200, 388, 262, 18, 64), d.arc([120, 130, 392, 380], 15, 155, fill=255, width=26), seta(d, 132, 312, 124, 250, 18, 64), d.ellipse([216, 216, 296, 296], fill=255)),
+ "mao": lambda d: (d.rounded_rectangle([176, 240, 336, 390], 50, fill=255), [d.rounded_rectangle([x, y, x + 34, 290], 17, fill=255) for x, y in ((178, 150), (219, 118), (260, 122), (301, 160))], d.rounded_rectangle([320, 252, 392, 290], 19, fill=255), d.ellipse([228, 282, 284, 338], fill=0)),
+ "furtivo": lambda d: (d.chord([116, 166, 396, 346], 0, 360, fill=255), d.ellipse([206, 206, 306, 306], fill=0), L(d, [(140, 390), (372, 122)], 44), d.line([(150, 400), (382, 132)], fill=0, width=14)), "arrancada": lambda d: [d.polygon([(x, 130), (x + 90, 256), (x, 382), (x + 54, 382), (x + 144, 256), (x + 54, 130)], fill=255) for x in (112, 232)],
+ "adagas": lambda d: [(L(d, [(x - 70, 372), (x + 52, 186)], 34), d.polygon([(x + 40, 172), (x + 96, 118), (x + 74, 200)], fill=255), L(d, [(x - 62, 302), (x - 2, 342)], 20)) for x in (200, 310)], "sede": lambda d: (d.polygon([(256, 104), (350, 268), (162, 268)], fill=255), d.ellipse([154, 210, 358, 406], fill=255), L(d, [(214, 286), (236, 312), (276, 312), (298, 286)], 16) if 0 else d.ellipse([196, 300, 236, 340], fill=0)),
+ "dominio": lambda d: (d.chord([104, 134, 408, 438], 180, 360, fill=255), d.chord([140, 170, 372, 402], 180, 360, fill=0), lua(d, C, 236, 42), d.rectangle([96, 300, 416, 326], fill=255), [d.rectangle([x, 342, x + 20, 378], fill=255) for x in range(116, 400, 52)]), "sistema": lambda d: (d.rounded_rectangle([116, 130, 396, 382], 24, outline=255, width=24), [d.rectangle([158, y, 158 + w, y + 22], fill=255) for y, w in ((186, 196), (238, 130), (290, 166))]),
+ "levante": lambda d: (seta(d, 256, 300, 256, 110, 34, 86), d.arc([116, 270, 396, 400], 0, 360, fill=255, width=24), L(d, [(160, 300), (160, 210)], 18), L(d, [(352, 300), (352, 210)], 18)), "arsenal": lambda d: [d.rounded_rectangle([x, y, x + 110, y + 110], 20, fill=255) for x in (136, 266) for y in (136, 266)], "ajustes": lambda d: [(d.rectangle([126, y, 386, y + 18], fill=255), d.ellipse([x - 32, y - 23, x + 32, y + 41], fill=255)) for y, x in ((168, 310), (248, 190), (328, 280))],
+ "atributos": lambda d: [d.rectangle([x, y, x + 50, 384], fill=255) for x, y in ((130, 290), (200, 226), (270, 164), (340, 120))], "patente": lambda d: (d.polygon([(256, 110), (392, 246), (256, 210), (120, 246)], fill=255), d.polygon([(256, 200), (392, 336), (256, 300), (120, 336)], fill=255), d.ellipse([228, 330, 284, 386], fill=255)), "coroa": lambda d: coroa(d), "montar": lambda d: (d.polygon([(256, 190), (110, 130), (136, 250), (226, 300)], fill=255), d.polygon([(256, 190), (402, 130), (376, 250), (286, 300)], fill=255), d.polygon([(226, 220), (286, 220), (256, 400)], fill=255)), "voltar": lambda d: seta(d, 386, 256, 126, 256, 34, 100)}
+def gera():
+    for n, f in D.items(): salva_png(f"{RP}/textures/{NS}/menu/{n}.png", selo(f, (255, 62, 120) if n == "sede" else (176, 92, 255)))
+    return len(D)
+if __name__ == "__main__": print(gera())

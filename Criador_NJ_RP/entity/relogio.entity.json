@@ -1,0 +1,45 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "criador:relogio",
+   "materials": {
+    "atlas": "entity_emissive_alpha",
+    "brilho": "charged_creeper"
+   },
+   "textures": {
+    "t0_0": "textures/criador/atlas",
+    "t1_0": "textures/criador/rastro_1",
+    "t1_1": "textures/criador/rastro_0",
+    "t1_2": "textures/criador/rastro_1",
+    "t1_3": "textures/criador/rastro_2"
+   },
+   "geometry": {
+    "g0": "geometry.criador.relogio",
+    "g1": "geometry.criador.relogio_luz"
+   },
+   "animations": {
+    "vive": "animation.criador.relogio"
+   },
+   "scripts": {
+    "initialize": [
+     "v.sai=0.0;",
+     "v.alfa=1.0;",
+     "v.p=0.0;"
+    ],
+    "pre_animation": [
+     "v.t=q.life_time;",
+     "v.sai=q.property('criador:fim')?math.min(1.0,v.sai+q.delta_time*1.5):0.0;",
+     "v.e=q.property('criador:tam')*(1.0-math.pow(1.0-math.clamp(v.t/0.5,0.0,1.0),3.0))*(1.0-v.sai);"
+    ],
+    "animate": [
+     "vive"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.criador.relogio_0",
+    "controller.render.criador.relogio_1"
+   ]
+  }
+ }
+}

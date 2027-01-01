@@ -1,7 +1,7 @@
 /* NJ Mods, service worker: o app abre até sem internet depois da primeira visita.
    Páginas, js, css e versions.json: sempre a rede primeiro, então mod novo aparece na hora.
    Imagens e fontes: cache primeiro. Trocou uma imagem mantendo o nome? Aumenta o número do CACHE. */
-const CACHE = "njmods-v78";
+const CACHE = "njmods-v80";
 const SHELL = ["./", "index.html", "settings.html", "privacy.html", "terms.html", "manifest.json", "css/site.css",
   "js/mods.js", "js/esculturas.js", "js/mundo.js", "js/caneta.js", "js/download.js", "js/app.js", "fontes/bungee.woff2", "fontes/rubik.woff2", "fontes/patrick.woff2", "versions.json", "images/icon-192.png"];
 

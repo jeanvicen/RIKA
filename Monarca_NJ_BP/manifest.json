@@ -1,0 +1,63 @@
+{
+ "format_version": 2,
+ "metadata": {
+  "authors": [
+   "0neajx"
+  ]
+ },
+ "header": {
+  "name": "Monarca das Sombras NJ (BP)",
+  "description": "Coroa, orbe e um exército de sombras para sempre. Cinco generais originais. Por 0neajx.",
+  "uuid": "7da1a8da-955f-5f6a-b29f-0390afcbdd78",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   51
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "95bf3a11-99f7-52cc-9431-67ccc50b3e93",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "8324c89f-2db4-56a6-a45c-f49a7530e5ca",
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "entry": "scripts/main.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "d1bf67c7-4e00-57cf-b3f6-48f3f0613025",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.10.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.2.0"
+  }
+ ]
+}

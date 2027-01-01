@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "monarca:coroa",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "enchanted": "entity_alphatest_glint"
+   },
+   "textures": {
+    "default": "textures/monarca/pecas/coroa",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.monarca.coroa"
+   },
+   "animations": {
+    "a": "animation.monarca.coroa",
+    "s": "animation.monarca.some"
+   },
+   "scripts": {
+    "animate": [
+     "a",
+     {
+      "s": "c.is_first_person || q.is_invisible"
+     }
+    ],
+    "parent_setup": "v.helmet_layer_visible=0.0;"
+   },
+   "render_controllers": [
+    "controller.render.monarca.peca"
+   ]
+  }
+ }
+}
