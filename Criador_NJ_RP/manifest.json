@@ -1,0 +1,35 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Criador da Existência",
+  "description": "Um Núcleo com os quinze poderes do Criador. Poder de Deus, vida de gente: você ainda pode morrer. Por @0neajx",
+  "uuid": "c71ad0e1-15d0-4e57-9c0a-7a31f0c15001",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   30
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "c71ad0e1-15d0-4e57-9c0a-7a31f0c15002",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "@0neajx"
+  ],
+  "product_type": "addon"
+ }
+}

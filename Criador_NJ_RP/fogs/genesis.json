@@ -1,0 +1,16 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "criador:genesis"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 90,
+    "fog_end": 240,
+    "fog_color": "#0A0624",
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

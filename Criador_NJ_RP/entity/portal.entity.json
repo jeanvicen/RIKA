@@ -1,0 +1,43 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "criador:portal",
+   "materials": {
+    "solido": "entity_alphatest",
+    "atlas": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0_0": "textures/criador/portal_0",
+    "t0_1": "textures/criador/portal_1",
+    "t1_0": "textures/criador/atlas"
+   },
+   "geometry": {
+    "g0": "geometry.criador.portal_meio",
+    "g1": "geometry.criador.portal"
+   },
+   "animations": {
+    "vive": "animation.criador.portal"
+   },
+   "scripts": {
+    "initialize": [
+     "v.sai=0.0;",
+     "v.alfa=1.0;",
+     "v.p=0.0;"
+    ],
+    "pre_animation": [
+     "v.t=q.life_time;",
+     "v.sai=q.property('criador:fim')?math.min(1.0,v.sai+q.delta_time*1.5):0.0;",
+     "v.e=q.property('criador:tam')*(1.0-math.pow(1.0-math.clamp(v.t/0.6,0.0,1.0),3.0))*(1.0-v.sai);"
+    ],
+    "animate": [
+     "vive"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.criador.portal_0",
+    "controller.render.criador.portal_1"
+   ]
+  }
+ }
+}

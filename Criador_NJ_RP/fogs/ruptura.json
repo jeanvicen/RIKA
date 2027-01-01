@@ -1,0 +1,16 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "criador:ruptura"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 14,
+    "fog_end": 90,
+    "fog_color": "#2A0E4A",
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

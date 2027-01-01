@@ -1,0 +1,171 @@
+{
+ "format_version": "1.26.30",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "criador:guardiao",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "criador:tam": {
+     "type": "float",
+     "range": [
+      0.0,
+      64.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
+    "criador:cor": {
+     "type": "int",
+     "range": [
+      0,
+      1
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "criador:fim": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    }
+   }
+  },
+  "component_groups": {
+   "criador:manso": {
+    "minecraft:is_tamed": {},
+    "minecraft:behavior.follow_owner": {
+     "priority": 6,
+     "speed_multiplier": 1.2,
+     "start_distance": 10,
+     "stop_distance": 3
+    },
+    "minecraft:behavior.owner_hurt_by_target": {
+     "priority": 1
+    },
+    "minecraft:behavior.owner_hurt_target": {
+     "priority": 2
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "criador",
+     "guardiao",
+     "mob"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 1.3,
+    "height": 2.9
+   },
+   "minecraft:health": {
+    "value": 120,
+    "max": 120
+   },
+   "minecraft:attack": {
+    "damage": 16
+   },
+   "minecraft:movement": {
+    "value": 0.32
+   },
+   "minecraft:movement.basic": {},
+   "minecraft:jump.static": {},
+   "minecraft:navigation.walk": {
+    "can_path_over_water": true,
+    "avoid_damage_blocks": true
+   },
+   "minecraft:physics": {},
+   "minecraft:pushable_by_block": {},
+   "minecraft:knockback_resistance": {
+    "value": 0.9
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:persistent": {},
+   "minecraft:nameable": {},
+   "minecraft:follow_range": {
+    "value": 32,
+    "max": 32
+   },
+   "minecraft:variable_max_auto_step": {
+    "base_value": 1.1,
+    "controlled_value": 1.1,
+    "jump_prevented_value": 1.1
+   },
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": 0,
+    "breathes_water": true
+   },
+   "minecraft:loot": {
+    "table": "loot_tables/empty.json"
+   },
+   "minecraft:tameable": {
+    "probability": 1,
+    "tame_items": [
+     "minecraft:nether_star"
+    ],
+    "tame_event": {
+     "event": "criador:domado",
+     "target": "self"
+    }
+   },
+   "minecraft:behavior.hurt_by_target": {
+    "priority": 2,
+    "entity_types": [
+     {
+      "filters": {
+       "test": "is_family",
+       "subject": "other",
+       "value": "monster"
+      },
+      "max_dist": 32
+     }
+    ]
+   },
+   "minecraft:behavior.nearest_attackable_target": {
+    "priority": 3,
+    "must_see": true,
+    "reselect_targets": true,
+    "within_radius": 20,
+    "entity_types": [
+     {
+      "filters": {
+       "test": "is_family",
+       "subject": "other",
+       "value": "monster"
+      },
+      "max_dist": 20
+     }
+    ]
+   },
+   "minecraft:behavior.melee_attack": {
+    "priority": 4,
+    "speed_multiplier": 1.3,
+    "track_target": true,
+    "reach_multiplier": 1.6
+   },
+   "minecraft:behavior.random_stroll": {
+    "priority": 8,
+    "speed_multiplier": 0.7
+   },
+   "minecraft:behavior.look_at_player": {
+    "priority": 9,
+    "look_distance": 8
+   },
+   "minecraft:behavior.random_look_around": {
+    "priority": 10
+   }
+  },
+  "events": {
+   "criador:domado": {
+    "add": {
+     "component_groups": [
+      "criador:manso"
+     ]
+    }
+   }
+  }
+ }
+}

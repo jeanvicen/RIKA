@@ -1,0 +1,45 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "criador:estrela",
+   "materials": {
+    "solido": "entity_alphatest",
+    "brilho": "charged_creeper"
+   },
+   "textures": {
+    "t0_0": "textures/criador/sol",
+    "t1_0": "textures/criador/casca_sol",
+    "t2_0": "textures/criador/raios"
+   },
+   "geometry": {
+    "g0": "geometry.criador.estrela",
+    "g1": "geometry.criador.estrela_luz",
+    "g2": "geometry.criador.estrela_raio"
+   },
+   "animations": {
+    "vive": "animation.criador.estrela"
+   },
+   "scripts": {
+    "initialize": [
+     "v.sai=0.0;",
+     "v.alfa=1.0;",
+     "v.p=0.0;"
+    ],
+    "pre_animation": [
+     "v.t=q.life_time;",
+     "v.sai=q.property('criador:fim')?math.min(1.0,v.sai+q.delta_time*1.5):0.0;",
+     "v.e=q.property('criador:tam')*(1.0-math.pow(1.0-math.clamp(v.t/1,0.0,1.0),3.0))*(1.0-v.sai);"
+    ],
+    "animate": [
+     "vive"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.criador.estrela_0",
+    "controller.render.criador.estrela_1",
+    "controller.render.criador.estrela_2"
+   ]
+  }
+ }
+}

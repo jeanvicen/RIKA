@@ -1,0 +1,76 @@
+{
+ "format_version": "1.26.30",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "criador:leviata",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "criador:tam": {
+     "type": "float",
+     "range": [
+      0.0,
+      64.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
+    "criador:cor": {
+     "type": "int",
+     "range": [
+      0,
+      1
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "criador:fim": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "criador",
+     "leviata"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 2,
+    "height": 1.6
+   },
+   "minecraft:health": {
+    "value": 200,
+    "max": 200
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:nameable": {},
+   "minecraft:knockback_resistance": {
+    "value": 1
+   },
+   "minecraft:loot": {
+    "table": "loot_tables/empty.json"
+   },
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": 0,
+    "breathes_water": true,
+    "breathes_solids": true
+   },
+   "minecraft:conditional_bandwidth_optimization": {
+    "default_values": {
+     "max_optimized_distance": 200,
+     "max_dropped_ticks": 0,
+     "use_motion_prediction_hints": false
+    }
+   }
+  }
+ }
+}

@@ -450,6 +450,34 @@ var MODS = {
     arquivo: "Demon-Vamp-NJ-v1.0.0.mcaddon",
     baixar: "arquivos/Demon-Vamp-NJ-v1.0.0.mcaddon"
   },
+  criador: {
+    nome: "Criador da Existência", largo: true,
+    cores: { fundo: "#1d1242", topo: "#4a2a9a", luz: "#ffd27a" },
+    frase: "Quinze poderes divinos na palma da mão. Imortalidade não veio no pacote.",
+    sobre: "O Núcleo da Criação põe o universo na sua mão: planetas nascem, o tempo para, o céu se rasga. Só que a sua vida continua sendo de gente, e um zumbi distraído ainda mata um deus.",
+    comeco: "Faça o Núcleo na bancada. Use pra soltar o poder, agache e use pra abrir o menu, agache e bata no ar pra trocar o modo.",
+    tipos: ["dominio"],
+    origem: "zero",
+    receita: {"nome": "Núcleo da Criação", "grade": ["odo", "ded", "odo"], "itens": {"o": ["Olho do Ender", "#2f8f78"], "d": ["Bloco de diamante", "#5fe3dc"], "e": ["Estrela do Nether", "#f4f0d8"]}, "obs": "É cara de propósito: antes de virar deus, derrote o Wither."},
+    direitos: {"quem": "@0neajx", "papel": "Criado do zero por @0neajx: ideia, código, modelos e animações."},
+    partes: [
+      ["Criação e Gênesis", "Planetas de blocos nascem no céu, sóis queimam os mortos-vivos e uma galáxia leva você pra Gênesis, uma dimensão só sua."],
+      ["Controle do Tempo", "Pare tudo por 12 segundos, acelere, deixe em câmera lenta ou volte 10 segundos. Voltar também refaz o último cenário que você destruiu."],
+      ["Energia Divina", "Três forças: montanha, planeta e universo. A última abre um buraco de 42 blocos, e se você ficar perto, vai junto."],
+      ["Gravidade e espaço", "Esmague, faça flutuar, abra um buraco negro, ligue dois portais ou troque de lugar com o inimigo."],
+      ["Vida, morte e matéria", "Crie um Guardião que luta por você ou um Leviatã Cósmico, devolva quem morreu e transforme pedra em ouro."],
+      ["Barreira, onisciência e ilusão", "Uma cúpula que aguenta 200 de dano e racha antes de quebrar, visão através das paredes e seis cópias suas pra confundir."],
+      ["Julgamento Divino", "O céu se parte, os relógios param, raios dourados descem e a luz cobre 56 blocos em volta."],
+      ["Você não é imortal", "Sem vida extra e sem regeneração escondida. Apanhou, doeu. Zerou, morreu."]
+    ],
+    credito: "Criado por @0neajx.",
+    minecraft: "1.26.30 ou mais novo",
+    idioma: "Português",
+    semExperimentos: true,
+    versao: "1.0.0", tamanho: 1725721,
+    arquivo: "Criador-da-Existencia-NJ-v1.0.0.mcaddon",
+    baixar: "arquivos/Criador-da-Existencia-NJ-v1.0.0.mcaddon"
+  },
   besouroserra: {
     nome: "Besouro-Serra",
     cores: { fundo: "#0f4650", topo: "#1b7480", luz: "#ffc46b" },
