@@ -19,6 +19,8 @@ OFICIOS = [
  ('arqueiro', 'Arqueiro da Vila', 'pano_branco', 'pano', 'rabo', 'arco'),
  ('crianca', 'Criança da Vila', 'pano_rosa', 'pano_branco', 'coque', None),
  ('sobrevivente', 'Sobrevivente', 'couro', 'pano', 'faixa', 'machado'),
+ ('hashira', 'Hashira', 'pano', 'pano', 'rabo', 'katana'), ('professor', 'Mestre da Escola', 'pano_azul', 'pano', 'coque', None), ('mercador', 'Mercador Viajante', 'pano_vinho', 'pano', 'palha', None),
+ ('musico', 'Músico', 'pano_roxo', 'pano', 'coque', None), ('aprendiz', 'Aprendiz de Hashira', 'pano', 'pano', 'faixa', 'katana'), ('bibliotecario', 'Guardião dos Livros', 'pano_verde', 'pano', 'coque', None),
 ]
 def pessoa(pos, i, mulher):
     n, _, tec, cal, cab, fer = OFICIOS[i]; g = Geo(f'povo_{n}_{"m" if mulher else "h"}', pos, 3.5, 3.6, 1.2); an = {}; g.osso('raiz')

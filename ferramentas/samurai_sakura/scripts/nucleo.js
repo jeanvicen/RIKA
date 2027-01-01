@@ -77,7 +77,7 @@ export function achaChao(dim, v, sobe = 6, desce = 14) {
 // ---------- som, texto e brilho ----------
 export const fx = (dim, nome, v) => { try { dim.spawnParticle(N + nome, v); } catch (e) { /* longe demais */ } };
 export const som = (dim, id, v, pitch = 1, volume = 1) => { try { dim.playSound(id, v, { pitch, volume }); } catch (e) { /* longe demais */ } };
-export const aviso = (p, t) => { if (!p.isValid) return; est(p).avisoAte = system.currentTick + 40; p.onScreenDisplay.setActionBar(t); const a = est(p).alma && world.getEntity(est(p).alma); if (a?.isValid) /** @type {any} */ (a).onScreenDisplay.setActionBar(t); };
+export const aviso = (p, t) => { if (!p.isValid || p.semTela) return; est(p).avisoAte = system.currentTick + 40; p.onScreenDisplay.setActionBar(t); const a = est(p).alma && world.getEntity(est(p).alma); if (a?.isValid) /** @type {any} */ (a).onScreenDisplay.setActionBar(t); };
 export const tremer = (p, forca = 0.2, s = 0.3) => tentar(() => p.runCommand(`camerashake add @a[r=28] ${forca} ${s} positional`), "tremor");
 export const gesto = (p, nome, op) => { if (p.isValid && !est(p).forma && !est(p).fora) tentar(() => p.playAnimation("animation.njsakura.j." + nome, { blendOutTime: 0.18, ...op }), "gesto " + nome); };
 export function linha(dim, a, b, nome = "rastro", passo = 0.7) { const d = sub(b, a), n = Math.min(40, Math.ceil(tam(d) / passo)); for (let i = 0; i <= n; i++) fx(dim, nome, soma(a, d, i / (n || 1))); }
@@ -163,7 +163,8 @@ cada(100, () => { for (const d of DIMENSOES) try { for (const e of world.getDime
 
 // ---------- quem é alvo ----------
 const INTOCAVEL = new Set(["minecraft:item", "minecraft:xp_orb", "minecraft:armor_stand", "minecraft:villager_v2", "minecraft:wandering_trader", "minecraft:painting", "minecraft:npc"]);
-export const aliado = (e) => e.typeId.startsWith(N);
+/** tudo o que é do mod é amigo, menos Oni que ainda não mudou de vida */
+export const aliado = (e) => e.typeId.startsWith(N) && !(e.typeId === N + "oni" && e.matches({ families: ["monster"] }));
 export function ehAlvo(p, e) {
   if (!e?.isValid || e.id === p.id || aliado(e) || INTOCAVEL.has(e.typeId) || !e.getComponent("minecraft:health")) return false;
   if (e.id === est(p).dono || est(e).alma === p.id) return false; if (e.typeId !== "minecraft:player" && e.hasTag("njsakura_amigo")) return false;

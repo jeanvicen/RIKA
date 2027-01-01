@@ -14,7 +14,7 @@ export function comArea(dim, a, b, f, segura = 60) {
   if (!tentar(() => g.hasCapacity(op), "capacidade")) return vai(); system.runTimeout(vai, 120); g.createTickingArea(id, op).then(vai).catch((e) => { registrar("carregar área", e); vai(); });
 }
 /** guarda como estava, para poder desfazer (até 12 vezes) */
-function lembrar(p, dim, a, t) { const id = `njsakura:antes_${p.id.replace(/\W/g, "")}_${conta++}`; if (!tentar(() => { world.structureManager.createFromWorld(id, dim, a, { x: a.x + t[0] - 1, y: a.y + t[1] - 1, z: a.z + t[2] - 1 }, { includeEntities: false, saveMode: StructureSaveMode.Memory }); return true; }, "guardar o antes")) return; const l = (est(p).desfaz ??= []); l.push({ id, dim, a, t }); while (l.length > 12) tentar(() => world.structureManager.delete(l.shift().id), "esquecer"); }
+function lembrar(p, dim, a, t) { if (p.semTela) return; const id = `njsakura:antes_${p.id.replace(/\W/g, "")}_${conta++}`; if (!tentar(() => { world.structureManager.createFromWorld(id, dim, a, { x: a.x + t[0] - 1, y: a.y + t[1] - 1, z: a.z + t[2] - 1 }, { includeEntities: false, saveMode: StructureSaveMode.Memory }); return true; }, "guardar o antes")) return; const l = (est(p).desfaz ??= []); l.push({ id, dim, a, t }); while (l.length > 12) tentar(() => world.structureManager.delete(l.shift().id), "esquecer"); }
 export function desfazer(p) { const x = est(p).desfaz?.pop(); if (!x) return aviso(p, "§7Nada para desfazer"); comArea(x.dim, x.a, { x: x.a.x + x.t[0], y: x.a.y, z: x.a.z + x.t[2] }, () => { world.structureManager.place(x.id, x.dim, x.a); world.structureManager.delete(x.id); fx(x.dim, "explosao", soma(x.a, { x: x.t[0] / 2, y: 2, z: x.t[2] / 2 })); som(x.dim, "break.cherry_leaves", x.a, 0.6, 2); }); aviso(p, "§dAs folhas foram embora"); }
 /** o chão de verdade, sem contar copa de árvore nem telhado de folha */
 const COPA = /leaves|_log$|_wood$|bamboo|mushroom|vine|petalas/;
@@ -22,14 +22,14 @@ export function terreno(d, x, z, y, sobe = 22, desce = 40) { for (let k = Math.m
 /** o jogo só troca 32768 blocos por vez: vai em fatias */
 function encher(d, a, b, tipo, op) { const alt = Math.max(1, Math.floor(32000 / ((b.x - a.x + 1) * (b.z - a.z + 1)))); for (let y = a.y; y <= b.y; y += alt) d.fillBlocks(new BlockVolume({ ...a, y }, { ...b, y: Math.min(b.y, y + alt - 1) }), tipo, op); }
 const ARVORES = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak"].flatMap((k) => [`minecraft:${k}_log`, `minecraft:${k}_leaves`]).concat("minecraft:azalea_leaves", "minecraft:azalea_leaves_flowered", "minecraft:vine", "minecraft:snow_layer");
-const FIRME = new Set(["casa", "sobrado", "dojo", "ferraria", "mercado", "fazenda", "poco", "templo", "pagode", "castelo", "arena", "muralha", "torre", "jardim"]);
+const FIRME = new Set(["casa", "sobrado", "dojo", "ferraria", "mercado", "fazenda", "poco", "templo", "pagode", "castelo", "arena", "muralha", "torre", "jardim", "escola", "biblioteca", "casa_cha", "banho", "taverna", "sede", "oni_casa", "oni_forja", "oni_armazem", "oni_templo", "oni_torre", "oni_portao"]);
 /** ergue uma obra. op: {onde, r, aoFim({a,tam,c,r,y}), calado, plano: abre espaço no terreno} */
 export function erguer(p, k, op = {}) {
   const o = OBRAS[k]; if (!o) return; const d = p.dimension, r = op.r ?? lado(p), [w, h, z] = o.tam, gw = r % 2 ? z : w, gz = r % 2 ? w : z, [fx_, fz] = FRENTE[r]; let c;
   if (op.onde) c = chao(op.onde); else { const m = (r % 2 ? gw : gz) / 2 + 3; c = chao({ x: p.location.x + fx_ * m, y: p.location.y, z: p.location.z + fz * m }); }
   const a = { x: c.x - Math.floor(gw / 2), y: c.y, z: c.z - Math.floor(gz / 2) }, s = Math.min(9, 2 + h / 9), py = p.location.y; if (!op.calado) aviso(p, `§d${o.nome}§7: as folhas estão trabalhando`);
   comArea(d, a, { x: a.x + gw, y: a.y, z: a.z + gz }, () => {
-    if (!p.isValid) return; let y = Math.floor(py), baixo;
+    if (!p.isValid) return; if (op.falhou && !bloco(d, { x: c.x, y: Math.floor(py), z: c.z })) return op.falhou(); let y = Math.floor(py), baixo;
     if (op.plano) { const l = [[0.5, 0.5], [0.15, 0.15], [0.85, 0.15], [0.15, 0.85], [0.85, 0.85]].map(([u, v]) => terreno(d, Math.floor(a.x + u * gw), Math.floor(a.z + v * gz), c.y, 60)).filter((q) => q !== undefined).sort((m, n) => m - n); y = l.length ? l[Math.floor(l.length / 2)] : c.y; if (op.nivel !== undefined) y = Math.max(op.nivel - 6, Math.min(op.nivel + 7, y)); baixo = l[0] ?? y; } else y = achaChao(d, { x: c.x, y: py, z: c.z }, 4, 8) ?? Math.floor(py);
     if (y - 1 + h > d.heightRange.max) return aviso(p, "§cNão cabe: alto demais"); a.y = y - 1; const meio = { x: c.x + 0.5, y: y + 0.1, z: c.z + 0.5 }, fundo = FIRME.has(k) && !naoCava(d) ? Math.max(5, Math.min(18, y - (baixo ?? y) + 3)) : 0;
     lembrar(p, d, { x: a.x, y: a.y - fundo, z: a.z }, [gw, h + fundo, gz]);
