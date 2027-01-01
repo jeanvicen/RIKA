@@ -1,0 +1,28 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "njsukuna:trono"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 28.0,
+    "fog_end": 180.0,
+    "fog_color": "#4E0A10",
+    "render_distance_type": "fixed"
+   },
+   "weather": {
+    "fog_start": 8.0,
+    "fog_end": 70.0,
+    "fog_color": "#3B0408",
+    "render_distance_type": "fixed"
+   },
+   "water": {
+    "fog_start": 0.0,
+    "fog_end": 30.0,
+    "fog_color": "#5A000C",
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.njsukuna.lamina": {
+   "loop": true,
+   "bones": {
+    "raiz": {
+     "rotation": [
+      0,
+      "q.property('njsukuna:giro')-q.body_y_rotation",
+      0
+     ],
+     "scale": "q.property('njsukuna:tam')"
+    },
+    "inclina": {
+     "rotation": [
+      "q.property('njsukuna:queda')",
+      0,
+      0
+     ]
+    },
+    "rola": {
+     "rotation": [
+      0,
+      0,
+      "-q.property('njsukuna:rolo')"
+     ],
+     "scale": [
+      "math.min(1,0.35+q.life_time*6)",
+      1,
+      "math.min(1,0.5+q.life_time*4)"
+     ]
+    }
+   }
+  },
+  "animation.njsukuna.flecha": {
+   "loop": true,
+   "bones": {
+    "raiz": {
+     "rotation": [
+      0,
+      "q.property('njsukuna:giro')-q.body_y_rotation",
+      0
+     ],
+     "scale": "q.property('njsukuna:tam')"
+    },
+    "inclina": {
+     "rotation": [
+      "q.property('njsukuna:queda')",
+      0,
+      0
+     ]
+    },
+    "haste": {
+     "rotation": [
+      0,
+      0,
+      "q.life_time*520"
+     ]
+    },
+    "chama": {
+     "rotation": [
+      0,
+      0,
+      "q.life_time*-760"
+     ],
+     "scale": [
+      "1+math.sin(q.life_time*1900)*0.16",
+      "1+math.cos(q.life_time*2100)*0.16",
+      "1+math.sin(q.life_time*1400)*0.12"
+     ]
+    }
+   }
+  }
+ }
+}

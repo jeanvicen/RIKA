@@ -1,0 +1,45 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Sukuna NJ: 20 Dedos",
+  "description": "§fCriado por §d@0neajx§f: 20 dedos, 10 poderes, Sentença, Trono de Ossos e a forma de quatro braços.\n§7Instagram: @0neajx",
+  "uuid": "d5419a54-e3af-5a79-b745-2b7356c14383",
+  "version": [
+   13,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   70
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "cb6a9cc4-19c9-5116-9c8f-8e995f08477c",
+   "version": [
+    13,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "b3762d5c-a431-58fe-b095-62f95e244881",
+   "version": [
+    13,
+    0,
+    0
+   ]
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "0neajx"
+  ],
+  "url": "https://www.instagram.com/0neajx/"
+ }
+}

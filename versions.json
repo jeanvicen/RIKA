@@ -122,17 +122,16 @@
   ]
  },
  "sukuna": {
-  "version": "12.0.0",
-  "download_url": "arquivos/Sukuna-20-Dedos-v12.0.0.mcaddon",
-  "file_name": "Sukuna-20-Dedos-v12.0.0.mcaddon",
+  "version": "13.0.0",
+  "download_url": "arquivos/Sukuna-20-Dedos-v13.0.0.mcaddon",
+  "file_name": "Sukuna-20-Dedos-v13.0.0.mcaddon",
   "highlights": [
-   "NOVO: todos os poderes com nome próprio em português e ícones desenhados do zero",
-   "NOVO: Sentença, acerte 3 poderes diferentes no mesmo alvo e o selo explode",
-   "Flecha Infernal: cratera de até 100 blocos de largura e cena de cinema",
-   "Quase morrendo, o Sukuna cura seu corpo e assume o controle por 50 segundos",
-   "Os 20 dedos: cada um +2 corações, +15% de dano e libera poderes",
-   "Forma Verdadeira: 4 braços e a Lança Rasga-Céu",
-   "Precisa de Beta APIs ligado no mundo"
+   "NOVO: mod refeito do zero por @0neajx, com modelos, sons e efeitos próprios, e bem mais leve",
+   "NOVO: Trono de Ossos com crânio de quatro olhos, lua de sangue e chão em brasa",
+   "NOVO: Fornalha, use a Flecha Infernal dentro do domínio e tudo explode",
+   "NOVO: Choque de Domínios, o trono de quem tem mais dedos engole o outro",
+   "Sentença, Forma Verdadeira de 4 braços e o Sukuna no controle continuam",
+   "Tire a versão antiga do mundo antes: os dedos dela não passam para esta"
   ]
  },
  "kurokami": {

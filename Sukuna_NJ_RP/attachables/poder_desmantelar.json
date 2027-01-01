@@ -1,0 +1,47 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "njsukuna:poder_desmantelar",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "enchanted": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/njsukuna/mao/desmantelar"
+   },
+   "geometry": {
+    "default": "geometry.njsukuna.mao"
+   },
+   "animations": {
+    "vida": "animation.njsukuna.mao",
+    "p1": "animation.njsukuna.mao_primeira",
+    "p3": "animation.njsukuna.mao_terceira"
+   },
+   "scripts": {
+    "initialize": [
+     "v.c=0;",
+     "v.g=0;",
+     "v.a=0;"
+    ],
+    "pre_animation": [
+     "v.c=math.clamp(v.c+(q.is_using_item?q.delta_time*1.2:-q.delta_time*4),0,1);",
+     "v.g=v.g+v.c*q.delta_time*620;",
+     "v.a=0;"
+    ],
+    "animate": [
+     "vida",
+     {
+      "p1": "c.is_first_person"
+     },
+     {
+      "p3": "!c.is_first_person"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.njsukuna.padrao"
+   ]
+  }
+ }
+}

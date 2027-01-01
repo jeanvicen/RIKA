@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "njsukuna:flecha",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/njsukuna/flecha"
+   },
+   "geometry": {
+    "default": "geometry.njsukuna.flecha"
+   },
+   "animations": {
+    "a": "animation.njsukuna.flecha"
+   },
+   "scripts": {
+    "animate": [
+     "a"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.njsukuna.aceso"
+   ]
+  }
+ }
+}

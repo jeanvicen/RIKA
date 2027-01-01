@@ -1,0 +1,55 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "njsukuna:ceu",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "is_experimental": false,
+   "properties": {
+    "njsukuna:fim": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:collision_box": {
+    "width": 0.1,
+    "height": 0.1
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": false
+     }
+    ]
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1.0
+   },
+   "minecraft:fire_immune": true,
+   "minecraft:type_family": {
+    "family": [
+     "njsukuna",
+     "inanimate"
+    ]
+   },
+   "minecraft:persistent": {}
+  }
+ }
+}

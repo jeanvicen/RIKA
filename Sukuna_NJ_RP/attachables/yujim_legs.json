@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "njsukuna:yujim_legs",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/njsukuna/yuji"
+   },
+   "geometry": {
+    "default": "geometry.njsukuna.yujim"
+   },
+   "render_controllers": [
+    "controller.render.njsukuna.padrao"
+   ],
+   "animations": {
+    "pano": "animation.njsukuna.yuji_pano"
+   },
+   "scripts": {
+    "animate": [
+     "pano"
+    ]
+   }
+  }
+ }
+}
