@@ -158,6 +158,14 @@ var Esculturas = (function(){
       for(var y = 9; y <= 27; y++){ var w = y > 24 ? 28 - y : 3 - (y % 3 === 0 ? 1 : 0), s = Math.round(Math.sin(y * .5) * .8); for(var x = -w; x <= w; x++) b.p(x + s, y, 0, Math.abs(x) === w ? "#2a0a0c" : (x + y) % 4 === 0 ? "*#ff5a36" : "#8f1f18"); b.p(s, y, 1, "*#ff3a2a"); }
       [-1, 1].forEach(function(k){ b.linha([0, 7, 0], [k * 6, 8, 0], 1.2, "#2a1516", .9).linha([k * 6, 8, 0], [k * 8, 13, 0], .9, "#3b1d1e", .5).linha([k * 3, 7, 0], [k * 5, 4, 0], .8, "#2a1516", .5); });
       b.linha([0, 0, 0], [0, 6, 0], .9, "#4a1a18").bola(0, 8, 1, 1.6, "*#ff3a2a"); for(var i = 0; i < 9; i++) b.linha([-9 + i * 2.2, 0, 2], [-9 + i * 2.2, acaso(i + 2) * 3, 2], .8, "#3b0f0e");
+    },
+    /* planeta com anel de ouro nas mãos abertas do Criador, e duas luas em volta */
+    criador: function(b){
+      b.bola(0, 15, 0, 6, function(x, y, z){ var n = Math.sin(x * .8 + 1) + Math.cos(z * .7 + y * .5) + Math.sin(y * .9); return Math.abs(y) > 4.6 ? "#eef6ff" : n > .5 ? "#5fa043" : n > .2 ? "#c9b26a" : acaso(x + y * 9 + z * 5) > .8 ? "#4aa0e6" : "#2468b8"; });
+      for(var i = 0; i < 110; i++){ var a = i / 110 * Math.PI * 2; [9, 10, 11].forEach(function(r){ b.p(Math.cos(a) * r, 15 + Math.cos(a) * r * .32, Math.sin(a) * r, r === 10 ? "*#ffe08a" : "#d99a2e"); }); }
+      b.bola(-9, 23, 2, 1.8, mistura("*#ff8a3a", "#a8321a")).bola(9, 8, 3, 1.6, mistura("*#d08cff", "#6a2cc0"));
+      [-1, 1].forEach(function(k){ b.linha([k * 2, 0, 0], [k * 5, 6, 1], 1.5, mistura("#2a1660", "#1c0f48", "#3b2080"), 1.1); for(var d = -1; d <= 1; d++) b.linha([k * 5, 6, 1 + d], [k * 7, 9, 1 + d * 2], .6, "#f1e6c8"); });
+      b.bola(0, 3, 0, 1.6, "*#ffd27a").anel(0, 0, 0, 7, .5, "#d99a2e", "y");
     }
   };
   function bloco(b, c){ b.caixa(-6, 5, -6, 6, 17, 6, function(x, y, z){ return acaso(x * 3 + y * 7 + z * 11) > .6 ? c.luz : c.topo; }); }

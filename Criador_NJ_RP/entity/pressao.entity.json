@@ -1,0 +1,41 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "criador:pressao",
+   "materials": {
+    "brilho": "charged_creeper"
+   },
+   "textures": {
+    "t0_0": "textures/criador/rastro_2",
+    "t1_0": "textures/criador/onda_2"
+   },
+   "geometry": {
+    "g0": "geometry.criador.pressao",
+    "g1": "geometry.criador.pressao_borda"
+   },
+   "animations": {
+    "vive": "animation.criador.pressao"
+   },
+   "scripts": {
+    "initialize": [
+     "v.sai=0.0;",
+     "v.alfa=1.0;",
+     "v.p=0.0;"
+    ],
+    "pre_animation": [
+     "v.t=q.life_time;",
+     "v.sai=q.property('criador:fim')?math.min(1.0,v.sai+q.delta_time*1.5):0.0;",
+     "v.e=q.property('criador:tam')*(1.0-math.pow(1.0-math.clamp(v.t/0.6,0.0,1.0),3.0))*(1.0-v.sai);"
+    ],
+    "animate": [
+     "vive"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.criador.pressao_0",
+    "controller.render.criador.pressao_1"
+   ]
+  }
+ }
+}

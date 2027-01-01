@@ -1,0 +1,46 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "criador:fenda",
+   "materials": {
+    "solido": "entity_alphatest",
+    "brilho": "charged_creeper"
+   },
+   "textures": {
+    "t0_0": "textures/criador/fenda_0",
+    "t0_1": "textures/criador/fenda_1",
+    "t0_2": "textures/criador/fenda_2",
+    "t1_0": "textures/criador/fendaluz_0",
+    "t1_1": "textures/criador/fendaluz_1",
+    "t1_2": "textures/criador/fendaluz_2"
+   },
+   "geometry": {
+    "g0": "geometry.criador.fenda",
+    "g1": "geometry.criador.fenda_luz"
+   },
+   "animations": {
+    "vive": "animation.criador.fenda"
+   },
+   "scripts": {
+    "initialize": [
+     "v.sai=0.0;",
+     "v.alfa=1.0;",
+     "v.p=0.0;"
+    ],
+    "pre_animation": [
+     "v.t=q.life_time;",
+     "v.sai=q.property('criador:fim')?math.min(1.0,v.sai+q.delta_time*1.5):0.0;",
+     "v.e=q.property('criador:tam')*(1.0-math.pow(1.0-math.clamp(v.t/0.35,0.0,1.0),3.0))*(1.0-v.sai);"
+    ],
+    "animate": [
+     "vive"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.criador.fenda_0",
+    "controller.render.criador.fenda_1"
+   ]
+  }
+ }
+}
