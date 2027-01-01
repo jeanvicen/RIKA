@@ -1,0 +1,36 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "demonvamp:espada_19",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "enchanted": "entity_alphatest_glint"
+   },
+   "textures": {
+    "default": "textures/demonvamp/atlas",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.demonvamp.espada3"
+   },
+   "animations": {
+    "m3": "animation.demonvamp.espada3",
+    "m1": "animation.demonvamp.espada1"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "m3": "!c.is_first_person"
+     },
+     {
+      "m1": "c.is_first_person"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.demonvamp"
+   ]
+  }
+ }
+}

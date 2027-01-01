@@ -1,0 +1,27 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "demonvamp:cristal",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "demonvamp_cristal",
+   "minecraft:display_name": {
+    "value": "§4Cristal Demon"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "epic",
+   "minecraft:use_modifiers": {
+    "use_duration": 30,
+    "movement_modifier": 1.0
+   },
+   "minecraft:interact_button": "Forma Demon",
+   "minecraft:fire_resistant": {
+    "value": true
+   }
+  }
+ }
+}

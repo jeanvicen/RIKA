@@ -1,0 +1,35 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Demon Vamp",
+  "description": "A espada que começa fraca e cresce devorando almas. Cada mob que você mata vira um poder dela. Por @0neajx",
+  "uuid": "de3a0a3b-66d1-4b0e-9c52-7a31f0b90001",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   30
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "de3a0a3b-66d1-4b0e-9c52-7a31f0b90002",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "@0neajx"
+  ],
+  "product_type": "addon"
+ }
+}

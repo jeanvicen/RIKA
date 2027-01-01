@@ -1,0 +1,92 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.demonvamp.espada3": {
+   "loop": true,
+   "bones": {
+    "pose": {
+     "rotation": [
+      72,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.demonvamp.espada1": {
+   "loop": true,
+   "bones": {
+    "pose": {
+     "rotation": [
+      57.44,
+      32.89,
+      -92.15
+     ],
+     "position": [
+      -1.5,
+      -5,
+      2
+     ],
+     "scale": 0.56
+    }
+   }
+  },
+  "animation.demonvamp.cristal3": {
+   "loop": true,
+   "bones": {
+    "pose": {
+     "rotation": [
+      20,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      -2,
+      -1
+     ],
+     "scale": 0.9
+    }
+   }
+  },
+  "animation.demonvamp.cristal1": {
+   "loop": true,
+   "bones": {
+    "pose": {
+     "rotation": [
+      33.61,
+      9.15,
+      -116.55
+     ],
+     "position": [
+      2,
+      -2.5,
+      -1
+     ],
+     "scale": 0.7
+    }
+   }
+  },
+  "animation.demonvamp.gira": {
+   "loop": true,
+   "bones": {
+    "gira": {
+     "rotation": [
+      0,
+      "q.life_time*70",
+      0
+     ],
+     "scale": "1+math.sin(q.life_time*160)*0.05"
+    }
+   }
+  },
+  "animation.demonvamp.some": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "scale": 0
+    }
+   }
+  }
+ }
+}

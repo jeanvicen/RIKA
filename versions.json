@@ -198,5 +198,19 @@
   ],
   "added": "2026-12-30",
   "updated": "2027-01-01"
+ },
+ "demonvamp": {
+  "version": "1.0.0",
+  "download_url": "arquivos/Demon-Vamp-NJ-v1.0.0.mcaddon",
+  "file_name": "Demon-Vamp-NJ-v1.0.0.mcaddon",
+  "highlights": [
+   "A espada chegou: começa com 1 de dano e vai até 30 devorando almas",
+   "31 poderes roubados dos mobs que você mata",
+   "Suga a vida de mobs e jogadores a cada golpe",
+   "Nível 100: Cristal Demon e Armadura Demoníaca completa"
+  ],
+  "size": 465506,
+  "added": "2027-01-01",
+  "updated": "2027-01-01"
  }
 }

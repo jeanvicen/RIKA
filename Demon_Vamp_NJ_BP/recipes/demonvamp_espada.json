@@ -1,0 +1,36 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "demonvamp:espada"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " O ",
+   "ROR",
+   " G "
+  ],
+  "key": {
+   "O": {
+    "item": "minecraft:bone"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   },
+   "G": {
+    "item": "minecraft:stick"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:bone"
+   }
+  ],
+  "result": {
+   "item": "demonvamp:espada",
+   "count": 1
+  }
+ }
+}

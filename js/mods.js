@@ -430,17 +430,24 @@ var MODS = {
     cores: { fundo: "#4a1210", topo: "#8f1f18", luz: "#ff9d7a" },
     frase: "Uma espada inquebrável que cresce devorando almas.",
     sobre: "Ela começa fraca, quase um galho. Só que lembra de tudo que matou, e cada alma deixa a lâmina mais afiada.",
-    comeco: "O arquivo ainda não está no app. Quando ele entrar, um ponto brilhante aparece neste mod.",
+    comeco: "Faça a espada na bancada e mate qualquer bicho com ela. Use a espada pra soltar o poder roubado; agache e use pra escolher outro.",
     tipos: ["armas"],
     origem: "zero",
+    receita: {"nome": "Demon Vamp", "grade": [" o ", "ror", " g "], "itens": {"o": ["Osso", "#e8e2d0"], "r": ["Pó de redstone", "#c41a10"], "g": ["Graveto", "#8a5a34"]}, "obs": "É barata de propósito: ela nasce fraca e quem faz a força dela é você."},
     direitos: {"quem": "@0neajx", "papel": "Criado do zero por @0neajx: ideia, código, modelos e animações."},
     partes: [
-      ["De 1 a 30 de dano", "Ela começa fraca, coleta a alma de tudo que você mata e desbloqueia poderes."],
+      ["De 1 a 30 de dano", "Ela começa fraca, coleta a alma de tudo que você mata e desbloqueia poderes. O visual muda junto, de galho até lâmina em brasa."],
+      ["Rouba o poder do mob", "São 31 poderes: bola de fogo do Blaze, passo do Enderman, grito do Warden, sopro do Dragão e por aí vai. Cada mob ensina o dele."],
+      ["Suga vida", "Cada golpe em mob ou jogador vira vida pra você, de 20% até 50% do dano."],
+      ["A força mora na espada", "Almas e poderes ficam guardados nela. Se você der a espada pra alguém, vai tudo junto."],
       ["Nível 100", "Libera o Cristal Demon e a Armadura Demoníaca completa."]
     ],
     credito: "Criado por @0neajx.",
+    minecraft: "1.26.30 ou mais novo",
     idioma: "Português",
-    versao: "1.0.0",
-    baixar: null
+    semExperimentos: true,
+    versao: "1.0.0", tamanho: 465506,
+    arquivo: "Demon-Vamp-NJ-v1.0.0.mcaddon",
+    baixar: "arquivos/Demon-Vamp-NJ-v1.0.0.mcaddon"
   }
 };

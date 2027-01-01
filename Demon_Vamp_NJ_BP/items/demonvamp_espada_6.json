@@ -1,0 +1,40 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "demonvamp:espada_6",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": "demonvamp_espada1",
+   "minecraft:display_name": {
+    "value": "§7Demon Vamp"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:hand_equipped": true,
+   "minecraft:damage": 6,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:rarity": "common",
+   "minecraft:enchantable": {
+    "slot": "sword",
+    "value": 15
+   },
+   "minecraft:use_modifiers": {
+    "use_duration": 30,
+    "movement_modifier": 1.0
+   },
+   "minecraft:interact_button": "Usar poder",
+   "minecraft:fire_resistant": {
+    "value": true
+   },
+   "minecraft:tags": {
+    "tags": [
+     "minecraft:is_sword",
+     "demonvamp:espada"
+    ]
+   }
+  }
+ }
+}
