@@ -442,5 +442,32 @@ var MODS = {
     idioma: "Português",
     versao: "1.0.0",
     baixar: null
+  },
+  monarcasombras: {
+    nome: "Monarca das Sombras",
+    largo: true,
+    cores: { fundo: "#12081f", topo: "#3d1a6b", luz: "#b45cff" },
+    frase: "Derrube, diga LEVANTE-SE e leve a sombra com você para sempre.",
+    sobre: "Uma coroa, um orbe e a Corte do Eclipse às suas ordens. Tudo que você derrota pode se erguer como sombra, entra no seu Arsenal e nunca mais sai, nem quando você fecha o mundo. Você já começa com 85 soldados e cinco generais originais.",
+    comeco: "Faça a Coroa do Monarca e coloque na cabeça. O Orbe das Sombras aparece na sua bolsa: use para abrir os poderes, ou agache e use para recolher todo mundo.",
+    tipos: ["dominio", "armas"],
+    origem: "zero",
+    receita: {"nome": "Coroa do Monarca", "grade": ["a a", "oeo", "   "], "itens": {"a": ["Fragmento de ametista", "#b07be8"], "o": ["Obsidiana", "#2a1b3d"], "e": ["Pérola do Ender", "#2f8f7a"]}, "obs": "Também está no inventário criativo."},
+    direitos: {"quem": "@0neajx", "papel": "Criado do zero por @0neajx: ideia, código, modelos, texturas, animações e sons. Personagens e história são originais, sem ligação com nenhuma obra oficial."},
+    partes: [
+      ["LEVANTE-SE", "Você derrota, a luta acalma e só você vê a janela. Dá para trocar por agachar sobre o corpo ou deixar automático."],
+      ["95 sombras", "Todo mob do jogo tem a sua, com animação própria de nascer, lutar e sumir. Jogadores e mobs de outros mods viram um Soldado Sombra com o nome deles."],
+      ["Cinco generais", "Vésper, a lâmina. Quelix, a foice. Bastião, a muralha. Ominar, o vidente. E Vharun, o dragão que você monta para voar."],
+      ["Exército completo", "A lua negra abre no céu, a câmera gira e as fileiras sobem do chão em ondas atrás de você."],
+      ["Ordens", "Atacar o seu alvo, seguir, ficar ou formar guarda em volta de você. Elas nunca ferem você e não quebram blocos."],
+      ["Poderes", "Troca de Sombra, Mão do Eclipse, Furtividade, Arrancada, Adagas, Sede de Sangue e o Domínio do Monarca."],
+      ["Sistema", "Nível, XP, cinco atributos e patentes: Comum, Elite, Cavaleiro, General e Marechal."]
+    ],
+    aviso: "Mod recém-lançado, ainda em teste no celular. Teste primeiro numa cópia do mundo. Mais de 40 sombras ao mesmo tempo pode travar aparelhos simples.",
+    credito: "Criado por @0neajx.",
+    idioma: "Português", minecraft: "1.26.51 ou mais novo", semExperimentos: true,
+    versao: "1.0.0", tamanho: 5638965,
+    arquivo: "Monarca-das-Sombras-NJ-v1.0.0.mcaddon",
+    baixar: "arquivos/Monarca-das-Sombras-NJ-v1.0.0.mcaddon"
   }
 };

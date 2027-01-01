@@ -1,0 +1,65 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.monarca.fases": {
+   "initial_state": "nasce",
+   "states": {
+    "nasce": {
+     "animations": [
+      "nasce"
+     ],
+     "transitions": [
+      {
+       "some": "q.property('monarca:fase')==2"
+      },
+      {
+       "vida": "q.property('monarca:fase')==1"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "vida": {
+     "animations": [
+      "vida"
+     ],
+     "transitions": [
+      {
+       "some": "q.property('monarca:fase')==2"
+      }
+     ],
+     "blend_transition": 0.15
+    },
+    "some": {
+     "animations": [
+      "vida",
+      "some"
+     ]
+    }
+   }
+  },
+  "controller.animation.monarca.aura": {
+   "initial_state": "nao",
+   "states": {
+    "nao": {
+     "transitions": [
+      {
+       "sim": "q.property('monarca:fase')==1&&q.distance_from_camera<12"
+      }
+     ]
+    },
+    "sim": {
+     "particle_effects": [
+      {
+       "effect": "aura"
+      }
+     ],
+     "transitions": [
+      {
+       "nao": "q.property('monarca:fase')!=1||q.distance_from_camera>15"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

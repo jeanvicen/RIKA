@@ -1,0 +1,15 @@
+{
+ "resource_pack_name": "monarca",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "monarca_coroa": {
+   "textures": "textures/monarca/itens/coroa"
+  },
+  "monarca_orbe": {
+   "textures": "textures/monarca/itens/orbe"
+  },
+  "monarca_adaga": {
+   "textures": "textures/monarca/itens/adaga"
+  }
+ }
+}

@@ -198,5 +198,20 @@
   ],
   "added": "2026-12-30",
   "updated": "2027-01-01"
+ },
+ "monarcasombras": {
+  "version": "1.0.0",
+  "download_url": "arquivos/Monarca-das-Sombras-NJ-v1.0.0.mcaddon",
+  "file_name": "Monarca-das-Sombras-NJ-v1.0.0.mcaddon",
+  "highlights": [
+   "Derrote qualquer mob, diga LEVANTE-SE e a sombra dele é sua para sempre",
+   "Começa com 85 soldados e cinco generais originais, um deles é dragão de montaria",
+   "Exército completo com câmera de cinema, lua negra e fileiras surgindo em ondas",
+   "Domínio, Mão do Eclipse, Adagas, Furtividade, Troca de Sombra e Sistema com níveis",
+   "Não precisa ligar experimentos. Minecraft 1.26.51 ou mais novo"
+  ],
+  "size": 5638965,
+  "added": "2027-01-01",
+  "updated": "2027-01-01"
  }
 }

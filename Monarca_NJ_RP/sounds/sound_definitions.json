@@ -1,0 +1,225 @@
+{
+ "format_version": "1.14.0",
+ "sound_definitions": {
+  "monarca.levante": {
+   "category": "player",
+   "min_distance": 20.0,
+   "max_distance": 110.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/levante",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.emerge": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/emerge",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.afunda": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/afunda",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.exercito": {
+   "category": "player",
+   "min_distance": 20.0,
+   "max_distance": 110.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/exercito",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.recolhe": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/recolhe",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.orbe": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/orbe",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.sistema": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/sistema",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.nivel": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/nivel",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.dominio": {
+   "category": "player",
+   "min_distance": 20.0,
+   "max_distance": 110.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/dominio",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.agarra": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/agarra",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.arremessa": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/arremessa",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.arrancada": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/arrancada",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.adaga": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/adaga",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.adaga_fim": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/adaga_fim",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.sede": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/sede",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.furtivo": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/furtivo",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.troca": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/troca",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.rugido": {
+   "category": "player",
+   "min_distance": 20.0,
+   "max_distance": 110.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/rugido",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.golpe": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/golpe",
+     "volume": 1.0
+    }
+   ]
+  },
+  "monarca.magia": {
+   "category": "player",
+   "min_distance": 7.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/monarca/magia",
+     "volume": 1.0
+    }
+   ]
+  }
+ }
+}

@@ -158,6 +158,14 @@ var Esculturas = (function(){
       for(var y = 9; y <= 27; y++){ var w = y > 24 ? 28 - y : 3 - (y % 3 === 0 ? 1 : 0), s = Math.round(Math.sin(y * .5) * .8); for(var x = -w; x <= w; x++) b.p(x + s, y, 0, Math.abs(x) === w ? "#2a0a0c" : (x + y) % 4 === 0 ? "*#ff5a36" : "#8f1f18"); b.p(s, y, 1, "*#ff3a2a"); }
       [-1, 1].forEach(function(k){ b.linha([0, 7, 0], [k * 6, 8, 0], 1.2, "#2a1516", .9).linha([k * 6, 8, 0], [k * 8, 13, 0], .9, "#3b1d1e", .5).linha([k * 3, 7, 0], [k * 5, 4, 0], .8, "#2a1516", .5); });
       b.linha([0, 0, 0], [0, 6, 0], .9, "#4a1a18").bola(0, 8, 1, 1.6, "*#ff3a2a"); for(var i = 0; i < 9; i++) b.linha([-9 + i * 2.2, 0, 2], [-9 + i * 2.2, acaso(i + 2) * 3, 2], .8, "#3b0f0e");
+    },
+    monarcasombras: function(b){
+      b.bola(0, 11, 0, 5.4, function(x, y, z){ var k = Math.sin(Math.atan2(x, z) * 2 + y * .8); return k > .72 ? "*#e9ccff" : k > .35 ? "*#9a45ff" : "#0c0618"; });
+      for(var i = 0; i < 64; i++){ var a = i / 64 * 6.283; if(i % 16 > 2) b.p(Math.cos(a) * 9, 11 + Math.sin(a) * 3.4, Math.sin(a) * 9, "*#b45cff"); }
+      b.caixa(-5, 20, -5, 5, 21, 5, function(x, y){ return y === 20 && (x + 5) % 2 === 0 ? "*#b45cff" : "#2b1847"; }); for(var x = -4; x <= 4; x++) for(var z = -4; z <= 4; z++) for(var y = 20; y <= 21; y++) b.tira(x, y, z);
+      [[-5, -5, 5], [5, -5, 5], [-5, 5, 5], [5, 5, 5], [0, 5, 8], [0, -5, 4], [-5, 0, 4], [5, 0, 4]].forEach(function(p){ for(var y = 0; y < p[2]; y++) b.p(p[0], 22 + y, p[1], y > p[2] - 3 ? "*#d59cff" : "#4a2390"); }); b.bola(0, 21, 5.6, 1.2, "*#f3e4ff");
+      [[-10, 5], [10, 5], [-12, -3], [12, -3]].forEach(function(s){ var x = s[0], z = s[1]; b.caixa(x - 1, 0, z, x + 1, 5, z + 1, mistura("#150b24", "#1f1136", "#0d0717")).caixa(x - 1, 6, z - 1, x + 1, 8, z + 1, "#1a0e2c"); b.p(x - 1, 7, z + 1, "*#e9ccff").p(x + 1, 7, z + 1, "*#e9ccff"); });
+      for(var j = 0; j < 70; j++){ var q = acaso(j) * 6.283, r = 5 + acaso(j + 90) * 8; b.p(Math.cos(q) * r, 0, Math.sin(q) * r, acaso(j + 7) > .7 ? "*#9a45ff" : "#1c0f30"); }
     }
   };
   function bloco(b, c){ b.caixa(-6, 5, -6, 6, 17, 6, function(x, y, z){ return acaso(x * 3 + y * 7 + z * 11) > .6 ? c.luz : c.topo; }); }

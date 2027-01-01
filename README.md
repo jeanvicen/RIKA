@@ -43,6 +43,15 @@ volta da morte e esquiva. **Falta o teste no jogo de verdade**: o servidor não 
 
 ---
 
+# Monarca das Sombras NJ v1.0.0
+
+Coroa, orbe e um exército de sombras que fica salvo no jogador. Autor: 0neajx. API estável, sem experimentos e sem `player.json`.
+
+- Arquivo final: `arquivos/Monarca-das-Sombras-NJ-v1.0.0.mcaddon`
+- `Monarca_NJ_BP/scripts/`: `arsenal.js` (o que fica salvo), `sombras.js` (nascer, obedecer, lutar), `levante.js`, `poderes.js`, `sistema.js`, `menu.js`, `cena.js`, `itens.js`. `dados.js` é gerado.
+- `Monarca_NJ_tools/`: `gerar.py` faz entidades, modelos, peles, animações, partículas e ícones; `sons.py`, os sons; `capa.py`, as imagens; `valida.py` confere tudo; `pacote.py` fecha o arquivo.
+- Pegadinha: nunca remova um grupo de componentes com `minecraft:movement` sem pôr outro no lugar. A criatura fica com velocidade zero.
+
 # Histórico — Chastiefol NJ (até a v1.8.1)
 
 O que está abaixo é da época do mod antigo. Onde houver diferença, vale o que está acima.
