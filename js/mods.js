@@ -449,5 +449,32 @@ var MODS = {
     versao: "1.0.0", tamanho: 465506,
     arquivo: "Demon-Vamp-NJ-v1.0.0.mcaddon",
     baixar: "arquivos/Demon-Vamp-NJ-v1.0.0.mcaddon"
+  },
+  besouroserra: {
+    nome: "Besouro-Serra",
+    cores: { fundo: "#0f4650", topo: "#1b7480", luz: "#ffc46b" },
+    frase: "Puxe a corda do motor e vire um besouro com serras que giram de verdade.",
+    sobre: "O motor engasga, pega, e a carapaça rasga pra fora peça por peça. Aí é só acelerar: serra na cabeça, nos braços e até nas pernas.",
+    comeco: "Faça o Motor do Ronco e vista no peito: o Orbe aparece sozinho. Use o orbe pra ligar o motor e agache 2x com ele na mão pra abrir o painel.",
+    tipos: ["armas", "transformacao"],
+    origem: "zero",
+    receita: {"nome": "Motor do Ronco", "grade": ["crc", "fpf", "cmc"], "itens": {"c": ["Barra de cobre", "#c8693f"], "r": ["Pó de redstone", "#c41a10"], "f": ["Barra de ferro", "#d8d8d8"], "p": ["Pistão", "#9a7b4f"], "m": ["Favo de mel", "#f0a020"]}, "obs": "O motor e o orbe ficam com você quando morre."},
+    direitos: {"quem": "@0neajx", "papel": "Criado do zero por @0neajx: personagens, modelos, animações e sons. Os pactos usam lendas do folclore brasileiro."},
+    partes: [
+      ["Quatro formas", "Mandíbula, Patins que corre patinando em discos de serra, Carapaça Completa com pulo duplo e asas, e o Colosso da Seiva, gigante de seis serras."],
+      ["Combo e sete golpes", "Quatro cortes no toque, investida, giro, mergulho que racha o chão, corte pesado, finalização de cinema e uma corrente que puxa inimigo ou vira gancho."],
+      ["Barra de seiva", "Enche a cada inimigo e gasta nos golpes. Com 40 ou mais, o golpe fatal não mata: o motor pega de novo."],
+      ["Pactos do folclore", "Boitatá, Mapinguari, Curupira, Iara, Mãe-do-Ouro e Saci aparecem de verdade, e cada um cobra seu preço."],
+      ["Gente pra enfrentar", "Cupins de Ferro e Vespas-Broca à noite, e dois chefes no painel: Dona Tesoura e Bate-Estaca."],
+      ["Ronco, o companheiro", "Um besourinho com motor nas costas que anda, voa e segue você."],
+      ["Leve no celular", "Poucas partículas, e quebrar o cenário vem desligado. No painel dá pra pular as cenas e desligar o respingo."]
+    ],
+    credito: "Criado por @0neajx.",
+    minecraft: "1.26.51 ou mais novo",
+    idioma: "Português",
+    semExperimentos: true,
+    versao: "1.0.0", tamanho: 1319201,
+    arquivo: "Besouro-Serra-NJ-v1.0.0.mcaddon",
+    baixar: "arquivos/Besouro-Serra-NJ-v1.0.0.mcaddon"
   }
 };

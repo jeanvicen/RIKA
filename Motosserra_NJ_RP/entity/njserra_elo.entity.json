@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","minecraft:client_entity":{"description":{"identifier":"njserra:elo","materials":{"default":"entity_emissive_alpha"},"textures":{"default":"textures/njserra/bichos"},"geometry":{"default":"geometry.njserra.elo"},"animations":{"a":"animation.njserra.elo"},"scripts":{"animate":["a"],"scale":"1"},"render_controllers":["controller.render.njserra"]}}}

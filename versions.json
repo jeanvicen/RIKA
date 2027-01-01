@@ -212,5 +212,20 @@
   "size": 465506,
   "added": "2027-01-01",
   "updated": "2027-01-01"
+ },
+ "besouroserra": {
+   "version": "1.0.0",
+   "download_url": "arquivos/Besouro-Serra-NJ-v1.0.0.mcaddon",
+   "file_name": "Besouro-Serra-NJ-v1.0.0.mcaddon",
+   "highlights": [
+     "Transformação em etapas: a corda, o motor engasgando, o ronco e a carapaça saindo peça por peça",
+     "Quatro formas, combo de quatro cortes e sete golpes com animação própria",
+     "Seis pactos com criaturas do folclore brasileiro, cada um com um preço",
+     "Dois chefes, duas pragas e o Ronco, companheiro que segue você",
+     "Não precisa ligar experimentos. Minecraft 1.26.51 ou mais novo"
+   ],
+   "size": 1319201,
+   "added": "2027-01-01",
+   "updated": "2027-01-01"
  }
 }

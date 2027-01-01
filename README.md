@@ -240,3 +240,8 @@ mostrar a versão nova na próxima abertura da página. Regras:
 
 Na auditoria da v1.0.1 do Mahoraga (tudo invisível no celular) o Chastiefol foi checado junto. O Chastiefol NÃO tem os bugs do Mahoraga (render controllers usam `Texture.default`/`Texture.evolved` que existem, todas as geometrias existem, sem sons customizados, ovo da lança funciona). Só 1 bug: o item **Poderes do Domínio** apontava no `item_texture.json` para `textures/items/nether_star`, e o arquivo **não existia** no RP — ícone invisível. Criada a textura `textures/items/nether_star.png` (estrela de 4 pontas, 32×32, núcleo branco → roxo).
 **IMPORTANTE no celular: apague a v1.8.0 do mundo e dos pacotes antes de instalar a v1.8.1 — um RP antigo em cache pode continuar invisível mesmo com o arquivo novo.**
+
+## Besouro-Serra NJ v1.0.0 (mod original, 2027-01-01)
+- Pastas: `Motosserra_NJ_BP`, `Motosserra_NJ_RP` e `Motosserra_NJ_tools`. Tudo é gerado por código; o que cada poder faz e de onde veio está em `Motosserra_NJ_tools/DESENHO.md`.
+- Gerar de novo: `python3 pacote.py`, `THREE_DIR=... node icones.js <temp>`, `python3 pacote.py fecha` e `python3 valida.py`. Capa do site: `THREE_DIR=... node arte.js <temp>`.
+- API estável (`@minecraft/server` 2.10.0 e `server-ui` 2.2.0), sem experimentos e sem `player.json`.
