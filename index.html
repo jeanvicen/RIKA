@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NJ Mods, por @0neajx</title>
-<meta name="description" content="Os mods de Minecraft Bedrock do @0neajx. Gire o bloco, escolha e baixe.">
+<meta name="description" content="Os mods de Minecraft Bedrock do @0neajx, cada um com a própria escultura 3D. Gire, escolha e baixe.">
 <meta name="theme-color" content="#1d1a52">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,36 +14,37 @@
 <link rel="icon" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preload" href="fontes/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <header class="faixa barra">
-  <a class="marca" href="#"><img src="images/icon-192.png" alt="" width="44" height="44">NJ Mods</a>
+  <a class="marca" href="#/"><img src="images/icon-192.png" alt="" width="44" height="44">NJ Mods</a>
   <button type="button" class="botao quieto pequeno" id="instalar" hidden>Instalar app</button>
-  <a class="icone" href="settings.html" aria-label="Ajuda e configurações">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2h4v3l2 .9 2.1-2.1 2.9 2.8L18.800 8.800l.9 2.200H22v4h-2.800l-.9 2.200 2 2-2.800 2.800-2-2-1.500.6V22h-4v-2.400l-1.700-.6-2 2-2.800-2.800 2-2L4.600 14H2v-4h2.700l.9-2.100-2-2L6.400 3l2 2 1.600-.6zm2 6.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/></svg>
-  </a>
 </header>
 
 <main id="inicio">
-  <section class="faixa palco cai" id="palco" aria-label="Escolha um mod">
+  <section class="faixa palco" id="palco" aria-label="Escolha um mod">
     <div class="cena" id="cena">
-      <canvas class="ilha" id="ilha" aria-hidden="true"></canvas>
-      <div class="sombra"></div>
-      <div class="lente"><div class="flutua"><div class="inclina"><div class="cubo" id="cubo">
-        <div class="face"></div><div class="face"></div><div class="face"></div><div class="face"></div><div class="face tampa"></div>
-      </div></div></div></div>
+      <img class="reserva" id="reserva" alt="" hidden>
+      <canvas class="mundo" id="mundo" aria-hidden="true"></canvas>
+      <button type="button" class="seta antes" id="antes" aria-label="Mod anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.500 4 6.500 12l8 8 2.300-2.300L11.100 12l5.700-5.700z"/></svg></button>
+      <button type="button" class="seta depois" id="depois" aria-label="Próximo mod"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.500 4 7.200 6.300l5.700 5.700-5.700 5.700L9.500 20l8-8z"/></svg></button>
+      <p class="caneta dica-toque" id="dicaToque" aria-hidden="true">arraste pra girar,<br>toque pra desmontar</p>
     </div>
-    <h1 class="relevo" id="pNome" aria-live="polite"></h1>
-    <p id="pFrase"></p>
-    <a class="botao" id="pVer" href="#">Ver poderes e baixar</a>
+    <div class="letreiro">
+      <h1 class="relevo" id="pNome" aria-live="polite"></h1>
+      <p id="pFrase"></p>
+      <a class="botao" id="pVer" href="#/">Ver poderes e baixar</a>
+    </div>
     <nav class="barrinha" id="barrinha" aria-label="Todos os mods, em ordem"></nav>
   </section>
 
-  <section class="mural-area">
+  <section class="area novas" id="novas" hidden>
     <div class="faixa">
-      <h2 id="muralTitulo">Todos os mods</h2>
-      <div class="mural" id="mural"></div>
+      <h2>Acabou de chegar</h2>
+      <ol class="lista-novas" id="listaNovas"></ol>
+      <a class="botao quieto" href="#/mods" id="verTodos"></a>
     </div>
   </section>
 
@@ -57,27 +58,80 @@
   </section>
 </main>
 
-<main class="faixa mod" id="mod" hidden>
-  <a class="botao quieto pequeno" href="#">Voltar</a>
-  <div class="quadro" id="quadro"><div class="tela" id="tela"><i class="d"></i><i class="e"></i><i class="c"></i><i class="b"></i><img id="mFoto" alt=""></div></div>
-  <h1 class="relevo" id="mNome" tabindex="-1"></h1>
-  <p class="frase" id="mFrase"></p>
-  <dl class="ficha" id="mFicha"></dl>
-  <div class="pegar">
-    <button type="button" class="botao" id="mBaixar"><span id="mBaixarTexto"></span>
-      <svg class="rachadura" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="a" pathLength="1" d="M0 22l20 9 12-8 22 14 10-6 14 10M300 14l-18 12 6 10-24 5-8 12-16-6"/><path pathLength="1" d="M32 23l6-23M54 37l-10 23M20 31L6 60M264 41l10 19M282 26l-14-26M256 53l-30-9M78 41l24 12"/></svg>
-    </button>
+<main class="faixa mods" id="mods" hidden>
+  <h1 class="relevo" id="modsTitulo" tabindex="-1">Mods</h1>
+  <form class="busca" id="busca" role="search">
+    <label for="campo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.300 12.500l4.600 4.600 2-2-4.600-4.600A7 7 0 0 0 10 3zm0 2.800a4.200 4.200 0 1 1 0 8.400 4.200 4.200 0 0 1 0-8.400z"/></svg><span class="some">Procurar mod ou poder</span></label>
+    <input id="campo" type="search" placeholder="Procure um mod ou um poder" autocomplete="off" enterkeyhint="search">
+  </form>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar mods"></div>
+  <p class="conta" id="conta" role="status"></p>
+  <div class="mural" id="mural"></div>
+  <div class="vazio" id="vazio" hidden>
+    <p>Nenhum mod com isso. Tente outra palavra ou limpe os filtros.</p>
+    <button type="button" class="botao quieto pequeno" id="limpa">Limpar busca</button>
   </div>
+</main>
+
+<main class="faixa mod" id="mod" hidden>
+  <div class="topo-mod">
+    <button type="button" class="botao quieto pequeno" id="volta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.500 4 6.500 12l8 8 2.300-2.300L11.100 12l5.700-5.700z"/></svg>Voltar</button>
+    <button type="button" class="botao quieto pequeno" id="manda"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2a3.500 3.500 0 0 0-3.400 4.300L8.700 9.600a3.500 3.500 0 1 0 0 4.800l5.900 3.300a3.500 3.500 0 1 0 1.100-2.100L9.900 12.400v-.8l5.800-3.200A3.500 3.500 0 1 0 18 2z"/></svg>Mandar pra alguém</button>
+  </div>
+  <div class="quadro" id="quadro">
+    <div class="tela" id="tela"><i class="d"></i><i class="e"></i><i class="c"></i><i class="b"></i><img id="mFoto" alt=""></div>
+    <div class="vitrine" id="vitrine" hidden></div>
+    <button type="button" class="botao pequeno troca" id="troca" aria-pressed="false">Ver em blocos</button>
+  </div>
+  <div class="capa">
+    <h1 class="relevo" id="mNome" tabindex="-1"></h1>
+    <p class="frase" id="mFrase"></p>
+    <dl class="ficha" id="mFicha"></dl>
+    <div class="pegar">
+      <button type="button" class="botao" id="mBaixar"><span id="mBaixarTexto"></span>
+        <svg class="rachadura" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="a" pathLength="1" d="M0 22l20 9 12-8 22 14 10-6 14 10M300 14l-18 12 6 10-24 5-8 12-16-6"/><path pathLength="1" d="M32 23l6-23M54 37l-10 23M20 31L6 60M264 41l10 19M282 26l-14-26M256 53l-30-9M78 41l24 12"/></svg>
+      </button>
+      <p class="ja" id="mJa" hidden></p>
+    </div>
+  </div>
+  <p class="sobre" id="mSobre"></p>
   <p class="nota" id="mAviso" hidden></p>
   <p class="nota" id="mBeta" hidden>Este mod só funciona com a opção <b>Beta APIs</b> ligada. Ela fica em Experimentos, nas configurações do mundo.</p>
-  <div class="partes" id="mPartes"></div>
-  <div class="novidades" id="mNovidades" hidden><h3>O que mudou nesta versão</h3><ul></ul></div>
-  <p class="credito" id="mCredito"></p>
+
+  <section class="poderes" aria-labelledby="tPoderes">
+    <div class="cabeca"><h2 id="tPoderes">O que tem dentro</h2><button type="button" class="texto-botao" id="comoLista" aria-pressed="false">Ver em lista</button></div>
+    <ul class="baralho" id="mPartes" tabindex="0" aria-label="Poderes, passe pro lado"></ul>
+    <div class="guia" id="guia"><button type="button" class="seta" id="cartaAntes" aria-label="Poder anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.500 4 6.500 12l8 8 2.300-2.300L11.100 12l5.700-5.700z"/></svg></button><span id="cartaConta"></span><button type="button" class="seta" id="cartaDepois" aria-label="Próximo poder"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.500 4 7.200 6.300l5.700 5.700-5.700 5.700L9.500 20l8-8z"/></svg></button></div>
+  </section>
+
+  <section class="comeco">
+    <h2>Como começar</h2>
+    <p id="mComeco"></p>
+    <figure class="bancada" id="mReceita" hidden><div class="grade" id="rGrade"></div><figcaption><b id="rNome"></b><ul id="rItens"></ul><p id="rObs"></p></figcaption></figure>
+  </section>
+
+  <section class="novidades" id="mNovidades" hidden><h2>O que mudou nesta versão</h2><ul></ul></section>
+
+  <section class="direitos">
+    <h2>De quem é este mod</h2>
+    <p class="quem" id="mQuem"></p>
+    <p id="mPapel"></p>
+    <div class="pode"><ul class="sim"><li>Jogar sozinho ou com os amigos</li><li>Gravar vídeo e fazer live, com o nome de quem criou</li></ul><ul class="nao"><li>Repostar o arquivo como se fosse seu</li><li>Vender ou apagar os créditos</li></ul></div>
+    <a href="terms.html">Ler os termos completos</a>
+  </section>
+
+  <section class="mais"><h2>Continue olhando</h2><div class="mural" id="mMais"></div></section>
 </main>
+
+<nav class="abas" id="abas" aria-label="Partes do app">
+  <a href="#/" data-aba="inicio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span>Início</span></a>
+  <a href="#/mods" data-aba="mods"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Mods</span><b class="ponto" id="abaPonto" hidden></b></a>
+  <a href="settings.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.300 16h-2.600v-2.500h2.600zm1.700-7.200c-1.200 1-1.700 1.400-1.700 2.700h-2.600c0-2.300 1-3.200 2.100-4.100.8-.7 1.200-1 1.200-1.800 0-.9-.7-1.500-1.900-1.500-1.300 0-2 .8-2.100 2H7.500c.1-2.700 1.900-4.400 4.700-4.400 2.700 0 4.500 1.500 4.500 3.800 0 1.700-.9 2.600-1.700 3.300z"/></svg><span>Ajuda</span></a>
+</nav>
 
 <div class="baixando" id="baixando" role="dialog" aria-modal="true" aria-labelledby="bTitulo" hidden>
   <div class="miolo">
-    <ol class="etapas" id="bEtapas" aria-label="Etapas do download"><li>Robozinho</li><li>Baixar</li><li>Conferir</li><li>Pronto</li></ol>
+    <ol class="etapas" id="bEtapas" aria-label="Etapas do download"><li>Robozinho</li><li>Baixar</li><li>Conferir</li><li>Jogar</li></ol>
     <svg class="robo" id="bRobo" viewBox="0 0 16 17" shape-rendering="crispEdges" aria-hidden="true" hidden>
       <g class="r-luz"><path d="M7 0h2v2H7z"/></g><path class="r-lado" d="M7.500 2h1v1h-1zM0 6h1v4H0zM15 6h1v4h-1zM5 12h6v1H5z"/>
       <path class="r-topo" d="M1 3h14v9H1z"/><path class="r-claro" d="M1 3h14v1H1z"/><path class="r-lado" d="M1 11h14v1H1z"/>
@@ -85,14 +139,15 @@
       <path class="r-topo" d="M3 13h10v4H3z"/><path class="r-lado" d="M12 13h1v4h-1zM1 13h1v3H1zM14 13h1v3h-1z"/><g class="r-luz"><path d="M7 14h2v2H7z"/></g>
       <rect class="r-raio" x="1" y="3" width="14" height=".7"/>
     </svg>
-    <canvas id="obra" aria-hidden="true"></canvas>
+    <div class="obra" id="obra" aria-hidden="true"></div>
     <p class="pct" id="bPct" hidden></p>
     <h2 id="bTitulo" tabindex="-1"></h2>
     <p id="bTexto" role="status"></p>
     <div class="prova" id="bProva" hidden></div>
     <p class="dica" id="bDica" hidden></p>
-    <ol class="passos" id="bPassos" hidden></ol>
+    <div class="abrir" id="bAbrir" hidden></div>
     <div class="acoes" id="bAcoes"></div>
+    <ol class="passos" id="bPassos" hidden></ol>
   </div>
 </div>
 <button type="button" class="botao pequeno pilula" id="pilula" hidden></button>
@@ -105,7 +160,9 @@
 <noscript><p class="faixa">O NJ Mods precisa do JavaScript ligado. Os arquivos também estão em <a href="https://github.com/jeanvicen/RIKA/releases">github.com/jeanvicen/RIKA</a>.</p></noscript>
 
 <script src="js/mods.js"></script>
-<script src="js/voxel.js"></script>
+<script src="js/esculturas.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/caneta.js"></script>
 <script src="js/download.js"></script>
 <script src="js/app.js"></script>
 </body>
