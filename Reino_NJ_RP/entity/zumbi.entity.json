@@ -1,0 +1,59 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "reinonj:zumbi",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "soldado": "textures/entity/reino/zumbi_soldado",
+    "corredor": "textures/entity/reino/zumbi_corredor",
+    "bruto": "textures/entity/reino/zumbi_bruto",
+    "engenheiro": "textures/entity/reino/zumbi_engenheiro",
+    "gritador": "textures/entity/reino/zumbi_gritador"
+   },
+   "geometry": {
+    "default": "geometry.reinonj.zumbi"
+   },
+   "animations": {
+    "olhar": "animation.reinonj.olhar",
+    "parado": "animation.reinonj.parado",
+    "andar": "animation.reinonj.andar",
+    "atacar": "animation.reinonj.atacar",
+    "minerar": "animation.reinonj.minerar",
+    "construir": "animation.reinonj.construir",
+    "farejar": "animation.reinonj.farejar",
+    "gritar": "animation.reinonj.gritar"
+   },
+   "scripts": {
+    "animate": [
+     "parado",
+     "andar",
+     "olhar",
+     "atacar",
+     {
+      "minerar": "q.property('reinonj:acao')==1"
+     },
+     {
+      "construir": "q.property('reinonj:acao')==2"
+     },
+     {
+      "farejar": "q.property('reinonj:acao')==3"
+     },
+     {
+      "gritar": "q.property('reinonj:acao')==4"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.reinonj.zumbi"
+   ],
+   "enable_attachables": true,
+   "spawn_egg": {
+    "base_color": "#2a1c30",
+    "overlay_color": "#d8402c"
+   }
+  }
+ }
+}

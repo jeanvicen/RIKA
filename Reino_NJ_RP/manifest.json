@@ -1,0 +1,35 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Reino da Noite (protótipo)",
+  "description": "Protótipo do Reino da Noite: mobs que pensam como player de PvP. Criado por 0neajx.",
+  "uuid": "5e1a0d0e-0001-4e0a-9a7e-0e0a1f0b9a01",
+  "version": [
+   0,
+   1,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   30
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "5e1a0d0e-0002-4e0a-9a7e-0e0a1f0b9a01",
+   "version": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "0neajx"
+  ],
+  "product_type": "addon"
+ }
+}

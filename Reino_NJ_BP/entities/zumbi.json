@@ -1,0 +1,402 @@
+{
+ "format_version": "1.26.30",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "reinonj:zumbi",
+   "is_spawnable": true,
+   "is_summonable": true,
+   "properties": {
+    "reinonj:papel": {
+     "type": "int",
+     "range": [
+      0,
+      4
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "reinonj:acao": {
+     "type": "int",
+     "range": [
+      0,
+      4
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "component_groups": {
+   "reinonj:soldado": {
+    "minecraft:health": {
+     "value": 22,
+     "max": 22
+    },
+    "minecraft:attack": {
+     "damage": 3
+    },
+    "minecraft:movement": {
+     "value": 0.25
+    },
+    "minecraft:scale": {
+     "value": 1
+    },
+    "minecraft:knockback_resistance": {
+     "value": 0
+    }
+   },
+   "reinonj:corredor": {
+    "minecraft:health": {
+     "value": 14,
+     "max": 14
+    },
+    "minecraft:attack": {
+     "damage": 2
+    },
+    "minecraft:movement": {
+     "value": 0.34
+    },
+    "minecraft:scale": {
+     "value": 0.94
+    },
+    "minecraft:knockback_resistance": {
+     "value": 0
+    }
+   },
+   "reinonj:bruto": {
+    "minecraft:health": {
+     "value": 50,
+     "max": 50
+    },
+    "minecraft:attack": {
+     "damage": 7
+    },
+    "minecraft:movement": {
+     "value": 0.21
+    },
+    "minecraft:scale": {
+     "value": 1.22
+    },
+    "minecraft:knockback_resistance": {
+     "value": 0.7
+    }
+   },
+   "reinonj:engenheiro": {
+    "minecraft:health": {
+     "value": 20,
+     "max": 20
+    },
+    "minecraft:attack": {
+     "damage": 3
+    },
+    "minecraft:movement": {
+     "value": 0.25
+    },
+    "minecraft:scale": {
+     "value": 1
+    },
+    "minecraft:knockback_resistance": {
+     "value": 0
+    }
+   },
+   "reinonj:gritador": {
+    "minecraft:health": {
+     "value": 18,
+     "max": 18
+    },
+    "minecraft:attack": {
+     "damage": 2
+    },
+    "minecraft:movement": {
+     "value": 0.26
+    },
+    "minecraft:scale": {
+     "value": 1.04
+    },
+    "minecraft:knockback_resistance": {
+     "value": 0
+    }
+   },
+   "reinonj:modo_investigar": {
+    "minecraft:behavior.nearest_attackable_target": {
+     "priority": 2,
+     "reselect_targets": true,
+     "must_see": false,
+     "within_radius": 64,
+     "scan_interval": 20,
+     "entity_types": [
+      {
+       "filters": {
+        "test": "is_family",
+        "subject": "other",
+        "value": "reinonj_rastro"
+       },
+       "max_dist": 64
+      }
+     ]
+    }
+   },
+   "reinonj:modo_cacar": {
+    "minecraft:behavior.nearest_attackable_target": {
+     "priority": 2,
+     "reselect_targets": true,
+     "must_see": false,
+     "within_radius": 64,
+     "scan_interval": 20,
+     "entity_types": [
+      {
+       "filters": {
+        "all_of": [
+         {
+          "test": "is_family",
+          "subject": "other",
+          "value": "player"
+         },
+         {
+          "test": "has_tag",
+          "subject": "other",
+          "value": "reino_visto"
+         }
+        ]
+       },
+       "max_dist": 64
+      }
+     ]
+    }
+   },
+   "reinonj:modo_fugir": {
+    "minecraft:behavior.avoid_mob_type": {
+     "priority": 1,
+     "entity_types": [
+      {
+       "filters": {
+        "test": "is_family",
+        "subject": "other",
+        "value": "player"
+       },
+       "max_dist": 28,
+       "walk_speed_multiplier": 1.3,
+       "sprint_speed_multiplier": 1.45
+      }
+     ]
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "reinonj",
+     "zombie",
+     "undead",
+     "monster",
+     "mob"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.6,
+    "height": 1.9
+   },
+   "minecraft:health": {
+    "value": 22,
+    "max": 22
+   },
+   "minecraft:attack": {
+    "damage": 3
+   },
+   "minecraft:movement": {
+    "value": 0.25
+   },
+   "minecraft:follow_range": {
+    "value": 64,
+    "max": 64
+   },
+   "minecraft:movement.basic": {},
+   "minecraft:jump.static": {},
+   "minecraft:can_climb": {},
+   "minecraft:physics": {},
+   "minecraft:pushable_by_entity": {},
+   "minecraft:pushable_by_block": {},
+   "minecraft:navigation.walk": {
+    "can_path_over_water": false,
+    "can_walk": true,
+    "can_pass_doors": true,
+    "can_open_doors": true,
+    "can_break_doors": true,
+    "is_amphibious": true,
+    "avoid_damage_blocks": true
+   },
+   "minecraft:annotation.break_door": {},
+   "minecraft:annotation.open_door": {},
+   "minecraft:burns_in_daylight": {},
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": 0,
+    "breathes_air": true,
+    "breathes_water": true
+   },
+   "minecraft:nameable": {},
+   "minecraft:loot": {
+    "table": "loot_tables/entities/zombie.json"
+   },
+   "minecraft:experience_reward": {
+    "on_death": "query.last_hit_by_player ? 6 : 0"
+   },
+   "minecraft:hurt_on_condition": {
+    "damage_conditions": [
+     {
+      "filters": {
+       "test": "in_lava",
+       "subject": "self",
+       "operator": "==",
+       "value": true
+      },
+      "cause": "lava",
+      "damage_per_tick": 4
+     }
+    ]
+   },
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:behavior.float": {
+    "priority": 0
+   },
+   "minecraft:behavior.melee_attack": {
+    "priority": 3,
+    "track_target": true,
+    "speed_multiplier": 1.15
+   },
+   "minecraft:behavior.random_stroll": {
+    "priority": 7,
+    "speed_multiplier": 0.8
+   },
+   "minecraft:behavior.random_look_around": {
+    "priority": 9
+   }
+  },
+  "events": {
+   "reinonj:soldado": {
+    "add": {
+     "component_groups": [
+      "reinonj:soldado"
+     ]
+    },
+    "set_property": {
+     "reinonj:papel": 0
+    }
+   },
+   "reinonj:corredor": {
+    "add": {
+     "component_groups": [
+      "reinonj:corredor"
+     ]
+    },
+    "set_property": {
+     "reinonj:papel": 1
+    }
+   },
+   "reinonj:bruto": {
+    "add": {
+     "component_groups": [
+      "reinonj:bruto"
+     ]
+    },
+    "set_property": {
+     "reinonj:papel": 2
+    }
+   },
+   "reinonj:engenheiro": {
+    "add": {
+     "component_groups": [
+      "reinonj:engenheiro"
+     ]
+    },
+    "set_property": {
+     "reinonj:papel": 3
+    }
+   },
+   "reinonj:gritador": {
+    "add": {
+     "component_groups": [
+      "reinonj:gritador"
+     ]
+    },
+    "set_property": {
+     "reinonj:papel": 4
+    }
+   },
+   "reinonj:calmo": {
+    "remove": {
+     "component_groups": [
+      "reinonj:modo_investigar",
+      "reinonj:modo_cacar",
+      "reinonj:modo_fugir"
+     ]
+    },
+    "reset_target": {}
+   },
+   "reinonj:investigar": {
+    "remove": {
+     "component_groups": [
+      "reinonj:modo_cacar",
+      "reinonj:modo_fugir"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "reinonj:modo_investigar"
+     ]
+    }
+   },
+   "reinonj:cacar": {
+    "remove": {
+     "component_groups": [
+      "reinonj:modo_investigar",
+      "reinonj:modo_fugir"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "reinonj:modo_cacar"
+     ]
+    }
+   },
+   "reinonj:fugir": {
+    "remove": {
+     "component_groups": [
+      "reinonj:modo_investigar",
+      "reinonj:modo_cacar"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "reinonj:modo_fugir"
+     ]
+    },
+    "reset_target": {}
+   },
+   "minecraft:entity_spawned": {
+    "randomize": [
+     {
+      "weight": 40,
+      "trigger": "reinonj:soldado"
+     },
+     {
+      "weight": 20,
+      "trigger": "reinonj:corredor"
+     },
+     {
+      "weight": 12,
+      "trigger": "reinonj:bruto"
+     },
+     {
+      "weight": 18,
+      "trigger": "reinonj:engenheiro"
+     },
+     {
+      "weight": 10,
+      "trigger": "reinonj:gritador"
+     }
+    ]
+   }
+  }
+ }
+}

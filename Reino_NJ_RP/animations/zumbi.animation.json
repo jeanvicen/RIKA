@@ -1,0 +1,258 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.reinonj.olhar": {
+   "loop": true,
+   "bones": {
+    "head": {
+     "rotation": [
+      "q.target_x_rotation",
+      "q.target_y_rotation",
+      0
+     ]
+    }
+   }
+  },
+  "animation.reinonj.parado": {
+   "loop": true,
+   "bones": {
+    "body": {
+     "rotation": [
+      "6+math.sin(q.life_time*90)*1.2",
+      0,
+      "math.sin(q.life_time*45)*1.5"
+     ]
+    },
+    "head": {
+     "rotation": [
+      -4,
+      0,
+      "9+math.sin(q.life_time*40)*5"
+     ]
+    },
+    "mandibula": {
+     "rotation": [
+      "10+math.sin(q.life_time*130)*5",
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "math.sin(q.life_time*90)*3-6",
+      0,
+      5
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "math.cos(q.life_time*80)*4",
+      0,
+      -7
+     ]
+    }
+   }
+  },
+  "animation.reinonj.andar": {
+   "loop": true,
+   "bones": {
+    "waist": {
+     "position": [
+      0,
+      "-math.abs(math.cos(q.modified_distance_moved*38.17))*0.8*math.min(1,q.modified_move_speed)",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "math.cos(q.modified_distance_moved*38.17)*6*math.min(1,q.modified_move_speed)"
+     ]
+    },
+    "body": {
+     "rotation": [
+      "10*math.min(1,q.modified_move_speed)",
+      "math.cos(q.modified_distance_moved*38.17)*7*math.min(1,q.modified_move_speed)",
+      0
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      "math.cos(q.modified_distance_moved*38.17)*52*math.min(1,q.modified_move_speed)",
+      0,
+      0
+     ]
+    },
+    "rightLeg": {
+     "rotation": [
+      "-math.cos(q.modified_distance_moved*38.17)*26*math.min(1,q.modified_move_speed)+8*math.min(1,q.modified_move_speed)",
+      0,
+      "5*math.min(1,q.modified_move_speed)"
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "-math.cos(q.modified_distance_moved*38.17)*30*math.min(1,q.modified_move_speed)",
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "math.cos(q.modified_distance_moved*38.17)*18*math.min(1,q.modified_move_speed)",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.reinonj.atacar": {
+   "loop": true,
+   "bones": {
+    "body": {
+     "rotation": [
+      "math.sin((variable.attack_time??0)*180)*14",
+      "math.sin((variable.attack_time??0)*360)*16",
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "-math.sin((variable.attack_time??0)*180)*105",
+      "math.sin((variable.attack_time??0)*180)*-18",
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "-math.sin((variable.attack_time??0)*180)*60",
+      0,
+      0
+     ]
+    },
+    "mandibula": {
+     "rotation": [
+      "math.sin((variable.attack_time??0)*180)*25",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.reinonj.minerar": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      "-62+math.sin(q.life_time*720)*46",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "8+math.sin(q.life_time*720)*6",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.reinonj.construir": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -58,
+      0,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -46,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      24,
+      0,
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      18,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.reinonj.farejar": {
+   "loop": true,
+   "bones": {
+    "head": {
+     "rotation": [
+      "14+math.sin(q.life_time*240)*7",
+      "math.sin(q.life_time*70)*34",
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      13,
+      "math.sin(q.life_time*70)*8",
+      0
+     ]
+    }
+   }
+  },
+  "animation.reinonj.gritar": {
+   "loop": true,
+   "bones": {
+    "head": {
+     "rotation": [
+      "-38+math.sin(q.life_time*1400)*3",
+      0,
+      0
+     ]
+    },
+    "mandibula": {
+     "rotation": [
+      42,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      -16,
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      32,
+      0,
+      46
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      32,
+      0,
+      -46
+     ]
+    }
+   }
+  }
+ }
+}

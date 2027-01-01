@@ -1,0 +1,20 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "reinonj:rastro",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/reino/vazio"
+   },
+   "geometry": {
+    "default": "geometry.reinonj.vazio"
+   },
+   "render_controllers": [
+    "controller.render.reinonj.vazio"
+   ]
+  }
+ }
+}
