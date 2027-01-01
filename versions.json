@@ -144,16 +144,15 @@
   "updated": "2026-12-28"
  },
  "sukuna": {
-  "version": "13.0.0",
-  "download_url": "arquivos/Sukuna-20-Dedos-v13.0.0.mcaddon",
-  "file_name": "Sukuna-20-Dedos-v13.0.0.mcaddon",
+  "version": "13.1.0",
+  "download_url": "arquivos/Sukuna-20-Dedos-v13.1.0-PT-BR.mcaddon",
+  "file_name": "Sukuna-20-Dedos-v13.1.0-PT-BR.mcaddon",
   "highlights": [
-   "NOVO: mod refeito do zero por @0neajx, com modelos, sons e efeitos próprios, e bem mais leve",
-   "NOVO: Trono de Ossos com crânio de quatro olhos, lua de sangue e chão em brasa",
-   "NOVO: Fornalha, use a Flecha Infernal dentro do domínio e tudo explode",
-   "NOVO: Choque de Domínios, o trono de quem tem mais dedos engole o outro",
-   "Sentença, Forma Verdadeira de 4 braços e o Sukuna no controle continuam",
-   "Tire a versão antiga do mundo antes: os dedos dela não passam para esta"
+   "NOVO na v13.1: Mahoragas com técnicas, item de comando e adaptação até Resistência II",
+   "Mobs despedaçados pelo caminho",
+   "Agora em português: roda de técnicas, nomes e avisos traduzidos",
+   "Forma Verdadeira Heian: 4 braços, 4 olhos e a lança Hiten",
+   "Precisa de Beta APIs ligado no mundo"
   ],
   "added": "2026-12-29",
   "updated": "2027-01-01"
