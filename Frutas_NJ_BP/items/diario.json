@@ -1,0 +1,20 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "frutasnj:diario",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": "frutasnj_diario",
+   "minecraft:display_name": {
+    "value": "Diário de Bordo"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "uncommon",
+   "minecraft:interact_button": "Abrir"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "frutasnj:ferrugem",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/frutasnj/atlas"
+   },
+   "geometry": {
+    "default": "geometry.frutasnj.ferrugem"
+   },
+   "animations": {
+    "a": "animation.frutasnj.v.ferrugem"
+   },
+   "scripts": {
+    "animate": [
+     "a"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.frutasnj.simples"
+   ],
+   "spawn_egg": {
+    "base_color": "#5a606c",
+    "overlay_color": "#ff7a1c"
+   }
+  }
+ }
+}

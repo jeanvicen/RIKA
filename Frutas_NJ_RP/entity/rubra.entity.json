@@ -1,0 +1,32 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "frutasnj:rubra",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/frutasnj/atlas"
+   },
+   "geometry": {
+    "default": "geometry.frutasnj.rubra"
+   },
+   "animations": {
+    "a": "animation.frutasnj.v.rubra"
+   },
+   "scripts": {
+    "animate": [
+     "a"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.frutasnj.simples"
+   ],
+   "spawn_egg": {
+    "base_color": "#b8202a",
+    "overlay_color": "#15151c"
+   }
+  }
+ }
+}

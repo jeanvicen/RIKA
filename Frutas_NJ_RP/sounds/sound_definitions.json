@@ -1,0 +1,1985 @@
+{
+ "format_version": "1.14.0",
+ "sound_definitions": {
+  "frutasnj.gomu_pistol": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_pistol",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_gatling": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_gatling",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_bazooka": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_bazooka",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_redhawk": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_redhawk",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_elephant": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_elephant",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_fusen": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_fusen",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_rocket": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_rocket",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_gear2": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_gear2",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_gear4": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_gear4",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_gear5": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_gear5",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_kaminari": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_kaminari",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gomu_bajrang": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gomu_bajrang",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_hiken": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_hiken",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_higan": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_higan",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_hidaruma": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_hidaruma",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_jujika": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_jujika",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_hibashira": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_hibashira",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_entei": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_entei",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_enjomo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_enjomo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_voo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_voo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_corpo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_corpo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mera_imperador": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mera_imperador",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_saber": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_saber",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_partisan": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_partisan",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_icetime": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_icetime",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_pheasant": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_pheasant",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_capsule": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_capsule",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_iceage": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_iceage",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_muralha": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_muralha",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_estrada": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_estrada",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_corpo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_corpo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hie_inverno": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hie_inverno",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_vari": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_vari",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_hino": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_hino",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_kiten": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_kiten",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_jamboule": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_jamboule",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_elthor": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_elthor",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_mamaragan": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_mamaragan",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_kari": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_kari",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_relampago": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_relampago",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_amaru": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_amaru",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.goro_raigo": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/goro_raigo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_laser": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_laser",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_chute": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_chute",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_ama": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_ama",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_yasakani": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_yasakani",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_explosao": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_explosao",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_clarao": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_clarao",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_yata": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_yata",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_corpo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_corpo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pika_milsois": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pika_milsois",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_kurouzu": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_kurouzu",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_blackhole": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_blackhole",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_liberation": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_liberation",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_punhovazio": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_punhovazio",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_pantano": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_pantano",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_estrela": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_estrela",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_manto": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_manto",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_passo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_passo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_corpo": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_corpo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.yami_singularidade": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/yami_singularidade",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_gekishin": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_gekishin",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_bolha": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_bolha",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_lamina": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_lamina",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_kaishin": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_kaishin",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_shima": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_shima",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_tsunami": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_tsunami",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_parede": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_parede",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_salto": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_salto",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_punhos": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_punhos",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.gura_fim": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/gura_fim",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_room": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_room",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_mes": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_mes",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_tact": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_tact",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_injection": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_injection",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_counter": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_counter",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_radio": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_radio",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_gamma": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_gamma",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_cirurgia": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_cirurgia",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_shambles": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_shambles",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_aura": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_aura",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_kroom": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_kroom",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_shock": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_shock",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.ope_puncture": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/ope_puncture",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_punho": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_punho",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_daifunka": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_daifunka",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_inugami": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_inugami",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_meigo": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_meigo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_ryusei": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_ryusei",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_marlava": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_marlava",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_couraca": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_couraca",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_jato": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_jato",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_corpo": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_corpo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.magu_erupcao": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/magu_erupcao",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_bolo": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_bolo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_kaifu": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_kaifu",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_tatsumaki": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_tatsumaki",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_raimei": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_raimei",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_ragnaraku": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_ragnaraku",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_escamas": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_escamas",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_homura": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_homura",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_hibrida": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_hibrida",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_completa": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_completa",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_daiko": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_daiko",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.uo_hakke": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/uo_hakke",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_clutch": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_clutch",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_delphinium": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_delphinium",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_stomp": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_stomp",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_spank": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_spank",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_jardim": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_jardim",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_calendula": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_calendula",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_spider": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_spider",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_wing": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_wing",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_ojos": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_ojos",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_cuerpo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_cuerpo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_demonio": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_demonio",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.hana_jacuzzi": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/hana_jacuzzi",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_spada": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_spada",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_barchan": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_barchan",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_sables": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_sables",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_laspada": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_laspada",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_girasole": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_girasole",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_secco": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_secco",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_death": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_death",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_muralha": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_muralha",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_voo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_voo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_corpo": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_corpo",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_despertar": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_despertar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.suna_semfim": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/suna_semfim",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_sabre_a": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_sabre_a",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_sabre_b": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_sabre_b",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_wado_a": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_wado_a",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_wado_b": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_wado_b",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_enma_a": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_enma_a",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_enma_b": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_enma_b",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_yoru_a": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_yoru_a",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_yoru_b": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_yoru_b",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_shusui_a": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_shusui_a",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.espada_shusui_b": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/espada_shusui_b",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.haki_armamento": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/haki_armamento",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.haki_observacao": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/haki_observacao",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.haki_esquiva": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/haki_esquiva",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.haki_rei": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/haki_rei",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_comer": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_comer",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_berries": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_berries",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_mapa": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_mapa",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_bau": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_bau",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_algema": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_algema",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_chefe": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_chefe",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_navio": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_navio",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.pirata_canhao": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/pirata_canhao",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.atravessa": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/atravessa",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.nega": {
+   "category": "player",
+   "min_distance": 16.0,
+   "max_distance": 96.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/nega",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.nivel": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/nivel",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.abre": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/abre",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.cai": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/cai",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.tambor": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/tambor",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "frutasnj.mar": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 40.0,
+   "sounds": [
+    {
+     "name": "sounds/frutasnj/mar",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  }
+ }
+}

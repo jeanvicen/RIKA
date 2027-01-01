@@ -1,0 +1,36 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:navio"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " V ",
+   "TCT",
+   "TTT"
+  ],
+  "key": {
+   "V": {
+    "item": "minecraft:white_banner"
+   },
+   "T": {
+    "tag": "minecraft:planks"
+   },
+   "C": {
+    "item": "minecraft:chest"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:white_banner"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:navio",
+   "count": 1
+  }
+ }
+}

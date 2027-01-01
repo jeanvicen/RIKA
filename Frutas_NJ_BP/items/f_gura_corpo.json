@@ -1,0 +1,22 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "frutasnj:f_gura_corpo",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": "frutasnj_haki_bracos",
+   "minecraft:display_name": {
+    "value": "§7Forma da fruta"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:wearable": {
+    "slot": "slot.armor.chest",
+    "protection": 8
+   }
+  }
+ }
+}

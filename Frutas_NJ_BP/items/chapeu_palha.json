@@ -1,0 +1,41 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "frutasnj:chapeu_palha",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "frutasnj_chapeu_palha",
+   "minecraft:display_name": {
+    "value": "Chapéu de Palha"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "uncommon",
+   "minecraft:wearable": {
+    "slot": "slot.armor.head",
+    "protection": 2
+   },
+   "minecraft:durability": {
+    "max_durability": 520
+   },
+   "minecraft:enchantable": {
+    "slot": "armor_head",
+    "value": 12
+   },
+   "minecraft:repairable": {
+    "repair_items": [
+     {
+      "items": [
+       "minecraft:leather",
+       "minecraft:white_wool"
+      ],
+      "repair_amount": 130
+     }
+    ]
+   }
+  }
+ }
+}

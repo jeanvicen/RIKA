@@ -1,0 +1,32 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:botas_pirata"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "L L",
+   "LIL"
+  ],
+  "key": {
+   "L": {
+    "item": "minecraft:leather"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:leather"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:botas_pirata",
+   "count": 1
+  }
+ }
+}

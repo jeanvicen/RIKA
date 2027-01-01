@@ -1,0 +1,150 @@
+{
+ "resource_pack_name": "frutasnj",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "frutasnj_fruta_gomu": {
+   "textures": "textures/frutasnj/item/fruta_gomu"
+  },
+  "frutasnj_orbe_gomu": {
+   "textures": "textures/frutasnj/item/orbe_gomu"
+  },
+  "frutasnj_fruta_mera": {
+   "textures": "textures/frutasnj/item/fruta_mera"
+  },
+  "frutasnj_orbe_mera": {
+   "textures": "textures/frutasnj/item/orbe_mera"
+  },
+  "frutasnj_fruta_hie": {
+   "textures": "textures/frutasnj/item/fruta_hie"
+  },
+  "frutasnj_orbe_hie": {
+   "textures": "textures/frutasnj/item/orbe_hie"
+  },
+  "frutasnj_fruta_goro": {
+   "textures": "textures/frutasnj/item/fruta_goro"
+  },
+  "frutasnj_orbe_goro": {
+   "textures": "textures/frutasnj/item/orbe_goro"
+  },
+  "frutasnj_fruta_pika": {
+   "textures": "textures/frutasnj/item/fruta_pika"
+  },
+  "frutasnj_orbe_pika": {
+   "textures": "textures/frutasnj/item/orbe_pika"
+  },
+  "frutasnj_fruta_yami": {
+   "textures": "textures/frutasnj/item/fruta_yami"
+  },
+  "frutasnj_orbe_yami": {
+   "textures": "textures/frutasnj/item/orbe_yami"
+  },
+  "frutasnj_fruta_gura": {
+   "textures": "textures/frutasnj/item/fruta_gura"
+  },
+  "frutasnj_orbe_gura": {
+   "textures": "textures/frutasnj/item/orbe_gura"
+  },
+  "frutasnj_fruta_ope": {
+   "textures": "textures/frutasnj/item/fruta_ope"
+  },
+  "frutasnj_orbe_ope": {
+   "textures": "textures/frutasnj/item/orbe_ope"
+  },
+  "frutasnj_fruta_magu": {
+   "textures": "textures/frutasnj/item/fruta_magu"
+  },
+  "frutasnj_orbe_magu": {
+   "textures": "textures/frutasnj/item/orbe_magu"
+  },
+  "frutasnj_fruta_uo": {
+   "textures": "textures/frutasnj/item/fruta_uo"
+  },
+  "frutasnj_orbe_uo": {
+   "textures": "textures/frutasnj/item/orbe_uo"
+  },
+  "frutasnj_fruta_hana": {
+   "textures": "textures/frutasnj/item/fruta_hana"
+  },
+  "frutasnj_orbe_hana": {
+   "textures": "textures/frutasnj/item/orbe_hana"
+  },
+  "frutasnj_fruta_suna": {
+   "textures": "textures/frutasnj/item/fruta_suna"
+  },
+  "frutasnj_orbe_suna": {
+   "textures": "textures/frutasnj/item/orbe_suna"
+  },
+  "frutasnj_sabre": {
+   "textures": "textures/frutasnj/item/sabre"
+  },
+  "frutasnj_wado": {
+   "textures": "textures/frutasnj/item/wado"
+  },
+  "frutasnj_shusui": {
+   "textures": "textures/frutasnj/item/shusui"
+  },
+  "frutasnj_enma": {
+   "textures": "textures/frutasnj/item/enma"
+  },
+  "frutasnj_yoru": {
+   "textures": "textures/frutasnj/item/yoru"
+  },
+  "frutasnj_chapeu_palha": {
+   "textures": "textures/frutasnj/item/chapeu_palha"
+  },
+  "frutasnj_quepe_marinha": {
+   "textures": "textures/frutasnj/item/quepe_marinha"
+  },
+  "frutasnj_bandana_pirata": {
+   "textures": "textures/frutasnj/item/bandana_pirata"
+  },
+  "frutasnj_casaco_capitao": {
+   "textures": "textures/frutasnj/item/casaco_capitao"
+  },
+  "frutasnj_casaco_marinha": {
+   "textures": "textures/frutasnj/item/casaco_marinha"
+  },
+  "frutasnj_camisa_pirata": {
+   "textures": "textures/frutasnj/item/camisa_pirata"
+  },
+  "frutasnj_calca_marinha": {
+   "textures": "textures/frutasnj/item/calca_marinha"
+  },
+  "frutasnj_calca_pirata": {
+   "textures": "textures/frutasnj/item/calca_pirata"
+  },
+  "frutasnj_botas_pirata": {
+   "textures": "textures/frutasnj/item/botas_pirata"
+  },
+  "frutasnj_haki_bracos": {
+   "textures": "textures/frutasnj/item/haki_bracos"
+  },
+  "frutasnj_berry": {
+   "textures": "textures/frutasnj/item/berry"
+  },
+  "frutasnj_saco_berries": {
+   "textures": "textures/frutasnj/item/saco_berries"
+  },
+  "frutasnj_mapa_tesouro": {
+   "textures": "textures/frutasnj/item/mapa_tesouro"
+  },
+  "frutasnj_cartaz": {
+   "textures": "textures/frutasnj/item/cartaz"
+  },
+  "frutasnj_diario": {
+   "textures": "textures/frutasnj/item/diario"
+  },
+  "frutasnj_algema": {
+   "textures": "textures/frutasnj/item/algema"
+  },
+  "frutasnj_kairoseki": {
+   "textures": "textures/frutasnj/item/kairoseki"
+  },
+  "frutasnj_navio": {
+   "textures": "textures/frutasnj/item/navio"
+  },
+  "frutasnj_bandeira": {
+   "textures": "textures/frutasnj/item/bandeira"
+  }
+ }
+}

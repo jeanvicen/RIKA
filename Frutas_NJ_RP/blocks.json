@@ -1,0 +1,46 @@
+{
+ "format_version": [
+  1,
+  1,
+  0
+ ],
+ "frutasnj:pe_gomu": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_mera": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_hie": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_goro": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_pika": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_yami": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_gura": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_ope": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_magu": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_uo": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_hana": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:pe_suna": {
+  "sound": "azalea_leaves"
+ },
+ "frutasnj:bloco_kairoseki": {
+  "sound": "amethyst_block"
+ }
+}

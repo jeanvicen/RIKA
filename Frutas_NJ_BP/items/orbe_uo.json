@@ -1,0 +1,22 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "frutasnj:orbe_uo",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": "frutasnj_orbe_uo",
+   "minecraft:display_name": {
+    "value": "§bOrbe da Uo Uo no Mi, Modelo: Seiryu"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "epic",
+   "minecraft:hand_equipped": false,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:interact_button": "Usar poder"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "format_version": 2,
+ "metadata": {
+  "authors": [
+   "0neajx"
+  ]
+ },
+ "header": {
+  "name": "Frutas do Diabo NJ (BP)",
+  "description": "Frutas do Diabo NJ, por 0neajx. Obra de fã inspirada em One Piece (Eiichiro Oda / Shueisha / Toei). Modelos, texturas e sons originais. Sem vínculo oficial.",
+  "uuid": "ca324a4d-eeb8-5087-9317-5a19d9eebf20",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   51
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "3ce64f45-7180-5cfc-aa19-37621aaf37f8",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "faf752b0-8b32-5a0c-89d8-2f154a1d8a5b",
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "entry": "scripts/main.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "d53cef9f-4df9-53c1-8ba9-11b29dc055eb",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.10.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.2.0"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "resource_pack_name": "frutasnj",
+ "texture_name": "atlas.terrain",
+ "texture_data": {
+  "frutasnj_pe_gomu": {
+   "textures": "textures/frutasnj/bloco/fruta_gomu"
+  },
+  "frutasnj_pe_mera": {
+   "textures": "textures/frutasnj/bloco/fruta_mera"
+  },
+  "frutasnj_pe_hie": {
+   "textures": "textures/frutasnj/bloco/fruta_hie"
+  },
+  "frutasnj_pe_goro": {
+   "textures": "textures/frutasnj/bloco/fruta_goro"
+  },
+  "frutasnj_pe_pika": {
+   "textures": "textures/frutasnj/bloco/fruta_pika"
+  },
+  "frutasnj_pe_yami": {
+   "textures": "textures/frutasnj/bloco/fruta_yami"
+  },
+  "frutasnj_pe_gura": {
+   "textures": "textures/frutasnj/bloco/fruta_gura"
+  },
+  "frutasnj_pe_ope": {
+   "textures": "textures/frutasnj/bloco/fruta_ope"
+  },
+  "frutasnj_pe_magu": {
+   "textures": "textures/frutasnj/bloco/fruta_magu"
+  },
+  "frutasnj_pe_uo": {
+   "textures": "textures/frutasnj/bloco/fruta_uo"
+  },
+  "frutasnj_pe_hana": {
+   "textures": "textures/frutasnj/bloco/fruta_hana"
+  },
+  "frutasnj_pe_suna": {
+   "textures": "textures/frutasnj/bloco/fruta_suna"
+  },
+  "frutasnj_kairoseki": {
+   "textures": "textures/frutasnj/bloco/kairoseki"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:bloco_kairoseki"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "KK",
+   "KK"
+  ],
+  "key": {
+   "K": {
+    "item": "frutasnj:kairoseki"
+   }
+  },
+  "unlock": [
+   {
+    "item": "frutasnj:kairoseki"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:bloco_kairoseki",
+   "count": 1
+  }
+ }
+}

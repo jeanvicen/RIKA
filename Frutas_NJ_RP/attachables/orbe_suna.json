@@ -1,0 +1,38 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "frutasnj:orbe_suna",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "enchanted": "entity_alphatest_glint"
+   },
+   "textures": {
+    "default": "textures/frutasnj/orbe/suna",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.frutasnj.orbe"
+   },
+   "animations": {
+    "v": "animation.frutasnj.v.orbe",
+    "p3": "animation.frutasnj.orbe3",
+    "p1": "animation.frutasnj.orbe1"
+   },
+   "scripts": {
+    "animate": [
+     "v",
+     {
+      "p3": "!c.is_first_person"
+     },
+     {
+      "p1": "c.is_first_person"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.frutasnj.simples"
+   ]
+  }
+ }
+}

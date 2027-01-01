@@ -1,0 +1,113 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "frutasnj:navio",
+   "is_spawnable": false,
+   "is_summonable": true
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "frutasnj_navio",
+     "inanimate"
+    ]
+   },
+   "minecraft:health": {
+    "value": 120,
+    "max": 120
+   },
+   "minecraft:collision_box": {
+    "width": 3.2,
+    "height": 1.7
+   },
+   "minecraft:physics": {},
+   "minecraft:buoyant": {
+    "apply_gravity": true,
+    "base_buoyancy": 1.0,
+    "drag_down_on_buoyancy_removed": 0.3,
+    "simulate_waves": false,
+    "liquid_blocks": [
+     "minecraft:water",
+     "minecraft:flowing_water"
+    ]
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:persistent": {},
+   "minecraft:fire_immune": {},
+   "minecraft:breathable": {
+    "breathes_water": true
+   },
+   "minecraft:loot": {
+    "table": "loot_tables/frutasnj/navio.json"
+   },
+   "minecraft:nameable": {},
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "fall",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "drowning",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "suffocation",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:rideable": {
+    "seat_count": 4,
+    "family_types": [
+     "player"
+    ],
+    "interact_text": "Subir no navio",
+    "priority": 0,
+    "controlling_seat": 0,
+    "seats": [
+     {
+      "position": [
+       0,
+       1.75,
+       -1.6
+      ],
+      "lock_rider_rotation": 181
+     },
+     {
+      "position": [
+       -0.7,
+       1.5,
+       0
+      ],
+      "lock_rider_rotation": 181
+     },
+     {
+      "position": [
+       0.7,
+       1.5,
+       0
+      ],
+      "lock_rider_rotation": 181
+     },
+     {
+      "position": [
+       0,
+       1.5,
+       2.4
+      ],
+      "lock_rider_rotation": 181
+     }
+    ]
+   }
+  },
+  "events": {}
+ }
+}

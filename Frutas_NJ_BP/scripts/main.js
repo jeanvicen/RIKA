@@ -1,0 +1,25 @@
+// Frutas do Diabo NJ, por 0neajx. Obra de fã inspirada em One Piece, sem vínculo oficial.
+import { MODULOS } from "./nucleo/golpes.js";
+import "./nucleo/orbe.js";
+import "./nucleo/haki.js";
+import "./nucleo/fraqueza.js";
+import "./nucleo/mundo.js";
+import "./nucleo/admin.js";
+import "./piratas/espadas.js";
+import "./piratas/navio.js";
+import "./piratas/mapa.js";
+import "./piratas/chefes.js";
+import "./piratas/recompensa.js";
+import gomu from "./frutas/gomu.js";
+import mera from "./frutas/mera.js";
+import hie from "./frutas/hie.js";
+import goro from "./frutas/goro.js";
+import pika from "./frutas/pika.js";
+import yami from "./frutas/yami.js";
+import gura from "./frutas/gura.js";
+import ope from "./frutas/ope.js";
+import magu from "./frutas/magu.js";
+import uo from "./frutas/uo.js";
+import hana from "./frutas/hana.js";
+import suna from "./frutas/suna.js";
+Object.assign(MODULOS, { gomu, mera, hie, goro, pika, yami, gura, ope, magu, uo, hana, suna });

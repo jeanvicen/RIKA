@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "frutasnj:wado",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "frutasnj_wado",
+   "minecraft:display_name": {
+    "value": "Wado Ichimonji"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "rare",
+   "minecraft:hand_equipped": true,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:damage": 12,
+   "minecraft:enchantable": {
+    "slot": "sword",
+    "value": 15
+   },
+   "minecraft:interact_button": "Golpe",
+   "minecraft:tags": {
+    "tags": [
+     "minecraft:is_sword",
+     "frutasnj:espada"
+    ]
+   }
+  }
+ }
+}

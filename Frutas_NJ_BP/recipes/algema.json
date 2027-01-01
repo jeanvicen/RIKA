@@ -1,0 +1,31 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:algema"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "KIK"
+  ],
+  "key": {
+   "K": {
+    "item": "frutasnj:kairoseki"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "frutasnj:kairoseki"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:algema",
+   "count": 1
+  }
+ }
+}

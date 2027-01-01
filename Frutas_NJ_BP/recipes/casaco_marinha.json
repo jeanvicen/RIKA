@@ -1,0 +1,39 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:casaco_marinha"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "GWG",
+   "WLW",
+   "BWB"
+  ],
+  "key": {
+   "G": {
+    "item": "minecraft:gold_ingot"
+   },
+   "W": {
+    "item": "minecraft:white_wool"
+   },
+   "L": {
+    "item": "minecraft:leather"
+   },
+   "B": {
+    "item": "minecraft:blue_wool"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:casaco_marinha",
+   "count": 1
+  }
+ }
+}

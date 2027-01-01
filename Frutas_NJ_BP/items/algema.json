@@ -1,0 +1,21 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "frutasnj:algema",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "frutasnj_algema",
+   "minecraft:display_name": {
+    "value": "Algema de Kairoseki"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "rare",
+   "minecraft:hand_equipped": true,
+   "minecraft:interact_button": "Algemar"
+  }
+ }
+}

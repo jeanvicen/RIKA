@@ -1,0 +1,32 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:cartaz"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "PP",
+   "PI"
+  ],
+  "key": {
+   "P": {
+    "item": "minecraft:paper"
+   },
+   "I": {
+    "item": "minecraft:ink_sac"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:paper"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:cartaz",
+   "count": 2
+  }
+ }
+}

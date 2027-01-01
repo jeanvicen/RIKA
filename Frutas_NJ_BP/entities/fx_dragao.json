@@ -1,0 +1,95 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "frutasnj:fx_dragao",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "frutasnj:cor": {
+     "type": "int",
+     "range": [
+      0,
+      31
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "frutasnj:inclina": {
+     "type": "float",
+     "range": [
+      -180.0,
+      180.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    },
+    "frutasnj:escala": {
+     "type": "float",
+     "range": [
+      0.05,
+      24.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
+    "frutasnj:vida": {
+     "type": "float",
+     "range": [
+      0.0,
+      100000.0
+     ],
+     "default": 3.0,
+     "client_sync": true
+    },
+    "frutasnj:comp": {
+     "type": "float",
+     "range": [
+      0.0,
+      64.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "frutasnj_visual",
+     "inanimate"
+    ]
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:collision_box": {
+    "width": 0.05,
+    "height": 0.05
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:persistent": {}
+  },
+  "events": {}
+ }
+}

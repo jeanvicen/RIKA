@@ -1,0 +1,36 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:casaco_capitao"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "GRG",
+   "RLR",
+   "RRR"
+  ],
+  "key": {
+   "G": {
+    "item": "minecraft:gold_ingot"
+   },
+   "R": {
+    "item": "minecraft:red_wool"
+   },
+   "L": {
+    "item": "minecraft:leather"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:casaco_capitao",
+   "count": 1
+  }
+ }
+}

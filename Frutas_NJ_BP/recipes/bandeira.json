@@ -1,0 +1,36 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "frutasnj:bandeira"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "WWS",
+   "WBS",
+   "  S"
+  ],
+  "key": {
+   "W": {
+    "item": "minecraft:black_wool"
+   },
+   "B": {
+    "item": "minecraft:bone"
+   },
+   "S": {
+    "item": "minecraft:stick"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:black_wool"
+   }
+  ],
+  "result": {
+   "item": "frutasnj:bandeira",
+   "count": 2
+  }
+ }
+}

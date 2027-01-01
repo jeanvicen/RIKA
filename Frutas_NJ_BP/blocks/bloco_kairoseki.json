@@ -1,0 +1,28 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:block": {
+  "description": {
+   "identifier": "frutasnj:bloco_kairoseki",
+   "menu_category": {
+    "category": "construction"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "frutasnj_kairoseki"
+    }
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 3
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1200
+   },
+   "minecraft:light_emission": 3,
+   "minecraft:map_color": "#7cae9c",
+   "minecraft:display_name": "Bloco de Kairoseki"
+  }
+ }
+}

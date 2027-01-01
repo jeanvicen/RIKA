@@ -1,0 +1,13 @@
+entity.frutasnj:marujo.name=Marujo Pirata
+entity.frutasnj:artilheiro.name=Artilheiro Pirata
+entity.frutasnj:rubra.name=Capitã Rubra
+entity.frutasnj:ferrugem.name=Barão Ferrugem
+entity.frutasnj:abissal.name=Dom Abissal
+entity.frutasnj:copia.name=Cópia de Pétalas
+entity.frutasnj:navio.name=Navio Pirata
+entity.frutasnj:bandeira.name=Jolly Roger
+item.spawn_egg.entity.frutasnj:marujo.name=Chamar Marujo
+item.spawn_egg.entity.frutasnj:artilheiro.name=Chamar Artilheiro
+item.spawn_egg.entity.frutasnj:rubra.name=Chamar Capitã Rubra
+item.spawn_egg.entity.frutasnj:ferrugem.name=Chamar Barão Ferrugem
+item.spawn_egg.entity.frutasnj:abissal.name=Chamar Dom Abissal

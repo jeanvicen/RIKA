@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "frutasnj:enma",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "frutasnj_enma",
+   "minecraft:display_name": {
+    "value": "Enma"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "epic",
+   "minecraft:hand_equipped": true,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:damage": 15,
+   "minecraft:enchantable": {
+    "slot": "sword",
+    "value": 15
+   },
+   "minecraft:interact_button": "Golpe",
+   "minecraft:tags": {
+    "tags": [
+     "minecraft:is_sword",
+     "frutasnj:espada"
+    ]
+   }
+  }
+ }
+}

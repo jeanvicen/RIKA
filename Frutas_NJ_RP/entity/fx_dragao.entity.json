@@ -1,0 +1,47 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "frutasnj:fx_dragao",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/frutasnj/fx/borracha",
+    "t0": "textures/frutasnj/fx/borracha",
+    "t1": "textures/frutasnj/fx/fogo",
+    "t2": "textures/frutasnj/fx/gelo",
+    "t3": "textures/frutasnj/fx/raio",
+    "t4": "textures/frutasnj/fx/luz",
+    "t5": "textures/frutasnj/fx/treva",
+    "t6": "textures/frutasnj/fx/tremor",
+    "t7": "textures/frutasnj/fx/sala",
+    "t8": "textures/frutasnj/fx/magma",
+    "t9": "textures/frutasnj/fx/dragao",
+    "t10": "textures/frutasnj/fx/petala",
+    "t11": "textures/frutasnj/fx/areia",
+    "t12": "textures/frutasnj/fx/haki",
+    "t13": "textures/frutasnj/fx/nuvem",
+    "t14": "textures/frutasnj/fx/agua",
+    "t15": "textures/frutasnj/fx/sangue",
+    "t16": "textures/frutasnj/fx/ouro",
+    "t17": "textures/frutasnj/fx/pedra"
+   },
+   "geometry": {
+    "default": "geometry.frutasnj.dragao"
+   },
+   "animations": {
+    "a": "animation.frutasnj.fx.dragao"
+   },
+   "scripts": {
+    "scale": "q.property('frutasnj:escala')",
+    "animate": [
+     "a"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.frutasnj.cores"
+   ]
+  }
+ }
+}

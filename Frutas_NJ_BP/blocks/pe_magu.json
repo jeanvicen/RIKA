@@ -1,0 +1,45 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:block": {
+  "description": {
+   "identifier": "frutasnj:pe_magu",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.frutasnj.fruta_abacate",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "frutasnj_pe_magu",
+     "render_method": "alpha_test",
+     "ambient_occlusion": false
+    }
+   },
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -7,
+     0,
+     -7
+    ],
+    "size": [
+     14,
+     15,
+     14
+    ]
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0.4
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1200
+   },
+   "minecraft:light_emission": 8,
+   "minecraft:light_dampening": 0,
+   "minecraft:loot": "loot_tables/frutasnj/pe_magu.json",
+   "minecraft:map_color": "#d4380d",
+   "minecraft:display_name": "Magu Magu no Mi"
+  }
+ }
+}
