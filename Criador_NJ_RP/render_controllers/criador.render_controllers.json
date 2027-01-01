@@ -1,0 +1,865 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.criador.planeta_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.normal"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1",
+      "Texture.t0_2",
+      "Texture.t0_3",
+      "Texture.t0_4",
+      "Texture.t0_5"
+     ]
+    }
+   }
+  },
+  "controller.render.criador.planeta_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t1_0",
+      "Texture.t1_1",
+      "Texture.t1_2",
+      "Texture.t1_3",
+      "Texture.t1_4",
+      "Texture.t1_5"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     0.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.estrela_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.solido"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.criador.estrela_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Texture.t1_0"
+   ],
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.05",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.estrela_2": {
+   "geometry": "Geometry.g2",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Texture.t2_0"
+   ],
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     0.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.onda_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1",
+      "Texture.t0_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.6",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.onda_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t1_0",
+      "Texture.t1_1",
+      "Texture.t1_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     0.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.explosao_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.solido"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1",
+      "Texture.t0_2"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  },
+  "controller.render.criador.explosao_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.fantasma"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t1_0",
+      "Texture.t1_1",
+      "Texture.t1_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": "v.alfa"
+   }
+  },
+  "controller.render.criador.explosao_2": {
+   "geometry": "Geometry.g2",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t2_0",
+      "Texture.t2_1",
+      "Texture.t2_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.3",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.explosao_3": {
+   "geometry": "Geometry.g3",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t3_0",
+      "Texture.t3_1",
+      "Texture.t3_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.2",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.orbe_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.solido"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1",
+      "Texture.t0_2"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  },
+  "controller.render.criador.orbe_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t1_0",
+      "Texture.t1_1",
+      "Texture.t1_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.8",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.orbe_2": {
+   "geometry": "Geometry.g2",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t2_0",
+      "Texture.t2_1",
+      "Texture.t2_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.3",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.buraco_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.solido"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.criador.buraco_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Texture.t1_0"
+   ],
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.35",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.galaxia_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     0.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.barreira_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1",
+      "Texture.t0_2",
+      "Texture.t0_3"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.01",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.aura_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ],
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.12",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.pressao_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ],
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.1",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.pressao_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Texture.t1_0"
+   ],
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.2",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.relogio_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.atlas"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ]
+  },
+  "controller.render.criador.relogio_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t1_0",
+      "Texture.t1_1",
+      "Texture.t1_2",
+      "Texture.t1_3"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     "v.t*0.1",
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.raio_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.atlas"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ]
+  },
+  "controller.render.criador.raio_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t1_0",
+      "Texture.t1_1"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     0.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.fenda_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.solido"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1",
+      "Texture.t0_2"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  },
+  "controller.render.criador.fenda_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.brilho"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t1_0",
+      "Texture.t1_1",
+      "Texture.t1_2"
+     ]
+    }
+   },
+   "ignore_lighting": true,
+   "overlay_color": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0,
+    "a": 1.0
+   },
+   "uv_anim": {
+    "offset": [
+     0.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "controller.render.criador.portal_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.solido"
+    }
+   ],
+   "textures": [
+    "Array.cor[q.property('criador:cor')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.cor": [
+      "Texture.t0_0",
+      "Texture.t0_1"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  },
+  "controller.render.criador.portal_1": {
+   "geometry": "Geometry.g1",
+   "materials": [
+    {
+     "*": "Material.atlas"
+    }
+   ],
+   "textures": [
+    "Texture.t1_0"
+   ]
+  },
+  "controller.render.criador.olho_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.atlas"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ]
+  },
+  "controller.render.criador.eco_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.atlas"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ]
+  },
+  "controller.render.criador.guardiao_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.atlas"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ]
+  },
+  "controller.render.criador.leviata_0": {
+   "geometry": "Geometry.g0",
+   "materials": [
+    {
+     "*": "Material.atlas"
+    }
+   ],
+   "textures": [
+    "Texture.t0_0"
+   ]
+  },
+  "controller.render.criador.nucleo": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  }
+ }
+}

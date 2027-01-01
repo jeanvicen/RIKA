@@ -1,0 +1,38 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "criador:nucleo",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "enchanted": "entity_alphatest_glint"
+   },
+   "textures": {
+    "default": "textures/criador/atlas",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.criador.nucleo"
+   },
+   "animations": {
+    "g": "animation.criador.nucleo",
+    "m3": "animation.criador.nucleo3",
+    "m1": "animation.criador.nucleo1"
+   },
+   "scripts": {
+    "animate": [
+     "g",
+     {
+      "m3": "!c.is_first_person"
+     },
+     {
+      "m1": "c.is_first_person"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.criador.nucleo"
+   ]
+  }
+ }
+}

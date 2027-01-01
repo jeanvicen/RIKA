@@ -1,0 +1,30 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:item": {
+  "description": {
+   "identifier": "demonvamp:calca",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "demonvamp_calca",
+   "minecraft:display_name": {
+    "value": "§4Calça Demoníaca"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:rarity": "epic",
+   "minecraft:wearable": {
+    "slot": "slot.armor.legs",
+    "protection": 7
+   },
+   "minecraft:enchantable": {
+    "slot": "armor_legs",
+    "value": 15
+   },
+   "minecraft:fire_resistant": {
+    "value": true
+   }
+  }
+ }
+}

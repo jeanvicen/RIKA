@@ -1,0 +1,293 @@
+{
+ "format_version": "1.14.0",
+ "sound_definitions": {
+  "criador.voz": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 64,
+   "sounds": [
+    {
+     "name": "sounds/criador/voz",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.impacto": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 120,
+   "sounds": [
+    {
+     "name": "sounds/criador/impacto",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.tempo": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/tempo",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.para": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/para",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.tique": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/tique",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.volta": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/volta",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.energia": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/energia",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.carrega": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/carrega",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.apaga": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/apaga",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.gravidade": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/gravidade",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.vazio": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 64,
+   "sounds": [
+    {
+     "name": "sounds/criador/vazio",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.quebra": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/quebra",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.barreira": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/barreira",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.escudo": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/escudo",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.coro": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 120,
+   "sounds": [
+    {
+     "name": "sounds/criador/coro",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.raio": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 96,
+   "sounds": [
+    {
+     "name": "sounds/criador/raio",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.cria": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/cria",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.portal": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/portal",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.salto": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/salto",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.olho": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/olho",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.leviata": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 80,
+   "sounds": [
+    {
+     "name": "sounds/criador/leviata",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.morte": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/morte",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.devolve": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/devolve",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "criador.ilusao": {
+   "category": "player",
+   "min_distance": 8,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/criador/ilusao",
+     "volume": 1,
+     "load_on_low_memory": true
+    }
+   ]
+  }
+ }
+}

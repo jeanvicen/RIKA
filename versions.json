@@ -199,6 +199,50 @@
   "added": "2026-12-30",
   "updated": "2027-01-01"
  },
+ "demonvamp": {
+  "version": "1.0.0",
+  "download_url": "arquivos/Demon-Vamp-NJ-v1.0.0.mcaddon",
+  "file_name": "Demon-Vamp-NJ-v1.0.0.mcaddon",
+  "highlights": [
+   "A espada chegou: começa com 1 de dano e vai até 30 devorando almas",
+   "31 poderes roubados dos mobs que você mata",
+   "Suga a vida de mobs e jogadores a cada golpe",
+   "Nível 100: Cristal Demon e Armadura Demoníaca completa"
+  ],
+  "size": 465506,
+  "added": "2027-01-01",
+  "updated": "2027-01-01"
+ },
+ "criador": {
+  "version": "1.0.0",
+  "download_url": "arquivos/Criador-da-Existencia-NJ-v1.0.0.mcaddon",
+  "file_name": "Criador-da-Existencia-NJ-v1.0.0.mcaddon",
+  "highlights": [
+   "Quinze poderes divinos num Núcleo só, com 52 modos",
+   "Gênesis: uma dimensão vazia que é só sua pra encher de planetas",
+   "Pare o tempo, volte 10 segundos e refaça o cenário que você destruiu",
+   "Julgamento Divino: o céu se parte e a luz cobre o campo de batalha",
+   "O Criador não é imortal: apanha e morre como qualquer um"
+  ],
+  "size": 1725721,
+  "added": "2027-01-01",
+  "updated": "2027-01-01"
+ },
+ "besouroserra": {
+   "version": "1.0.0",
+   "download_url": "arquivos/Besouro-Serra-NJ-v1.0.0.mcaddon",
+   "file_name": "Besouro-Serra-NJ-v1.0.0.mcaddon",
+   "highlights": [
+     "Transformação em etapas: a corda, o motor engasgando, o ronco e a carapaça saindo peça por peça",
+     "Quatro formas, combo de quatro cortes e sete golpes com animação própria",
+     "Seis pactos com criaturas do folclore brasileiro, cada um com um preço",
+     "Dois chefes, duas pragas e o Ronco, companheiro que segue você",
+     "Não precisa ligar experimentos. Minecraft 1.26.51 ou mais novo"
+   ],
+   "size": 1319201,
+   "added": "2027-01-01",
+   "updated": "2027-01-01"
+ },
  "monarcasombras": {
   "version": "1.0.0",
   "download_url": "arquivos/Monarca-das-Sombras-NJ-v1.0.0.mcaddon",

@@ -1,0 +1,33 @@
+{
+ "resource_pack_name": "demonvamp",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "demonvamp_espada1": {
+   "textures": "textures/demonvamp/itens/espada1"
+  },
+  "demonvamp_espada2": {
+   "textures": "textures/demonvamp/itens/espada2"
+  },
+  "demonvamp_espada3": {
+   "textures": "textures/demonvamp/itens/espada3"
+  },
+  "demonvamp_espada4": {
+   "textures": "textures/demonvamp/itens/espada4"
+  },
+  "demonvamp_cristal": {
+   "textures": "textures/demonvamp/itens/cristal"
+  },
+  "demonvamp_elmo": {
+   "textures": "textures/demonvamp/itens/elmo"
+  },
+  "demonvamp_peito": {
+   "textures": "textures/demonvamp/itens/peito"
+  },
+  "demonvamp_calca": {
+   "textures": "textures/demonvamp/itens/calca"
+  },
+  "demonvamp_bota": {
+   "textures": "textures/demonvamp/itens/bota"
+  }
+ }
+}
