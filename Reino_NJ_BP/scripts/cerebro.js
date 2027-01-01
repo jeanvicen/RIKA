@@ -127,7 +127,7 @@ function pensaMob(s, m, perto) {
     tentar(() => { const h = m.e.getComponent("minecraft:health"), teto = h.effectiveMax * 0.9; if (h.currentValue < teto) h.setCurrentValue(Math.min(teto, h.currentValue + (h.effectiveMax * 0.7 * (t - m.curou)) / dif().volta)); }); m.curou = t;
     if (t > m.foge) { modo(m, "calmo"); if (s.estado !== "patrulha") modo(m, s.estado === "caca" ? "cacar" : "investigar"); } return; }
   /* ferido e sem apoio: recua, cura e volta. O bruto não sabe recuar. */
-  if (s.estado === "caca" && m.papel !== "bruto" && !(m.fugiu > t) && vidaDe(m) < 0.35) {
+  if (s.estado !== "patrulha" && m.papel !== "bruto" && !(m.fugiu > t) && vidaDe(m) < 0.35) {
     m.foge = t + dif().volta; m.curou = t; m.fugiu = t + 900; larga(m); modo(m, "fugir"); acao(m, ACAO.nada); return;
   }
   if (m.flanco && (t > m.flanco || (s.mem && distH(m.pos, s.mem.pos) < 6))) { m.flanco = 0; modo(m, "cacar"); }

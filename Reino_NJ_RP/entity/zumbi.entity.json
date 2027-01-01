@@ -4,14 +4,10 @@
   "description": {
    "identifier": "reinonj:zumbi",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "zombie"
    },
    "textures": {
-    "soldado": "textures/entity/reino/zumbi_soldado",
-    "corredor": "textures/entity/reino/zumbi_corredor",
-    "bruto": "textures/entity/reino/zumbi_bruto",
-    "engenheiro": "textures/entity/reino/zumbi_engenheiro",
-    "gritador": "textures/entity/reino/zumbi_gritador"
+    "default": "textures/entity/zombie/zombie"
    },
    "geometry": {
     "default": "geometry.reinonj.zumbi"
@@ -51,8 +47,8 @@
    ],
    "enable_attachables": true,
    "spawn_egg": {
-    "base_color": "#2a1c30",
-    "overlay_color": "#d8402c"
+    "base_color": "#00afaf",
+    "overlay_color": "#799c65"
    }
   }
  }

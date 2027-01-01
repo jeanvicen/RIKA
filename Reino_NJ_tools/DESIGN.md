@@ -80,6 +80,6 @@ O resultado da medição no seu celular decide o limite padrão e quanto de cada
 
 ## Ferramentas
 
-- `gerar.py`: gera entidades, modelo, texturas, animações, sons e o `.mcaddon`.
+- `gerar.py`: gera entidades, modelo, animações, sons e o `.mcaddon`. A textura do zumbi é a do próprio jogo, lida pelo caminho.
 - `validar.py <bedrock-samples>`: schemas oficiais e referências cruzadas.
 - `testes/rodar.py <bancada>`: cenários no servidor oficial, com jogador simulado. Os testes usam API beta só na bancada; não entram no pacote.

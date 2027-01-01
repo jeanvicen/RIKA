@@ -257,5 +257,20 @@
   "size": 5638965,
   "added": "2027-01-01",
   "updated": "2027-01-01"
+ },
+ "reinodanoite": {
+  "version": "0.1.1",
+  "download_url": "arquivos/Reino-da-Noite-NJ-v0.1.1-prototipo.mcaddon",
+  "file_name": "Reino-da-Noite-NJ-v0.1.1-prototipo.mcaddon",
+  "highlights": [
+   "Zumbis em esquadrão que avisam, cercam e seguem suas pegadas",
+   "Barulho de verdade: correr e quebrar bloco entrega você, parede abafa",
+   "Eles quebram parede, fazem ponte, pilar, escada e túnel, e nunca quebram baú",
+   "Medidor de travamento que acha o limite do seu celular",
+   "Versão de teste, sem ligar experimentos. Minecraft 1.26.30 ou mais novo"
+  ],
+  "size": 115736,
+  "added": "2027-01-01",
+  "updated": "2027-01-01"
  }
 }

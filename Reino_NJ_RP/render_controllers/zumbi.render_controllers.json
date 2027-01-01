@@ -2,17 +2,6 @@
  "format_version": "1.8.0",
  "render_controllers": {
   "controller.render.reinonj.zumbi": {
-   "arrays": {
-    "textures": {
-     "Array.peles": [
-      "Texture.soldado",
-      "Texture.corredor",
-      "Texture.bruto",
-      "Texture.engenheiro",
-      "Texture.gritador"
-     ]
-    }
-   },
    "geometry": "Geometry.default",
    "materials": [
     {
@@ -20,24 +9,7 @@
     }
    ],
    "textures": [
-    "Array.peles[q.property('reinonj:papel')]"
-   ],
-   "part_visibility": [
-    {
-     "*": true
-    },
-    {
-     "x_corredor": "q.property('reinonj:papel')==1"
-    },
-    {
-     "x_bruto": "q.property('reinonj:papel')==2"
-    },
-    {
-     "x_engenheiro": "q.property('reinonj:papel')==3"
-    },
-    {
-     "x_gritador": "q.property('reinonj:papel')==4"
-    }
+    "Texture.default"
    ]
   },
   "controller.render.reinonj.vazio": {

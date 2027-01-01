@@ -68,10 +68,10 @@ const C = {
     const v = [...vivos.values()].find((x) => x.papel === "soldado"); resultado(q >= 0 && Math.round(v.e.getComponent("health").currentValue) === 9, "voltou com corpo em", q, "ticks, 4 mobs, soldado com a vida guardada");
   },
   async fuga() {
-    const p = await jogador(0, Y, 0); forte(p); const s = await nasce(0, 6, ["soldado", "soldado"]); await ate(() => s.estado === "caca", 200);
+    const p = await jogador(0, Y, 0); forte(p); const s = await nasce(0, 6, ["soldado", "soldado"]); const viu = await ate(() => { barulho(p, 60); return s.estado === "caca"; }, 400);
     const m = s.membros.values().next().value; m.e.getComponent("health").setCurrentValue(4); const t = await ate(() => m.modo === "fugir", 60); let d = 0, i = dif().volta - 20;
     for (; i > 0; i -= 10) { await espera(10); if (m.e.isValid && m.modo === "fugir") d = Math.max(d, Math.hypot(m.e.location.x - p.location.x, m.e.location.z - p.location.z)); }
-    resultado(t >= 0 && d > 12, "ferido fugiu até", d.toFixed(1), "blocos"); await espera(60); resultado(m.e.isValid && m.modo !== "fugir" && vidaDe(m) > 0.5, "voltou com vida", vidaDe(m).toFixed(2), m.modo);
+    resultado(t >= 0 && d > 12, "viu em", viu, "; ferido recuou em", t, "e foi até", d.toFixed(1), "blocos"); await espera(60); resultado(m.e.isValid && m.modo !== "fugir" && vidaDe(m) > 0.5, "voltou com vida", vidaDe(m).toFixed(2), m.modo);
   },
   async perde() {
     const p = await jogador(0, Y, 0); forte(p); const s = await nasce(0, 10, ["soldado", "soldado", "corredor", "bruto"]); p.lookAtLocation?.({ x: 0, y: Y + 1, z: 10 }); const a = await ate(() => s.estado === "caca", 400); await espera(20);

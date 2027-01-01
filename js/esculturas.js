@@ -185,6 +185,20 @@ var Esculturas = (function(){
       [[-5, -5, 5], [5, -5, 5], [-5, 5, 5], [5, 5, 5], [0, 5, 8], [0, -5, 4], [-5, 0, 4], [5, 0, 4]].forEach(function(p){ for(var y = 0; y < p[2]; y++) b.p(p[0], 22 + y, p[1], y > p[2] - 3 ? "*#d59cff" : "#4a2390"); }); b.bola(0, 21, 5.6, 1.2, "*#f3e4ff");
       [[-10, 5], [10, 5], [-12, -3], [12, -3]].forEach(function(s){ var x = s[0], z = s[1]; b.caixa(x - 1, 0, z, x + 1, 5, z + 1, mistura("#150b24", "#1f1136", "#0d0717")).caixa(x - 1, 6, z - 1, x + 1, 8, z + 1, "#1a0e2c"); b.p(x - 1, 7, z + 1, "*#e9ccff").p(x + 1, 7, z + 1, "*#e9ccff"); });
       for(var j = 0; j < 70; j++){ var q = acaso(j) * 6.283, r = 5 + acaso(j + 90) * 8; b.p(Math.cos(q) * r, 0, Math.sin(q) * r, acaso(j + 7) > .7 ? "*#9a45ff" : "#1c0f30"); }
+    },
+    reinodanoite: function(b){
+      /* três zumbis saindo do chão na frente da lua de sangue */
+      var pele = mistura("#5b8a3c", "#4c7a32", "#67994a"), blusa = mistura("#0aa3a3", "#089090", "#12b0ae"), calca = mistura("#4a3aa8", "#3f3194");
+      for(var x = -9; x <= 9; x++) for(var y = -9; y <= 9; y++) if(x * x + y * y <= 84) b.p(x, 17 + y, -6, acaso(x * 7 + y * 13) > .78 ? "*#b02424" : "*#e8463a");
+      function zumbi(cx, cz, h, bravo){
+        if(h > 3) b.caixa(cx - 2, 1, cz - 1, cx + 1, h - 1, cz, calca);
+        b.caixa(cx - 2, h, cz - 1, cx + 1, h + 5, cz, blusa).caixa(cx - 2, h + 6, cz - 2, cx + 1, h + 9, cz + 1, pele);
+        [-2, 1].forEach(function(s){ b.p(cx + s, h + 8, cz + 1, "*#ff5a3c"); }); b.caixa(cx - 1, h + 6, cz + 1, cx, h + 6, cz + 1, "#2c4a1e");
+        [-1, 1].forEach(function(s){ var o = s < 0 ? cx - 3 : cx + 2; if(bravo){ b.linha([o, h + 5, cz], [o + s * 3, h + 9, cz + 1], .9, function(t){ return t < .35 ? "#0aa3a3" : "#5b8a3c"; }); } else { b.caixa(o, h + 4, cz - 1, o, h + 5, cz, blusa).caixa(o, h + 4, cz + 1, o, h + 5, cz + 5, pele); } });
+      }
+      zumbi(0, 2, 6, true); zumbi(-8, 4, 2, false); zumbi(9, 4, 2, false);
+      for(var i = -13; i <= 13; i++) for(var z = -6; z <= 9; z++) if(i * i / 180 + (z - 1) * (z - 1) / 72 <= 1) b.p(i, 0, z, acaso(i * 5 + z * 17) > .7 ? "#3a1a24" : "#26121c");
+      for(var j = 0; j < 10; j++) b.p(-11 + acaso(j) * 22, 5 + acaso(j + 30) * 20, 5, "*#ff9a5c");
     }
   };
   function bloco(b, c){ b.caixa(-6, 5, -6, 6, 17, 6, function(x, y, z){ return acaso(x * 3 + y * 7 + z * 11) > .6 ? c.luz : c.topo; }); }

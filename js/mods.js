@@ -531,5 +531,31 @@ var MODS = {
     versao: "1.0.0", tamanho: 5638965,
     arquivo: "Monarca-das-Sombras-NJ-v1.0.0.mcaddon",
     baixar: "arquivos/Monarca-das-Sombras-NJ-v1.0.0.mcaddon"
+  },
+  reinodanoite: {
+    nome: "Reino da Noite",
+    largo: true,
+    cores: { fundo: "#1d0a14", topo: "#7d1f2c", luz: "#ff7a5c" },
+    frase: "Os zumbis agora pensam como player de PvP, e o alvo é você.",
+    sobre: "Sobrevivência brutal com zumbis que andam em esquadrão, escutam seu barulho, seguem suas pegadas e derrubam a parede pra chegar em você. Esta é a primeira versão de um mod que vai crescer em fases.",
+    comeco: "Entre no mundo e o Olho do Reino aparece na sua bolsa. Use o item e toque em Medir travamento: em 2 minutos ele acha o limite de mobs do seu aparelho. Depois espere a noite cair.",
+    tipos: ["historia"],
+    origem: "zero",
+    direitos: {"quem": "@0neajx", "papel": "Criado do zero por @0neajx: ideia, código, animações e sons. O visual do zumbi é o do próprio Minecraft."},
+    partes: [
+      ["Esquadrões", "Até seis por grupo, com memória em comum. Um vê você, avisa os outros, e parte deles dá a volta pra chegar pelas costas."],
+      ["Barulho", "Correr, quebrar bloco, abrir baú e lutar chamam atenção. Parede abafa o som e agachado quase não te ouvem. Uma barra na tela mostra tudo."],
+      ["Nada de trapaça", "Eles não enxergam através de parede. Suma da vista e eles vão até o último lugar e seguem suas pegadas."],
+      ["Mãos de player", "Quebram parede, fazem ponte, pilar, escada e túnel. Baú e fornalha eles nunca quebram."],
+      ["Cinco tipos", "Soldado, corredor, bruto, engenheiro e gritador. Quem está quase morrendo foge, se cura e volta."],
+      ["Mais fortes a cada era", "De mãos vazias no dia 1 até netherite no dia 76, com a armadura aparecendo no corpo."],
+      ["Você no controle", "Três dificuldades, limite de mobs, horda de teste e botão que desliga a destruição."]
+    ],
+    aviso: "Versão de teste: por enquanto só tem zumbis. Esqueletos, vilas, reinos e chefes chegam nas próximas fases. Ainda não foi testado em muitos celulares, então use uma cópia do mundo.",
+    credito: "Criado por @0neajx.",
+    idioma: "Português", minecraft: "1.26.30 ou mais novo", semExperimentos: true,
+    versao: "0.1.1", tamanho: 115736,
+    arquivo: "Reino-da-Noite-NJ-v0.1.1-prototipo.mcaddon",
+    baixar: "arquivos/Reino-da-Noite-NJ-v0.1.1-prototipo.mcaddon"
   }
 };

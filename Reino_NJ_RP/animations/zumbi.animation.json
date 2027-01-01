@@ -30,13 +30,6 @@
       "9+math.sin(q.life_time*40)*5"
      ]
     },
-    "mandibula": {
-     "rotation": [
-      "10+math.sin(q.life_time*130)*5",
-      0,
-      0
-     ]
-    },
     "rightArm": {
      "rotation": [
       "math.sin(q.life_time*90)*3-6",
@@ -128,13 +121,6 @@
       0,
       0
      ]
-    },
-    "mandibula": {
-     "rotation": [
-      "math.sin((variable.attack_time??0)*180)*25",
-      0,
-      0
-     ]
     }
    }
   },
@@ -216,18 +202,6 @@
      "rotation": [
       "-38+math.sin(q.life_time*1400)*3",
       0,
-      0
-     ]
-    },
-    "mandibula": {
-     "rotation": [
-      42,
-      0,
-      0
-     ],
-     "position": [
-      0,
-      -1,
       0
      ]
     },
